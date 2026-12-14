@@ -1,0 +1,85 @@
+% !TEX root = main.tex
+\section{Applications}\label{sec:applications}
+
+\subsection{Reachability in finite feedforward networks}
+
+Ivanov et al.\ use definability in the real exponential field to study
+reachability for sigmoid networks \cite[\S3]{Ivanov2019}. The same graph
+construction applies here to a larger set of activations.
+Consider a finite feedforward network with real algebraic weights and biases.
+Let the input and target sets be given by semialgebraic formulas with
+effective algebraic coefficients. For activations with graphs definable
+effectively in $\mathcal G$, reachability of the target from some input
+is decidable by Theorem~\ref{th:main}. Introduce a variable for each node,
+conjoin its graph equation with the input and target conditions, and
+existentially quantify the inputs and all node values. The resulting sentence expresses
+reachability exactly.
+
+Examples include real exponential, absolute value, $x\mapsto\max(x,0)$,
+and global arctangent. Its value at $x$ is the unique $y$
+with $-2<y<2$, $\cos y>0$, and $\sin y=x\cos y$. The first two conditions
+select the branch $(-\pi/2,\pi/2)$, and Section~\ref{sec:languages}
+defines the trigonometric functions on $[-2,2]$. Ordinary sine and
+cosine nodes are also allowed when their preactivations have given
+rational bounds. For bounded input boxes and the listed activations,
+such bounds can be propagated through the finite network, using
+rational enclosures at each node and $[-1,1]$ for sine or cosine outputs.
+
+\subsection{Stability of linear delay systems}
+
+Frequency-domain methods for commensurate delays include the computation
+of critical roots as the delay varies \cite{BPQ2016}. Here the delay is
+part of the specified input. Consider the retarded linear system
+\[
+       x'(t)=\sum_{j=0}^m A_j x(t-j\tau)
+\]
+with real algebraic matrices $A_j$ and positive real algebraic $\tau$,
+all specified effectively. Its characteristic determinant is
+\[
+       d(s)=\det\!\left(sI-\sum_{j=0}^m A_j e^{-j\tau s}\right).
+\]
+Exponential stability means that there exist $C,\eta>0$ such that
+every solution with continuous initial history $\phi$ on $[-m\tau,0]$
+satisfies $\|x(t)\|\le C e^{-\eta t}\|\phi\|_\infty$ for all $t\ge0$.
+The spectral criterion for retarded linear systems states that this is
+equivalent to every zero of $d$ having negative real part
+\cite{hale1977theory,niculescu2001delay}.
+
+\begin{proposition}\label{prop:delay}
+Exponential stability of the displayed system is decidable for real
+algebraic matrices $A_j$ and positive algebraic $\tau$.
+\end{proposition}
+\begin{proof}
+In the closed right half-plane any zero satisfies
+$|s|\le \sum_j\|A_j\|_\infty$, by applying the singular matrix to a
+unit vector in its kernel and using $|e^{-j\tau s}|\le1$. Choose a
+rational $R$ larger than this bound. To check for an imaginary-axis
+root, set $s=it/\tau$. The real and imaginary parts of $d(it/\tau)$
+are polynomials with real algebraic coefficients in $t,\sin t,\cos t$,
+by the integer multiple-angle laws. Apply Proposition~\ref{prop:one} to
+their sum of squares on $[-L,L]$ for any integer $L>\tau R$. A zero
+precludes stability.
+
+If the axis is zero-free, $d$ is nonvanishing on the boundary of the
+rectangle $[0,R]+i[-R,R]$. By the argument principle, the winding number of the image of the
+positively oriented boundary around zero counts all right-half-plane
+roots, with multiplicity. To compute this
+integer, enclose the image of each boundary subsegment
+in an open rational disk omitting the origin, refining until all tests
+succeed. This terminates by continuity, compactness and the strict
+nonvanishing just proved. At each shared vertex choose a rational
+complex point in the intersection of its two disks, close to the true
+value. The resulting rational polygon has the same winding number because the
+straight-line homotopy on each segment stays in its disk. The
+winding number of the polygon is computed by signed crossings of a
+ray from the origin with rational direction, chosen to miss every
+vertex and to be nonparallel to each nonconstant edge. Stability holds
+exactly when the count is zero.
+\end{proof}
+
+For arbitrary positive algebraic delays $\tau_j$, the same right-half-plane
+bound holds for the determinant with $e^{-\tau_j s}$ in place of
+$e^{-j\tau s}$. The existence of a zero in the compact rectangle is a
+sentence of $\mathcal B$ after splitting $s$ into real and imaginary
+parts and bounding each argument as in Section~\ref{sec:languages}.
+Theorem~\ref{th:main} therefore gives decidability for those delays as well.

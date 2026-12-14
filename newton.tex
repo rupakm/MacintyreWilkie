@@ -1,0 +1,80 @@
+% !TEX root = main.tex
+\section{Specifying a regular zero}\label{sec:newton}
+
+Let $k=\rats(i)$. For a Laurent polynomial
+$p\in k[X_1,\ldots,X_n,Y_1^{\pm1},\ldots,Y_n^{\pm1}]$ put
+$p^*(z)=p(z,e^{z_1},\ldots,e^{z_n})$.
+Write $F=(p_1^*,\ldots,p_n^*)$. A regular zero $a$ satisfies $F(a)=0$
+and $\det F'(a)\ne0$. We specify which zero is intended by giving a
+rational cube and a certificate for a fixed point iteration on it.
+The matrix $A$ approximates an inverse Jacobian. The first bound below
+makes the iteration contract distances, and the second leaves enough
+room for the iteration to stay inside the cube.
+
+Identify $\complex^n$ with $\reals^{2n}$ and write $DF$ for the real
+Jacobian under this identification. Use the maximum norm and its induced
+matrix norm. A certificate consists of a closed cube $B$ of rational
+center $c$ and positive rational radius $\rho$, an invertible rational matrix $A$, a
+rational $0<q<1$, and a finite interval-arithmetic calculation verifying
+\begin{equation}\label{eq:contract}
+  \sup_{x\in B}\|I_{2n}-A\,DF(x)\|<q,\qquad
+  \|A F(c)\|<(1-q)\rho .
+\end{equation}
+Here $I_{2n}$ is the real identity matrix. Rational
+interval arithmetic with a named subdivision and Taylor truncation
+orders gives one encoding of this calculation. Its bounds are rational,
+so the verifier checks only finite rational arithmetic. On $|z|\le R$ the complex
+exponential Taylor remainder after degree $m$ is at most
+$e^R R^{m+1}/(m+1)!$. A rational upper bound for $e^R$ is available,
+for example $3^{\lceil R\rceil}$ for $R\ge0$. Use $e^{-z}$ for inverse
+exponentials. These rules and polynomial arithmetic give arbitrarily
+sharp enclosures on sufficiently small cubes. Subdivision proves any
+strict uniform upper bound with positive slack on a compact cube.
+
+\begin{lemma}[Contraction certificate]\label{lem:newton}
+Each certificate specifies a unique zero in $B$. The zero is regular,
+lies in the interior, and can be approximated to any prescribed error.
+Every regular zero has such certificates inside each of its neighborhoods.
+\end{lemma}
+\begin{proof}
+$x\mapsto x-AF(x)$ is $q$-Lipschitz by the first inequality in
+\eqref{eq:contract}. Its value at the center moves by less than
+$(1-q)\rho$, so its value at any point of $B$ is at distance less
+than $(1-q)\rho+q\rho=\rho$ from $c$. The Banach fixed-point
+theorem gives a unique fixed point, which solves $F=0$ because
+$A$ is invertible. The derivative bound also makes $A DF$ invertible
+throughout $B$, hence $DF$ is invertible there. After $m$ exact
+iterations from $c$, the error is at most $q^m\,2\rho$. The iterates
+themselves can be approximated to any requested precision.
+Conversely, choose rational $A$ sufficiently close to $DF(a)^{-1}$.
+On a neighborhood of $a$ the first norm is then less than $1/2$. Take $q=1/2$.
+Choose small rational radii and rational centers $c$ sufficiently close
+to $a$ compared with the radius. The second strict inequality holds
+by continuity and a local derivative bound. All strict inequalities
+will eventually be certified.
+\end{proof}
+
+\begin{definition}\label{def:zero}
+The problem $\mathsf Z$ takes $F$, a certificate for $a$, and another
+Laurent polynomial $h$, and asks whether $h^*(a)=0$. Use any fixed
+effective encoding, rejecting malformed inputs. A complex number is
+\emph{elementary} if it occurs as a coordinate of such a regular zero.
+\end{definition}
+
+Richardson \cite{Richardson1997} defines an elementary point by a
+nonsingular square system of rational polynomial equations and equations
+$y=e^x$. An elementary number in his terminology is a polynomial image
+of such a point. These definitions agree. In our system introduce
+$y_j=e^{z_j}$, clear monomial denominators, and if necessary introduce
+$i$ as the isolated upper-half-plane root of $T^2+1$. The Jacobian of
+the enlarged system is invertible by elimination of the new rows.
+Clearing a denominator multiplies the corresponding Jacobian row at a
+zero by a nonzero scalar. Conversely, Richardson's equations are already
+of the form $F=0$ above. Any polynomial image, or more generally
+$h^*(a)$, can be appended as a coordinate by the equation $w=h^*(z)$.
+Approximations to the augmented root and Lemma~\ref{lem:newton} give
+an isolating certificate for it.
+
+A problem is \emph{semidecidable} if an algorithm halts exactly on its
+affirmative instances. For $h^*(a)\ne0$ such an algorithm approximates the real and
+imaginary parts until their enclosing rectangle excludes zero.

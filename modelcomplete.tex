@@ -1,0 +1,1466 @@
+% !TEX root = main.tex
+\section{Computable model completeness}\label{sec:effmc}
+
+We give the proof of Theorem~\ref{th:effmc}, restated here.
+
+\begin{theorem}[Computable model completeness (Theorem~\ref{th:effmc} restated)]\label{th:effmc-restated}
+There is a computable set $T_0$ of sentences in the language of
+$\mathcal B$, all true in $\mathcal B$, that is model complete.
+Consequently there is a computable function taking each formula in the
+language of $\mathcal B$ to an existential formula with the same free
+variables that is equivalent to it in every model of $T_0$, and in
+particular in $\mathcal B$.
+\end{theorem}
+
+Macintyre states the result for the three functions restricted to all
+intervals $[0,n]$ \cite[Theorem~2.3]{MacintyreTuringSchanuel}. We
+adapt the proof of \cite{MW96,Wilkie1996} to $\mathcal B$. We give
+the details for steps that depend on the choice of primitive
+functions, and cite the corresponding results and their hypotheses
+for the steps that apply to any such choice.
+
+The proof has five parts. Section~\ref{sec:mc-primitives} replaces the
+restricted functions by two total analytic functions $e$ and $t$ and
+gives definitions in both directions. Section~\ref{sec:mc-axioms}
+states a computable set $T_{\mathcal W}$ of axioms for $e$ and $t$,
+following the schemes (A1)--(A7) of \cite{MW96}.
+Section~\ref{sec:mc-true} proves that the axioms hold in the real field
+with $e$ and $t$. Section~\ref{sec:mc-complete} proves that
+$T_{\mathcal W}$ is model complete. Section~\ref{sec:mc-proof} deduces
+Theorem~\ref{th:effmc}.
+
+\subsection{Total analytic primitives}\label{sec:mc-primitives}
+
+Write $u(x)=(1+x^2)^{-1}$ and define $e,t:\reals\to\reals$ by
+\[
+  e(x)=\exp(u(x)),\qquad t(x)=\tan(u(x)/2).
+\]
+Since $0<u(x)\le1$, both functions are real analytic on $\reals$. The
+function $e$ is the one used by Wilkie
+\cite[Example~(A)]{Wilkie1996}. They satisfy
+\begin{equation}\label{eq:mc-ode}
+  u'=-2xu^2,\qquad e'=-2xu^2e,\qquad t'=-xu^2(1+t^2).
+\end{equation}
+Let $\mathcal W=(\reals,{<},e,t)$, with the field operations and the
+constants $0,1$ understood. Let $L_{\mathcal W}$ and $L_{\mathcal B}$ be
+the languages of $\mathcal W$ and $\mathcal B$, and let
+$L_{\mathrm{or}}$ be the language of ordered rings. For $0<w\le1$ we
+have $1+\cos w>1$ and
+\begin{equation}\label{eq:mc-halfangle}
+ \tan\frac w2=\frac{\sin w}{1+\cos w},\qquad
+ \sin w=\frac{2\tan(w/2)}{1+\tan^2(w/2)},\qquad
+ \cos w=\frac{1-\tan^2(w/2)}{1+\tan^2(w/2)}.
+\end{equation}
+
+We use $t$ instead of the pair $\sin u(x)$, $\cos u(x)$ for the
+following reason. Wilkie's induction adjoins the primitive functions
+one at a time, and the ring generated at each stage must be closed
+under differentiation \cite[Definition~2.1, Lemmas~2.8
+and~2.9]{Wilkie1996}. This holds for a Pfaffian chain, where the
+derivative of each function is a polynomial in the coordinates and in
+the functions up to and including itself. The derivative of each of
+$\sin u(x)$ and $\cos u(x)$ involves the other, so they cannot be
+adjoined one at a time. By \eqref{eq:mc-ode} the functions
+$u(x),e(x),t(x)$ form a Pfaffian chain. Wilkie treats the sine in the
+same way, through the inverse tangent
+\cite[Examples~(B) and~(C)]{Wilkie1996}. This is the only point at
+which the choice of primitives affects the structure of the argument.
+
+For an $L_{\mathcal W}$-formula $\theta(x,y)$ and variables $v,y$ we
+use the abbreviations
+\begin{align*}
+ \theta^{+}(v,y)&:\quad 0<v\ \wedge\ v\le1\ \wedge\
+     \exists x\,\bigl(v(1+x^2)=1\wedge\theta(x,y)\bigr),\\
+ \theta^{-}(v,y)&:\quad {-1}\le v\ \wedge\ v<0\ \wedge\
+     \exists x\,\bigl(-v(1+x^2)=1\wedge\theta(x,y)\bigr).
+\end{align*}
+
+\begin{lemma}[Definitions in both directions]\label{lem:mc-translate}
+\begin{enumerate}
+\item In $\mathcal B$ the graphs of $e$ and $t$ are defined by the
+existential formulas
+\begin{align*}
+ \gamma_e(x,y)&:\quad \exists w\,\bigl(w(1+x^2)=1\wedge y=\exp_I(w)\bigr),\\
+ \gamma_t(x,y)&:\quad \exists w\,\bigl(w(1+x^2)=1\wedge
+        y\,(1+\cos_I(w))=\sin_I(w)\bigr).
+\end{align*}
+\item In $\mathcal W$ the graphs of $\exp_I$, $\sin_I$ and $\cos_I$ are
+defined by the existential formulas
+\begin{align*}
+ \rho_{\exp}(v,y)&:\ \bigl((v<-1\vee1<v)\wedge y=0\bigr)\vee(v=0\wedge y=1)
+   \vee(y=e(x))^{+}\vee(y\,e(x)=1)^{-},\\
+ \rho_{\sin}(v,y)&:\ \bigl((v<-1\vee1<v\vee v=0)\wedge y=0\bigr)\\
+   &\qquad\vee\bigl(y(1+t(x)^2)=2t(x)\bigr)^{+}
+   \vee\bigl(y(1+t(x)^2)=-2t(x)\bigr)^{-},\\
+ \rho_{\cos}(v,y)&:\ \bigl((v<-1\vee1<v)\wedge y=0\bigr)\vee(v=0\wedge y=1)\\
+   &\qquad\vee\bigl(y(1+t(x)^2)=1-t(x)^2\bigr)^{+}
+   \vee\bigl(y(1+t(x)^2)=1-t(x)^2\bigr)^{-}.
+\end{align*}
+\item Each of the five graphs is also defined by a universal formula
+of the same language. It is obtained by replacing every subformula
+$\exists w(\theta_0\wedge\theta_1)$ in (1), and every subformula
+$\exists x(\theta_0\wedge\theta_1)$ in (2), by
+$\forall w(\theta_0\to\theta_1)$ and $\forall x(\theta_0\to\theta_1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The only $w$ with $w(1+x^2)=1$ is $w=u(x)$, and $u(x)\in(0,1]
+\subseteq I$. So $\exp_I(w)=e(x)$. By \eqref{eq:mc-halfangle},
+$1+\cos_I(w)\ne0$ and $y(1+\cos_I(w))=\sin_I(w)$ holds exactly for
+$y=\tan(w/2)=t(x)$.
+
+(2) Outside $I$ the three functions vanish, and
+$\exp_I(0)=\cos_I(0)=1$, $\sin_I(0)=0$. Let $0<v\le1$. The equation
+$v(1+x^2)=1$ has the solutions $x=\pm(1/v-1)^{1/2}$, which reduce to
+$x=0$ at the end point $v=1$. For each solution $u(x)=v$. Hence
+$e(x)=\exp v$, and by \eqref{eq:mc-halfangle}
+$2t(x)/(1+t(x)^2)=\sin v$ and $(1-t(x)^2)/(1+t(x)^2)=\cos v$. Let
+$-1\le v<0$. Apply the same to $-v$ and use $\exp v=1/\exp(-v)$,
+$\sin v=-\sin(-v)$ and $\cos v=\cos(-v)$.
+
+(3) In (1) the witness $w$ exists and is unique. In (2), for $v$ in
+the indicated range a witness $x$ exists, and it is unique up to sign.
+Since $e$ and $t$ are even, $\theta_1$ has the same truth value for
+all witnesses.
+\end{proof}
+
+Macintyre lists the corresponding definitions for the restriction of
+$\exp$ to $[0,1]$ and Wilkie's function $e$
+\cite[proof of Theorem~2.3]{MacintyreTuringSchanuel}.
+
+\subsection{The axioms}\label{sec:mc-axioms}
+
+Throughout, $K$ denotes an $L_{\mathcal W}$-structure whose reduct to
+$L_{\mathrm{or}}$ is an ordered field. \emph{Definable} means definable
+in $K$ by an $L_{\mathcal W}$-formula with parameters from $K$. Limits,
+continuity, open and closed sets, and derivatives are understood in the
+sense of $K$, by the usual $\varepsilon$-$\delta$ definitions over the
+ordered field $K$. A definable function on a definable open subset of
+$K^n$ is $C^1$ if its partial derivatives exist and are continuous. It
+is $C^\infty$ if all iterated partial derivatives exist. An open box is
+a product of open intervals with end points in $K$. A subset of $K^n$
+is bounded if it lies in $[-b,b]^n$ for some $b\in K$. We write
+$u(x)=(1+x^2)^{-1}$ in $K$, so $0<u(x)\le1$. For a rational $q=a/b$
+with $b\ge1$ and for $\alpha>0$, we write $\alpha^q$ for the positive
+$y$ with $y^b=\alpha^a$. It exists and is unique in every real closed
+field.
+
+\paragraph{Rings of functions.}
+Let $k$ be a subfield of $K$ and $n\ge1$. Let $M_n(k)$ be the ring of
+functions $K^n\to K$ generated over $k$ by the $4n$ functions
+\[
+   x_i,\quad u(x_i),\quad e(x_i),\quad t(x_i)\qquad(1\le i\le n).
+\]
+Here $x_i$ also denotes the $i$th coordinate function. An element of
+$M_n(k)$ has \emph{degree at most $m$} if it is the value of a
+polynomial over $k$ of total degree at most $m$ in these $4n$
+generators. Let $f_1,\dots,f_s$ be $C^1$ functions on $K^n$. We write
+$V(f_1,\dots,f_s)$ for their set of common zeros. When $s=n$, a
+\emph{nonsingular zero} of $f_1,\dots,f_n$ is a point $P$ of
+$V(f_1,\dots,f_n)$ with
+$\det\bigl(\partial f_i/\partial x_j\bigr)(P)\ne0$.
+
+\paragraph{Computable constants.}
+Define $P_j\in\integers[T]$ by $P_0=T$ and $P_{j+1}=(1+T^2)P_j'$.
+Then $\frac{d^j}{dv^j}\tan v=P_j(\tan v)$, and $P_j$ has nonnegative
+coefficients. Put
+\[
+  c_j=\frac{P_j(0)}{2^j\,j!},\qquad
+  C_\lambda=\frac{P_{\lambda+1}(1)}{2^{\lambda+1}(\lambda+1)!}.
+\]
+The $c_j$ are the Taylor coefficients of $\tan(v/2)$ at $0$. For
+integers $n,m,N\ge1$ put
+\begin{align*}
+ \theta(n,m)&=2^{3n(3n-1)/2}\,m^n\,\bigl(n(m+4)+1\bigr)^{3n},\\
+ \mu(N,m)&=2^{5N(10N-1)}\,(4m)^{2N}\,\bigl(8Nm+10N+1\bigr)^{10N},\\
+ \tau(n,m)&=\{0\}\cup\bigl\{\pm p/q:\ p,q\in\integers,\
+      1\le p,q\le\mu(3n,\,m(n+1)+1)\bigr\}.
+\end{align*}
+
+\paragraph{The axioms.}
+Let $T_{\mathcal W}$ be the set of $L_{\mathcal W}$-sentences
+expressing the following statements about $K$.
+\begin{itemize}
+\item[(A1)] $K$ is an ordered field.
+\item[(A2)] (a) Every nonempty definable subset of $K$ that is bounded
+above has a supremum in $K$.
+(b) Let $C\subseteq K\times K^n$ be definable and put
+$C_s=\{x:(s,x)\in C\}$. Suppose that $C_s$ is nonempty, closed and
+bounded for every $s>0$, and that $C_s\subseteq C_{s'}$ whenever
+$0<s\le s'$. Then $\bigcap_{s>0}C_s\ne\emptyset$.
+\item[(A3)] Let $r,n\ge1$ and $P=(P_1,P_2)\in K^n\times K^r$. Let
+$f_1,\dots,f_r$ be definable $C^1$ functions on a definable open
+neighbourhood $U$ of $P$. Suppose that $f_i(P)=0$ for all $i$ and that
+the determinant of
+$\partial(f_1,\dots,f_r)/\partial(x_{n+1},\dots,x_{n+r})$ is nonzero
+at $P$. Then there are open boxes $V_1\ni P_1$ and $V_2\ni P_2$ with
+$V_1\times V_2\subseteq U$ such that for every $Q_1\in V_1$ there is a
+unique $Q_2\in V_2$ with $f_i(Q_1,Q_2)=0$ for all $i$. At each such
+point the same determinant is nonzero. The map $Q_1\mapsto Q_2$ is
+$C^1$, with derivative given by the usual formula.
+\item[(A4)] Let $U\subseteq K$ be an open interval. Let $F:U\to K^n$ be
+a definable $C^1$ map and $A$ an $n\times n$ matrix of definable $C^1$
+functions on $U$ with $dF/dx=FA$ on $U$. Then $F$ is identically zero
+or has no zero.
+\item[(A5)] (a) The functions $e$ and $t$ are differentiable at every
+$x\in K$, with
+\[
+ e'(x)=-2x\,u(x)^2e(x),\qquad t'(x)=-x\,u(x)^2\bigl(1+t(x)^2\bigr).
+\]
+(b) For every integer $\lambda\ge0$ and every $x\in K$,
+\[
+ \Bigl|e(x)-\sum_{j=0}^{\lambda}\frac{u(x)^j}{j!}\Bigr|\le3\,u(x)^{\lambda+1},
+ \qquad
+ \Bigl|t(x)-\sum_{j=0}^{\lambda}c_j\,u(x)^j\Bigr|\le C_\lambda\,u(x)^{\lambda+1}.
+\]
+\item[(A6)] Let $n,m\ge1$ and let $f_1,\dots,f_n\in M_n(K)$ have degree
+at most $m$. Then $f_1,\dots,f_n$ have at most $\theta(n,m)$
+nonsingular zeros in $K^n$.
+\item[(A7)] Let $n\ge2$, $m\ge1$ and let $f_1,\dots,f_n\in M_n(K)$
+have degree at most $m$. Let $a\in K$ and let
+$\varphi_2,\dots,\varphi_n:(a,\infty)\to K$ be continuous definable
+functions such that, for all $\alpha>a$ and with
+$\varphi(\alpha)=(\alpha,\varphi_2(\alpha),\dots,\varphi_n(\alpha))$,
+\[
+  f_i(\varphi(\alpha))=0\quad(1\le i<n),\qquad
+  \det\Bigl(\frac{\partial(f_1,\dots,f_{n-1})}
+    {\partial(x_2,\dots,x_n)}\Bigr)(\varphi(\alpha))\ne0 .
+\]
+Put $h(\alpha)=f_n(\varphi(\alpha))$. Then either $h$ is identically
+zero on $(a,\infty)$, or there is $q\in\tau(n,m)$ such that
+$\alpha^qh(\alpha)$ tends to a nonzero limit in $K$ as
+$\alpha\to\infty$.
+\end{itemize}
+
+Each of (A2)--(A7) is a scheme. It has one sentence for each choice of
+the integers $n,r,m,\lambda$ and of the formulas defining the sets and
+functions that it mentions. The parameters of these formulas and the
+coefficients of the polynomials representing the $f_i$ are universally
+quantified. In (A6) and (A7) the partial derivatives are the formal
+ones computed from \eqref{eq:mc-ode}. By (A5)(a) they are the actual
+partial derivatives. The functions $\theta$, $\mu$, $\tau$ and the
+rationals $c_j$, $C_\lambda$ are computable. Hence $T_{\mathcal W}$ is
+a computable set of sentences.
+
+Schemes (A1), (A2)(a), (A3) and (A4) are those of
+\cite[Section~2]{MW96}. We add (A2)(b). It replaces the appeals to
+compactness of closed bounded subsets of $\reals^n$ that Wilkie
+transfers from the real field. Scheme (A5) replaces the differential
+equation and initial condition of \cite[(A5)(ii)]{MW96}. Part (b) is
+the Taylor expansion of $\exp(v)$ and $\tan(v/2)$ at $v=0$, evaluated
+at $v=u(x)$. It records that $e$ and $t$ are analytic at infinity. In
+the real field, (A5)(a) and the case $\lambda=0$ of (A5)(b) determine
+$e$ and $t$. Indeed (a) gives $e=c\exp(u)$ and $t=\tan(u/2+c')$ for
+constants $c,c'$, and (b) gives $e(x)\to1$ and $t(x)\to0$ as
+$x\to\infty$. Case $\lambda=0$ of (A5)(b) also gives the bounds
+\begin{equation}\label{eq:mc-bounded}
+   |e(x)|\le4,\qquad |t(x)|\le1\qquad(x\in K),
+\end{equation}
+since $c_0=0$, $C_0=1$ and $0<u(x)\le1$. Schemes (A6) and (A7) are the
+analogues of \cite[(A6), (A7)]{MW96} for the rings $M_n(K)$.
+
+\subsection{The axioms hold in \texorpdfstring{$\mathcal W$}{W}}\label{sec:mc-true}
+
+\begin{lemma}\label{lem:mc-basic}
+$\mathcal W$ satisfies \textup{(A1)--(A5)}.
+\end{lemma}
+\begin{proof}
+(A1) and (A2)(a) hold because $\reals$ is a complete ordered field.
+In (A2)(b) the sets $C_{1/j}$, $j\ge1$, are nonempty, compact and
+decreasing, so they have a common point. It lies in every $C_s$ by
+monotonicity. (A3) is the implicit function theorem. (A4) is the
+uniqueness theorem for linear ordinary differential equations. These
+schemes hold in every expansion of the real field; compare
+\cite[Section~2]{MW96}. (A5)(a) is \eqref{eq:mc-ode}. For (A5)(b) let
+$0<v\le1$. Taylor's theorem with Lagrange remainder gives
+$\xi\in(0,v)$ with
+\[
+  \exp v-\sum_{j\le\lambda}\frac{v^j}{j!}
+     =\frac{\exp(\xi)\,v^{\lambda+1}}{(\lambda+1)!},\qquad
+  \tan\frac v2-\sum_{j\le\lambda}c_jv^j
+     =\frac{P_{\lambda+1}(\tan(\xi/2))\,v^{\lambda+1}}{2^{\lambda+1}(\lambda+1)!}.
+\]
+Here $\exp\xi<3$. Also $0\le\tan(\xi/2)<1$, so
+$0\le P_{\lambda+1}(\tan(\xi/2))\le P_{\lambda+1}(1)$ because the
+coefficients of $P_{\lambda+1}$ are nonnegative. Put $v=u(x)$.
+\end{proof}
+
+For (A6) and (A7) we use Khovanskii's bound for Pfaffian systems
+\cite{Khovanskii80,KhovanskiiFewnomials} in the following form. Put
+\[
+ \mathrm M(n,r,\alpha,\beta_1,\dots,\beta_n)
+   =2^{r(r-1)/2}\,\beta_1\cdots\beta_n\,
+    \bigl(\min\{n,r\}\,\alpha+\beta_1+\dots+\beta_n-n+1\bigr)^r .
+\]
+
+\begin{theorem}[Khovanskii; {\cite[Definition~2.1 and
+Theorem~3.1]{GabrielovVorobjov2004}}]\label{th:mc-khovanskii}
+Let $h_1,\dots,h_r$ be real analytic functions on $\reals^n$ such that
+\[
+  \frac{\partial h_j}{\partial x_i}=g_{ij}(x,h_1,\dots,h_j)
+  \qquad(1\le i\le n,\ 1\le j\le r)
+\]
+for real polynomials $g_{ij}$ of degree at most $\alpha\ge1$. For
+$1\le i\le n$ let $f_i=p_i(x,h_1,\dots,h_r)$, where $p_i$ is a real
+polynomial of degree at most $\beta_i\ge1$. Then $f_1,\dots,f_n$ have
+at most $\mathrm M(n,r,\alpha,\beta_1,\dots,\beta_n)$ nonsingular zeros
+in $\reals^n$.
+\end{theorem}
+
+The cited statement allows a domain $G\subseteq\reals^n$. We use only
+$G=\reals^n$.
+
+\begin{proposition}\label{prop:mc-a6}
+$\mathcal W$ satisfies \textup{(A6)}.
+\end{proposition}
+\begin{proof}
+On $\reals^n$ consider the $3n$ functions
+$u(x_1),e(x_1),t(x_1),\dots,u(x_n),e(x_n),t(x_n)$ in this order. They
+are real analytic. By \eqref{eq:mc-ode} their partial derivatives are
+\[
+ \frac{\partial u(x_i)}{\partial x_i}=-2x_iu(x_i)^2,\quad
+ \frac{\partial e(x_i)}{\partial x_i}=-2x_iu(x_i)^2e(x_i),\quad
+ \frac{\partial t(x_i)}{\partial x_i}=-x_iu(x_i)^2\bigl(1+t(x_i)^2\bigr),
+\]
+and zero with respect to the other variables. Each right-hand side is a
+polynomial of degree at most $5$ in the coordinates and in the functions
+up to and including the one differentiated. An element of
+$M_n(\reals)$ of degree at most $m$ is a polynomial of degree at most
+$m$ in the coordinates and these functions. Apply
+Theorem~\ref{th:mc-khovanskii} with $r=3n$, $\alpha=5$ and
+$\beta_i=m$. The bound is
+$2^{3n(3n-1)/2}m^n(5n+nm-n+1)^{3n}=\theta(n,m)$.
+\end{proof}
+
+The rest of this subsection proves (A7) for $\mathcal W$. It follows
+\cite[Section~3]{MW96}. For $N\ge1$ let $\mathcal E_N(\complex)$ be
+the ring of entire functions on $\complex^N$ generated over $\complex$
+by the $5N$ functions
+\[
+  z_j,\quad e^{z_j},\quad e^{-z_j},\quad\sin z_j,\quad\cos z_j
+  \qquad(1\le j\le N).
+\]
+Let $\mathcal E_N(\reals)$ be the subring generated over $\reals$ by
+the same functions. Its elements are real on $\reals^N$. An element
+has degree at most $m$ if it is the value of a polynomial of total
+degree at most $m$ in the $5N$ generators. Both rings are closed under
+the substitutions $z_j\mapsto-z_j$, which preserve degrees.
+
+\begin{lemma}[after {\cite[Lemma~3.2]{MW96}}]\label{lem:mc-complex}
+Let $N,m\ge1$ and let $F_1,\dots,F_N\in\mathcal E_N(\complex)$ have
+degree at most $m$. Then $F_1,\dots,F_N$ have at most $\mu(N,m)$
+nonsingular zeros in the open unit polydisc of $\complex^N$.
+\end{lemma}
+\begin{proof}
+Write $z_j=x_j+iy_j$ and $F_l=A_l+iB_l$ with $A_l,B_l$ real valued on
+$\reals^{2N}$. We have
+\begin{align*}
+ e^{\pm z}&=e^{\pm x}\cos y\pm i\,e^{\pm x}\sin y,\\
+ \sin z&=\tfrac12\sin x\,(e^{y}+e^{-y})+\tfrac i2\cos x\,(e^{y}-e^{-y}),\\
+ \cos z&=\tfrac12\cos x\,(e^{y}+e^{-y})-\tfrac i2\sin x\,(e^{y}-e^{-y}).
+\end{align*}
+So the real and imaginary parts of each generator are polynomials of
+degree at most $2$ in the $10N$ real functions
+\begin{equation}\label{eq:mc-realgens}
+  x_j,\ y_j,\ e^{\pm x_j},\ e^{\pm y_j},\ \sin x_j,\ \cos x_j,\
+  \sin y_j,\ \cos y_j ,
+\end{equation}
+and $A_l,B_l$ are real polynomials of degree at most $2m$ in these
+functions. By the Cauchy--Riemann equations the real Jacobian
+determinant of $(A_1,B_1,\dots,A_N,B_N)$ is the squared modulus of the
+complex Jacobian determinant of $(F_1,\dots,F_N)$. So every nonsingular
+zero of the $F_l$ in the unit polydisc is a nonsingular zero of the
+$A_l,B_l$ in the box $(-1,1)^{2N}$.
+
+The functions \eqref{eq:mc-realgens} do not form a Pfaffian chain on
+$\reals^{2N}$. We reparametrize the box. For $\xi\in\reals$ put
+\[
+ \varrho=(1+\xi^2)^{-1},\quad b=2\xi\varrho,\quad
+ E_{\pm}=\exp(\pm b),\quad T=\tan(b/2),\quad W=(1+T^2)^{-1}.
+\]
+Since $|b/2|\le1/2$, these are real analytic functions of
+$\xi\in\reals$. With $D=2\varrho-4\xi^2\varrho^2$ we have $b'=D$ and
+\[
+ \varrho'=-2\xi\varrho^2,\qquad E_{\pm}'=\pm E_{\pm}D,\qquad
+ T'=\tfrac12(1+T^2)D,\qquad W'=-T\,W\,D .
+\]
+The right-hand sides are polynomials of degree at most $6$ in $\xi$
+and in the functions $\varrho,E_+,E_-,T,W$ up to and including the one
+differentiated. Moreover
+\[
+  b=2\xi\varrho,\qquad e^{\pm b}=E_\pm,\qquad \sin b=2TW,\qquad
+  \cos b=2W-1 .
+\]
+The map $\xi\mapsto b(\xi)$ is an analytic bijection of $(-1,1)$ onto
+itself with positive derivative $D$. Apply it to each of the $2N$
+coordinates. The functions $A_l,B_l$ become polynomials of degree at
+most $4m$ in the new coordinates and in $10N$ functions that satisfy
+the hypothesis of Theorem~\ref{th:mc-khovanskii} on $\reals^{2N}$ with
+$\alpha=6$. By the chain rule, nonsingular zeros in $(-1,1)^{2N}$
+correspond to nonsingular zeros in $(-1,1)^{2N}$ of the new system.
+Theorem~\ref{th:mc-khovanskii} bounds their number by
+$\mathrm M(2N,10N,6,4m,\dots,4m)
+  =2^{5N(10N-1)}(4m)^{2N}(12N+8Nm-2N+1)^{10N}=\mu(N,m)$.
+\end{proof}
+
+We write $\realan$ for the real field with all restricted analytic
+functions, as in \cite[Section~1]{Wilkie1996}. We use the following
+theorem of van den Dries \cite{Dries86} in the form
+\cite[Proposition~3.4(ii)]{Wilkie1996}. If $f:(c,\infty)\to\reals$ is
+definable in $\realan$ with parameters, then for all large $x$ it is
+the sum of a convergent series $\sum_{i\ge p}a_ix^{-i/q}$ with
+$q\ge1$ and $p$ integers and $a_i\in\reals$.
+
+\begin{proposition}[after {\cite[Theorem~3.1]{MW96}}]\label{prop:mc-exponents}
+Let $N\ge2$, $m\ge1$ and $\varepsilon>0$. Let
+$f_1,\dots,f_{N-1}\in\mathcal E_N(\reals)$ have degree at most $m$, and
+put
+$J=\det\bigl(\partial(f_1,\dots,f_{N-1})/\partial(x_2,\dots,x_N)\bigr)$.
+Let $\varphi_2,\dots,\varphi_N:(0,\varepsilon)\to\reals$ be continuous
+functions definable in $\realan$ such that, with
+$\varphi(\alpha)=(\alpha,\varphi_2(\alpha),\dots,\varphi_N(\alpha))$,
+\begin{enumerate}
+\item[(a)] $f_i(\varphi(\alpha))=0$ for $i<N$ and
+$J(\varphi(\alpha))\ne0$, for all $\alpha\in(0,\varepsilon)$;
+\item[(b)] $\varphi_j(\alpha)\to0$ as $\alpha\to0^+$, for
+$j=2,\dots,N$.
+\end{enumerate}
+Then either $\varphi_N$ is identically zero, or there are integers
+$1\le p,q\le\mu(N-1,m)$ such that $\alpha^{-p/q}\varphi_N(\alpha)$
+tends to a nonzero real limit as $\alpha\to0^+$.
+\end{proposition}
+\begin{proof}
+By (a) and the analytic implicit function theorem, the continuous
+functions $\varphi_j$ are real analytic on $(0,\varepsilon)$.
+
+\emph{Step 1: Puiseux expansions.} Apply the theorem of van den Dries
+to $x\mapsto\varphi_j(1/x)$. By (b) only positive exponents occur.
+Taking a common denominator, we obtain an integer $d\ge1$, a real
+$\varepsilon_0\in(0,1)$ with $\varepsilon_0^d<\varepsilon$, and power
+series $\theta_2,\dots,\theta_N$ with real coefficients, convergent on
+$\mathbb D_0=\{z\in\complex:|z|<\varepsilon_0\}$, such that
+\begin{equation}\label{eq:mc-puiseux}
+  \theta_j(0)=0,\qquad
+  \varphi_j(\alpha^d)=\theta_j(\alpha)\quad(0<\alpha<\varepsilon_0,\
+  2\le j\le N).
+\end{equation}
+Choose such data with $d$ least possible.
+
+\emph{Step 2: $d\le\mu(N-1,m)$.} The $f_i$ extend to entire functions
+on $\complex^N$. By (a), \eqref{eq:mc-puiseux} and the identity
+theorem,
+\[
+   f_i\bigl(z^d,\theta_2(z),\dots,\theta_N(z)\bigr)=0
+   \qquad(z\in\mathbb D_0,\ 1\le i<N).
+\]
+The holomorphic function
+$z\mapsto J(z^d,\theta_2(z),\dots,\theta_N(z))$ is nonzero on
+$(0,\varepsilon_0)$, so its zeros in $\mathbb D_0$ are isolated. We
+decrease $\varepsilon_0$ so that it has no zero in
+$\mathbb D_0\setminus\{0\}$ and so that $|\theta_j(z)|<1$ on
+$\mathbb D_0$ for all $j$. For $w\in\mathbb D_0$ and
+$0\le\nu<d$ put
+\[
+  \eta_\nu(w)=w\exp(2\pi i\nu/d),\qquad
+  \Lambda_\nu(w)=\bigl(\theta_2(\eta_\nu(w)),\dots,\theta_N(\eta_\nu(w))\bigr)
+  \in\complex^{N-1}.
+\]
+For fixed $w$ consider the functions
+$h_i^w(z_1,\dots,z_{N-1})=f_i(w^d,z_1,\dots,z_{N-1})$, $1\le i<N$.
+They belong to $\mathcal E_{N-1}(\complex)$ and have degree at most
+$m$, because the generators in the first variable become constants.
+Let $w\ne0$. Since $\eta_\nu(w)^d=w^d$ and
+$\eta_\nu(w)\in\mathbb D_0\setminus\{0\}$, each $\Lambda_\nu(w)$ is a
+zero of $h^w_1,\dots,h^w_{N-1}$ in the open unit polydisc, and the
+Jacobian determinant of the $h^w_i$ at $\Lambda_\nu(w)$ is
+$J(\eta_\nu(w)^d,\Lambda_\nu(w))\ne0$. If
+$\Lambda_0(w),\dots,\Lambda_{d-1}(w)$ are distinct for some $w\ne0$,
+then $d\le\mu(N-1,m)$ by Lemma~\ref{lem:mc-complex}.
+
+Suppose there is no such $w$. For $0\le\nu_0<\nu_1<d$ the set of
+$w\in\mathbb D_0$ with $\Lambda_{\nu_0}(w)=\Lambda_{\nu_1}(w)$ is the
+common zero set of finitely many holomorphic functions. It is either
+$\mathbb D_0$ or countable. The finitely many such sets cover the
+uncountable set $\mathbb D_0\setminus\{0\}$. So
+$\Lambda_{\nu_0}=\Lambda_{\nu_1}$ on $\mathbb D_0$ for some
+$\nu_0<\nu_1$. Comparing Taylor coefficients at $0$, we get
+\[
+  \theta_j^{(l)}(0)\bigl(\exp(2\pi i\,l(\nu_1-\nu_0)/d)-1\bigr)=0
+  \qquad(l\ge0,\ 2\le j\le N).
+\]
+Let $d''=d/\gcd(\nu_1-\nu_0,d)$. Then $d''>1$, $d''$ divides $d$, and
+$\theta_j^{(l)}(0)\ne0$ implies that $d''$ divides $l$. Hence
+$\theta_j(z)=\tilde\theta_j(z^{d''})$ for power series
+$\tilde\theta_j$ with real coefficients that converge near $0$. Then
+$\varphi_j(\beta^{d/d''})=\tilde\theta_j(\beta)$ for small $\beta>0$.
+This contradicts the minimality of $d$.
+
+\emph{Step 3: the order of $\varphi_N$.} Suppose that $\varphi_N$ is
+not identically zero. Since $\varphi_N$ is analytic on
+$(0,\varepsilon)$, it does not vanish identically near $0$, so
+$\theta_N\ne0$. Let $a_{i_0}z^{i_0}$ be the lowest term of $\theta_N$.
+Then $i_0\ge1$ and $\alpha^{-i_0/d}\varphi_N(\alpha)\to a_{i_0}\ne0$
+as $\alpha\to0^+$. We have shown the following.
+\begin{quote}
+$(\ast)$ Under the hypotheses of the proposition, if $\varphi_N$ is
+not identically zero then $\alpha^{-i_0/d}\varphi_N(\alpha)$ tends to
+a nonzero limit for some integers $i_0\ge1$ and
+$1\le d\le\mu(N-1,m)$.
+\end{quote}
+
+\emph{Step 4: the numerator.} Let $i_0,d$ be as in $(\ast)$ and put
+$\varrho_0=i_0/d$. By \eqref{eq:mc-puiseux},
+$\varphi_N'(\alpha^d)\,d\alpha^{d-1}=\theta_N'(\alpha)$, and
+$\theta_N'$ has isolated zeros. So after decreasing $\varepsilon$ we
+may assume that $\varphi_N'$ and $\varphi_N$ have no zero on
+$(0,\varepsilon)$. Replacing $x_N$ by $-x_N$ in each $f_i$ and
+$\varphi_N$ by $-\varphi_N$, we may assume $\varphi_N>0$. This
+preserves the hypotheses and the degree bound. Then $\varphi_N$ is an
+increasing homeomorphism of $(0,\varepsilon)$ onto an interval
+$(0,\varepsilon')$, with $\varepsilon'$ finite after decreasing
+$\varepsilon$ once more.
+
+Differentiate $f_i(\varphi(\alpha))=0$. The vector
+$(1,\varphi_2',\dots,\varphi_N')$ spans the kernel of the
+$(N-1)\times N$ matrix $(\partial f_i/\partial x_j)(\varphi(\alpha))$,
+which has rank $N-1$ by (a). By Cramer's rule this vector is
+proportional to the vector of signed maximal minors. Its last entry
+$\varphi_N'$ is nonzero. Hence
+\begin{equation}\label{eq:mc-swap}
+  \det\Bigl(\frac{\partial(f_1,\dots,f_{N-1})}
+        {\partial(x_1,\dots,x_{N-1})}\Bigr)(\varphi(\alpha))\ne0
+  \qquad(0<\alpha<\varepsilon).
+\end{equation}
+Let $\tilde f_i$ be $f_i$ with the variables $x_1$ and $x_N$
+exchanged. For $s\in(0,\varepsilon')$ put
+\[
+  \tilde\varphi_j(s)=\varphi_j(\varphi_N^{-1}(s))\quad(2\le j<N),
+  \qquad \tilde\varphi_N(s)=\varphi_N^{-1}(s).
+\]
+These functions are continuous, definable in $\realan$, and tend to
+$0$ as $s\to0^+$. We have
+\[
+ \tilde f_i\bigl(s,\tilde\varphi_2(s),\dots,\tilde\varphi_N(s)\bigr)
+  =f_i\bigl(\varphi(\varphi_N^{-1}(s))\bigr)=0\qquad(1\le i<N).
+\]
+The determinant in (a) for the $\tilde f_i$ along this curve is, up to
+sign, the determinant in \eqref{eq:mc-swap}. So it is nonzero.
+So $(\ast)$ applies to the $\tilde f_i$ and $\tilde\varphi_j$. It
+gives integers $i_0'\ge1$ and $1\le d'\le\mu(N-1,m)$ such that
+$s^{-i_0'/d'}\varphi_N^{-1}(s)$ tends to a nonzero limit as
+$s\to0^+$.
+
+Let $A>0$ be the limit of $\alpha^{-\varrho_0}\varphi_N(\alpha)$.
+Substituting $s=\varphi_N(\alpha)$ we get
+$s^{-1/\varrho_0}\varphi_N^{-1}(s)\to A^{-1/\varrho_0}$. Hence
+$i_0'/d'=1/\varrho_0$, that is, $\varrho_0=i_0/d=d'/i_0'$. Write
+$\varrho_0=p/q$ in lowest terms. Then $q\le d$ and $p\le d'$, so
+$1\le p,q\le\mu(N-1,m)$.
+\end{proof}
+
+\begin{proposition}[after {\cite[Section~3]{MW96}}]\label{prop:mc-a7}
+$\mathcal W$ satisfies \textup{(A7)}.
+\end{proposition}
+\begin{proof}
+Let $n,m,f_1,\dots,f_n,a,\varphi_2,\dots,\varphi_n$ and $h$ be as in
+(A7) with $K=\reals$. Put $\varphi_1(\alpha)=\alpha$. Choose real
+polynomials $p_i$ of degree at most $m$ in $4n$ indeterminates with
+$f_i(x)=p_i(x,u(x),e(x),t(x))$. Here $u(x)$ stands for
+$(u(x_1),\dots,u(x_n))$, and similarly for $e(x)$ and $t(x)$.
+
+The $f_i$ are real analytic. By the analytic implicit function
+theorem, the $\varphi_j$ and $h$ are real analytic on $(a,\infty)$.
+They are definable in $\mathcal W$. Every set definable in
+$\mathcal W$ is definable in $\realan$, because $u(x)\in(0,1]$ and the
+restrictions of $\exp(v)$ and $\tan(v/2)$ to $[0,1]$ are restricted
+analytic functions. By the theorem of van den Dries quoted above, each
+of the $\varphi_j$ and $h$ tends to a limit in
+$\reals\cup\{\pm\infty\}$ as $\alpha\to\infty$, and is nonzero for all
+large $\alpha$ unless it vanishes for all large $\alpha$. If $h$
+vanishes for all large $\alpha$ then $h$ is identically zero by
+analyticity. If $h$ tends to a nonzero real limit, take $q=0$. So
+assume that $h\to0$ or $|h|\to\infty$, and that $h$ is not identically
+zero.
+
+Let $S_\infty$ be the set of $j\in\{1,\dots,n\}$ with
+$|\varphi_j(\alpha)|\to\infty$. So $1\in S_\infty$. For
+$j\notin S_\infty$ let $r_j=\lim\varphi_j(\alpha)$. Put
+\[
+  u^0_j=\lim_{\alpha\to\infty}u(\varphi_j(\alpha))=
+  \begin{cases}0&(j\in S_\infty),\\ (1+r_j^2)^{-1}&(j\notin S_\infty),
+  \end{cases}
+  \qquad t^0_j=\tan(u^0_j/2).
+\]
+Choose $b\ge\max\{a,1\}$ such that on $(b,\infty)$ the functions
+$\varphi_j$ with $j\in S_\infty$ have no zero, and $h$ has no zero.
+For $0<\beta<1/b$ define
+\begin{align*}
+ \psi_j(\beta)&=\begin{cases}1/\varphi_j(1/\beta)&(j\in S_\infty),\\
+               \varphi_j(1/\beta)-r_j&(j\notin S_\infty),\end{cases}
+ &\zeta_j(\beta)&=u(\varphi_j(1/\beta))-u^0_j,\\
+ \upsilon_j(\beta)&=t(\varphi_j(1/\beta))-t^0_j,
+ &\omega(\beta)&=\begin{cases}h(1/\beta)&(h\to0),\\
+               1/h(1/\beta)&(|h|\to\infty).\end{cases}
+\end{align*}
+These $3n+1$ functions are continuous, definable in $\realan$, and
+tend to $0$ as $\beta\to0^+$. Also $\psi_1(\beta)=\beta$. We show that
+the curve
+\[
+  \Psi(\beta)=\bigl(\beta,\psi_2(\beta),\dots,\psi_n(\beta),
+    \zeta_1(\beta),\dots,\zeta_n(\beta),
+    \upsilon_1(\beta),\dots,\upsilon_n(\beta),\omega(\beta)\bigr)
+\]
+satisfies the hypotheses of Proposition~\ref{prop:mc-exponents} with
+$N=3n+1$.
+
+\emph{The system.} Use coordinates
+$(y_1,\dots,y_n,z_1,\dots,z_n,v_1,\dots,v_n,w)$ on $\reals^{3n+1}$.
+Put $y_j^*=1/y_j$ for $j\in S_\infty$ and $y_j^*=y_j+r_j$ for
+$j\notin S_\infty$. Put $\Pi(y)=\prod_{j\in S_\infty}y_j^m$. For
+$1\le i\le n$ let
+\[
+  G_i(y,z,v)=\Pi(y)\;p_i\bigl(y^*,\ z+u^0,\
+      (\exp(u^0_j)\,e^{z_j})_{j\le n},\ v+t^0\bigr).
+\]
+Consider a monomial of $p_i$. Let $a_j$ be its degree in the
+indeterminate that stands for $x_j$. Its total degree is at most $m$.
+After the substitution and multiplication by $\Pi$, the monomial
+becomes $\prod_{j\in S_\infty}y_j^{m-a_j}$ times a polynomial of degree
+at most $m$ in $y,z,v$ and the $e^{z_j}$. So $G_i$ is a polynomial in
+$y,z,v$ and the $e^{z_j}$ of degree at most $m(n+1)$.
+For $1\le j\le n$ let
+\begin{align*}
+  A_j(y,z)&=\begin{cases}(1+y_j^2)\,z_j-y_j^2&(j\in S_\infty),\\
+     \bigl(1+(y_j+r_j)^2\bigr)(z_j+u^0_j)-1&(j\notin S_\infty),
+     \end{cases}\\
+  B_j(z,v)&=(v_j+t^0_j)\bigl(1+\cos(z_j+u^0_j)\bigr)-\sin(z_j+u^0_j),
+\end{align*}
+and let
+\[
+  C(y,z,v,w)=\begin{cases}\Pi(y)\,w-G_n(y,z,v)&(h\to0),\\
+       \Pi(y)-w\,G_n(y,z,v)&(|h|\to\infty).\end{cases}
+\]
+By the addition formulas, $B_j$ is a polynomial of degree $2$ in
+$v_j,\sin z_j,\cos z_j$. Thus the $3n$ functions
+$G_1,\dots,G_{n-1},A_1,\dots,A_n,B_1,\dots,B_n,C$ belong to
+$\mathcal E_{3n+1}(\reals)$ and have degree at most $m(n+1)+1$.
+
+\emph{The curve solves the system.} Along $\Psi$ we have
+$y_j^*=\varphi_j(1/\beta)$, hence
+$z_j+u^0_j=u(y_j^*)$, $\exp(u^0_j)e^{z_j}=e(y_j^*)$ and
+$v_j+t^0_j=t(y_j^*)$. So $G_i=\Pi\cdot f_i(\varphi(1/\beta))$, which
+is $0$ for $i<n$ and $\Pi\cdot h(1/\beta)$ for $i=n$. This gives
+$G_i=0$ for $i<n$ and $C=0$. The equations $A_j=0$ hold by the
+definition of $u$, using $u(1/y)=y^2/(1+y^2)$. The equations $B_j=0$
+hold by \eqref{eq:mc-halfangle}.
+
+\emph{The Jacobian.} We compute the determinant $\Delta$ of the
+partial derivatives of $(G_1,\dots,G_{n-1},A,B,C)$ with respect to
+$(y_2,\dots,y_n,z,v,w)$ at a point of $\Psi$. Only $C$ depends on $w$,
+and $\partial C/\partial w$ equals $\Pi$ or $-G_n=-\Pi\,h(1/\beta)$.
+Both are nonzero. Next, $A_j$ depends only on $y_j,z_j$ and $B_j$ only
+on $z_j,v_j$, with
+\[
+  \frac{\partial A_j}{\partial z_j}=1+(y_j^*)^2\ \text{or}\ 1+y_j^2,
+  \qquad
+  \frac{\partial B_j}{\partial v_j}=1+\cos(z_j+u^0_j)=1+\cos u(y_j^*) .
+\]
+Both are positive. Hence near each point of $\Psi$ the equations
+$A=B=0$ define $z$ and $v$ as analytic functions of $y$, namely
+$z_j=u(y_j^*)-u^0_j$ and $v_j=t(y_j^*)-t^0_j$. Substituting them into
+$G_i$ gives the function $y\mapsto\Pi(y)f_i(y^*)$. Eliminating the
+columns of $z$ and $v$ by the chain rule, we obtain
+\[
+  \Delta=\frac{\partial C}{\partial w}\,
+   \prod_j\frac{\partial A_j}{\partial z_j}\,
+   \prod_j\frac{\partial B_j}{\partial v_j}\,
+   \det\Bigl(\frac{\partial\bigl(\Pi(y)f_i(y^*)\bigr)_{i<n}}
+        {\partial(y_2,\dots,y_n)}\Bigr).
+\]
+Since $f_i(y^*)=0$ along the curve for $i<n$, the last matrix has
+entries $\Pi(y)\,(\partial f_i/\partial x_l)(y^*)\,dy_l^*/dy_l$, and
+$dy_l^*/dy_l$ is $1$ or $-y_l^{-2}$. Its determinant is a nonzero
+multiple of the determinant in (A7) at $\varphi(1/\beta)$. So
+$\Delta\ne0$.
+
+\emph{Conclusion.} Proposition~\ref{prop:mc-exponents} applies with
+$N=3n+1$, with degree bound $m(n+1)+1$, with first coordinate
+$y_1=\beta$ and last coordinate $w$. The function $\omega$ is not
+identically zero. So there are integers
+$1\le p,q\le\mu(3n,m(n+1)+1)$ such that
+$\beta^{-p/q}\omega(\beta)$ tends to a nonzero limit as
+$\beta\to0^+$. If $h\to0$ this says that $\alpha^{p/q}h(\alpha)$
+tends to a nonzero limit as $\alpha\to\infty$. If $|h|\to\infty$ it
+says the same for $\alpha^{-p/q}h(\alpha)$. In both cases the exponent
+lies in $\tau(n,m)$.
+\end{proof}
+
+In \cite[pp.~451--452]{MW96} the last equation of the corresponding
+system carries the monomial factor on one side only, so the curve
+given there does not solve it as printed. The equation $C=0$ above
+puts the factor $\Pi$ on both sides. We also include $e^{-z_j}$ among
+the generators of $\mathcal E_N$. This makes the class invariant under
+$x_N\mapsto-x_N$ and avoids the doubling of the degree in
+\cite[p.~456]{MW96}.
+
+\begin{corollary}\label{cor:mc-true}
+$T_{\mathcal W}$ is a computable set of sentences true in
+$\mathcal W$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:mc-basic} and Propositions~\ref{prop:mc-a6}
+and~\ref{prop:mc-a7}. In (A6) and (A7) the coefficients and parameters
+range over $\reals$, as in these propositions.
+\end{proof}
+
+\subsection{Model completeness of the axioms}\label{sec:mc-complete}
+
+A set of sentences $T$ is \emph{model complete} if every formula is
+equivalent in all models of $T$ to an existential formula with the
+same free variables. Equivalently, every inclusion of models of $T$ is
+elementary. By Robinson's test this holds as soon as, for all models
+$k\subseteq K$ of $T$, every existential sentence with parameters from
+$k$ that is true in $K$ is true in $k$
+\cite[Section~1]{Wilkie1996}, \cite{Hodges93}.
+
+\begin{theorem}\label{th:mc-TW}
+$T_{\mathcal W}$ is model complete.
+\end{theorem}
+
+The proof occupies this subsection. From now on $K$ is a model of
+$T_{\mathcal W}$ and $k$ is a subfield of $K$. When we say that $k$ is
+a model, we mean that $k$ is closed under $e$ and $t$ and is a model
+of $T_{\mathcal W}$ with the induced structure.
+
+\begin{lemma}[Calculus in $K$]\label{lem:mc-calculus}
+\begin{enumerate}
+\item[(a)] A continuous definable function on an interval has the
+intermediate value property. A definable subset of an interval that is
+open and closed in the interval is empty or the whole interval. The
+field $K$ is real closed.
+\item[(b)] A continuous definable function on a nonempty, closed and
+bounded definable subset of $K^n$ attains a minimum and a maximum.
+\item[(c)] Let $\phi:(a,b)\to K^n$ be continuous and definable, with
+$b\in K$. Suppose that $\|\phi(x)\|$ does not tend to infinity as
+$x\to b$ from below. Then there is $p\in K^n$ such that every
+neighbourhood of $(b,p)$ meets the graph of $\phi$.
+\item[(d)] Rolle's theorem, the mean value theorem and Taylor's
+theorem with Lagrange remainder hold for definable functions of one
+variable. A differentiable definable function has derivative zero at a
+local minimum. If a differentiable definable function on an interval
+has positive derivative at each of its zeros, then it has at most one
+zero.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $f$ be continuous and definable on $[c,d]$ with
+$f(c)<0<f(d)$. By (A2)(a) the set $\{x\in[c,d]:f(x)<0\}$ has a
+supremum, and $f$ vanishes there. The second statement is proved in
+the same way. Applied to polynomials, the first shows that positive
+elements are squares and that polynomials of odd degree have roots.
+
+(b) Let $f$ be continuous and definable on the closed bounded set
+$A\neq\emptyset$. If $f$ were unbounded below, the sets
+$C_s=\{x\in A:f(x)\le-1/s\}$ would satisfy the hypotheses of (A2)(b),
+and a common point is impossible. So $f(A)$ has an infimum $c$ by
+(A2)(a). Apply (A2)(b) to $C_s=\{x\in A:f(x)\le c+s\}$.
+
+(c) There are $B\in K$ and $a'\in(a,b)$ such that $\|\phi(x)\|\le B$
+for some $x$ in every interval $(b-s,b)$ with $0<s\le b-a'$. For such
+$s$ let $C_s$ be the closure of
+$\{(x,\phi(x)):b-s<x<b,\ \|\phi(x)\|\le B\}$, and let $C_s=C_{b-a'}$
+for larger $s$. By (A2)(b) there is a common point. Its first
+coordinate is $b$.
+
+(d) The usual proofs apply. Rolle's theorem follows from (b) on a
+closed interval. Taylor's theorem follows by applying Rolle's theorem
+to the usual auxiliary function. For the last statement, suppose
+$f(p_1)=f(p_2)=0$ with $p_1<p_2$. The zero $p_1$ is isolated because
+$f'(p_1)>0$. Let $p_3$ be the infimum of the zeros of $f$ in
+$(p_1,p_2]$. Then $f(p_3)=0$, and $f>0$ on $(p_1,p_3)$ by (a). This
+contradicts $f'(p_3)>0$.
+\end{proof}
+
+Macintyre and Wilkie note that (A1) and (A2)(a) imply the results of
+elementary calculus for definable functions \cite[p.~443]{MW96}. Parts
+(b) and (c) are the two compactness statements needed below. We
+derived them from (A2)(b).
+
+\paragraph{Graded rings.}
+For $n\ge1$ and $\Sigma\subseteq\{e,t\}\times\{1,\dots,n\}$ let
+$M^\Sigma_n(k)$ be the subring of $M_n(k)$ generated over $k$ by the
+functions $x_i$ and $u(x_i)$ for $1\le i\le n$ and the functions
+$F(x_i)$ for $(F,i)\in\Sigma$. So $M_n^\Sigma(k)=M_n(k)$ when
+$\Sigma$ is the whole set.
+
+\begin{lemma}[Properties of the rings]\label{lem:mc-rings}
+\begin{enumerate}
+\item[(R1)] Every element of $M_n(k)$ is a $C^\infty$ function on
+$K^n$, definable with parameters from $k$. The ring $M_n^\Sigma(k)$
+contains $k[x_1,\dots,x_n]$ and is closed under the partial
+derivatives $\partial/\partial x_j$.
+\item[(R2)] $M_n^\Sigma(k)$ is Noetherian.
+\item[(R3)] If $\Sigma=\Sigma_0\cup\{(F,\iota)\}$ then
+$M_n^\Sigma(k)=M_n^{\Sigma_0}(k)[F(x_\iota)]$. Regarding functions of
+$x_1,\dots,x_n$ as functions of $x_1,\dots,x_{n+1}$, we have
+$M_n^\Sigma(k)\subseteq M_{n+1}^\Sigma(k)$. A permutation $\pi$ of the
+variables maps $M_n^\Sigma(k)$ onto $M_n^{\pi\Sigma}(k)$.
+\item[(R4)] Suppose that $k$ is closed under $e$ and $t$. Then every
+$f\in M_n(k)$ maps $k^n$ into $k$, and its restriction to $k^n$ is the
+element of $M_n(k)$ formed in the structure $k$ from the same
+polynomial. The same holds for its partial derivatives.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In any ordered field $u$ is differentiable with $u'=-2xu^2$. By
+(A5)(a),
+\[
+ \frac{\partial u(x_i)}{\partial x_i}=-2x_iu(x_i)^2,\quad
+ \frac{\partial e(x_i)}{\partial x_i}=-2x_iu(x_i)^2e(x_i),\quad
+ \frac{\partial t(x_i)}{\partial x_i}=-x_iu(x_i)^2\bigl(1+t(x_i)^2\bigr).
+\]
+Each derivative lies in the ring generated by $x_i$, $u(x_i)$ and the
+function differentiated. This gives (R1) by the product rule and
+induction. (R2) holds because $M_n^\Sigma(k)$ is a quotient of a
+polynomial ring over a field in finitely many indeterminates. (R3) and
+(R4) are clear.
+\end{proof}
+
+We record the Taylor expansion of $e$ and $t$ at a finite point. Let
+$F\in\{e,t\}$ and $\lambda\ge0$. By the proof of (R1) there are
+polynomials $G_{F,j}$ with integer coefficients, computed from
+\eqref{eq:mc-ode}, such that $F^{(j)}(x)=G_{F,j}(x,u(x),F(x))$ for all
+$x\in K$. Let $a\in K$. For $|x-a|\le1$ the three arguments of
+$G_{F,\lambda+1}$ are bounded in absolute value by $|a|+4$, by
+\eqref{eq:mc-bounded}. Let $C_{F,\lambda}(a)$ be the sum of the
+absolute values of the coefficients of $G_{F,\lambda+1}$ times
+$(|a|+4)^{\deg G_{F,\lambda+1}}$. It bounds $|F^{(\lambda+1)}|$ on
+$[a-1,a+1]$. By Taylor's theorem in
+Lemma~\ref{lem:mc-calculus}(d), for $|y-a|\le1$,
+\begin{equation}\label{eq:mc-taylor}
+  \Bigl|F(y)-\sum_{j=0}^{\lambda}\frac{G_{F,j}(a,u(a),F(a))}{j!}\,(y-a)^j
+  \Bigr|\le C_{F,\lambda}(a)\,|y-a|^{\lambda+1}.
+\end{equation}
+
+\begin{proposition}[Nonsingular zeros in zero sets]\label{prop:mc-ns}
+Let $f\in M_n^\Sigma(k)$ have a zero in $K^n$. Then there are
+$f_1,\dots,f_n\in M_n^\Sigma(k)$ and a zero of $f$ in $K^n$ that is a
+nonsingular zero of $f_1,\dots,f_n$.
+\end{proposition}
+\begin{proof}
+This is \cite[Theorem~5.1]{Wilkie1996} with $M=M_n^\Sigma(k)$,
+$U=K^n$ and $S=V(f)$. It is \cite[Theorem~2.1]{MW96} for the present
+rings. The hypotheses on $M$ are (R1) and (R2). Wilkie assumes that
+$K$ is a model of the complete theory of an expansion of the real
+field. We have checked that his proof, together with the results
+4.1--4.3, 4.5, 4.7, 4.9 and 4.10 of \cite{Wilkie1996} on which it
+rests, uses this assumption in four places only.
+\begin{itemize}
+\item The implicit function theorem 4.1--4.3 for $C^\infty$ definable
+functions. This is (A3). The implicit functions are $C^\infty$ by the
+derivative formula.
+\item The uniqueness theorem for linear differential equations, in the
+proof of 4.5. This is (A4), as noted in \cite[p.~444]{MW96}.
+\item Proposition 4.10, a Lagrange multiplier rule. It follows from
+4.7 and the fact that a differentiable definable function has
+derivative zero at a local minimum.
+\item The existence of a point of a nonempty closed definable set
+nearest to a given point, in the last paragraph of the proof of 5.1.
+This is Lemma~\ref{lem:mc-calculus}(b), applied to the intersection of
+the set with a closed ball.
+\end{itemize}
+All other steps are algebra in the rings of germs obtained from $M$ by
+localization and by composition with an implicit function. These rings
+are Noetherian and closed under differentiation.
+\end{proof}
+
+\begin{proposition}[Curves; {\cite[Theorem~2.2 and
+Corollary~2.3]{MW96}}]\label{prop:mc-curves}
+Let $n\ge2$, $m\ge1$, and let $f_1,\dots,f_{n-1}\in M_n(k)$ have
+degree at most $m$. Put
+\[
+  V=V(f_1,\dots,f_{n-1}),\qquad
+  J_1=\det\Bigl(\frac{\partial(f_1,\dots,f_{n-1})}
+       {\partial(x_2,\dots,x_n)}\Bigr),
+\]
+and suppose that $J_1$ has no zero on $V$.
+\begin{enumerate}
+\item For every $\alpha\in K$ there are at most $\theta(n,m)$ points
+$P\in K^{n-1}$ with $(\alpha,P)\in V$.
+\item The Boolean algebra $\mathfrak B$ of definable subsets of $V$
+that are open and closed in $V$ is finite.
+\item Let $g\in M_n(k)$ and $s\ge1$. The set of $\alpha\in K$ such that
+$g$ takes at least $s$ distinct values on
+$V\cap(\{\alpha\}\times K^{n-1})$ is a finite union of points and
+open intervals.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) Each such point $(\alpha,P)$ is a nonsingular zero of
+$x_1-\alpha,f_1,\dots,f_{n-1}$. Apply (A6).
+
+(2) We recall the proof of \cite[Theorem~2.2]{MW96} to show that it
+uses only (R1), (R2), (A6) and the calculus above. For $f\in M_n(k)$
+put
+$f^*=\det\bigl(\partial(f_1,\dots,f_{n-1},f)/\partial(x_1,\dots,x_n)\bigr)$.
+Then $f^*\in M_n(k)$ by (R1). If $P\in V$ is a local minimum of the
+restriction of $f$ to $V$, then $f^*(P)=0$
+\cite[Proposition~4.10]{Wilkie1996}. Let $g_0=\sum_ix_i^2$ and
+$g_\ell=g_0-2x_\ell+1$ for $1\le\ell\le n$. The gradients of
+$g_0,\dots,g_n$ span $K^n$ at every point, so
+$g_0^*,\dots,g_n^*$ have no common zero on $V$. Every nonempty
+$S\in\mathfrak B$ is closed in $K^n$. By
+Lemma~\ref{lem:mc-calculus}(b), applied to the intersection of $S$
+with a closed ball, each $g_\ell$ attains a minimum on $S$.
+It is a local minimum on $V$ because $S$ is open in $V$. So $S$
+contains a zero of each $g_\ell^*$.
+
+We claim that every nonempty $S\in\mathfrak B$ contains a point $P$
+such that, for some $\ell$, $g_\ell^*(P)=0$ and $g_\ell^*$ vanishes
+identically on $V\cap U$ for no open box $U\ni P$. Suppose not. Put
+$S_{-1}=S$ and $S_\ell=\{P\in S_{\ell-1}:g^*_\ell(P)=0\}$ for
+$0\le\ell\le n$. By induction $S_\ell$ is nonempty, closed in $V$, and
+open in $V$ by the assumption on $S$. So $S_\ell\in\mathfrak B$. Then
+$S_n$ is a nonempty set of common zeros of the $g^*_\ell$ on $V$, a
+contradiction.
+
+Next we claim that there is a finite set
+$\mathcal F\subseteq M_n(k)$ such that every nonempty
+$S\in\mathfrak B$ contains a point $P$ with $g(P)=0\ne g^*(P)$ for
+some $g\in\mathcal F$. Such a point is a nonsingular zero of
+$f_1,\dots,f_{n-1},g$. By (A6) the set $Z$ of all these points, for
+$g\in\mathcal F$, is finite. Every nonempty member of $\mathfrak B$
+meets $Z$. So $S\mapsto S\cap Z$ is injective on $\mathfrak B$, and
+$\mathfrak B$ is finite.
+
+Suppose there is no such $\mathcal F$. By the first claim, the
+following set of formulas in $x=(x_1,\dots,x_n)$ with parameters from
+$k$ is finitely satisfiable in $K$. It says that $x\in V$. It says
+that for some $\ell$ we have $g^*_\ell(x)=0$ and $g^*_\ell$ vanishes
+identically on $V\cap U$ for no open box $U\ni x$. For each
+$g\in M_n(k)$ it says that $g(x)=0$ implies $g^*(x)=0$. In
+\cite{MW96} the structure $K$ is assumed saturated at this point. We
+realize the set of formulas by a point $P^*$ in a
+$|k|^+$-saturated elementary extension $K^*$ of $K$, which again
+satisfies (A1)--(A5). Apply \cite[Theorem~4.9]{Wilkie1996} in $K^*$ to
+the ring of germs at $P^*$ of the elements of $M_n(k)$ and to
+$f_1,\dots,f_{n-1}$. Its alternative (ii) says that every $h$ in the
+ring with $h(P^*)=0$ vanishes on $V$ near $P^*$. This fails for
+$h=g^*_\ell$. Its alternative (iii) gives $h\in M_n(k)$ with
+$h(P^*)=0\ne h^*(P^*)$. This contradicts the choice of $P^*$.
+
+(3) This is \cite[Corollary~2.3(ii)]{MW96}. Consider variables
+$x_1$, $x^{j}=(x^{j}_2,\dots,x^{j}_n)$ for $1\le j\le s$, and
+$y_{jl}$ for $j\ne l$, and the equations
+\[
+   f_i(x_1,x^{j})=0,\qquad
+   \bigl(g(x_1,x^{j})-g(x_1,x^{l})\bigr)\,y_{jl}-1=0 .
+\]
+After renumbering the variables these functions lie in $M_{n'}(k)$
+with $n'=1+s(n-1)+s(s-1)$. On their zero set $V'$ the Jacobian
+determinant with respect to all variables except $x_1$ is a product
+of values of $J_1$ and of the factors $g(x_1,x^{j})-g(x_1,x^{l})$,
+hence nonzero. The set in question is the projection of $V'$ to the
+$x_1$-axis. By (2) the set $V'$ is a finite union of definable sets
+that have no proper nonempty definable subset open and closed in
+them. By Lemma~\ref{lem:mc-calculus}(a) the projection of such a set
+is an interval.
+\end{proof}
+
+\begin{proposition}[Parameterization;
+{\cite[Theorem~6.2]{Wilkie1996}}]\label{prop:mc-param}
+Let $n$, $f_1,\dots,f_{n-1}$, $V$ and $J_1$ be as in
+Proposition~\ref{prop:mc-curves}. There is a finite set $\mathcal S$
+of pairs $(I,\phi)$, where $I\subseteq K$ is an open interval and
+$\phi:I\to K^{n-1}$ is a $C^\infty$ definable map, such that $V$ is
+the disjoint union of the graphs of the maps $\phi$. If $I$ has a
+finite end point $c$, then $\|\phi(x)\|\to\infty$ as $x\to c$ in $I$.
+\end{proposition}
+\begin{proof}
+We follow the proof of \cite[Theorem~6.2]{Wilkie1996}. Its hypothesis
+(a), that $V$ is closed in $K^n$, holds because the $f_i$ are defined
+and continuous on $K^n$. Wilkie uses the complete theory of his
+structure in three places. The uniform bound on the fibres of $V$,
+his 3.3, is Proposition~\ref{prop:mc-curves}(1). The fact that
+certain definable subsets $A_{m,i}$ of $K$ are finite unions of
+points and open intervals is used in place of o-minimality. The set
+$A_{m,i}$ consists of the $\alpha$ such that the fibre of $V$ over
+$\alpha$ has exactly $m$ points and a fixed linear form with integer
+coefficients takes $m$ distinct values on it. By the combinatorial
+\cite[Lemma~6.1]{Wilkie1996}, it is a Boolean combination of sets
+covered by Proposition~\ref{prop:mc-curves}(3). Finally, a branch
+$\phi$ over an interval with finite end point $c$ either satisfies
+$\|\phi(x)\|\to\infty$ as $x\to c$ or has a limit point over $c$.
+This is Lemma~\ref{lem:mc-calculus}(c). The remaining steps use (A3)
+to identify the branches locally with implicit functions and
+Lemma~\ref{lem:mc-calculus}(a) to glue them. Compare
+\cite[p.~447]{MW96}.
+\end{proof}
+
+\paragraph{The induction.}
+Assume from now on that $k$ is a model. Let
+$K^-=\{\alpha\in K:|\alpha|<\beta\text{ for some }\beta\in k\}$. A
+point of $K^n$ is \emph{$k$-bounded} if its coordinates lie in $K^-$.
+A point of $K^n$ is \emph{$(k,\Sigma)$-definable} if it is a
+nonsingular zero of some $f_1,\dots,f_n\in M_n^\Sigma(k)$. For
+$d\ge0$ consider the statements
+\begin{itemize}
+\item[$(\mathrm D_d)$] for all $n$ and all $\Sigma$ with at most $d$
+elements, every $(k,\Sigma)$-definable point of $K^n$ lies in $k^n$;
+\item[$(\mathrm B_d)$] for all $n$ and all $\Sigma$ with at most $d$
+elements, every $(k,\Sigma)$-definable point of $K^n$ is $k$-bounded.
+\end{itemize}
+These correspond to the conclusions of Lemmas 2.8 and 2.9 of
+\cite{Wilkie1996}, and to the conclusion and hypothesis of
+\cite[Theorem~2.4]{MW96}. By (R3) they are invariant under
+permutations of the variables.
+
+\begin{lemma}[Normal form]\label{lem:mc-normal}
+Let $\Sigma=\Sigma_0\cup\{(F,\iota)\}$ and let $Q\in K^n$ be a
+$(k,\Sigma)$-definable point. After adjoining finitely many
+coordinates to $Q$, increasing $n$ accordingly and permuting the
+variables, with $\Sigma_0$ and $\iota$ permuted in the same way, there
+are $g_1,\dots,g_n$ and an index $\kappa$ such that
+\begin{itemize}
+\item[(N1)] $g_1,\dots,g_{n-1}\in M_n^{\Sigma_0}(k)$ and
+$g_n=F(x_\iota)-x_\kappa$;
+\item[(N2)] $g_i(Q)=0$ for $1\le i\le n$;
+\item[(N3)] $J_1=\det\bigl(\partial(g_1,\dots,g_{n-1})/
+\partial(x_2,\dots,x_n)\bigr)$ has no zero on
+$V=V(g_1,\dots,g_{n-1})$;
+\item[(N4)] $\det\bigl(\partial(g_1,\dots,g_n)/
+\partial(x_1,\dots,x_n)\bigr)(P)<0$ for every $P\in V$ with
+$g_n(P)=0$.
+\end{itemize}
+The original coordinates of $Q$ are among the new ones.
+\end{lemma}
+\begin{proof}
+These are Stages 2--4 in \cite[Section~7]{Wilkie1996}. Stage 1 there
+concerns the domains of the restricted functions and is not needed
+for total functions. Let $Q$ be a nonsingular zero of
+$g_1,\dots,g_n\in M_n^\Sigma(k)$, and write
+$\mathrm{Jac}(g_1,\dots,g_n)$ for
+$\det\bigl(\partial(g_1,\dots,g_n)/\partial(x_1,\dots,x_n)\bigr)$.
+
+\emph{First step.} By (R3) there are $h_i\in M_{n+1}^{\Sigma_0}(k)$,
+polynomial in $x_{n+1}$, with $g_i(x)=h_i(x,F(x_\iota))$. Put
+$h_{n+1}=F(x_\iota)-x_{n+1}$ and $Q'=(Q,F(q_\iota))$. Then
+$h_i(Q')=0$ for $i\le n+1$. In the Jacobian matrix of
+$h_1,\dots,h_{n+1}$ at $Q'$, add
+$\partial h_i/\partial x_{n+1}$ times the last row to the $i$th row.
+By the chain rule the result has the Jacobian matrix of
+$g_1,\dots,g_n$ at $Q$ in its first $n$ rows and columns, zeros in
+the rest of the last column except the entry $-1$. So
+$\mathrm{Jac}(h_1,\dots,h_{n+1})(Q')=-\mathrm{Jac}(g_1,\dots,g_n)(Q)\ne0$.
+Renaming, we have (N1) and (N2), and $Q$ is a nonsingular zero.
+
+\emph{Second step.} The first $n-1$ rows of the Jacobian matrix at
+$Q$ are independent. After a permutation of the variables we have
+$J_1(Q)\ne0$. Let $h=x_{n+1}J_1-1$, which lies in
+$M_{n+1}^{\Sigma_0}(k)$ by (R1), and $Q'=(Q,J_1(Q)^{-1})$. Replace
+the system by $g_1,\dots,g_{n-1},h,g_n$ in the variables
+$x_1,\dots,x_{n+1}$. The determinant in (N3) for the new system is
+$J_1\cdot J_1$, since $h$ is the only function depending on
+$x_{n+1}$ and $\partial h/\partial x_{n+1}=J_1$. It is nonzero where
+$h=0$. Expanding along the column of $x_{n+1}$, the Jacobian
+determinant of the new system at $Q'$ is
+$\pm J_1(Q)\,\mathrm{Jac}(g_1,\dots,g_n)(Q)\ne0$. Renaming, we have
+(N1)--(N3), and $Q$ is a nonsingular zero.
+
+\emph{Third step.} By (R1) and (R3) there is $H$ in
+$M_n^{\Sigma_0}(k)[z]$ with
+$\mathrm{Jac}(g_1,\dots,g_n)(x)=H(x,F(x_\iota))$. Let
+$h=x_{n+1}H(x,x_\kappa)-1\in M_{n+1}^{\Sigma_0}(k)$. Since
+$g_n(Q)=0$ we have $F(q_\iota)=q_\kappa$, so
+$H(Q,q_\kappa)=\mathrm{Jac}(g_1,\dots,g_n)(Q)\ne0$. Let
+$Q'=(Q,H(Q,q_\kappa)^{-1})$ and replace the system by
+$g_1,\dots,g_{n-1},h,g_n$. The determinant in (N3) for the new system
+is $J_1\cdot H(x,x_\kappa)$, which is nonzero where
+$g_1=\dots=g_{n-1}=h=0$. Let $(P,p_{n+1})$ be a common zero of
+$g_1,\dots,g_{n-1},h,g_n$, with $P\in K^n$. Expand the Jacobian
+determinant of the new system at this point along the column of
+$x_{n+1}$. Its only nonzero entry is $H(P,p_\kappa)$, in the row of
+$h$. The determinant is
+$-H(P,p_\kappa)\,\mathrm{Jac}(g_1,\dots,g_n)(P)$. Since $g_n(P)=0$ we
+have $\mathrm{Jac}(g_1,\dots,g_n)(P)=H(P,F(p_\iota))=H(P,p_\kappa)$.
+So the determinant equals $-H(P,p_\kappa)^2$, and
+$H(P,p_\kappa)\ne0$ because $h(P,p_{n+1})=0$. This is (N4).
+\end{proof}
+
+\begin{lemma}[Bounded definable points lie in $k$]\label{lem:mc-I}
+$(\mathrm D_d)$ and $(\mathrm B_{d+1})$ imply $(\mathrm D_{d+1})$.
+\end{lemma}
+\begin{proof}
+This is the induction step in the proof of
+\cite[Lemma~2.8]{Wilkie1996}, and it is \cite[Theorem~2.4]{MW96} for
+the present rings. Let $\Sigma=\Sigma_0\cup\{(F,\iota)\}$ with
+$\Sigma_0$ of size at most $d$, and let $Q$ be a
+$(k,\Sigma)$-definable point. Apply Lemma~\ref{lem:mc-normal}. The new
+point is a nonsingular zero of $g_1,\dots,g_n$ by (N4), so it is
+$k$-bounded by $(\mathrm B_{d+1})$. Conditions (N1), (N2), (N3), (N4) are Wilkie's
+(13), (10), (16), (17). His conditions (14) and (15) concern
+closedness of $V$ and the domains, and hold trivially here. His
+assumptions (8) and (9) are $(\mathrm B_{d+1})$ and $(\mathrm D_d)$.
+From these data the argument of
+\cite[pp.~1074--1076]{Wilkie1996} shows that the new point lies in
+$k^n$. We have checked that it uses the following and nothing else.
+\begin{itemize}
+\item \cite[Lemma~6.3]{Wilkie1996}, in $K$ and in $k$. Its proof uses
+Proposition~\ref{prop:mc-param} in $K$ and in $k$, the hypothesis
+$(\mathrm D_d)$, and Lemma~\ref{lem:mc-calculus}(a). It also uses
+\cite[Theorem~4.9]{Wilkie1996} for the germs of the functions in
+$M_n^{\Sigma_0}(k)$ at points of $V$.
+\item Formula (18) of \cite{Wilkie1996} for the derivative of
+$g(\alpha,\phi(\alpha))$ along a branch $\phi$ of $V$, with
+$g\in M_n^\Sigma(k)$. This is the chain rule and linear algebra.
+\item Claim 7.1 of \cite{Wilkie1996}. Its part (ii) is the last
+statement of Lemma~\ref{lem:mc-calculus}(d).
+\item The intermediate value property in $K$ and in $k$, and (R4),
+for the count of zeros of $g_n$ on the branches.
+\end{itemize}
+No property of the functions $e$ and $t$ enters beyond
+Lemma~\ref{lem:mc-rings}.
+\end{proof}
+
+\begin{lemma}[Definable points are bounded]\label{lem:mc-II}
+$(\mathrm D_d)$ implies $(\mathrm B_{d+1})$.
+\end{lemma}
+\begin{proof}
+This is the analogue of \cite[Lemma~2.9]{Wilkie1996}, proved in
+Section~8 there, for total functions that are analytic at infinity.
+It is the step that \cite[p.~448]{MW96} leaves to the reader. We give
+the proof in full. It uses (A5)(b), (A6) and (A7).
+
+Assume $(\mathrm D_d)$. For $\Sigma$ with at most $d$ elements the
+claim follows from $(\mathrm D_d)$. So let
+$\Sigma=\Sigma_0\cup\{(F,\iota)\}$ with $\Sigma_0$ of size $d$. Suppose
+that some $(k,\Sigma)$-definable point is not $k$-bounded. By
+Lemma~\ref{lem:mc-normal} there are $n\ge2$, functions
+$g_1,\dots,g_n$ and a point $Q=(q_1,\dots,q_n)\in K^n$ that is not
+$k$-bounded, satisfying (N1)--(N4). Let $m\ge1$ bound the degrees of
+$g_1,\dots,g_n$. We derive a contradiction in seven steps.
+
+\emph{Step 1.} Let $\chi(x_1,\dots,x_n)$ be an
+$L_{\mathrm{or}}$-formula with parameters from $k$. If $\chi$ holds
+in $K$ at some point of $V$, then it holds in $k$ at some point of
+$V\cap k^n$.
+
+Both $k$ and $K$ are real closed by Lemma~\ref{lem:mc-calculus}(a).
+By Tarski's theorem \cite{Tarski1951}, $\chi$ is equivalent in all
+real closed fields containing its parameters to a formula
+$\exists x_{n+1}\cdots\exists x_{n+s}\,\rho=0$ with
+$\rho\in k[x_1,\dots,x_{n+s}]$. The function
+$f=\rho^2+\sum_{i<n}g_i^2$ lies in $M_{n+s}^{\Sigma_0}(k)$ and has a
+zero in $K^{n+s}$. By Proposition~\ref{prop:mc-ns} it has a zero that
+is $(k,\Sigma_0)$-definable. By $(\mathrm D_d)$ this zero lies in
+$k^{n+s}$. Its first $n$ coordinates form a point of $V\cap k^n$
+satisfying $\chi$ in $k$.
+
+\emph{Step 2.} $q_1\notin k$.
+
+Otherwise $Q$ is a nonsingular zero of $x_1-q_1,g_1,\dots,g_{n-1}$
+by (N3). These functions lie in $M_n^{\Sigma_0}(k)$. Then $Q\in k^n$
+by $(\mathrm D_d)$, but $Q$ is not $k$-bounded.
+
+\emph{Step 3.} One of the following holds.
+\begin{itemize}
+\item[(i)] $q_1>\alpha$ for all $\alpha\in k$.
+\item[(ii)] $q_1<\alpha$ for all $\alpha\in k$.
+\item[(iii)] There is $c\in k$ with $0<q_1-c<\alpha$ for all positive
+$\alpha\in k$.
+\item[(iv)] There is $c\in k$ with $0<c-q_1<\alpha$ for all positive
+$\alpha\in k$.
+\end{itemize}
+
+Suppose that (i) and (ii) fail, so $q_1\in K^-$. Apply
+Proposition~\ref{prop:mc-param} in the model $k$ to $V\cap k^n$. Let
+$(I_j,\psi_j)$, $1\le j\le N'$, be the resulting pairs, with
+$I_j=(a_j,b_j)$ and $a_j,b_j\in k\cup\{\pm\infty\}$. By Step 2,
+$q_1$ is not an end point. Let $R$ be the set of $j$ with
+$a_j<q_1<b_j$. Choose $c_0<q_1<d_0$ in $k$ such that no $a_j$ or
+$b_j$ lies in $(c_0,d_0)$. If $R$ were empty, no point of $V\cap k^n$
+would have first coordinate in $(c_0,d_0)$, contrary to Step 1
+applied to $Q$. Let $a=\max_{j\in R}a_j$ and $b=\min_{j\in R}b_j$.
+Suppose that (iii) fails for $c=a$ if $a\in k$, and (iv) fails for
+$c=b$ if $b\in k$. Then there are $c_1,d_1\in k$ with
+$a<c_1<q_1<d_1<b$ and $c_0\le c_1$, $d_1\le d_0$. The interval
+$[c_1,d_1]$ of $k$ lies in $I_j$ for $j\in R$. By
+Lemma~\ref{lem:mc-calculus}(b) in $k$ there is $B\in k$ with
+$\|\psi_j(\alpha)\|<B$ for all $j\in R$ and
+$\alpha\in k\cap[c_1,d_1]$. So no point $(p_1,P')$ of $V\cap k^n$ has
+$c_1<p_1<d_1$ and $\|P'\|\ge B$. But $Q$ is such a point of $V$ in
+$K$, because $q_1\in K^-$ and $Q$ is not $k$-bounded. This
+contradicts Step 1.
+
+\emph{Step 4.} We may assume (i).
+
+In cases (ii), (iii), (iv) let $h$ be $x_1+x_{n+1}$,
+$x_{n+1}(x_1-c)-1$, $x_{n+1}(c-x_1)-1$ respectively, and let
+$q_{n+1}$ be $-q_1$, $(q_1-c)^{-1}$, $(c-q_1)^{-1}$. Then
+$q_{n+1}>\alpha$ for all $\alpha\in k$. Replace the system by
+$g_1,\dots,g_{n-1},h,g_n$ and the point by $(Q,q_{n+1})$, and move
+$x_{n+1}$ to the first position. (N1) and (N2) hold. For (N3) we need
+the determinant of the partial derivatives of $g_1,\dots,g_{n-1},h$
+with respect to $x_1,\dots,x_n$. The row of $h$ has the single
+nonzero entry $\partial h/\partial x_1$, so the determinant is
+$\pm(\partial h/\partial x_1)J_1$. Here $\partial h/\partial x_1$ is
+$1$ or $\pm x_{n+1}$, and $x_{n+1}\ne0$ where $h=0$ in the last two
+cases. For (N4) the column of $x_{n+1}$ has the single nonzero entry
+$\partial h/\partial x_{n+1}$, which is $1$ or $\pm(x_1-c)$ and is
+nonzero where $h=0$. So the new Jacobian determinant is nonzero at
+every common zero of the new system. We use (N4) from now on only in
+this weaker form. Step 1 holds for the new system, with the same
+proof.
+
+So assume (N1)--(N3), (N4) in the weaker form, and (i). Apply
+Proposition~\ref{prop:mc-param} in $k$ to $V\cap k^n$ again, with
+pairs $(I_j,\psi_j)$. Let $R$ now be the set of $j$ with $I_j$
+unbounded to the right. Choose $B_0\in k$ with $B_0\ge1$ above all
+finite end points. For $p_1\in k$ with $p_1>B_0$, the points of
+$V\cap k^n$ with first coordinate $p_1$ are the points
+$(p_1,\psi_j(p_1))$ with $j\in R$. The set $R$ is nonempty, by Step 1
+applied to $Q$ and the formula $x_1>B_0$. For $j\in R$ and $f\in M_n(k)$ of
+degree at most $m$, (A7) in $k$ applies to $g_1,\dots,g_{n-1},f$ and
+the branch $\psi_j$, by (N3). Write $\psi_{j,i}$ for the component of
+$\alpha\mapsto(\alpha,\psi_j(\alpha))$ with index $i$.
+
+\emph{Step 5.} There are a finite set $S\subseteq k$, a rational
+$\vartheta>0$ and $B_1\ge B_0$ in $k$ such that every point $P$ of
+$V$ in $K$ with $p_1>B_1$ satisfies
+\begin{equation}\label{eq:mc-approach}
+  |p_\iota-c|<p_1^{-\vartheta}\ \text{for some }c\in S,
+  \qquad\text{or}\qquad u(p_\iota)<p_1^{-\vartheta}.
+\end{equation}
+
+By Step 1 it suffices to prove this for points of $V\cap k^n$, since
+the negation of \eqref{eq:mc-approach} together with $x_1>B_1$ is an
+$L_{\mathrm{or}}$-formula with parameters from $k$. So let $j\in R$.
+By (A7) with $f=x_\iota$, either $\psi_{j,\iota}$ is identically zero
+or $\alpha^q\psi_{j,\iota}(\alpha)$ tends to a nonzero limit
+$c'\in k$ for some rational $q$.
+
+Suppose $q<0$. For large $\alpha$ we have
+$|\psi_{j,\iota}(\alpha)|>\tfrac12|c'|\alpha^{-q}$. Then
+$u(\psi_{j,\iota}(\alpha))<\psi_{j,\iota}(\alpha)^{-2}
+<4c'^{-2}\alpha^{2q}\le\alpha^{q}$ once $\alpha^{-q}\ge4c'^{-2}$.
+Put $\vartheta_j=-q$.
+
+Otherwise $\psi_{j,\iota}(\alpha)$ tends to a limit $c_j\in k$,
+namely $c'$ if $q=0$ and $0$ in the other cases. Apply (A7) with
+$f=x_\iota-c_j$. Either $\psi_{j,\iota}$ is identically $c_j$, or
+$\alpha^{q'}(\psi_{j,\iota}(\alpha)-c_j)$ tends to a nonzero limit
+$c''$ for some rational $q'$. In the second case $q'>0$, because
+$\psi_{j,\iota}(\alpha)-c_j\to0$. Then
+$|\psi_{j,\iota}(\alpha)-c_j|<2|c''|\alpha^{-q'}\le\alpha^{-q'/2}$
+for large $\alpha$. Put $\vartheta_j=q'/2$, or $\vartheta_j=1$ in the
+first case.
+
+Let $S$ be the set of the $c_j$ and $\vartheta$ the least
+$\vartheta_j$. Since $p_1^{-\vartheta_j}\le p_1^{-\vartheta}$ for
+$p_1\ge1$, a suitable $B_1$ exists.
+
+\emph{Step 6.} There are a positive integer $\nu$ and $B_2\in k$
+such that $|g_n(P)|>p_1^{-\nu}$ for every point $P$ of $V\cap k^n$
+with $p_1>B_2$.
+
+By (N4) every zero of $g_n$ on $V\cap k^n$ is a nonsingular zero of
+$g_1,\dots,g_n$. By (A6) in $k$ there are finitely many. Let $j\in R$
+and $h_j(\alpha)=g_n(\alpha,\psi_j(\alpha))$. Then $h_j$ is not
+identically zero. By (A7) with $f=g_n$ there is a rational $q_j$
+such that $\alpha^{q_j}h_j(\alpha)$ tends to a nonzero limit
+$c'_j\in k$. So
+$|h_j(\alpha)|>\tfrac12|c'_j|\alpha^{-q_j}\ge\alpha^{-\nu}$ for large
+$\alpha$, when $\nu>q_j$. Take $\nu$ above all $q_j$.
+
+\emph{Step 7.} The contradiction.
+
+Fix an integer $\lambda$ with $\vartheta(\lambda+1)\ge\nu+1$. By (i)
+we have $q_1>B_1$, so \eqref{eq:mc-approach} holds for $Q$. By (N2)
+we have $F(q_\iota)=q_\kappa$.
+
+Suppose first that $|q_\iota-c|<q_1^{-\vartheta}$ with $c\in S$. Let
+$\Theta\in k[y]$ be the polynomial subtracted in \eqref{eq:mc-taylor}
+for $a=c$. Its coefficients lie in $k$ because $k$ is closed under
+$e$ and $t$. Let $C=\max\{1,C_{F,\lambda}(c)\}\in k$. The estimate
+\eqref{eq:mc-taylor} holds in $K$ and in $k$, with the same $\Theta$
+and $C$, by (R4). Since $q_1^{-\vartheta}<1$, it gives
+$|q_\kappa-\Theta(q_\iota)|<C\,q_1^{-\vartheta(\lambda+1)}$. Let
+$\chi(x)$ be the $L_{\mathrm{or}}$-formula with parameters from $k$
+\[
+   x_1>\max\{B_1,B_2,2C\}\ \wedge\ |x_\iota-c|<x_1^{-\vartheta}\ \wedge\
+   |x_\kappa-\Theta(x_\iota)|<C\,x_1^{-\vartheta(\lambda+1)} .
+\]
+It holds at $Q\in V$. By Step 1 it holds in $k$ at some
+$P\in V\cap k^n$. By \eqref{eq:mc-taylor} in $k$,
+\[
+  |g_n(P)|=|F(p_\iota)-p_\kappa|
+   \le|F(p_\iota)-\Theta(p_\iota)|+|\Theta(p_\iota)-p_\kappa|
+   <2C\,p_1^{-\vartheta(\lambda+1)}\le2C\,p_1^{-\nu-1}<p_1^{-\nu}.
+\]
+This contradicts Step 6.
+
+Suppose now that $u(q_\iota)<q_1^{-\vartheta}$. Let
+$\Theta\in\rats[y]$ be $\sum_{j\le\lambda}y^j/j!$ if $F=e$ and
+$\sum_{j\le\lambda}c_jy^j$ if $F=t$, and let $C=\max\{3,C_\lambda\}$.
+By (A5)(b), in $K$ and in $k$,
+$|F(x)-\Theta(u(x))|\le C\,u(x)^{\lambda+1}$ for all $x$. Let
+$\chi(x)$ be the formula
+\[
+   x_1>\max\{B_1,B_2,2C\}\ \wedge\ u(x_\iota)<x_1^{-\vartheta}\ \wedge\
+   |x_\kappa-\Theta(u(x_\iota))|<C\,x_1^{-\vartheta(\lambda+1)} .
+\]
+It is an $L_{\mathrm{or}}$-formula with parameters from $k$, and it
+holds at $Q$. By Step 1 it holds in $k$ at some $P\in V\cap k^n$. As
+before $|g_n(P)|<2C\,p_1^{-\vartheta(\lambda+1)}<p_1^{-\nu}$,
+contradicting Step 6.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:mc-TW}]
+Let $k\subseteq K$ be models of $T_{\mathcal W}$.
+
+\emph{$(\mathrm D_d)$ holds for all $d$.} For $d=0$ let $P$ be a
+nonsingular zero of $f_1,\dots,f_n\in M_n^{\emptyset}(k)$. For large
+$l$ the functions $p_i=\prod_j(1+x_j^2)^{l}f_i$ are polynomials over
+$k$. Since $f_i(P)=0$, the point $P$ is a nonsingular zero of
+$p_1,\dots,p_n$. The set $Z$ of nonsingular zeros of
+$p_1,\dots,p_n$ in $K^n$ is finite by (A6), and it is defined by a
+quantifier-free $L_{\mathrm{or}}$-formula with parameters from $k$.
+The real closed field $k$ is an elementary substructure of the real
+closed field $K$ for $L_{\mathrm{or}}$ \cite{Tarski1951}. So $Z$ has
+the same number of points in $k^n$ as in $K^n$, and $P\in k^n$. This
+is \cite[Example~(D)]{Wilkie1996}. The induction step is
+Lemma~\ref{lem:mc-II} followed by Lemma~\ref{lem:mc-I}.
+
+\emph{Robinson's test.} Let $\chi$ be an existential
+$L_{\mathcal W}$-sentence with parameters from $k$ that is true in
+$K$. As in \cite[Section~2]{Wilkie1996} we bring $\chi$ to a normal
+form, using equivalences valid in all models of $T_{\mathcal W}$.
+Replace $\neg(\sigma<\sigma')$ by $\sigma'<\sigma\vee\sigma=\sigma'$
+and $\neg(\sigma=\sigma')$ by $\sigma<\sigma'\vee\sigma'<\sigma$.
+Write the quantifier-free part in disjunctive normal form and keep a
+disjunct for which the sentence is true in $K$. Replace
+$\sigma<\sigma'$ by $\exists z\,((\sigma'-\sigma)z^2-1=0)$. Name
+subterms by new existentially quantified variables. The result is a sentence
+$\exists x_1\cdots\exists x_n\bigwedge_j\sigma_j=0$, where each
+$\sigma_j$ is a polynomial over $k$ or has the form $e(x_i)-x_l$ or
+$t(x_i)-x_l$. Then $f=\sum_j\sigma_j^2$ lies in $M_n(k)$ and has a
+zero in $K^n$. By Proposition~\ref{prop:mc-ns} some zero $P$ of $f$
+is a nonsingular zero of functions $f_1,\dots,f_n\in M_n(k)$. By
+$(\mathrm D_{2n})$ we have $P\in k^n$. By (R4), $f(P)=0$ in $k$. So
+$\chi$ is true in $k$.
+\end{proof}
+
+The proof uses the following properties of $e$ and $t$, and no others.
+The rings $M_n^\Sigma(k)$ are closed under differentiation and arise by
+adjoining one function at a time (Lemma~\ref{lem:mc-rings}, from
+(A5)(a)). Nonsingular zeros are finite in number, with a bound
+depending only on the degrees (A6). The orders at infinity of the
+functions in these rings along definable curves lie in a finite set
+depending only on the degrees (A7). The functions $e$ and $t$ are
+bounded and have Taylor expansions at infinity (A5)(b). The first three
+are the properties used in \cite{MW96} for one primitive. The last
+makes explicit what the argument of \cite[Section~8]{Wilkie1996} needs
+from a total primitive.
+
+\subsection{Proof of Theorem~\ref{th:effmc}}\label{sec:mc-proof}
+
+We transfer Theorem~\ref{th:mc-TW} from $\mathcal W$ to $\mathcal B$.
+The transfer is a general fact about two structures on the real field
+that define each other's primitives.
+
+Let $L_1$ and $L_2$ be languages extending $L_{\mathrm{or}}$ by
+finitely many unary function symbols. Let $\mathcal A_1$ and
+$\mathcal A_2$ be expansions of the ordered field of real numbers to
+$L_1$ and $L_2$. Suppose that $\Gamma$ assigns to each new function
+symbol $f$ of $L_1$ an existential $L_2$-formula $\gamma_f(x,y)$
+defining the graph of $f^{\mathcal A_1}$ in $\mathcal A_2$. For an
+$L_1$-formula $\varphi$ define the $L_2$-formula $\varphi^\Gamma$ as
+follows. Inside each atomic subformula name the subterms $f(\sigma)$,
+innermost first, by new existentially quantified variables. This
+gives a conjunction of an atomic $L_{\mathrm{or}}$-formula with
+equations $x=\sigma$ and $y=f(x)$, where $\sigma$ is an
+$L_{\mathrm{or}}$-term. Then replace each $y=f(x)$ by $\gamma_f(x,y)$.
+Let $\pi_f$ be the $L_2$-sentence saying that $\gamma_f$ defines the
+graph of a total function. For an $L_2$-structure $M$ that is a model
+of all $\pi_f$, let $M^\Gamma$ be the $L_1$-structure on the ordered
+ring of $M$ in which $f$ is the function with graph $\gamma_f$. By
+induction on $\varphi$,
+\begin{equation}\label{eq:mc-interp}
+  M^\Gamma\models\varphi(\bar a)\iff M\models\varphi^\Gamma(\bar a).
+\end{equation}
+Suppose also that $\Delta$ assigns to each new function symbol $g$ of
+$L_2$ an $L_1$-formula $\rho_g(v,y)$ defining the graph of
+$g^{\mathcal A_2}$ in $\mathcal A_1$, and define $\varphi^\Delta$ for
+$L_2$-formulas $\varphi$ in the same way. Let $\delta_g$ be the
+$L_2$-sentence
+$\forall v\forall y\,\bigl(g(v)=y\leftrightarrow\rho_g^{\,\Gamma}(v,y)\bigr)$.
+
+\begin{lemma}[Transfer]\label{lem:mc-transfer}
+Let $T_1$ be a set of $L_1$-sentences true in $\mathcal A_1$, and let
+$T_2$ consist of the sentences $\pi_f$, the sentences $\sigma^\Gamma$
+for $\sigma\in T_1$, and the sentences $\delta_g$.
+\begin{enumerate}
+\item $T_2$ is true in $\mathcal A_2$.
+\item If $T_1$ is computably enumerable, so is $T_2$.
+\item If $T_1$ is model complete, so is $T_2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $\mathcal A_2$ satisfies the $\pi_f$, and
+$\mathcal A_2^\Gamma=\mathcal A_1$. By \eqref{eq:mc-interp},
+$\mathcal A_2$ satisfies $\sigma^\Gamma$ for $\sigma\in T_1$, and it
+satisfies $\delta_g$ because $\rho_g$ defines the graph of
+$g^{\mathcal A_2}$ in $\mathcal A_1$.
+
+(2) The map $\sigma\mapsto\sigma^\Gamma$ is computable.
+
+(3) Let $M\subseteq N$ be models of $T_2$. Let $a,b\in M$ with
+$f^{M^\Gamma}(a)=b$. Then $M\models\gamma_f(a,b)$. Since $\gamma_f$ is
+existential, $N\models\gamma_f(a,b)$, so $f^{N^\Gamma}(a)=b$. Hence
+$M^\Gamma\subseteq N^\Gamma$. Both are models of $T_1$ by
+\eqref{eq:mc-interp}. So $M^\Gamma$ is an elementary substructure of
+$N^\Gamma$. By $\delta_g$ and \eqref{eq:mc-interp}, the formula
+$\rho_g$ defines the graph of $g^M$ in $M^\Gamma$, and the graph of
+$g^N$ in $N^\Gamma$. Hence for every $L_2$-formula $\varphi$ and all
+$\bar a$ in $M$,
+\[
+  M\models\varphi(\bar a)\iff M^\Gamma\models\varphi^\Delta(\bar a)
+  \iff N^\Gamma\models\varphi^\Delta(\bar a)\iff N\models\varphi(\bar a).
+\]
+So the inclusion $M\subseteq N$ is elementary.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:effmc}]
+Apply Lemma~\ref{lem:mc-transfer} with $\mathcal A_1=\mathcal W$,
+$\mathcal A_2=\mathcal B$ and $T_1=T_{\mathcal W}$. The formulas
+$\gamma_e,\gamma_t$ and $\rho_{\exp},\rho_{\sin},\rho_{\cos}$ are
+those of Lemma~\ref{lem:mc-translate}. By
+Corollary~\ref{cor:mc-true} and Theorem~\ref{th:mc-TW}, $T_1$ is
+computable, true in $\mathcal W$ and model complete. So $T_2$ is
+computably enumerable, true in $\mathcal B$ and model complete. Let
+$\sigma_0,\sigma_1,\dots$ be a computable enumeration of $T_2$ and
+let $T_0$ consist of the sentences
+$\sigma_j\wedge\dots\wedge\sigma_j$ with $j+1$ conjuncts. Then $T_0$
+is a computable set with the same models as $T_2$.
+
+Let $\varphi$ be an $L_{\mathcal B}$-formula with free variables
+$\bar x$. Since $T_0$ is model complete, there is an existential
+formula $\psi$ with free variables $\bar x$ such that
+$\forall\bar x\,(\varphi\leftrightarrow\psi)$ holds in all models of
+$T_0$. By the completeness theorem this sentence has a formal proof
+from $T_0$. The computable function searches through all formal
+proofs from $T_0$ until it finds a proof of such a sentence for some
+existential $\psi$, and returns $\psi$. The equivalence holds in
+$\mathcal B$ because $\mathcal B$ is a model of $T_0$.
+\end{proof}
+
+The formulas $\rho_g$ of Lemma~\ref{lem:mc-translate} are existential
+too. So Lemma~\ref{lem:mc-transfer} also applies with the roles of
+$\mathcal W$ and $\mathcal B$ exchanged. With part (3) of
+Lemma~\ref{lem:mc-translate}, an existential formula of either
+language can moreover be translated directly into an existential
+formula of the other, using the existential definitions at positive
+occurrences and the universal ones at negative occurrences. This is
+the form of the translation in
+\cite[proof of Theorem~2.3]{MacintyreTuringSchanuel}. The proof above
+does not need it.

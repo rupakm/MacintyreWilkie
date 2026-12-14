@@ -1,0 +1,176 @@
+% !TEX root = main.tex
+\section{Introduction}
+
+We study two versions of the decision problem for fields with
+exponentiation and restricted trigonometric functions. In the first, the
+input is a sentence in a fixed language. In the second, the sentence may
+name real coefficients through a computable field presentation.
+Algorithms with algebraic input pass from the second setting to the
+first by substituting definitions of the coefficients. The question is
+how far this substitution can be made effective for other presentations.
+
+\subsection{Decision procedures in the fixed languages}
+
+Tarski asked whether the first-order theory of the real exponential
+field is decidable \cite{Tarski1951}. Wilkie proved model completeness
+\cite{Wilkie1996}, and Macintyre and Wilkie derived decidability from
+the real form of Schanuel's conjecture \cite{MW96}. Macintyre also
+announced, under the complex form of the conjecture, decidability for
+extensions with restricted trigonometric functions, crediting joint
+work with Wilkie \cite[Theorem~3.1(3)--(4)]{MacintyreTuringSchanuel}.
+Bounded continuous Skolem and verification problems for continuous-time
+Markov decision processes are among the applications of these
+extensions \cite{Bell2010,CTMDP2020,Karimov2025}. We give a full
+decidability argument and relate the theories to zero recognition for
+elementary numbers.
+
+Our arithmetic input is the complex Schanuel inequality from OpenAI's
+December 2026 preprint \cite{OpenAISchanuel2026}, originally conjectured
+by Schanuel \cite{Lang1966}. We write $e^z$ for coordinatewise
+exponentiation.
+
+\begin{theorem}[Complex Schanuel inequality {\cite{OpenAISchanuel2026}}]\label{th:schanuel}
+For every finite tuple $z$ of complex numbers,
+\[
+   \operatorname{trdeg}_{\rats}\rats(z,e^z)
+       \ \ge\ \dim_{\rats}\operatorname{span}_{\rats}\{z_j\}.
+\]
+\end{theorem}
+
+For a function $f$ and a set $D$, let $f_D$ agree with $f$ on $D$ and
+take the value zero elsewhere. Put $I=[-1,1]$ and
+$\mathbb D=\{z\in\complex:|z|\le1\}$. With the usual field
+operations and constants $0,1$ understood, our structures are
+\[
+  \mathcal B=(\reals,{<},\exp_I,\sin_I,\cos_I),\qquad
+  \mathcal G=(\reals,{<},\exp,\sin_I,\cos_I),\qquad
+  \mathcal C=(\complex,\exp_{\mathbb D}).
+\]
+The restrictions bound the arguments of the named functions.
+Quantified variables still range over the whole field. Unrestricted
+sine would, for example, define the integers by
+$\forall y\,(\sin y=0\ \rightarrow\ \sin(xy)=0)$
+\cite[\S3.2]{Karimov2025}.
+
+The point problem $\mathsf Z$ is a form of Richardson's zero-recognition
+problem \cite{Richardson1997}. Its input consists of a square system
+$F(z)=(p_j(z,e^z))_j=0$, a rational cube and a contraction certificate
+specifying a zero $a$, and a query polynomial $h$. The polynomials
+$p_j$ and $h$ have coefficients in $\rats(i)$ and may use negative
+powers of the exponential variables. The zero is regular, meaning that
+$F'(a)$ is invertible. The question is whether $h(a,e^a)=0$.
+
+\begin{theorem}[Parameter-free decidability]\label{th:main}
+The first-order theories of $\mathcal B$, $\mathcal G$ and $\mathcal C$
+are decidable, as is $\mathsf Z$. There are effective reductions from
+sentences in each theory to zero tests at certified regular points and
+from each such test to a sentence in each theory.
+\end{theorem}
+
+The contraction certificate selects one root and lets us approximate it
+to arbitrary precision (Section~\ref{sec:newton}). Approximation
+detects a nonzero query value. For equality we search for an exact
+polynomial identity, after substituting candidate rational linear
+relations among the coordinates. At the correct substitution, the
+independent parameters give a lower bound on transcendence degree by
+Theorem~\ref{th:schanuel}, and regularity gives a matching upper bound.
+The selected system equations then generate the full vanishing ideal
+after localization at the point. In concrete terms, a vanishing query
+is a polynomial combination of the equations after multiplication by
+a polynomial that is nonzero at the root
+(Section~\ref{sec:certificate}).
+
+Section~\ref{sec:languages} relates the three languages. Splitting a
+complex coordinate into its real and imaginary parts and defining the
+real axis in $\mathcal C$ give translations between $\mathcal B$ and
+$\mathcal C$. A relative axiomatization reduces the theory of
+$\mathcal G$ to the theory of $\mathcal B$. It therefore suffices to
+decide the restricted real theory.
+
+To pass from a point test to the theory of $\mathcal B$,
+Section~\ref{sec:logic} uses computable model completeness to
+translate a sentence and its negation into existential sentences.
+Every true existential sentence has a witness that is a regular
+zero of a square system. We search for certified witnesses for
+both sentences in parallel and use $\mathsf Z$ to check the asserted
+equalities. Appendix~\ref{sec:effmc} proves the effective
+translation, following Macintyre and Wilkie
+\cite{MacintyreTuringSchanuel,MW96,Wilkie1996}.
+
+\subsection{What changes when coefficients are named}
+
+Consider bounded continuous Skolem. Given a real matrix $A$, real
+vectors $u,v$, and a rational $T\ge0$, it asks whether
+$u^{\mathsf T}\exp(tA)v=0$ for some $t\in[0,T]$. The time bound puts all
+exponential and trigonometric arguments from the Jordan expansion in
+a bounded interval. Scaling then expresses the zero question in
+$\mathcal B$ using constants for the entries of $A,u,v$
+(Corollary~\ref{cor:boundedflow}). With algebraic entries we can
+eliminate those constants using their defining polynomials and
+isolating intervals. This gives the decidability result previously
+proved under Schanuel's conjecture in \cite{COW,COW2023}.
+
+Now let $K\subseteq\reals$ have a computable discrete presentation.
+From its names one can compute field operations, decide equality, and
+approximate the named real values uniformly. Write $\mathcal B_K$ for
+$\mathcal B$ with a constant for each name from this presentation.
+Even exact arithmetic within $K$ can leave a comparison with
+$e^\lambda$ unresolved. We use the test $Z_K$ that asks whether
+$e^{\lambda t}-a$ has a zero on $[0,1]$, where $0<\lambda<1$ is real
+algebraic and $a$ is given by a field name. By monotonicity this is
+exactly the question $1\le a\le e^\lambda$.
+
+\begin{theorem}[Turing degrees with named coefficients]\label{th:coefficientdegrees}
+For every computable discrete presentation of a subfield $K$ of
+$\reals$, the theory $\operatorname{Th}(\mathcal B_K)$ has computably
+enumerable Turing degree. Every computably enumerable degree is
+realized by a presentation in which $\operatorname{Th}(\mathcal B_K)$
+and $Z_K$ both have that degree and every element of $K$ is definable
+without parameters in $\mathcal B$.
+\end{theorem}
+
+A computably enumerable degree is the Turing degree of a set whose
+members can be enumerated by an algorithm. The upper bound comes from
+o-minimality. The base theory decides whether a rational box lies in
+a definable open set, and approximations to the names suffice to
+recognize membership by finding such a box. Every definable set is a
+finite Boolean combination of definable open sets, so the oracle for
+these membership tests decides the named theory. For the lower bound,
+the comparison $a\le e^\lambda$ can detect whether a nonnegative
+perturbation of $e^\lambda$ is zero. The perturbation is a second
+exponential value times a rational coefficient that is positive
+exactly when an index enters a given enumerable set. Algebraic
+independence keeps exact field arithmetic computable. The rational
+coefficient gives an individual definition, even when finding
+definitions uniformly requires an oracle
+(Section~\ref{sec:coefficients}).
+
+The same section explains when definitions can be recovered
+effectively. A finite transcendence basis suffices to reduce all
+named sentences to the base theory for each fixed presentation of
+finite transcendence degree. One of our fields of infinite
+transcendence degree has the halting degree for $Z_K$ in every
+computable presentation.
+
+Section~\ref{sec:named-equations} follows the same comparison into
+linear differential equations. Comparing a name with a sum of $m$
+exponentials gives a test at order $m+1$. Over one fixed real closed
+field we use these sums to assign a degree to each order, with
+each successive order recovering one more enumerable set. At order
+two the construction can also encode any decidable language, even
+with polynomial-time approximation of the coefficients used in the
+reduction. On the half-line, the comparison with an endpoint
+becomes a comparison with a finite maximum. Over the real closure
+of the halting-degree example, both zero existence and
+nonnegativity are decidable through order two and fail to be
+semidecidable at order three.
+
+In a companion paper, we study  
+quantitative bounds for the decision procedures with rational or
+explicitly specified algebraic data and provide complexity upper bounds.
+
+\ifincludeappendices
+The additional appendices give one-variable zero tests, applications
+to reachability and stability, rational zero sets at logarithmic
+frequencies, and arithmetic variants of the certificate search.
+\fi

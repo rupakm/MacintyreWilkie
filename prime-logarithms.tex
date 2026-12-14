@@ -1,0 +1,208 @@
+% !TEX root = main.tex
+\section{Arithmetic examples for zero recognition}\label{app:arithmetic-examples}
+
+\subsection{Polynomial relations among real logarithms}
+
+For an odd prime $p$ choose an integer $m$ with $p<e^m$,
+say $m=p$. The regular system
+\[
+ e^u=2,\qquad (e^v)^m=p,\qquad 0<u,v<1
+\]
+on the real axes specifies $(\log 2,(\log p)/m)$ inside the bounded
+language. One can therefore ask whether any given integer polynomial
+$P(\log 2,\log p)$ vanishes. Homogeneous $P$ admit an unconditional test. The ratio
+$\log p/\log 2$ is irrational by unique
+factorization, and if it were algebraic irrational then
+$2^{\log p/\log 2}=p$ would contradict Gelfond--Schneider
+\cite{Lang1966}. A nonzero homogeneous $P$ cannot vanish there.
+Indeed $P(\log 2,\log p)=(\log 2)^d P(1,\log p/\log 2)$ for homogeneous
+$P$ of degree $d$. For general $P$, Theorem~\ref{th:schanuel} gives algebraic independence
+of $\log 2,\log p$ because the two exponentials are algebraic. Thus
+only the zero polynomial vanishes, uniformly in the odd prime $p$.
+
+The uniformity in $p$ matters. For \emph{each fixed} finite tuple of computable real numbers
+$c$, its rational polynomial relations form an ideal in $\rats[X]$.
+This ideal has a finite Gr\"obner basis. Including that basis in a
+program gives a decision procedure for the polynomial relations at $c$,
+even when we do not know a basis \cite[Corollary~9]{CHN2026}. For real values, approximation then
+gives signs. The decision problem in this paper requires a single
+program for all input systems and all specified roots. It also asks
+only for the truth of individual equalities. Algebraic independence would
+require quantifying over the entire set of polynomials.
+
+\subsection{Logarithmic systems and unconditional special cases}
+
+\paragraph{Systems depending only on the exponentials.}
+Suppose each input equation has the form $p_j(e^z)=0$.
+The arithmetic fact relevant here is that rationally independent
+logarithms of algebraic numbers are algebraically independent.
+Waldschmidt lists this as Conjecture~1.15 \cite{Waldschmidt2000}.
+It follows from Theorem~\ref{th:schanuel}, since adjoining the
+exponentials of these logarithms does not increase transcendence degree.
+Indeed the Jacobian of the
+$p_j$ at $e^z$ is invertible, since the exponential Jacobian differs
+from it by an invertible diagonal factor. Thus $e^z$ is an isolated
+regular algebraic-system zero over $k$, and all its coordinates are
+algebraic. To see the last assertion, apply the cotangent dimension
+calculation to the polynomial ring in the exponential coordinates
+alone. A rescaled rational basis of the coordinates of $z$ again
+consists of logarithms of algebraic numbers. The logarithm independence statement
+gives predimension zero on this basis and the search terminates.
+Conversely, take any rationally independent logarithms $z_j$ of
+nonzero algebraic numbers $\alpha_j$. If $p_j$ is the minimal
+polynomial of $\alpha_j$, then $p_j(e^{z_j})=0$ gives a regular
+diagonal system. The point therefore has a certificate for every vanishing query at
+each specified choice of branches.
+
+\paragraph{Logarithms of primes.}
+The defect for a finite
+set $S$ of primes is $d(S)=|S|-\operatorname{trdeg}_{\rats}L_S$, where
+$L_S=\rats(\log p:p\in S)$. It also has an interpretation in terms of
+polynomial relations.
+
+\begin{proposition}\label{prop:primelogs}
+The numbers $d(S)$ are bounded as $S$ varies if and only if the ideal
+of all rational polynomial relations among the $\log p$, in the
+polynomial ring with one variable for each prime, is finitely generated.
+In this case there is a finite $S_0$ such that all the other prime
+logarithms are algebraically independent over $L_{S_0}$.
+\end{proposition}
+\begin{proof}
+Under bounded defect choose a finite $S_0$ maximizing $d(S_0)$.
+For each finite $T$ disjoint from $S_0$, the inequality
+$d(S_0\cup T)\le d(S_0)$ gives
+$\operatorname{trdeg}_{L_{S_0}} L_{S_0\cup T}=|T|$.
+The logarithms outside $S_0$ are algebraically independent over $L_{S_0}$.
+Let $T$ be a finite set of primes disjoint from $S_0$.
+Expanding a polynomial in the variables indexed by $T$ now shows
+that it is a relation precisely when all its coefficients belong to
+the relation ideal for $S_0$. This last ideal is finitely generated.
+Conversely, any finite list of generators involves only finitely many
+primes, say those in $S_0$. Modulo the ideal, the remaining variables
+are free polynomial variables over the quotient for $S_0$. This gives
+the stated independence and bounds every $d(S)$ by $|S_0|$.
+\end{proof}
+
+For the actual prime logarithms the relation ideal is zero: unique
+factorization gives rational independence, and
+Theorem~\ref{th:schanuel} gives algebraic independence. In particular
+one can take $S_0=\varnothing$.
+
+\paragraph{Affine forms at arbitrary logarithms.}
+There is an unconditional algorithm, uniform in $m$, to test
+\[
+                         c_0+\sum_{j=1}^m c_j\lambda_j=0
+\]
+for algebraic $c_j$ and specified branches $\lambda_j$ of logarithms
+of given nonzero algebraic numbers $\alpha_j$. A branch may be given
+by a regular-root certificate for $e^{\lambda_j}=\alpha_j$.
+Baker's theorem states that $1$ and any rationally independent
+logarithms of algebraic numbers are linearly independent over
+$\algebraics$ \cite{Baker1967,Waldschmidt2000}.
+
+If $c_0\ne0$, Baker's theorem applied to a rational basis of the
+$\lambda_j$ excludes zero. Otherwise compute a rational basis
+$b_1,\ldots,b_s$ of the span of the coefficients $c_j$ in a common
+number field, and write $Dc_j=\sum_\ell b_\ell m_{\ell j}$ with
+$D>0$ and $m_{\ell j}\in\integers$. Set
+$\mu_\ell=\sum_j m_{\ell j}\lambda_j$. Then
+$\sum_\ell b_\ell\mu_\ell=0$ if and only if every $\mu_\ell=0$.
+Indeed each $\mu_\ell$ is a logarithm of an algebraic number.
+Expanding them in a rational basis of their span, Baker's theorem
+forces each resulting coefficient to vanish. Rational independence
+of the $b_\ell$ then forces every expansion coefficient to be zero.
+This argument uses existence of a logarithm basis only in the proof.
+For the algorithm, compute $\prod_j\alpha_j^{m_{\ell j}}$ exactly.
+If it differs from $1$, then $\mu_\ell\ne0$. Otherwise
+$\mu_\ell/(2\pi i)$ is an integer, recovered by approximating to
+error less than $1/3$. This distinguishes the branches even for
+logarithms of roots of unity. Testing factors also decides any given
+product of algebraic affine forms.
+
+\paragraph{Bilinear forms at two real logarithms.}
+For positive integers $m,n$ write $u=\log(1+1/m)$ and
+$v=\log(1+1/n)$. Calegari, Dimitrov and Tang prove that
+$1,u,v,uv$ are linearly independent over $\rats$ whenever
+$0<|m/n-1|<10^{-6}$ \cite[Theorem~14.0.1]{CDTLog}.
+Thus one can decide every rational query $A+Bu+Cv+Duv=0$ in this
+range by testing its four coefficients. Both coordinates are specified
+by regular equations with rational coefficients. If $m=n$, grouping
+powers of $u$ gives a test for every polynomial in $u,v$, since the
+nonzero logarithm of a positive rational is transcendental.
+
+\paragraph{Nonlinear tests in rank two.}
+Nesterenko proved that $\pi$ and $e^{\pi\sqrt d}$ are algebraically
+independent for each positive integer $d$ \cite[Corollary~6]{Nesterenko1996}.
+Consequently the unmodified search terminates for every additional
+$h$ at every certified root whose coordinates lie in
+$\rats\,i\pi+\rats\,\pi\sqrt d$ for some $d$. In rank two the coordinates
+span this plane and have the same predimension as $(i\pi,\pi\sqrt d)$,
+namely zero. The proof of Theorem~\ref{th:sharpsearch} gives termination
+in this case and in ranks zero and one. For an explicit rank-two input take $e^x=-1$ and
+$y^2+d x^2=0$ at $(i\pi,\pi\sqrt d)$. Its Jacobian determinant is
+$2ye^x\ne0$. This algorithm needs neither $d$ nor the rational
+decompositions as input.
+
+A recent density estimate concerns actual regular inputs with algebraic
+exponentials in one coordinate. Fix a real algebraic irrational
+$\beta$ of degree $k$ with minimal polynomial $m_\beta$. For $n\ge2$
+specify the branch $(x,y)=(\log n,\beta\log n)$ of
+\[
+                 e^x=n,\qquad x^k m_\beta(y/x)=0 ,
+\]
+where the second expression denotes its polynomial expansion.
+The determinant at this point is $n x^{k-1}m_\beta'(\beta)\ne0$.
+The coordinates are rationally independent, and the transcendence
+degree of the coordinates and their exponentials is exactly that
+of $(\log n,n^\beta)$. By Theorem~\ref{th:sharpsearch} the search
+halts for every additional polynomial at this input exactly when
+that pair is algebraically independent. Zhang's preprint
+\cite[Theorem~A]{Zhang2026} gives an exceptional-set bound of
+$O(X(1+\log\log(3X))/\log(2X))$ for $2\le n\le X$, with an absolute
+implied constant. Theorem~\ref{th:schanuel} gives independence for every $n\ge2$ in
+this family. The
+full-measure result for unrestricted complex tuples
+\cite{WaldschmidtAlmostAll} can omit the entire countable set of
+certified roots.
+
+\subsection{A separation bound for polynomials in prime logarithms}
+
+Let $p_1,\ldots,p_m$ be distinct primes and let
+$P\in\integers[X_1,\ldots,X_m]$ be a nonzero polynomial of degree $d$.
+Define the finite Dirichlet polynomial
+\[
+ A_P(s)=P(1-p_1^{-s},\ldots,1-p_m^{-s})=\sum_{n\ge1} b_n n^{-s}.
+\]
+Expansion gives computable integer coefficients $b_n$. At least one
+is nonzero, since the substitution $X_j=1-Y_j$ is invertible and
+unique factorization sends distinct monomials in the $Y_j$ to distinct
+integers $n$ on setting $Y_j=p_j^{-s}$. If $P$ is homogeneous, then
+$1-p^{-s}=s\log p+O(s^2)$ gives
+\[
+ A_P(s)=s^d P(\log p_1,\ldots,\log p_m)+O(s^{d+1}).
+\]
+
+\begin{proposition}\label{prop:logsigned}
+Suppose $P$ is homogeneous. List the nonzero $b_n$ in increasing
+order of $n$ and put $M=\max\{n:b_n\ne0\}$. If the list has exactly
+$d$ sign changes, then
+\[
+      |P(\log p_1,\ldots,\log p_m)|
+                   \ \ge\ \frac{\sum_n|b_n|}{d!\,(2M)^d}.
+\]
+The number of sign changes is always at least $d$.
+\end{proposition}
+\begin{proof}
+Put $x_n=\log n$. The Taylor expansion gives
+$\sum_n b_n x_n^j=0$ for $0\le j<d$ and
+$\sum_n b_n x_n^d=(-1)^d d!\,P(\log p_1,\ldots,\log p_m)$.
+At each sign change place a point halfway between the two adjacent
+$x_n$ in the list. Let $Q$ be the monic polynomial with these
+midpoints as its simple roots. All $b_nQ(x_n)$ on the support have
+the same strict sign. Thus $\sum_n b_nQ(x_n)\ne0$, which by the
+vanishing moments forces $\deg Q\ge d$. When $\deg Q=d$, the sum
+equals $\sum_n b_n x_n^d$. Consecutive support points are at distance
+at least $1/M$ by integration of $1/x$ between their indices. Each
+$x_n$ is therefore at distance at least $1/(2M)$ from every
+midpoint. Taking absolute values proves the estimate.
+\end{proof}

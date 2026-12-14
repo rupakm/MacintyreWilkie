@@ -1,0 +1,169 @@
+% !TEX root = main.tex
+\section{Certifying an additional equation}\label{sec:certificate}
+
+Numerical approximation detects a nonzero value of $h^*(a)$. For
+equality we look for a polynomial identity expressing the query in
+terms of the system equations after multiplying by a factor that is
+nonzero at the root. This factor lets us use any consequence of the
+equations in the local ring at the specified point. The following
+lemma identifies when these local consequences include every
+vanishing query. It works over any subfield $K\subseteq\complex$. Set
+\[
+ R_r=K[T_1,\ldots,T_r,U_1^{\pm1},\ldots,U_r^{\pm1}].
+\]
+For $g\in R_r$ write $g^*(t)=g(t,e^t)$, with exponentiation coordinatewise.
+
+\begin{lemma}[Local membership on the exponential graph]\label{lem:local}
+Let $g_1,\ldots,g_r\in R_r$ have a common regular zero at $t$
+after evaluation on the exponential graph. Then
+$\operatorname{trdeg}_K K(t,e^t)\le r$. If equality holds, for every $v\in R_r$ with
+$v^*(t)=0$ there is an identity
+\[
+             s v=\sum_{\ell=1}^r b_\ell g_\ell,\qquad s^*(t)\ne0
+\]
+in $R_r$. One multiplier $s$ works for any prescribed finite list of
+such $v$.
+\end{lemma}
+\begin{proof}
+Let $\mathfrak p$ be the kernel of evaluation at $(t,e^t)$.
+The dimension formula for polynomial rings over a field gives
+$\operatorname{ht}\mathfrak p=2r-\operatorname{trdeg}_K K(t,e^t)$.
+Inverting the $U_j$ leaves this height unchanged. The local ring
+$L=(R_r)_{\mathfrak p}$ is regular, with residue field $K(t,e^t)$.
+Elements of $L$ are fractions whose denominators lie outside
+$\mathfrak p$. Its maximal ideal is $\mathfrak m=\mathfrak p L$.
+Regularity means that the space $\mathfrak m/\mathfrak m^2$ of
+first-order classes has dimension $\operatorname{ht}\mathfrak p$ over that field
+\cite{Matsumura1987}.
+
+For $u\in\mathfrak m$, the germ $x\mapsto u(x,e^x)$ is defined near
+$t$ because every denominator in $L$ is nonzero there. Its differential
+at $t$ vanishes for $u\in\mathfrak m^2$ by the product rule. Thus
+$u\mapsto d(u^*)_t$ induces a residue-field-linear map from
+$\mathfrak m/\mathfrak m^2$ to the covectors at $t$. The $r$ classes of the $g_\ell$
+are linearly independent because a relation between them would give
+the same relation between the rows of an invertible Jacobian. Thus
+$\operatorname{ht}\mathfrak p\ge r$, giving the asserted upper bound.
+In the case of equality the classes form a basis. For $J=(g_1,\ldots,g_r)L$ this says
+$\mathfrak m=J+\mathfrak m^2$. The finitely generated $L$-module
+$\mathfrak m/J$ is therefore equal to its product with $\mathfrak m$,
+so Nakayama's lemma gives $\mathfrak m=J$.
+Multiplying by the product of the finitely many local denominators clears
+them and gives a multiplier with nonzero value. For a finite list take the product of the multipliers.
+\end{proof}
+
+\paragraph{The polynomial certificate search.}
+Richardson's zero-recognition algorithm uses rational linear relations
+and algebraic elimination \cite{Richardson1997}. In our version,
+run the numerical nonzero test in parallel with the following search
+for an identity over $k=\rats(i)$. Let $B$ be the given isolating
+cube for $F$. Enumerate all $0\le r\le n$ and all integer matrices
+$M$ of size $n\times r$ and column rank $r$. Substitute $z=Mt$.
+On the polynomial level this is the effective homomorphism
+\[
+     X_j\longmapsto (MT)_j,\qquad
+     Y_j\longmapsto\prod_{\ell=1}^r U_\ell^{M_{j\ell}} .
+\]
+Write $\widetilde p_j,\widetilde h$ for the images. For $r>0$ enumerate
+$r$ rows $g_1,\ldots,g_r$ from the $\widetilde p_j$, along with Laurent
+polynomial identities
+\begin{equation}\label{eq:membership}
+  s v=\sum_{\ell=1}^r b_{v\ell}g_\ell
+  \qquad(v=\widetilde p_1,\ldots,\widetilde p_n,\widetilde h).
+\end{equation}
+Check these identities by comparing coefficients in $k$.
+Enumerate contraction certificates for $g_1^*,\ldots,g_r^*$ on cubes
+$D$ with $MD\subset\operatorname{int}B$ and with an interval enclosure
+proving $0\notin s^*(D)$. A strict inclusion in an open box is
+semidecidable. Dovetail all searches so that one failed candidate cannot
+hold up another. For $r=0$ test directly whether $0\in B$, $F(0)=0$
+and $h^*(0)=0$ by rational complex arithmetic.
+
+The requirement $0\notin s^*(D)$ is essential. For $F(x)=x$, the
+identity $x\cdot 1=x$ holds and its multiplier is nonzero at every
+nonzero rational center. It vanishes at the certified root $0$.
+Testing the multiplier throughout a sufficiently small cube makes it
+legitimate to cancel it at the root.
+
+For example, consider $e^{z_1}=2$, $e^{z_2}=4$ at the real solution
+$(\log 2,\log 4)$ and take $h=z_2-2z_1$. With $(z_1,z_2)=(t,2t)$
+the polynomial equations become $U-2=0$ and $U^2-4=0$. The latter
+follows from $(U-2)(U+2)=U^2-4$, and $h$ becomes the zero polynomial.
+Here the multiplier is $1$. A small cube about $t=\log 2$ selects the
+desired root. The same input equations also admit
+$(\log 2,\log 4+2\pi i)$, where $h=2\pi i$. The isolating data
+distinguish the two questions.
+
+Richardson proved termination of his zero-recognition algorithm on
+inputs satisfying the Schanuel inequality \cite[Theorem~5.1]{Richardson1997}.
+For the search above one can identify the ideal that supplies its
+certificates. At a regular point the invertible Jacobian gives an
+upper bound on transcendence degree. The arithmetic input supplies
+the reverse inequality after removal of rational dependencies.
+
+\begin{theorem}[Completeness of the polynomial certificates]\label{th:sharpsearch}
+The search over $k=\rats(i)$ decides $\mathsf Z$. Suppose the input
+system has exactly $r$ variables and $a$ is a regular zero whose
+coordinates are rationally independent. Let
+$\mathfrak p$ be the ideal of polynomials in $R_r$ vanishing at
+$(a,e^a)$, and let $J$ be the ideal of the input equations. Then
+\[
+                     J(R_r)_{\mathfrak p}=\mathfrak p(R_r)_{\mathfrak p}.
+\]
+In particular every true zero query at this point has a certificate
+in the original coordinates.
+\end{theorem}
+\begin{proof}
+A numerical nonzero answer is sound by the error bound. A zero
+certificate with $r>0$ gives a root $t'\in D$ of the selected equations.
+Since $s^*(t')\ne0$, the identities \eqref{eq:membership} imply that
+$F(Mt')=0$ and $h^*(Mt')=0$. Uniqueness in $B$ gives $Mt'=a$.
+The rank-zero test evaluates all equations directly.
+
+For completeness suppose $h^*(a)=0$. Choose a basis from the
+coordinates of $a$ for their rational span, and divide its entries by
+a common denominator so that $a=Mt$ for an enumerated integer matrix
+$M$ and an independent tuple $t$ of length $r$. If $r=0$, then
+$a=0$ and the direct test succeeds. Otherwise $F'(a)M$ has rank $r$.
+Select $r$ rows with invertible Jacobian at $t$. Lemma~\ref{lem:local}
+applied to the selected equations gives
+$\operatorname{trdeg}_k k(t,e^t)\le r$. Theorem~\ref{th:schanuel}
+gives $\operatorname{trdeg}_k k(t,e^t)\ge r$, since $k/\rats$ is
+algebraic. In the case of equality, Lemma~\ref{lem:local} supplies
+all the identities \eqref{eq:membership} with a common multiplier
+nonzero at $t$. Lemma~\ref{lem:newton} supplies arbitrarily small
+certifying cubes there. For a sufficiently small cube its image lies
+inside $B$ and interval arithmetic certifies the nonzero multiplier.
+The enumeration finds these data. For an independent input we may take
+$M=I_r$ and all the original equations, giving the displayed ideal
+identity.
+\end{proof}
+
+The descent of a certificate to independent input coordinates has a
+purely algebraic explanation. It is also valid over coefficient fields
+for which the two transcendence degree bounds need not agree.
+Suppose $a$ has $r$ rationally independent coordinates. In
+$R_r=k[X,U^{\pm1}]$ let $J=(p_1,\ldots,p_r)$ and let $\mathfrak p$
+be the kernel of evaluation at $(a,e^a)$. A true zero query is accepted
+exactly when $h\in J(R_r)_{\mathfrak p}$. Indeed, a localized identity
+gives a certificate with $M=I_r$. Conversely any accepting substitution
+$a=Mt$ must have $M$ square and invertible over $\rats$. Its additive
+change of variables is invertible over $k$. Write
+$\phi:R_r\to S=k[T,V^{\pm1}]$ for the substitution. Its exponential
+monomials have exponent lattice $M^{\mathsf T}\integers^r$. Every
+element of $S$ therefore has a unique expansion $\sum_\nu V^\nu\phi(b_\nu)$
+over representatives $\nu$ of the lattice cosets. If
+$s'\phi(h)\in\phi(J)S$, comparing terms in these cosets gives
+$b_\nu h\in J$ for every coefficient $b_\nu$ of $s'$. At least one
+satisfies $b_\nu(a,e^a)\ne0$, since the multiplier $s'$ is nonzero at
+the certified root. This proves localized membership even for
+$|\det M|>1$.
+
+For a tuple $a$ write $\delta(a)=\operatorname{trdeg}_{\rats}
+\rats(a,e^a)-\dim_{\rats}\operatorname{span}_{\rats}\{a_j\}$.
+The completeness proof shows that $\delta(a)=0$ at every certified
+regular zero over $\rats(i)$, including those with dependent
+coordinates. Indeed $a$ and the tuple $t$ in that proof have the
+same rational span, so they generate the same field of additive
+coordinates, and clearing denominators makes each set of exponentials
+algebraic over the field generated by the other.

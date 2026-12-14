@@ -1,0 +1,71 @@
+\documentclass[acmsmall,screen,nonacm]{acmart}
+\setcopyright{none}
+\settopmatter{printacmref=false,printfolios=true}
+\usepackage{amsmath,amsfonts}
+\input{macros}
+\newif\ifincludeappendices
+% \includeappendicestrue % Uncomment to include the appendices and their introduction.
+
+\begin{document}
+\title{The Theory of Reals with Exponentials and Computable Coefficients}
+
+ \author{Toghrul Karimov}
+ \affiliation{%
+   \institution{Max Planck Institute for Software Systems}
+   \country{Germany}}
+ \email{toghrul@mpi-sws.org}
+
+ \author{Rupak Majumdar}
+ \affiliation{%
+   \institution{Max Planck Institute for Software Systems}
+   \country{Germany}}
+ \email{rupak@mpi-sws.org}
+
+ \author{Jo\"el Ouaknine}
+ \affiliation{%
+ \institution{Max Planck Institute for Software Systems}
+ \country{Germany}}
+ \email{joel@mpi-sws.org}
+
+ \author{James B. Worrell}
+ \affiliation{%
+ \institution{Oxford University}
+ \country{United Kingdom}}
+ \email{james.worrell@ox.ac.uk}
+
+\renewcommand{\shortauthors}{Karimov et al.}
+\authorsaddresses{}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\keywords{Schanuel's conjecture, elementary numbers, restricted analytic functions, continuous Skolem problem, computable fields}
+\maketitle
+
+\input{intro}
+\input{newton}
+\input{singular}
+\input{prelim}
+\input{algorithm}
+\input{termination}
+\input{hierarchy}
+
+\section*{Use of generative AI}
+OpenAI Codex assisted with proof development
+and the drafting and revision of the manuscript, including the results
+on computable coefficient fields in Section~\ref{sec:coefficients}.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{modelcomplete}
+
+\ifincludeappendices
+\input{linear}
+\input{applications}
+\input{rational-zeros}
+\input{prime-logarithms}
+\input{coefficient-search}
+\fi
+\end{document}

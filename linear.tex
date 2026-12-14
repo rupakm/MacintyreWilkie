@@ -1,0 +1,94 @@
+% !TEX root = main.tex
+\section{Unconditional decisions in one variable}\label{sec:one}
+
+\begin{theorem}[Lindemann--Weierstrass {\cite{Lang1966}}]\label{th:lw}
+If $\lambda_1,\ldots,\lambda_s$ are distinct algebraic numbers, then
+$e^{\lambda_1},\ldots,e^{\lambda_s}$ are linearly independent over the
+field of algebraic numbers.
+\end{theorem}
+
+For example, consider an algebraic-coefficient polynomial in the
+exponentials, sines and cosines of specified algebraic arguments.
+Euler's formulas express its value as $\sum_\nu c_\nu e^{\lambda_\nu}$
+with algebraic $c_\nu,\lambda_\nu$. After equal exponents are collected
+by exact algebraic arithmetic, the value vanishes precisely when every
+coefficient is zero. For a real nonzero value, approximation determines
+its sign.
+
+For a variable argument, McCallum and Weispfenning give unconditional
+decision procedures for polynomial-transcendental formulas in which only
+the outermost quantified variable occurs in the transcendental function
+\cite{McCallum2012}. Chen et al.\ isolate real roots of
+$P(t,\sin t,\cos t)$ for rational $P$ \cite{Chen2024}. We give a short
+bounded-interval proof for the two families below. It uses the
+factorization method of Chonev, Ouaknine and Worrell
+\cite[\S3]{COW2023} and only classical transcendence theory.
+
+\begin{proposition}\label{prop:one}
+Let $P$ have real algebraic coefficients, specified effectively, and let
+$[a,b]$ have rational endpoints. Existence of a zero on $[a,b]$ is
+decidable for inputs of either form
+\[
+         P(t,e^t),\qquad P(t,\sin t,\cos t).
+\]
+The same conclusion holds with finitely many rational multiples of $t$ as arguments
+within either family.
+\end{proposition}
+\begin{proof}
+Choose an integer $M>0$ divisible by all frequency denominators, and
+large enough that $|t|/(2M)<1$ throughout $[a,b]$. For the exponential
+family set $Y(t)=e^{t/M}$. Each exponential is an integer power of $Y$.
+For the trigonometric family set $Y(t)=\tan(t/(2M))$. The identity
+\[
+           e^{it/M}=\frac{1+iY(t)}{1-iY(t)}
+\]
+expresses every sine and cosine as a real rational function of $Y$ with
+denominator a power of $1+Y^2$. Clear the nonvanishing denominators,
+including powers of $Y$ in the exponential case. The result is a
+polynomial $p(t,Y)$ over the real algebraic numbers $k_0$. An
+identically zero polynomial is handled directly.
+
+Factor $p$ in $k_0[X,Y]$. One effective procedure enumerates possible
+factor degrees and solves the coefficient equations by quantifier
+elimination over the real algebraic numbers, requiring both factors
+to have positive degree. Recursion gives irreducible factors.
+For a nonconstant irreducible factor $h$ the derivative along the graph
+is given by the polynomial
+\[
+  Dh=\partial_X h+b(Y)\partial_Yh,\qquad
+  b(Y)=Y/M\ \text{or}\ (1+Y^2)/(2M),
+\]
+respectively. For any nonzero algebraic $t$ in the interval of
+analyticity, $Y(t)$ is transcendental by Hermite--Lindemann applied to
+$t/M$ or $it/M$, using the displayed rational identity in the latter
+case. Thus $h(t,Y(t))$ cannot vanish identically on an open interval.
+One can choose algebraic $t\ne0$ there with $h(t,Y)$ a nonzero polynomial.
+
+If $h$ divides $Dh$, the evaluated $h$ solves a homogeneous scalar
+linear differential equation with continuous coefficient.
+A zero would force it to vanish identically, so it has no zero.
+Otherwise $h,Dh$ are coprime. Their common zeros have algebraic
+coordinates. For nonconstant $Dh$, the plane intersection
+is zero-dimensional over $k_0$ when nonempty. This remains true over its
+algebraic closure, since any shared factor there and its conjugates
+would give a shared factor over $k_0$. If $Dh$ is a nonzero constant
+there are no common zeros. At a multiple root both $h$ and $Dh$ vanish, so $t$ and $Y(t)$ would
+both be algebraic. Hermite--Lindemann excludes this for $t\ne0$.
+Every root away from zero is therefore simple.
+
+Test the endpoints and $0$ if it belongs to the interval. At $0$ the
+two values of $Y$ are $1$ and $0$, respectively. At a nonzero rational
+endpoint $c$, a factor vanishes exactly when $h(c,Y)$ is the zero polynomial. For each remaining
+factor dovetail two searches. A strict sign change between interior
+rational samples certifies a root by continuity, and every simple
+interior root gives such samples. A finite cover of the closed interval
+by rational interval evaluations excluding zero certifies absence of
+roots. Compactness guarantees such a cover if the factor is zero-free.
+The preliminary tests cover singletons and boundary or multiple roots.
+This decides each factor and hence the input.
+\end{proof}
+
+The proof uses the choice of a single family. With both $e^t$ and the
+circular functions one must account for the two exponential arguments
+$t$ and $it$. For a variable $t\ne0$, Hermite--Lindemann alone does
+not supply the rank-two bound used in Lemma~\ref{lem:local}.

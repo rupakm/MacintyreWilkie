@@ -1,0 +1,112 @@
+% !TEX root = main.tex
+\section{Effective families of coefficient fields}\label{app:coefficient-search}
+
+The main procedure uses the complex Schanuel inequality over $\rats$.
+Here we record a variant of the completeness argument that only needs
+a relative inequality for the input at hand. Relative Schanuel
+inequalities over other bases are studied by Kirby, Viale, and Broudy
+and Eterovi\'c \cite{Kirby2010,Viale2016,BroudyEterovic2023}.
+
+\begin{lemma}[Certificates over an auxiliary field]\label{lem:relativecertificate}
+Fix a finite tuple $a$ of computable complex numbers for which
+polynomial relations at $(a,e^a)$ are decidable over $k=\rats(i)$.
+There is a sound search for zero certificates that succeeds at every
+certified root $z$ with $\delta(a,z)\ge\delta(a)$ whenever the query
+vanishes there. The search is uniform in the approximations and the
+relation test for the tuple $a$.
+\end{lemma}
+\begin{proof}
+The relation test gives arithmetic in $K=k(a,e^a)$.
+For every $D\ge1$, the finite-algebra calculation of
+Proposition~\ref{prop:finitecoeff}(2) gives arithmetic in
+$K_D=K(e^{a/D})$ uniformly in $D$. To prove completeness, extend
+a basis chosen from $a$ to a rational basis of the span of $(a,z)$.
+After rescaling the added entries we have
+$z=Na/D+Mt$, where $N,M$ are integral, $M$ has column rank $r=|t|$,
+and the entries of $t$ are independent modulo the span of $a$.
+The relative inequality says precisely that
+$\operatorname{trdeg}_{K_D}K_D(t,e^t)\ge r$. Substitution gives
+equations over $K_D$ with Jacobian $F'(z)M$ of rank $r$.
+Lemma~\ref{lem:local} supplies the matching upper bound and the
+identities for any vanishing query. Enumerate all $D,N,M$, row
+selections, identities and contraction cubes as in
+Theorem~\ref{th:sharpsearch}, translating the cube image by $Na/D$.
+For $r=0$ test the substituted constants directly. Each certificate
+is sound by uniqueness in the original isolating cube.
+\end{proof}
+
+The auxiliary field may vary with the input. Suppose an algorithm lists finite
+tuples $a$ of complex numbers, giving approximations to each entry to
+any requested precision. Require a single algorithm which, given the
+index of any listed tuple and a polynomial over $k$, tests its
+vanishing at $(a,e^a)$. Thus exact arithmetic in $k(a,e^a)$ is
+available uniformly on the list.
+
+\begin{proposition}\label{prop:cover}
+The problem $\mathsf Z$ is decidable if and only if there is such an
+effective list for which every certified regular zero $z$ satisfies
+\[
+                        \delta(a,z)\ge\delta(a)
+\]
+for at least one listed tuple $a$. The index of a suitable tuple need
+not be computable from $z$.
+\end{proposition}
+\begin{proof}
+For sufficiency run the searches of Lemma~\ref{lem:relativecertificate}
+for all listed tuples in parallel, together with the numerical nonzero
+test. At least one tuple satisfies the relative inequality. Conversely, given a decider for $\mathsf Z$, list
+all full tuples specified by regular-root certificates. The decider
+gives exactly the required polynomial tests at each tuple. For the
+input $z$ itself its occurrence as $a$ gives $\delta(a,z)=\delta(a)$.
+\end{proof}
+
+\subsection{Two applications}
+
+This criterion also decides a family in which many coordinates can be
+transcendental. Fix any finite tuple $c$ of
+computable complex numbers. On the promise that every coordinate of
+the specified zero lies in
+$\algebraics+\operatorname{span}_{\rats}(c)$, there is one algorithm
+for all input dimensions. It needs no representation of the coordinates
+in that sum. Its existence is nonuniform in $c$.
+
+Indeed, the embedded field $H=\algebraics(e^\alpha:\alpha\in\algebraics)$
+has effective arithmetic. By the Lindemann--Weierstrass theorem,
+exponentials of distinct algebraic numbers are linearly independent
+over $\algebraics$ \cite{Lang1966}. Thus, after collecting terms with
+equal exponents, a numerator vanishes exactly when all its coefficients
+vanish. Arithmetic and approximation in
+$H(c,e^c)$ are effective after a fixed finite basis for the polynomial
+relations of $(c,e^c)$ over $H$ has been included in the program.
+Such a basis exists by the Hilbert basis theorem. List all tuples
+$a=(c,\alpha_1,\ldots,\alpha_m)$ with $\alpha_j$ algebraic. Their
+arithmetic is effective in this one field. Under the promise, some
+listed tuple contains the rational span of $z$ in its own span, so it
+satisfies the inequality with equality.
+
+A weaker growth assumption suffices for inputs of bounded rational
+rank. For
+$R\ge1$ let $D(R)$ be the largest of the numbers $-\delta(v)$ over
+finite elementary tuples of rational rank at most $R$, including the
+empty tuple. The maximum exists in $\{0,\ldots,R\}$.
+
+\begin{corollary}\label{cor:sublinear}
+If $\liminf_{R\to\infty}D(R)/R=0$, then for each fixed $n\ge1$ there is
+an algorithm for $\mathsf Z$ on the promise that the coordinates of the
+specified root have rational rank at most $n$. In particular it decides
+all systems with at most $n$ variables. The existence of these algorithms
+is nonuniform in $n$.
+\end{corollary}
+\begin{proof}
+Start with the empty tuple $a$. Whenever a regular input tuple $z$ of
+rational rank at most $n$ has $\delta(a,z)<\delta(a)$, append it to $a$.
+After $j$ such choices the rank is at most $jn$ and
+$\delta(a)\le-j$. If the construction continued indefinitely, then
+$D(R)\ge\lfloor R/n\rfloor$ for every $R$, contrary to the hypothesis.
+Hence there exists a finite elementary $a$ for which no further
+choice is possible. Its computable names and a finite basis for its
+relation ideal give a single coefficient field as in the sufficiency
+proof of Proposition~\ref{prop:cover} for all the promised inputs.
+The search needs no test of their rank. The stopping argument
+does not compute these data from $n$.
+\end{proof}

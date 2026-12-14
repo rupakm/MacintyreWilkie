@@ -1,0 +1,162 @@
+% !TEX root = main.tex
+\subsection{Zero existence and nonnegativity on the half-line}\label{sec:halfline}
+
+On a bounded interval an endpoint comparison decides whether
+$e^{\lambda t}-a$ vanishes. On the half-line the range of
+$e^{\lambda t}$ for $\lambda>0$ is $[1,\infty)$, so the same test
+reduces to $a\ge1$. Through order two, factoring out a positive
+exponential gives similarly elementary tests. At order three a
+repeated characteristic root contributes a term $t e^{\lambda t}$.
+Combining it with $e^{\lambda t}$ gives a function with a maximum
+of $e^\lambda$ at time $1$. This restores the comparison used in
+the bounded construction.
+
+Take the real closure $K'$ of the embedded field $K$ constructed
+for the halting set $W$ in Corollary~\ref{th:coefficientfield}.
+The real closure has a computable discrete presentation
+\cite[Proposition~11]{CHN2026}. If $d_n=0$, then
+$U_n=e^{\alpha_n}=c_n$ already lies in $K$. If $d_n\ne0$,
+then $U_n=c_n-d_nV_n$ is transcendental over $K$, so it lies
+outside $K'$. Thus $U_n\in K'$ exactly when $n\notin W$.
+The order of a
+nonzero solution is the least order of a homogeneous linear
+constant-coefficient equation that it satisfies.
+
+\begin{corollary}\label{cor:order-three}
+There is a computable discrete real closed field $K'\subset\reals$ over
+which both nonnegativity and zero existence on $[0,\infty)$ are
+decidable for real constant-coefficient linear differential equations of
+order at most two with specified initial data. At order three neither
+problem is semidecidable. In particular the threshold asked for in
+\cite[Open Problem~2]{CHN2026} is attained with $n=2$. The
+zero-existence statement answers the half-line semidecidability
+question posed immediately before Open Problem~1 in the same paper.
+\end{corollary}
+\begin{proof}
+Take the real closure $K'$ just constructed. For order at most two,
+compute the roots of the characteristic polynomial in $K'(i)$ and the
+solution coefficients from the initial data. All signs and equalities
+in $K'$ are decidable. For distinct real roots $r<s$, factoring out
+$e^{rt}>0$ leaves $A+B e^{(s-r)t}$. Its sign and zeros on the half-line
+are those of $A+Bx$ for $x\in[1,\infty)$. A repeated real root leaves
+$A+Bt$ for $t\ge0$. At order one a nonzero solution has constant strict sign. For a nonreal
+conjugate pair, a nonzero solution is a positive exponential times a
+sinusoid taking both signs and having zeros. The zero solution is
+recognized from its initial data. These cases decide both questions.
+
+For any real $0<\lambda<1$ and $a>0$, put
+\[
+       f_{\lambda,a}(t)=a-(1+\lambda-\lambda t)e^{\lambda t}.
+\]
+The subtracted term has derivative $\lambda^2(1-t)e^{\lambda t}$,
+attains its maximum $e^\lambda$ at $t=1$ and tends to $-\infty$.
+Thus $f_{\lambda,a}$ is nonnegative everywhere on the half-line
+exactly when $a\ge e^\lambda$, and it has a zero there exactly when
+$a\le e^\lambda$. Its minimal characteristic polynomial is
+$X(X-\lambda)^2$, since the constant term $a$ and the coefficient
+$\lambda$ of $t e^{\lambda t}$ are both nonzero. The values of $f(0),f'(0),f''(0)$
+are $a-1-\lambda,-\lambda^2,\lambda^2(1-\lambda)$. Thus field names
+for $\lambda,a$ in any computable discrete subfield give the
+order-three equation and its initial data effectively.
+
+As in Corollary~\ref{th:coefficientfield}, enumerate positive $a$ and use
+the two parameter pairs $(\alpha_n,a)$ and $(1-\alpha_n,e/a)$.
+For nonnegativity the two inequalities require simultaneously
+$a\ge U_n$ and $a\le U_n$. For zero existence both inequalities reverse.
+Hence for either problem both tests succeed for some $a$ exactly when
+$U_n\in K'$. A semidecision procedure would again enumerate nonhalting.
+\end{proof}
+
+Nonnegativity here is the non-strict condition $f\ge0$. The argument
+does not show that strict positivity fails to be semidecidable at
+order three, since the strict inequalities $a>U_n$ and $a<U_n$ never
+hold together. Strict positivity is still undecidable at order three
+in the presentation of $K'$ built from the fraction presentation of
+$K$, where the $c_n$ are named uniformly. Indeed
+$f_{\alpha_n,c_n}>0$ on the half-line exactly when $c_n>U_n$, that
+is, when $n\in W$. The case analysis for order at most two decides
+strict positivity as well.
+
+\subsubsection{Computable irrationality exponents}
+
+Collins, Hanzon and Neumann also ask whether an oracle for the
+irrationality exponents of elements of the coefficient field suffices
+to decide nonnegativity \cite[\S5]{CHN2026}. For a real $u$, its
+irrationality exponent $\mu(u)$ is the supremum of the $s$ for which
+$|u-p/q|<q^{-s}$ holds for infinitely many reduced fractions $p/q$,
+$q>0$. A rational has exponent $1$. A real of infinite exponent is
+called a Liouville number.
+
+\begin{theorem}\label{th:exponent-oracle}
+There is a computable discrete presentation of a subfield $F\subset\reals$
+in which an algorithm, given any field name for $u$, returns $\mu(u)$
+exactly as one of the two symbols $1$ and $+\infty$. Even with this
+oracle, nonnegativity on $[0,\infty)$ is not semidecidable for homogeneous
+linear differential equations of order three with coefficients and initial
+data named in this presentation.
+\end{theorem}
+\begin{proof}
+We first construct a computable $x\in(1/2,3/4)$ such that
+$x,e^x,e^{x^2},\ldots$ are algebraically independent over $\rats$ and
+every irrational in $L=\rats(x,e^x,e^{x^2},\ldots)$ is Liouville.
+We use an effective version of the dense-intersection argument of
+Alnia{\c c}ik and Saias \cite{AlniacikSaias1994}.
+As functions of a real variable $z$, the functions
+$z,e^z,e^{z^2},\ldots$ are algebraically independent over $\reals$.
+Indeed, expanding a polynomial relation would give
+$\sum_j p_j(z)e^{Q_j(z)}=0$ with nonzero real polynomials $p_j$
+and distinct polynomials $Q_j$ with zero constant term. Divide by the
+exponential whose exponent is eventually largest. Every other term
+tends to zero as $z\to+\infty$, whereas the remaining nonzero
+polynomial cannot tend to zero.
+
+Enumerate the nonconstant rational functions $R$ with rational
+coefficients in these indeterminates, together with all integers
+$k,N\ge2$. For each triple require, at the eventual $x$,
+\[
+             0<|R(x)-p/q|<q^{-k}
+       \quad\text{for some reduced }p/q\text{ with }q>N ,
+\]
+where $R(z)$ denotes evaluation on the displayed functions.
+In every open interval there is a subinterval on which the denominator
+is nonzero and $R$ is analytic and nonconstant, by the independence
+just proved and the identity theorem. Its image contains an interval.
+The punctured neighborhoods in the display have dense union, since
+reduced fractions of arbitrarily large denominator are dense.
+The requirement therefore holds on an open subinterval.
+Starting with a closed rational interval inside $(1/2,3/4)$, search
+at stage $s$ for a closed rational subinterval of positive length at
+most $2^{-s}$ in its interior, and a witness $p/q$. Interval
+evaluation of the polynomials and exponentials certifies a nonzero
+denominator and both strict inequalities throughout the subinterval.
+Dovetailing intervals, witnesses and precisions finds one by openness
+and convergence of interval evaluation on shrinking intervals.
+The nested intervals give a computable $x$. Every nonconstant formal
+polynomial then takes a Liouville value, hence a nonzero value, so
+evaluation is injective. The requirements for fractions give the
+assertion about $L$.
+
+Use the halting-set delays $d_n$ from Corollary~\ref{th:coefficientfield} and put
+\[
+   \lambda_n=x^{2n+2},\qquad U_n=e^{\lambda_n},\qquad
+   V_n=e^{x^{2n+3}},\qquad a_n=U_n-d_nV_n .
+\]
+Since $0<x<1$ and $0\le d_n\le1$, we have $U_n>V_n>0$ and $a_n>0$.
+Present $F=\rats(x,a_0,a_1,\ldots)$ by rational functions in the
+displayed generators. These generators are algebraically independent
+by the invertible substitutions $U_n\mapsto U_n-d_nV_n$.
+Their real approximations are uniformly computable. Formal field
+arithmetic decides whether an element is a rational constant. Its
+exponent is then $1$, and otherwise it is $+\infty$ since $F\subset L$.
+
+For each $n$ use the order-three input $f_{\lambda_n,a_n}$ from the
+proof of Corollary~\ref{cor:order-three}. Its coefficients and initial
+data have uniformly computable names in $F$. It is nonnegative on the
+half-line exactly when $a_n\ge U_n$, equivalently when $d_n=0$.
+A semidecision for nonnegativity would thus semidecide nonhalting,
+even with the stated oracle.
+\end{proof}
+
+As in Corollary~\ref{cor:order-three}, nonnegativity is the
+non-strict condition. These inputs give no information about strict
+positivity, since $a_n\le U_n$ always.

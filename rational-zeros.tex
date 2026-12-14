@@ -1,0 +1,239 @@
+% !TEX root = main.tex
+\section{Rational zeros at logarithmic frequencies}\label{sec:rationalzeros}
+
+The discrete Skolem problem asks whether an integer linear recurrence
+sequence has a zero at a nonnegative integer index. Its rational analogue
+allows a rational power of a characteristic root to take any value
+consistent with its reduced exponent.
+For nondegenerate recurrences, Bilu et al.\ give effective denominator
+bounds even when roots of unity multiply the terms
+\cite[Propositions~4.5 and~4.7]{BiluEtAl2025}. Bacik et al.\ use
+these bounds to reduce the computation of all rational zeros to
+discrete Skolem \cite[\S1.3]{BacikEtAl2026}. We study zeros at rational
+times with each logarithm branch fixed by the input. For example, the
+logarithms $0$ and $2\pi i$ of the same base $1$ give opposite values
+at $t=1/2$. We include coincident bases in the denominator bound and
+allow periodic zero sets. The equivalence with discrete Skolem below
+is unconditional. With the announced algorithm of Alp\"oge and a
+collaborator for discrete Skolem \cite{AlpogeDecember}, it gives a
+procedure for listing all rational delays at which a specified
+observation determinant vanishes, even on the half-line.
+
+Write
+\[
+               f(t)=\sum_{j=1}^s P_j(t)e^{\lambda_j t},
+        \qquad P_j\in\algebraics[T],\qquad \alpha_j=e^{\lambda_j}\in\algebraics^* .
+\]
+The input gives algebraic names for the coefficients and bases and
+specifies the branches $\lambda_j$. Combine equal frequencies and
+discard zero polynomials. To compare two branches with the same base,
+recover the integer $(\lambda_i-\lambda_j)/(2\pi i)$ by approximation.
+The empty sum vanishes everywhere. Assume henceforth that the normalized
+sum is nonempty.
+
+\begin{lemma}[Effective denominator bound]\label{lem:denominator}
+From these data one can compute an integer $B_f$ such that every
+rational zero of $f$ in lowest terms has denominator at most $B_f$.
+\end{lemma}
+\begin{proof}
+G\"unayd{\i}n gives a bounded-denominator theorem for nondegenerate
+rational solutions of multivariate polynomial-exponential equations
+\cite[Theorem~1.1]{Gunaydin2012}. We give effective bounds here for
+one variable and algebraic bases. Fix a number field $K$ containing
+the bases and coefficients, and put $d=[K:\rats]$. First include in
+the bound the denominators of the rational roots of every $P_j$,
+which are computable by factoring over $K$ and testing rationality.
+
+At any other rational zero $t=a/b$, with $b>0$ and $\gcd(a,b)=1$,
+choose a minimal vanishing subsum with support $S$. It has at least
+two terms. Put $r_j=e^{\lambda_j/b}$ and $L=K(\mu_b)$, adjoining
+the $b$th roots of unity. The field $E=L(r_j:j\in S)$ is a splitting
+field over $L$ of the polynomials $X^b-\alpha_j$. Each $r_j^a$ is an
+eigenvector for its Galois group, since each conjugate of $r_j$
+differs by a $b$th root of unity. The eigencharacters take values in
+$L$. Distinct character spaces form a direct sum, so grouping the
+relation $\sum_{j\in S}P_j(a/b)r_j^a=0$ by character gives a vanishing
+subsum for each character present. Minimality forces all characters
+on $S$ to coincide. Consequently $(r_i/r_j)^a\in L$ for $i,j\in S$.
+Since $(r_i/r_j)^b=\alpha_i/\alpha_j\in K$, B\'ezout gives $r_i/r_j\in L$.
+
+Suppose first that some $\alpha_i/\alpha_j$ on $S$ is not a root of
+unity. Write $h$ for the absolute logarithmic Weil height. For an
+algebraic number with primitive minimal polynomial of positive leading
+coefficient $c$, this is $(\log c+\sum_\sigma\log\max(1,|\sigma(\alpha)|))/
+[\rats(\alpha):\rats]$, summing over the distinct embeddings.
+Amoroso and Zannier give the explicit bound
+$h(\eta)>3^{-d^2-2d-6}$ for a nonzero nontorsion $\eta$ in an abelian
+extension of $K$ \cite[Theorem~1.2]{AmorosoZannier2010}. The extension
+$K(\mu_b)/K$ is abelian. Using $h(\eta^b)=b h(\eta)$ gives
+\[
+       b < 3^{d^2+2d+6} h(\alpha_i/\alpha_j).
+\]
+A rational upper bound on the right is computable from the algebraic
+input, uniformly over all pairs.
+
+Otherwise all the base ratios on $S$ are roots of unity. Fix $j_0\in S$.
+From their orders compute a common $m\ge1$ such that
+$\lambda_j-\lambda_{j_0}=2\pi i k_j/m$ for integers $k_j$.
+Approximating recovers these integers with their actual branch choices.
+They are distinct because the frequencies were combined. After division
+by the $j_0$th exponential the relation is a nonzero polynomial in
+$\zeta=e^{2\pi i a/(bm)}$ over $K$, of degree
+$w=\max_{j\in S}k_j-\min_{j\in S}k_j$ after a monomial is cleared.
+Its order $N=bm/\gcd(a,bm)$ is at least $b$. Thus
+$\varphi(N)=[\rats(\zeta):\rats]\le dw$, where $\varphi$ is Euler's
+totient. The prime-power formula gives $\varphi(N)^2\ge N/2$ because
+each factor $\varphi(p^e)^2/p^e$ is at least one except at $2^1$,
+where it is $1/2$. Hence $b\le2(dw)^2$.
+All the possible supports form a finite list. Root-of-unity testing
+and orders in $K$ are effective by the same totient bound, since a
+root of unity in $K$ has degree at most $d$. Taking upper bounds over
+the two cases, the polynomial roots and $1$ yields $B_f$.
+\end{proof}
+
+Both cases can occur for elementary examples. The function $4^t-2$
+has the rational zero $1/2$. For a positive integer $m$ the zeros of
+$e^{2\pi i m t}-1$ are exactly $t\in\frac1m\integers$.
+In the latter example both bases are $1$, and the denominator is
+determined by the chosen branches.
+
+\begin{theorem}\label{prop:skolemgrid}
+On a bounded rational interval all rational zeros of a nonempty
+normalized $f$ can be computed unconditionally. On $[0,\infty)$ the
+existence of a rational zero is Turing equivalent to the discrete
+Skolem problem for integer linear recurrence sequences. A decision
+oracle for discrete Skolem also computes all these nonnegative rational
+zeros as a finite set and finitely many arithmetic progressions with
+rational initial terms and steps.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:denominator} it suffices to inspect the grids
+$t=n/b$ for $1\le b\le B_f$. On a bounded interval there are
+finitely many candidates and their function values are algebraic.
+To compute an algebraic name for $\gamma_j=e^{\lambda_j/b}$,
+isolate the roots of $X^b-\alpha_j$ and approximate the branch to
+select one.
+
+On an unbounded grid the sequence
+$f(n/b)=\sum_j P_j(n/b)\gamma_j^n$ satisfies a linear recurrence
+over a computable number field containing the coefficients and
+$\gamma_j$. The shift on the $j$th summand is annihilated by
+$(X-\gamma_j)^{1+\deg P_j}$. Write the companion matrix and the
+initial state of the product recurrence in a rational basis of the
+field. This gives a rational matrix $A$, a rational state $v$ and
+rational output rows for the field coordinates of $f(n/b)$.
+Multiply $A$, $v$ and the output rows by suitable positive integers
+to make them integral. The resulting integer coordinate sequences
+are the original ones multiplied by nonzero factors, and satisfy
+integer recurrences by Cayley--Hamilton. Their sum of squares is
+again an integer recurrence sequence, since the tensor square of
+the transition matrix represents products. Its zeros are exactly
+the desired simultaneous coordinate zeros. An integer Skolem oracle
+therefore decides existence on each grid.
+
+For completeness, the same oracle recovers the full zero set of an
+integer recurrence. Enumerate candidate descriptions by a finite prefix,
+a period and a set of zero residue classes after the prefix. Check the
+prefix directly. On each tail progression the subsequence is again an
+effective integer recurrence. On a claimed zero class test that it is
+identically zero by checking one initial block of its recurrence order.
+On each other class ask the oracle whether it ever vanishes.
+Skolem--Mahler--Lech guarantees that some candidate passes
+\cite{Lech1953}. Divide the resulting indices on each grid by $b$ and
+take the finite union.
+
+Conversely, for an integer linear recurrence of order $k$, inspect the
+first $k$ terms and shift by $k$ to remove the contribution of any zero
+characteristic root. The remaining sequence has an effective
+representation $g(n)=\sum_j Q_j(n)\alpha_j^n$ with nonzero algebraic
+bases and algebraic coefficients, by Jordan decomposition. Choose
+logarithms and interpolate to real $t$ by the same exponential formula.
+Then on the real axis
+\[
+                g(t)\overline{g(t)}+2-e^{2\pi i t}-e^{-2\pi i t}
+\]
+has the required input form after expansion. Both terms
+$|g(t)|^2$ and $2-2\cos(2\pi t)$ are nonnegative, so a zero occurs
+exactly at an integer zero of the sequence. All new frequencies have
+computable branches and algebraic exponentials. This gives the
+reverse reduction.
+\end{proof}
+
+In particular, given a bounded rational interval isolating one real
+zero of such an $f$, one can decide whether that zero is rational.
+If it is, the bounded-interval procedure returns its exact value. This
+works for an isolated multiple zero as well.
+
+There is also a description of the rational times by algebraic values
+alone. A real $t$ is rational exactly when $2^t,3^t,5^t$ are all
+algebraic. Indeed, if $1,t$ were rationally independent, the six
+exponentials theorem applied to them and to $\log 2,\log 3,\log 5$
+would force one of $2,3,5,2^t,3^t,5^t$ to be transcendental
+\cite[Theorem~1.12]{Waldschmidt2000}. The converse follows by taking
+roots. Thus the preceding theorem also computes the real zeros with
+these three algebraic values, without a degree bound.
+
+\paragraph{Sampled observability.}
+Whether sensor readings determine the initial state can depend on the
+sampling times \cite{Wang2011Observability}. Consider a plant with
+$x(t)=\operatorname{diag}(2^{-t},16^{-t})x(0)$. One sensor measures
+$x_1+x_2$ at time $0$ and another measures $x_1+2x_2$ after a delay $t>0$.
+The observation matrix and its determinant are
+\[
+  \mathcal O(t)=\begin{pmatrix}1&1\\2^{-t}&2\,16^{-t}\end{pmatrix},
+  \qquad \det\mathcal O(t)=2\,16^{-t}-2^{-t}.
+\]
+The two readings determine $x(0)$ except at $t=1/3$, when the second
+is $2^{-1/3}$ times the first. More generally, whenever the observation
+determinant has the form of $f$ above and is nonzero as a function,
+Theorem~\ref{prop:skolemgrid} lists every rational delay that prevents
+reconstruction in a bounded rational interval.
+
+\subsection{Lifting an algebraic target to real time}
+
+The restriction on times is substantive even on a compact interval.
+The function $(2^t-3)^2$ is positive on every rational grid and has
+a double zero in $[1,2]$ at $\log 3/\log 2$. At a nonzero algebraic
+frequency $\lambda$, as in the continuous Skolem problem for rational
+matrices, even the sampled base $e^{\lambda/b}$ is transcendental by
+Hermite--Lindemann.
+
+For simultaneous hits of two algebraic targets, the four exponentials
+theorem in the same preprint \cite{OpenAISchanuel2026} also determines
+which hitting times are possible.
+For multiplicatively independent positive algebraic $\alpha_1,\alpha_2$
+and positive algebraic targets $\beta_1,\beta_2$, a real time $t$
+with $\alpha_j^t=\beta_j$ exists precisely when
+\[
+  \log\alpha_1\log\beta_2-\log\alpha_2\log\beta_1=0 .
+\]
+This determinant is a single query at four regular logarithms. The
+assertion that every such hit has rational time is exactly the
+real form of the four exponentials conjecture. Indeed an irrational
+hit gives two independent rows of exponents $1,t$ and two independent
+arguments $\log\alpha_1,\log\alpha_2$ with all four exponentials
+algebraic. Conversely, for a real counterexample with exponents
+$x_1,x_2$ and arguments $y_1,y_2$ take
+$\alpha_j=e^{x_1y_j}$, $\beta_j=e^{x_2y_j}$ and $t=x_2/x_1$
+\cite[\S1.3]{Waldschmidt2000}.
+
+In the toric case Zilber--Pink controls intersections of algebraic
+subvarieties with torsion translates of subtori. For example, $(2,3)$
+lies on no proper such translate because $2^u3^v$ is a root of unity
+only for $(u,v)=(0,0)$. A polynomial relation at the additive lift
+$(\log 2,\log 3)$ imposes a condition on the logarithm branches.
+Even if a given polynomial defines a curve through this lift, the
+lift is a transcendental point of the curve. Applying the announced
+Mordell or Vojta bounds to it would require a construction of
+algebraic points of controlled degree and height from the relation.
+There is also a quantitative difficulty
+in applying the announced height estimates to this lift. For
+$t=\log 3/\log 2$ and a convergent $p/q$ one has
+$|2^p/3^q-1|=O(1/q)$ by $|qt-p|<1/q$. The multiplicative height
+of this reduced rational number is $\max(2^p,3^q)$, exponential in
+$q$. The approximation argument thus supplies inverse logarithmic
+accuracy in the height. A saving by a fixed power of height, as in
+subspace inequalities, would require a further argument. The announced
+Roth bound likewise takes an algebraic target specified by an
+irreducible polynomial, whereas the logarithmic ratio here is
+transcendental by Gelfond--Schneider.

@@ -1,0 +1,426 @@
+% !TEX root = main.tex
+\section{Bounded feasibility and linear differential equations}\label{sec:named-equations}
+
+The comparison with $e^\lambda$ becomes a differential equation
+problem by taking $f(t)=e^{\lambda t}-a$. It solves
+$f''=\lambda f'$ with $f(0)=1-a$ and $f'(0)=\lambda$. In the field
+of Corollary~\ref{th:coefficientfield}, one can find a name for the
+algebraic number $\lambda$ by enumerating names and checking its
+defining polynomial and isolating interval. Thus bounded zero
+existence is undecidable over that field even on $[0,1]$ and at
+order two. This answers the bounded zero question of Collins,
+Hanzon and Neumann \cite[Open Problem~1]{CHN2026}, whose input
+specifies a homogeneous linear equation and its initial derivatives.
+The lower-bound queries with $a>0$ use both characteristic roots
+$0$ and $\lambda$ with nonzero coefficients.
+
+All three results below use a zero or sign test to compare a named
+coefficient with a value taken by a solution. On $[0,1]$, a sum
+of $m$ exponentials gives a comparison at order $m+1$. The
+order hierarchy comes from proving how much information these
+comparisons can recover at each order. The same construction at
+order two makes exact comparisons arbitrarily costly across
+presentations with decidable named theories. On the half-line
+the endpoint comparison disappears, but a finite maximum restores
+it at order three.
+
+\subsection{An order hierarchy over one real closed field}\label{sec:hierarchy}
+
+We assign an enumerable set to each block size $m$ and encode
+membership by rational perturbations of the sum of $m$ exponentials
+at time $1$. A bounded zero or nonnegativity test can tell whether
+the perturbation vanishes. The shifts are rational, so the embedded
+field stays fixed as the presentation changes.
+
+For each integer $r\ge1$ consider three decision problems over a
+computable discrete presentation of $K$.
+\begin{itemize}
+\item $Z_r$ and $P_r$ ask for existence of a zero and for nonnegativity,
+respectively, on $[0,T]$, with $T\ge0$ rational. The input is a monic
+homogeneous linear differential equation with constant coefficients
+of order at most $r+1$ and initial derivatives in $K$.
+\item $C_r$ asks for feasibility of a conjunction of polynomial equations
+and weak inequalities on a closed bounded rational box. The polynomials
+have coefficients in $K$ and may use up to $r$ additional evaluations,
+each either $e^{x_j}$ or a pair $(\sin x_j,\cos x_j)$. The number of
+ordinary coordinates is arbitrary. Auxiliary equations can specify
+the arguments of the evaluations.
+\end{itemize}
+Write $Z_\infty,P_\infty,C_\infty$ for the problems without the
+order or evaluation bound. As before, $\mathcal B_K$ names each
+coefficient using the given presentation. The earlier problem $Z_K$
+tests only the family $e^{\lambda t}-a$, which is a special case of
+the order-two problem when the coefficient names are available.
+
+\begin{theorem}[Degrees by differential order]\label{profile}
+There is a single real closed subfield $K\subset\reals$, all of whose
+elements are parameter-free definable in $\mathcal B$, with the following
+property. Given any uniformly c.e.\ sequence $(W_m)_{m\ge1}$ of sets
+of natural numbers there is a computable discrete presentation of
+this same $K$ such that simultaneously for all $r\ge1$,
+\[
+           Z_r\ \equiv_T\ P_r\ \equiv_T\ C_r\
+                  \equiv_T\ \bigoplus_{m=1}^r W_m .
+\]
+The three unrestricted problems and $\operatorname{Th}(\mathcal B_K)$ have degree
+$\deg_T(\bigoplus_{m\ge1}W_m)$. The lower bounds already use
+$T=1$, diagonal systems with distinct real algebraic exponents, and
+a strictly monotone output. All the upper bounds use
+Theorem~\ref{th:schanuel}. The upper bound for
+$\operatorname{Th}(\mathcal B_K)$ also uses Theorem~\ref{th:main}.
+The lower bounds and the presentations use neither.
+\end{theorem}
+
+Uniform enumerability means that the set of pairs $(m,j)$ with
+$j\in W_m$ is c.e. The direct sum up to $r$ is the set of these
+pairs with $m\le r$, coded as natural numbers. The proof first
+uses a block of size $m$ to recover membership in $W_m$ at order
+$m+1$. To prove the converse bound, we recover the exact rational
+perturbations only for blocks of size at most $r$. For the larger
+blocks we keep the named sums as field elements. A relative form
+of the Schanuel inequality then gives the dimension bound needed
+to run the certificate search with at most $r$ exponential arguments.
+
+\subsubsection{The field and the lower bounds}
+
+Partition a computable list of positive, rationally linearly independent
+real algebraic numbers in $(0,1)$ into disjoint finite blocks
+$B_{m,j}^\sigma$ of size $m$, for $m\ge1$, $j\ge0$ and
+$\sigma\in\{+,-\}$. Reciprocals of square roots of distinct primes
+suffice. Write $S_B=\sum_{\alpha\in B} e^\alpha$ and fix
+\[
+           K=\operatorname{rc}_{\reals}\big((\algebraics\cap\reals)(S_B:B\text{ a block})\big).
+\]
+Here $\operatorname{rc}_{\reals}$ means the real algebraic closure inside $\reals$.
+Lindemann--Weierstrass gives algebraic independence of all the
+$e^\alpha$ over $\algebraics$, since distinct monomials have distinct algebraic
+exponents. Hence the sums on disjoint blocks are algebraically
+independent. They are individually definable in $\mathcal B$, as are the
+elements of the real closure by real root isolation.
+
+Put $d_{m,j}=2^{-s}$ if $j$ first enters $W_m$ at stage $s$ and zero
+otherwise. Name the generators by
+\[
+        c_{m,j}^{\pm}=S_{B_{m,j}^{\pm}}\pm d_{m,j}.
+\]
+The shifts are rational, so the embedded field is the same for every
+sequence. The new generators are again algebraically independent.
+Rational functions in formal generators admit exact arithmetic.
+Approximations are uniform, since simulating to stage $s$ leaves
+uncertainty at most $2^{-s}$. Signs follow from equality and
+approximation. Real algebraic elements over this ordered field may
+be coded by polynomials and rational isolating intervals using Sturm
+tests and real algebraic arithmetic \cite[Proposition~11]{CHN2026}.
+
+For either sign take the output
+\[
+        f_{m,j}^{\pm}(t)=c_{m,j}^{\pm}-
+                   \sum_{\alpha\in B_{m,j}^{\pm}}e^{\alpha t}.
+\]
+It is strictly decreasing. Its characteristic roots are zero and
+the $m$ distinct block entries, all with nonzero coefficients.
+The order is exactly $m+1$ and the initial derivatives have effective
+names. The plus output starts positive and ends at $d_{m,j}$,
+so it has a zero exactly when $j\notin W_m$. The minus output ends
+at $-d_{m,j}$, so it is nonnegative throughout exactly in the same
+case. The plus test is also an instance of $C_m$ by introducing
+coordinates $x_\alpha=\alpha t$ in $[0,1]$.
+This proves all the lower bounds including that for the named theory.
+
+\subsubsection{A transcendence bound with the larger sums in the base field}
+
+Fix $r$ and an input using finitely many block names in its coefficients,
+including their real algebraic descriptions. Let $A$ list the entries
+of its blocks of size at most $r$, and let $B_1,\ldots,B_\ell$ be
+its larger blocks, with concatenation $B$. Write
+\[
+    E=\algebraics(e^A,e^B)^{\rm alg},\qquad
+    F=\algebraics(e^A,S_{B_1},\ldots,S_{B_\ell})^{\rm alg}
+           \quad\text{inside }\complex.
+\]
+With the first $r$ oracles we can implement exact arithmetic and
+approximation in $F$. For small blocks the oracle recovers the rational
+shift. For large blocks use their shifted names throughout. These
+generate the same field, and independence over $\algebraics(e^A)$ follows
+from disjointness. Real closure followed by adjoining $i$ gives
+the stated algebraic closure. In particular all the input coefficients
+are effective elements of $F$, and all $e^{\alpha/D}$ for
+$\alpha\in A$ and $D\ge1$ are obtained as positive roots. The upper
+bound uses exact shifts only for the small blocks. The independence
+argument below uses one coordinate in each large block beyond the
+pivot columns needed by the at most $r$ exponential arguments.
+This gives room to include the block sums in the base field.
+
+\begin{lemma}\label{monomial}
+If $q\le r$ and $w_1,\ldots,w_q$ are rationally independent elements
+of $\operatorname{span}_{\rats} B$, then $e^{w_1},\ldots,e^{w_q}$ are algebraically
+independent over $F$.
+\end{lemma}
+\begin{proof}
+Clear denominators by raising the exponentials to a common positive
+power. We need independence of $q$ Laurent monomials in the variables
+$Y_\alpha=e^\alpha$ for $\alpha\in B$, together with the $\ell$
+block sums over $\algebraics(e^A)$. Apply the logarithmic derivatives
+$Y_\alpha\partial_{Y_\alpha}$ and divide the monomial rows by the
+monomials. They become the rank-$q$ matrix of integer exponents.
+Choose $q$ pivot columns with nonzero determinant. From each block
+choose one further column outside those pivots, possible since each
+has more than $r$ entries. Each sum row has entries $Y_\alpha$ on
+its own block and zero elsewhere. In the minor on the chosen columns,
+the product of the $\ell$ further variables has coefficient equal up to
+sign to the pivot determinant. No other choice of sum entries gives
+this monomial. The minor is nonzero, proving independence by the
+Jacobian criterion in characteristic zero. Passing to the algebraic
+extension in the definition of $F$ preserves it.
+\end{proof}
+
+\begin{lemma}[Relative inequality for short tuples]\label{relative}
+If $z\in\complex^s$, $s\le r$, has independent entries modulo $\operatorname{span}_{\rats} A$,
+then $\operatorname{trdeg}_F F(z,e^z)\ge s$.
+\end{lemma}
+\begin{proof}
+Put $q=\dim_{\rats}(\operatorname{span}_{\rats}(A,z)\cap\operatorname{span}_{\rats} B)$. Since $A,B$ are
+independent and the entries of $z$ are independent modulo $\operatorname{span}_{\rats} A$,
+$q\le s$ and the rank of $(A,B,z)$ is $|A|+|B|+s-q$.
+Apply Theorem~\ref{th:schanuel} and subtract $\operatorname{trdeg}_{\rats}E=|A|+|B|$ to get
+$\operatorname{trdeg}_E E(z,e^z)\ge s-q$.
+For a rational basis $w$ of the intersection, $e^w$ lies in $E$
+and is algebraic over $F(z,e^z)$ by clearing denominators in
+$\operatorname{span}_{\rats}(A,z)$. It contributes $q$ independent elements over $F$ by
+Lemma~\ref{monomial}. Adjoining $e^w$ to $F(z,e^z)$ and taking
+transcendence degrees first over $F$ and then over $F(e^w)\subseteq E$
+gives the result.
+\end{proof}
+
+\subsubsection{Zero recognition with at most \texorpdfstring{$r$}{r} exponential arguments}
+
+We can now repeat the point test of Section~\ref{sec:certificate}.
+The coordinates whose exponentials are taken may have rational
+relations with the already known arguments $A$. We therefore
+parametrize those coordinates by an affine substitution. After that
+substitution, Lemma~\ref{relative} supplies the lower bound on
+transcendence degree over $F$.
+
+\begin{lemma}\label{point}
+With the preceding coefficient field $F$, a further polynomial
+equality at a certified regular zero of a square system with at most
+$r$ exponential coordinates and any number of ordinary coordinates
+is decidable. The algorithm is uniform in the indicated field data.
+\end{lemma}
+\begin{proof}
+Use coordinates $(x,y)$ with $k\le r$ exponentials of $x$ and $l$
+ordinary variables $y$. For the root $(a,b)$ choose, for the proof,
+a rescaled basis $t$ of the entries of $a$ modulo $\operatorname{span}_{\rats} A$ so that
+\[
+           a=N A/D+Mt,\qquad \operatorname{rank} M=s=|t|
+\]
+with integer matrices and $D\ge1$. Substitute this affine expression
+for $x$, leaving $y$ free. The equations become polynomials over $F$
+in $(t,y,U^{\pm1})$, evaluated at $U=e^t$. The restricted analytic
+Jacobian has rank $s+l$ by injectivity of the substitution. Choose
+$s+l$ independent rows $g_j$. The corresponding algebraic equations
+in $2s+l$ variables define a smooth germ of dimension $s$ at the point.
+Lemma~\ref{relative} gives the matching lower bound on its transcendence
+degree over $F$. Thus the algebraic locus is the unique local component.
+Equivalently the selected equations generate the localized vanishing
+ideal. Indeed the localized ring of the selected intersection is regular
+and hence reduced and a domain, and the evaluation prime in it has
+height zero. Every other vanishing polynomial $h$ therefore satisfies
+\[
+                 U_0 h=\sum_j b_jg_j,\qquad U_0(t,b,e^t)\ne0
+\]
+for Laurent polynomials over $F$. One multiplier works for the finite
+list of omitted equations and the query by taking a product.
+
+Enumerate all substitutions, row choices and identities, checking
+polynomial coefficients by arithmetic in $F$. In parallel enumerate
+rational contraction cubes for the chosen equations, requiring that
+the image lies in the original isolating neighborhood and the
+multiplier stays nonzero. Strict bounds can be certified by interval
+evaluation and subdivision. The needed cubes exist by regularity,
+using a rational approximation to the inverse Jacobian. If there are
+no remaining variables, use field arithmetic directly. Any successful
+certificate yields the original root by uniqueness. A concurrent
+approximation detects a nonzero query. This gives termination without
+an algorithm for finding the basis $t$.
+\end{proof}
+
+\subsubsection{From point tests to bounded feasibility and differential equations}
+
+On a compact box, feasibility can be decided by searching for a
+regular witness in parallel with a subdivision certifying that
+the constraints are infeasible. We then apply the point tests to
+solutions of linear differential equations. The order bounds the
+number of distinct characteristic roots, and factoring out one
+positive exponential saves one evaluation.
+
+For $C_r$ work over the real part of $F$. The ring generated by
+the coordinates and the indicated evaluations is Noetherian as a
+quotient of a polynomial ring. It is closed under partial derivatives,
+since each trigonometric pair includes both functions. Each regular
+real point of a square system in this ring admits the point test of
+Lemma~\ref{point}. Complexify the equations, introducing fresh variables
+$z=x_j$ for exponentials and $z=ix_j$ for trigonometric pairs with
+their defining linear equations. Replace sine and cosine by Laurent
+polynomials in $e^z$ using Euler's formulas. Block elimination preserves
+regularity. An isolating cube for the lifted point is found by enumerating
+complex contraction certificates and checking strict containment of
+the computable lift. The number of exponential arguments is at most $r$.
+
+For completeness we give the regular-witness argument in this setting
+(compare Wilkie \cite{Wilkie1996}). Split each weak inequality, including
+the box bounds, into equality and strict inequality cases. In a
+nonempty case choose a solution whose vanishing ideal in the ring
+above is maximal among those of solutions. Select a maximal independent
+set of gradients of functions in that ideal. Their equations locally
+define an analytic graph. Every function in the ideal vanishes on the
+graph near the point. Otherwise a lowest nonzero Taylor term of order
+$s\ge1$ on the graph gives, after $s-1$ tangent differentiations as
+in Lemma~\ref{lem:chart}, a function in the ring vanishing at the point
+with nonzero tangential derivative. Its gradient enlarges the selected
+set. Apply the conclusion to finitely many generators of the ideal.
+After shrinking the graph all their zeros there satisfy the strict
+guards as well. If a coordinate is free, assign it a nearby rational
+value different from the original one. Its new linear equation strictly
+enlarges the ideal, a contradiction. Thus there is a regular witness.
+
+Enumerate such square systems and certified cubes, testing the equalities
+at the roots by Lemma~\ref{point} and the strict guards by approximation.
+Dovetailing gives a positive semidecision. For a negative semidecision,
+subdivide the original compact box and verify on each piece that some
+original closed constraint fails strictly. A sufficiently fine
+subdivision succeeds by compactness when there is no solution.
+This proves the upper bound for $C_r$.
+
+For an equation of order $l\le r+1$, compute the characteristic roots
+and the polynomial coefficients of its exponential-polynomial solution
+by algebraic arithmetic in $F$. If the distinct real parts of the roots
+number $p$ and the distinct positive imaginary parts number $q$, then
+$p+q$ is at most the number of distinct roots. In fact, for each real
+part one can remove one representative and retain at least one root
+from each nonreal conjugate pair. Factor out a positive $e^{a_0t}$
+for one of the real parts $a_0$. The remaining real function $g$ uses
+at most $p-1$ real exponential evaluations and $q$ trigonometric
+pairs, hence at most $r$ in total. The coefficients of the arguments
+have computable approximations, so closed rational bounding boxes
+can be found for all auxiliary coordinates. This proves the zero
+upper bound by the compact-constraint procedure over $F$.
+
+In fact the complete list of zeros with isolating intervals and
+multiplicities can be computed unless the initial data give the
+identically zero solution, a decidable case. For $T=0$ test directly.
+For a nonzero solution every zero has order $b<l$ by uniqueness of the
+initial-value problem. At an interior zero of multiplicity $b$, the
+function $g^{(b-1)}$ has a simple zero. Enumerate rational intervals
+where this derivative changes sign and $g^{(b)}$ is bounded strictly
+away from zero. The derivative root can be approximated and certified
+by contraction. Use Lemma~\ref{point} after lifting the argument
+equations to check that $g,\ldots,g^{(b-2)}$ vanish there.
+All these derivatives use the same evaluations. At rational endpoints
+one can use the equation fixing the time, and test the derivatives
+directly by the same lemma. Taylor's theorem gives the signs on both
+sides of each certified zero throughout its interval. Search for a
+finite disjoint collection of these neighborhoods together with strict
+sign bounds on a subdivision of the compact remainder. Isolatedness
+and compactness ensure success. This also decides $P_r$.
+
+For the unrestricted problems the full join oracle allows recovery of
+all shifts involved in any one input, giving the same algorithms with
+$r$ taken from the input. It also gives uniform definitions of all field
+names in $\mathcal B$, including the choice of each real algebraic root by an
+isolating interval. Substitution and Theorem~\ref{th:main} give the
+upper bound for the named theory.
+This completes the proof of Theorem~\ref{profile}.
+
+\begin{corollary}\label{threshold}
+For each $m\ge1$ the same field has a presentation in which bounded
+zero existence and bounded nonnegativity are decidable through order
+$m$ and co-c.e.-complete at order $m+1$. It also has a presentation
+in which both are decidable at every fixed order while both unrestricted
+problems are co-c.e.-complete.
+\end{corollary}
+\begin{proof}
+For the first assertion take the halting set in column $m$ and the
+empty set elsewhere. Order one is elementary since a nonzero solution
+has constant strict sign. For the second assertion take $W_m=\{0\}$
+if machine $m-1$ halts on empty input and $W_m=\varnothing$ otherwise.
+Each finite join is decidable, and the full join has the halting degree.
+The explicit maps above reduce nonhalting by many-one reductions in
+both constructions. For any computable presentation, absence of a
+zero on a compact interval and existence of a negative value are
+semidecidable by approximation and compactness. This supplies the
+co-c.e.\ upper bounds.
+\end{proof}
+
+Collins, Hanzon and Neumann discuss the distinction between fixed
+and arbitrary orders and ask about a sharp order threshold for
+half-line positivity \cite[Section~5]{CHN2026}. Corollary~\ref{threshold}
+concerns bounded intervals. Its order dependence also holds when
+the horizon is fixed at one. The half-line threshold is
+Corollary~\ref{cor:order-three}.
+
+\subsection{Running time at order two}\label{sec:runtime}
+
+In the degree construction the entry stage controls how small the
+perturbation is. We can use the running time of a decider in place
+of that stage. Simulating the decider for the number of steps
+requested by a precision query is enough to approximate the
+perturbation. A bounded zero test can still determine whether the
+perturbation is exactly zero. This gives a running time lower bound
+even when the named theory is decidable and the coefficients in
+the reduction admit polynomial-time approximation.
+
+\begin{theorem}\label{hard}
+There is a fixed real closed field as in Theorem~\ref{profile}
+such that for each decidable binary language $L_0$ it has a
+computable discrete presentation with decidable named theory in which
+$L_0$ reduces in polynomial time to each of $Z_1$ and $P_1$.
+The reduction only uses outputs $c-e^{\alpha t}$ on $[0,1]$.
+Both coefficients along these inputs admit uniform approximations
+to error $2^{-p}$ in time polynomial in $p$ and the input length.
+Decidability of the named theory uses Theorems~\ref{th:schanuel}
+and~\ref{th:main}, through the upper bound in Theorem~\ref{profile}.
+The reduction and the approximation bounds do not.
+\end{theorem}
+\begin{proof}
+Choose the indexing of the independent algebraic arguments once as
+follows. Encode a block and position by an injective binary string $s$
+of polynomial length in the indices written in binary. With $p_i$ the
+$i$th prime, use
+\[
+            \alpha_s=\left(p_1\prod_{i=1}^{|s|}p_{2i+s_i}\right)^{-1/2}.
+\]
+Distinct strings give distinct squarefree radicands. The square-root
+monomials are distinct basis elements in a finite multiquadratic
+extension, so the reciprocals are rationally linearly independent.
+Sieving for the first $O(|s|)$ primes, computing products and writing
+isolating intervals take polynomial time. Use the same indexing in
+every presentation.
+
+Only the first column is used. Encode each input string $x$ by the
+integer $j$ whose binary representation is $1x$. Define the shift
+$d_{1,j}$ to be $2^{-s}$ if a fixed decider for $L_0$ rejects $x$
+at step $s$, and zero on acceptance. Use zero shifts elsewhere.
+This is the earlier construction with the enumeration clock measured
+separately for each input. A precision request requires simulating
+at most $p+2$ steps and evaluating the square root and exponential
+on a bounded interval to $p+2$ bits. Bisection and Taylor evaluation
+suffice in polynomial bit time. The exact shifts are computable by
+running the decider to completion, giving decidability of the full
+named theory. The plus and minus tests from Theorem~\ref{profile}
+answer yes precisely on $L_0$. For singleton blocks the initial data
+are $c-1,-\alpha$ and the equation is $f''=\alpha f'$, all with
+polynomial-length names constructed directly.
+\end{proof}
+
+For example, the deterministic time hierarchy gives a presentation
+with decidable named theory whose bounded order-two zero problem
+lies outside elementary time. More generally, for each prescribed
+recursive time bound, diagonalization against machines with that
+bound (allowing the polynomial length increase) gives a decidable
+language defeating it. Thus there is no recursive ceiling common to
+all these decidable presentations. The precision claim concerns the
+coefficients produced by the reduction. General field operations and
+root isolation in these presentations are required only to be computable.
+
+\input{halfline}

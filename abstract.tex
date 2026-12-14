@@ -1,0 +1,33 @@
+We give algorithms that decide whether a first-order sentence is
+true in the real field with exponential, sine and cosine restricted
+to $[-1,1]$. Decidability also holds with unrestricted real
+exponentiation, and in the complex field with exponential restricted
+to the closed unit disk. The algorithms reduce sentence truth to
+exact equality tests at specified regular solutions of systems of
+exponential equations. When a queried equality holds at such a
+solution, the complex Schanuel inequality from OpenAI's preprint
+guarantees that the search for a polynomial certificate succeeds.
+
+We then allow input sentences to name coefficients from a
+subfield of the reals. The names support exact field
+arithmetic, equality tests, and numerical approximation to any
+precision. Some presentations make deciding truth as hard as the
+halting problem. In every presentation, truth has the Turing
+degree of a set that an algorithm can enumerate. Every such degree
+occurs even when each named coefficient can be defined without
+parameters in the restricted real structure. Each degree can already
+be attained by deciding whether $e^{\lambda t}-a$ vanishes on
+$[0,1]$, with $\lambda$ real algebraic and $a$ given by a field name.
+Truth remains decidable
+for each fixed presentation of finite transcendence degree, where
+all coefficients are algebraic over the field obtained by adjoining
+finitely many elements to the rationals.
+
+For bounded zero and nonnegativity tests on solutions of linear
+differential equations, we construct a single real closed field
+whose presentations can encode any uniformly computably
+enumerable sequence of sets. Tests at order at most $r+1$ recover
+exactly the information in the first $r$ sets. On the half-line
+we exhibit a field over which both tests are decidable through
+order two. At order three, neither test admits an algorithm
+that halts exactly on its affirmative instances.

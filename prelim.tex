@@ -1,0 +1,107 @@
+% !TEX root = main.tex
+\section{Real and complex languages}\label{sec:languages}
+
+A fixed restriction still allows one to evaluate a function on any
+specified bounded interval. For $|t|\le N$ with $N$ a positive integer,
+\[
+ e^t=(e^{t/N})^N,\qquad
+ \cos t+i\sin t=(\cos(t/N)+i\sin(t/N))^N.
+\]
+Taking real and imaginary parts of the second power gives two integer
+polynomials. These identities define all three functions on any given
+bounded interval with rational endpoints, using the symbols restricted to
+$I$. Insert the interval membership test before evaluating, with a second
+case giving zero outside. In the reverse direction, restrictions to $[0,1]$
+give those on $I$ by parity and $e^{-t}=1/e^t$. These translations are
+uniform in $N$, so the same argument applies to a language with a symbol
+for each interval $[0,N]$. Quantified field variables remain unrestricted.
+
+\begin{proposition}\label{prop:disk}
+There are effective translations of sentences in both directions between
+$\mathcal B$ and $\mathcal C$.
+\end{proposition}
+\begin{proof}
+Represent $z=x+iy$ by $(x,y)$, use the polynomial formulas for field
+operations, and replace every complex quantifier by two real quantifiers.
+On $x^2+y^2\leq1$ the two coordinates of $\exp z$ are
+$e^x\cos y,e^x\sin y$. Outside the disk both output coordinates are zero.
+This also gives the translation for restrictions to a specified bounded
+rational rectangle, using the preceding scaling formulas. On the disk,
+complex sine and cosine can be added by Euler's formulas at $iz$ and $-iz$.
+
+Conversely, disk membership is definable in $\mathcal C$ by
+$\exp_{\mathbb D}(z)\ne0$. To define $|v|\le|w|$, require $v=0$ when $w=0$ and test
+$v/w\in\mathbb D$ otherwise. Mutual comparison
+defines equality of moduli. Existentially quantify $j$ subject to $j^2=-1$.
+The locus $|z-j|=|z+j|$ is precisely the real axis. On that axis,
+$x<y$ means that $y-x$ is the square of a nonzero element of the axis.
+For real $x\in I$, the restricted complex exponential gives $e^x$. The expressions
+\[
+  \frac{\exp_{\mathbb D}(jx)-\exp_{\mathbb D}(-jx)}{2j},
+  \qquad
+  \frac{\exp_{\mathbb D}(jx)+\exp_{\mathbb D}(-jx)}2
+\]
+give $\sin x$ and $\cos x$. Each definition gives the same real function
+for either choice of $j$. Outside $I$ insert the zero branch.
+Relativizing the real quantifiers to the axis finishes the translation.
+\end{proof}
+
+\subsection{Adjoining global real exponentiation}\label{sec:global}
+
+An expansion of the ordered real field is \emph{o-minimal} if every
+definable subset of the line is a finite union of points and intervals.
+It is \emph{polynomially bounded} if every definable unary function is
+eventually bounded in absolute value by some power of its argument.
+Its field of exponents consists of the real $r$ for which $x\mapsto x^r$
+on $(0,\infty)$ is definable. These definitions allow parameters.
+
+\begin{theorem}[van den Dries and Speissegger, rational-exponent case
+{\cite[Theorem~B]{vdDS2000}, \cite[Theorem~6.2.5]{Foster}}]\label{th:globalinput}
+Let $\mathcal R$ be a polynomially bounded o-minimal expansion of the
+real field with field of exponents $\rats$. Suppose that the restriction
+of $\exp$ to $[0,1]$ is definable without parameters. The theory of
+$(\mathcal R,\exp)$ is axiomatized over $\operatorname{Th}(\mathcal R)$
+by the following requirements on the added function $F$.
+\begin{enumerate}
+\item $F$ is an order-preserving group isomorphism from the additive
+field to its positive multiplicative group.
+\item $F$ agrees with the given restricted exponential on $[0,1]$.
+\item For every positive integer $n$, if $x>n^2$ then $F(x)>x^n$.
+\end{enumerate}
+If the base language names every parameter-free definable total function,
+then the expansion by exponential and logarithm admits quantifier
+elimination. Here logarithm is extended by zero on nonpositive arguments.
+\end{theorem}
+
+The three requirements are Ressayre's axioms for extending restricted
+exponentiation \cite{Ressayre}, with the logarithm defined as the inverse
+on positive elements. Van den Dries and Speissegger work in the language
+naming all parameter-free definable base functions. Every base model
+expands uniquely by these definitions, so the relative axiomatization
+descends to the original language. Their general theorem also requires
+compatibility with each definable power function. For a rational exponent this follows from the group law and
+uniqueness of positive roots. The structure $\mathcal B$ is a reduct of
+the real field with restricted analytic functions. That structure is
+o-minimal and polynomially bounded with field of exponents $\rats$
+\cite{Dries86,Dries_Miller94}. All three properties pass to reducts,
+since the field of exponents of a reduct is a subfield containing
+$\rats$. The formula for
+$\exp_I$ on $[0,1]$ supplies the remaining hypothesis.
+
+\begin{proposition}\label{prop:global}
+$\operatorname{Th}(\mathcal G)$ and $\operatorname{Th}(\mathcal B)$ are
+Turing equivalent. The theory of the real exponential field reduces
+to $\operatorname{Th}(\mathcal C)$.
+\end{proposition}
+\begin{proof}
+A case distinction in $\mathcal G$ defines $\exp_I$, so a sentence about
+$\mathcal B$ translates directly to $\mathcal G$. In the other direction,
+an oracle for $\operatorname{Th}(\mathcal B)$ enumerates the true base
+sentences. Add the computably enumerable axioms of
+Theorem~\ref{th:globalinput} and enumerate first-order proofs. For any
+input sentence, completeness ensures that either it or its negation
+eventually occurs. Keeping $\exp_I$ as a defined symbol in $\mathcal G$
+does not affect this argument. The real exponential field is a reduct
+of $\mathcal G$, and Proposition~\ref{prop:disk} gives the stated
+consequence for $\mathcal C$.
+\end{proof}

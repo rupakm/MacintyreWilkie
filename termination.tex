@@ -1,0 +1,390 @@
+% !TEX root = main.tex
+\subsection{Effective separation and bounded continuous Skolem}\label{sec:termination}
+
+The point decision procedure yields a computable precision bound for
+distinguishing zero from nonzero values at certified roots. The
+sentence decision procedure applies to bounded continuous Skolem
+through a translation that also identifies where named coefficients
+enter the problem.
+
+\begin{corollary}[Separation at certified points]\label{prop:gap}
+For the encoding of $\mathsf Z$ in Definition~\ref{def:zero} there is
+a total computable function $g:\nats\to\nats$ such that, on every valid
+input of length at most $N$ with specified root $a$,
+\begin{equation}\label{eq:gap}
+          h^*(a)\ne0 \quad\Longrightarrow\quad |h^*(a)|>2^{-g(N)} .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Enumerate the finitely many codes of length at most $N$. The contraction
+certificate makes validity decidable. Apply Theorem~\ref{th:sharpsearch}
+to each valid input. For every nonzero value, approximate until its
+modulus has a positive rational lower bound. Choose $g(N)$ so that
+$2^{-g(N)}$ is smaller than the least of these bounds, taking $g(N)=0$
+if every valid input gives zero.
+\end{proof}
+
+Macintyre and Wilkie used effective separation in their study of the
+real exponential field \cite{MW96,Wilkie1997}. Conversely, for our
+encoding any $g$ satisfying \eqref{eq:gap} yields a zero test by
+approximating to error less than $2^{-g(N)}/4$. The proof above runs
+the decision procedure to compute the bound. A quantitative problem is
+to bound the precision needed directly from the degrees, coefficient
+heights and isolating data of the input.
+
+\begin{corollary}[Bounded continuous Skolem]\label{cor:boundedflow}
+Given a real algebraic matrix $A$, real algebraic vectors $u,v$ and
+rational $T\ge0$, it is decidable whether $u^{\mathsf T}\exp(tA)v=0$
+for some $t\in[0,T]$. The algebraic entries are given by polynomials
+and rational isolating intervals. There is no restriction on the
+dimension.
+\end{corollary}
+\begin{proof}
+We give a translation that also works with constant symbols for the
+entries of $A,u,v$ when they have computable approximations. Choose
+an integer $H> T\|A\|_\infty$, using the maximum absolute row sum.
+Write an existential formula specifying a complex Jordan decomposition
+of $A$, with pairs of real variables for its entries and a finite
+disjunction over the possible block sizes. On a block $\rho I+N$ of
+size $m$, the exponential at time $t$ is
+\[
+ e^{t\rho}\sum_{j=0}^{m-1}(tN)^j/j!.
+\]
+Every eigenvalue satisfies $|\rho|\le\|A\|_\infty$, so for $0\le t\le T$
+both arguments in
+$e^{t\rho}=e^{t\operatorname{Re}\rho}
+(\cos(t\operatorname{Im}\rho)+i\sin(t\operatorname{Im}\rho))$
+lie in $[-H,H]$. The scaling identities of Section~\ref{sec:languages}
+supply formulas for these evaluations in $\mathcal B$.
+Conjugate back to the original coordinates and require the indicated
+output to vanish. Definitions of the algebraic coefficients eliminate
+their names. Theorem~\ref{th:main} decides the resulting sentence.
+\end{proof}
+
+This recovers the bounded zero theorem of Chonev, Ouaknine and
+Worrell \cite{COW,COW2023} for matrix exponential inputs. Their
+direct proof uses Schanuel's conjecture to analyze zeros of
+exponential polynomial factors and then tests for zeros
+numerically. Here the decision step is an application of
+Theorem~\ref{th:main} to the sentence in $\mathcal B$.
+
+The translation also explains the role of the coefficient
+presentation. Approximations to the named entries suffice to
+choose $H$ and construct the formula. With algebraic descriptions
+we can eliminate the coefficient names. With a computable field
+presentation the translation instead yields a sentence with named
+constants, whose truth is the subject of the next section.
+
+\section{Named coefficients and Turing degrees}\label{sec:coefficients}
+
+The decision theorem for $\mathcal B$ also decides sentences with
+named coefficients if we can eliminate the names effectively. We
+ask what computing with a name tells us about the real number it
+denotes. In particular, a presentation can give exact arithmetic
+on its names while leaving equality with a specified exponential
+value undecidable.
+
+We work with names in a fixed subfield $K$ of $\reals$. Following
+Collins, Hanzon and Neumann
+\cite[Definition~4]{CHN2026}, a \emph{computable discrete presentation}
+has a decidable set of names, computable field operations, decidable
+equality of the elements named, and a procedure that approximates an
+element to within $2^{-m}$ on input $m$. Order is then decidable by
+testing equality and, for unequal elements, approximating until their
+values are separated. Different names may represent the same element.
+
+A finite transcendence basis lets us recover definitions over
+finitely many fixed parameters and reduce the named theory to the
+base theory. For arbitrary presentations, approximation and
+o-minimality give a computably enumerable oracle for the named
+theory. Comparisons with single exponential values realize every
+degree allowed by this upper bound. These comparisons also give
+the simplest differential equations in
+Section~\ref{sec:named-equations}.
+
+\subsection{Finite transcendence degree}
+
+Each element of $K$ is algebraic over a transcendence basis, so an
+equation and an isolating interval define it over that basis. When
+the basis is finite, we can reduce to the base theory by adjoining
+its entries one at a time.
+In one variable, o-minimality says that a definable set has finitely
+many boundary points. A new constant either has a definition in
+the language already available, or lies away from the boundary of
+each set tested by an input formula.
+
+\begin{proposition}[Coefficients of finite transcendence degree]\label{prop:finitecoeff}
+Fix a computable discrete presentation of a subfield $K\subseteq\reals$
+of finite transcendence degree $d$ over $\rats$.
+\begin{enumerate}
+\item For every o-minimal expansion $\mathcal R$ of the ordered real
+field in a computable language, let $\mathcal R_K$ add a constant for
+each field name in the presentation. Then
+$\operatorname{Th}(\mathcal R_K)$ and $\operatorname{Th}(\mathcal R)$
+are Turing equivalent.
+\item Given complex algebraic numbers $\lambda_1,\ldots,\lambda_n$ by
+algebraic descriptions and $P\in K[Y_1,\ldots,Y_n]$ by field names for
+its coefficients, it is decidable whether $P(e^{\lambda_1},\ldots,e^{\lambda_n})=0$.
+\end{enumerate}
+In particular, bounded continuous Skolem over $K$ with a rational
+time horizon is decidable in every order. The algorithms are
+nonuniform in the choice of the presented field.
+\end{proposition}
+\begin{proof}
+For (1), first adjoin a single fixed computable real $c$ to
+$\mathcal R$. If $c$ is already definable without parameters, fix a
+formula defining it uniquely and substitute that definition in each
+query. Otherwise consider any formula $\varphi(x)$ with one free
+variable in the old language. By o-minimality the boundary of its truth
+set is finite. Each boundary point is definable by its position in the
+ordered boundary, so $c$ lies outside it. Enumerate rational open
+intervals containing $c$, using its approximations. On each interval
+ask the theory oracle whether $\varphi$ holds throughout or its
+negation holds throughout. Some interval containing $c$ has one of
+these properties. This decides $\varphi(c)$, and hence every sentence
+with the new constant.
+
+Fix field names for a transcendence basis $b$ of $K$. Iterating the
+preceding argument decides $\operatorname{Th}(\mathcal R,b)$ relative
+to $\operatorname{Th}(\mathcal R)$. For any input name for $u\in K$,
+enumerate polynomials $P(B,X)$ over $\rats$ until $P(b,X)$ is a
+nonzero polynomial vanishing at $u$. Exact field arithmetic checks
+both tests, and algebraicity over $\rats(b)$ ensures termination.
+Enumerate rational intervals containing $u$ until the theory oracle
+for $(\mathcal R,b)$ confirms that $P(b,X)$ has exactly one real root
+in the interval. This gives a formula over $b$ defining $u$ uniquely.
+Substituting these definitions eliminates every field name in a
+sentence. The reverse reduction uses the inclusion of languages. The
+basis and the definability choices for its finitely many entries are
+fixed for the reduction.
+
+For (2), given a finite algebraic tuple $\lambda$, put
+\[
+  \epsilon(\lambda)=\operatorname{trdeg}_K K(e^\lambda)
+                       -\dim_{\rats}\operatorname{span}_{\rats}(\lambda).
+\]
+For a rational basis of rank $r$ the exponentials are algebraically
+independent over $\rats$ by Lindemann--Weierstrass, since distinct
+monomials evaluate to exponentials of distinct algebraic numbers. Clearing
+denominators shows that changing rational basis preserves the
+transcendence degree. Consequently the compositum $K(e^\lambda)$ has
+transcendence degree at least $r$ over $\rats$, and
+$\epsilon(\lambda)\ge-d$. Fix a tuple attaining the minimum and take
+a rational basis $a$ from its entries. Fix their algebraic names and
+a finite basis for the relation ideal of $e^a$ over $K$. With these
+data the field $L=K(e^a)$ has effective exact arithmetic and complex
+approximations.
+
+Given $\lambda$, compute a basis modulo the span of $a$ by rational
+linear algebra in a common number field. Scaling the new basis as
+necessary gives $\lambda=Na/D+Mt$ for integer matrices $N,M$ and
+$D\ge1$. By minimality, $\epsilon(a,t)\ge\epsilon(a)$, so
+$\operatorname{trdeg}_L L(e^t)\ge |t|$. Thus the $e^{t_j}$ are
+algebraically independent over the algebraic extension $L(e^{a/D})$.
+Substitute
+$e^{\lambda_j}=e^{(Na)_j/D}\prod_\ell(e^{t_\ell})^{M_{j\ell}}$
+in $P$ and collect Laurent monomials in this independent tuple.
+It remains to test the coefficients in $L(e^{a/D})$.
+
+Here is an effective test even when the fields $L(e^{a/D})$ vary with
+$D$. After clearing denominators it suffices to test a polynomial in
+the computable roots $e^{a_j/D}$ of $V_j^D-e^{a_j}$. A monic
+annihilating polynomial for its value is the characteristic polynomial
+of multiplication by that polynomial in the finite free $L$-algebra
+$L[V_1,\ldots,V_\ell]/(V_j^D-e^{a_j}:1\le j\le\ell)$, where $\ell=|a|$.
+Remove all powers of $X$ from the annihilator using equality in $L$.
+If only a constant remains the value is zero. Otherwise the remaining
+polynomial has nonzero constant coefficient, so approximation finds a
+positive rational radius on whose closed disk the constant term
+dominates the sum of the other terms. Every nonzero root lies outside
+this disk. Approximating the value now decides whether it is zero.
+
+By part~(1) and Theorem~\ref{th:main}, $\operatorname{Th}(\mathcal B_K)$
+is decidable for each fixed presented field of finite transcendence
+degree. The construction in Corollary~\ref{cor:boundedflow} therefore
+decides bounded continuous Skolem over each such field in all orders.
+\end{proof}
+
+Part~(2) also gives the particular comparison $a=e^\lambda$ for
+algebraic $\lambda$ independently of the complex Schanuel theorem.
+
+\subsection{An upper bound for every computable presentation}\label{sec:nodefinability}
+
+When several names occur in a sentence, replace them by a free tuple.
+For an open set of such tuples, membership can be recognized from
+approximations by finding a rational box containing the tuple and
+contained in the set. The base theory checks the latter inclusion.
+Taking interiors and their Boolean combinations extends this
+observation to arbitrary definable sets.
+
+\begin{theorem}\label{all}
+Let $\mathcal R$ be a decidable o-minimal expansion of the ordered
+real field in a computable language. For every computable sequence $c$ of
+reals, the theory of $(\mathcal R,c)$ with those reals individually
+named has c.e.\ Turing degree. In particular the degree upper bound
+for $\mathcal B_K$ holds for every computable discrete presentation.
+\end{theorem}
+\begin{proof}
+Form the set of pairs of a parameter-free formula and an index tuple
+whose corresponding tuple of reals belongs to the interior of the
+defined set. This set is c.e. Enumerate rational open boxes containing
+the tuple by approximation and test containment of each box in the set
+by the base theory. Conversely the named theory decides this set because
+interior is first-order definable.
+
+Every definable set is a finite Boolean combination of definable open
+sets. One way to see the parameter-free version is to use cell
+decomposition over the defining parameters. Cells are locally closed
+by induction. A graph of a continuous function is relatively closed
+over its domain, and an open strip is relatively open there.
+Alternatively, for a nonempty definable $X$ remove
+$\overline X\setminus\overline{\overline X\setminus X}$ and iterate
+on the residual subset of $X$. Its dimension drops by the o-minimal
+frontier inequality \cite{vdDries}. All operations in this second argument
+preserve parameter-free definability. An effective decomposition follows
+by enumerating Boolean combinations of interiors of formulas and
+checking equivalence by the base theory. Replacing the finitely many
+named constants in a sentence by variables now reduces its truth to
+finitely many questions to the c.e.\ interior set. This gives the
+claimed degree.
+\end{proof}
+
+\paragraph{Recovering definitions when they exist.}
+For presentations whose elements are individually definable, there is
+also a direct description of the oracle. Let $E$ consist of the
+pairs $(a,\varphi)$ in which $a$ is a valid name and
+$\varphi(x)$ defines its real value uniquely without parameters in
+$\mathcal B$. The base theory checks uniqueness and lets us
+approximate the defined value by finding a rational interval of any
+requested length containing it. Approximation semidecides inequality
+with the value of the name, so $E$ has computably enumerable
+complement. The named theory decides $E$ by evaluating $\varphi(a)$
+after the uniqueness check. Conversely, an oracle for $E$ finds a
+definition for each name by enumerating formulas, and substitution
+reduces the sentence to the base theory. Thus $E$ and the named
+theory have the same Turing degree.
+
+\subsection{Realizing every computably enumerable degree}\label{sec:field}
+
+Two decision problems have the same Turing degree if each can be
+decided using the other as an oracle. A set is \emph{computably
+enumerable} (c.e.) if an algorithm enumerates precisely its members,
+and co-c.e.\ if its complement is c.e. A degree is c.e.\ if it
+contains a c.e.\ set. A set and its complement have the same
+Turing degree. We write $\mathbf{0}'$ for the degree of the halting
+problem. For a presented field $K$, let $Z_K$ consist of the pairs
+$(\lambda,a)$ for which $e^{\lambda t}-a$ has a zero on $[0,1]$.
+Here $0<\lambda<1$ is real algebraic, supplied by a polynomial and a
+rational isolating interval, and $a$ is supplied by a field name.
+Validity of these codes is decidable. The condition is $1\le a\le
+e^\lambda$, so approximation semidecides failure on valid inputs.
+In particular $Z_K$ is co-c.e.\ for every computable discrete presentation.
+It reduces to $\operatorname{Th}(\mathcal B_K)$ by the sentence asserting
+that such a $t$ exists, since $\lambda t\in[0,1]$.
+
+To encode an enumerable set $W$, we perturb a sequence of exponential
+values $U_n=e^{\alpha_n}$ by adding $d_nV_n$. Set $d_n=0$ for
+indices that never enter the enumeration and choose a small positive
+rational from the entry stage otherwise. A precision request only
+requires simulating finitely many stages. We use algebraically
+independent $U_n,V_n$ so that equality between rational expressions in
+the new generators can be checked by formal polynomial arithmetic.
+
+\begin{proof}[Proof of Theorem~\ref{th:coefficientdegrees}]
+The upper bound for arbitrary presentations follows from
+Theorem~\ref{all}, applied to $\mathcal B$ using Theorem~\ref{th:main}.
+We now realize every c.e.\ degree by a field of individually definable
+elements.
+
+Let $k_0$ be the real algebraic numbers. Enumerate the primes starting
+at index $0$ and take $\alpha_n=1/\sqrt{p_{2n}}$ and
+$\beta_n=1/\sqrt{p_{2n+1}}$. The number $1$ and all these exponents
+are rationally linearly independent. In each finite multiquadratic
+field the automorphism reversing the sign of one square root and fixing
+the others forces its coefficient in a putative relation to be zero.
+These sign automorphisms exist because distinct primes have independent
+square classes, by unique factorization. It follows by
+Lindemann--Weierstrass that
+\[
+           e,\qquad U_n=e^{\alpha_n},\qquad V_n=e^{\beta_n}
+           \quad(n\ge0)
+\]
+are algebraically independent over $k_0$. Indeed the distinct monomials
+in a nonzero polynomial give exponentials at distinct algebraic exponents.
+
+Let $W$ be any c.e.\ subset of $\nats$ and fix a computable enumeration
+by stages. Put $d_n=2^{-s}$ if $n$ first enters $W$ at stage $s$, and
+$d_n=0$ if $n\notin W$. These rationals have uniformly computable
+real approximations. If $n$ has not appeared by stage $s$, returning
+zero has error at most $2^{-s}$. Put
+\[
+                     c_n=U_n+d_n V_n,\qquad
+                     K_W=k_0(e,c_0,c_1,\ldots).
+\]
+The family $\{e\}\cup\{c_n,V_n:n\ge0\}$ is algebraically independent over $k_0$.
+On any finite set of indices the substitution $U_n\mapsto U_n+d_nV_n$
+is an invertible linear change over $k_0$. This proof of independence
+requires only that each $d_n$ belongs to $k_0$.
+
+Present $K_W$ by fractions of polynomials in formal indeterminates for
+$e,c_0,c_1,\ldots$ over the effective field $k_0$. A valid denominator
+is exactly a nonzero formal polynomial, and cross multiplication decides
+equality. Evaluating a fraction gives computable approximations, since
+$e,c_n$ are uniformly computable and a nonzero denominator is eventually
+separated from zero. The constant $e$ is $\exp_I(1)$. Each $c_n$ is
+individually definable in $\mathcal B$, since $d_n$ is rational and
+$\alpha_n,\beta_n$ are algebraic numbers in $(0,1)$. Field arithmetic
+gives individual definitions for all remaining elements.
+
+In this presentation the computable map $n\mapsto(\alpha_n,c_n)$
+reduces the complement of $W$ to $Z_{K_W}$. Indeed $c_n\ge U_n>1$,
+and $c_n\le U_n$ exactly when $d_n=0$. Conversely, an oracle for $W$
+recovers the exact rational $d_n$ by testing membership and, for a
+member, simulating the enumeration to its first appearance. The defining expressions for the
+generators then give parameter-free definitions uniformly for all
+fraction names, using isolating intervals for the algebraic coefficients.
+Substitution and Theorem~\ref{th:main} decide the named theory.
+Consequently
+\[
+           W\ \le_T\ Z_{K_W}\ \le_T\ \operatorname{Th}(\mathcal B_{K_W})
+                    \ \le_T\ W .
+\]
+This realizes every c.e.\ degree.
+\end{proof}
+
+\subsection{A field with the halting degree in every presentation}
+
+All the exhibited fields have infinite transcendence degree, including
+the one obtained from $W=\varnothing$, whose displayed presentation
+has decidable theory. In the halting-set example, membership of
+$U_n=e^{\alpha_n}$ in the embedded field records nonhalting. Two
+bounded zero queries can test whether a candidate name equals $U_n$,
+so the lower bound survives every computable change of presentation.
+
+\begin{corollary}[The halting degree in every presentation]\label{th:coefficientfield}
+There is a subfield $K\subset\reals$ containing the real algebraic
+numbers for which $Z_K$ is co-c.e.-complete under computable many-one
+reductions in the exhibited presentation. In every computable discrete
+presentation of this field, $Z_K$ and $\operatorname{Th}(\mathcal B_K)$
+both have Turing degree $\mathbf{0}'$.
+\end{corollary}
+\begin{proof}
+Take $W$ to be the halting set of machines on empty input and put
+$K=K_W$. The many-one reduction above gives completeness. Membership
+of the external value $U_n$ in this embedded field satisfies
+\[
+                 U_n\in K\quad\Longleftrightarrow\quad n\notin W.
+\]
+If $d_n=0$, then $U_n=c_n$. Otherwise $U_n\in K$ would imply
+$V_n=(c_n-U_n)/d_n\in K$, contradicting algebraic independence.
+
+Now fix any computable discrete presentation and a name for $e$ in
+it. Enumerate the names of all $a>0$. For each, query $Z_K$ for both
+$(\alpha_n,a)$ and $(1-\alpha_n,e/a)$. The first answer is affirmative
+exactly for $1\le a\le U_n$, the second exactly for $U_n\le a\le e$.
+Thus the search finds two affirmative answers precisely when $U_n\in K$.
+Run the search in parallel with machine $n$. Exactly one terminates,
+so $Z_K$ decides halting. In every presentation $Z_K$ is co-c.e.,
+reduces to the named theory, and that theory has c.e.\ degree by
+Theorem~\ref{th:coefficientdegrees}. This gives both equalities.
+\end{proof}
