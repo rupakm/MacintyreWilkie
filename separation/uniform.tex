@@ -1,0 +1,515 @@
+% !TEX root = separation.tex
+\section{Uniform error estimates for the order calculus}\label{sec:rules}
+
+The initial path is built at fixed temperature width. The
+next steps involve both increasing numbers of comparisons
+and full bands of unbounded label size. We specify how to
+use the order arguments of \cite[Sections~D7--D9]{Adelic}
+with a rate. In particular we do not multiply a small
+distance error by the speed of the full anchor.
+
+\subsection{Conventions on estimates}
+
+Let $f$ be a list of integer parameters including all
+format bounds. A scalar is bounded in this section if its
+absolute value is at most a primitive-recursive function
+of $f$, eventually past a primitive-recursive threshold.
+Use $a\doteq b$ if for each integer $m\ge1$ the error
+$|a-b|$ is at most $1/m$ past a primitive-recursive
+threshold in $(f,m)$. For now the threshold is on
+$r_0=\log k$. If there are additional scale parameters
+we specify them explicitly. A one-sided estimate has
+this meaning for the positive part of the violation.
+These conventions apply uniformly to all auxiliary data
+in the hypotheses. When using expanding bands at fixed
+$k$ take an inner upper limit of the absolute error or
+positive part before requiring the threshold. In particular
+$a$ and $b$ themselves need not be bounded.
+
+We recall two elementary rules about this convention.
+One may add errors, multiply by bounded factors, and
+take fixed positive rational roots of nonnegative errors.
+For example a square root at precision $1/m$ costs input
+precision $1/m^2$. Uniform bounds pass through probability
+averages, suprema and choices of witnesses. For a variable
+number of uses one needs a common local rule. Suppose a
+calculation has depth at most $D(f)$ and all local rules
+require scale and input precision indices at most $P(f,m)$
+to produce output precision $1/m$. If both functions are
+primitive recursive, enlarge $P$ to an increasing majorant
+at least $m+1$ and iterate $m\mapsto P(f,m)$ for $D(f)+1$
+steps by primitive recursion. This supplies all precision
+indices and thresholds for the calculation. The same
+rule applies to bounds on sizes obtained by forward
+iteration. In counting depth one must include nested
+uses of a rule inside its own hypotheses. A mere assertion
+of convergence at every fixed depth does not justify
+the rule.
+
+Use the normalized units of Section~\ref{sec:finitegrading}.
+An object will mean here a capped state with $\rho(x)\doteq0$
+on finite or full bands. A map is an arrow if its defect
+is zero in this convention. Put $a\preceq b$ if
+$D(a,b)\doteq0$, and $a\simeq b$ for both inequalities.
+Cap widths in applications below are bounded, as are
+the reciprocals of nonzero widths when dividing by them.
+For the full band operations we use the approximation by
+canonical representatives of \cite[Section~E8]{Adelic}
+at fixed $k$. The inner limit there is taken before any
+of our precision tests. Thus at this step exponential
+accuracy in the inner band radius requires no rate in $k$.
+
+\begin{lemma}[Order rules]\label{lem:ordercost}
+For objects in a common cap interval the following rules
+have primitive-recursive precision costs.
+\begin{enumerate}
+\item Arrows compose, form rows, columns and sums, and
+induce arrows on compatible grades. Products, grading and
+comparison preserve objects. Grading gives the universal
+properties of kernel and quotient and is transitive on
+nested flags up to $\simeq$.
+\item The comparator gives meet and join up to $\simeq$.
+The lattice is modular with length as valuation and
+\[
+        D(a,b)\doteq \ell(a)-\ell(a\wedge b)
+                    \doteq \ell(a\vee b)-\ell(b).
+\]
+Kernels preserve joins and quotients preserve meets.
+\item Order equality implies $d(a,b)\doteq0$. If
+$d(a,b)\doteq0$ then $a-s\preceq b$ and $b-s\preceq a$
+for positive $s$ with bounded reciprocal.
+\end{enumerate}
+Here $d$ is the normalized distance. A choice of the same
+order representative is unnecessary for these assertions.
+\end{lemma}
+\begin{proof}
+Composition, rows, columns and grading use subadditivity
+and (D4). For addition into a target, duplicate the source
+and apply a row. The duplication costs at most twice its
+self-defect. The negative map uses the negative self-arrow.
+For the arrows $x\to x_Q$ and $x_K\to x$ use (D4) on the
+identity with the other grading trivial. Any map factoring
+through $Q$ descends with no increase of defect by (D4),
+and lifts back by composition. The corresponding rule
+holds for a map into $K$. These prove uniqueness up to
+both identity arrows and transitivity of successive
+kernels or quotients. For $U\subset V\subset X$ compose
+the inclusion into $X$ with the projection onto $X/U$
+and induce the map between the two states on $V/U$.
+This gives one arrow. The reverse defect is bounded
+using Lemma~\ref{lem:nestedfinite} and the identity for
+opposite defects.
+
+The incoming universal property of the higher output
+is the column rule followed by passage into the diagonal
+kernel. The outgoing property of the lower output is the
+row rule with opposite signs followed by passage through
+the difference quotient. Composition with inclusions and
+projections gives the converse implications. The length
+identities are exact for the actual outputs by (D5).
+For $a\preceq c$ the inequality
+$a\vee(b\wedge c)\preceq(a\vee b)\wedge c$ has equal
+lengths up to the stated errors by valuation. The reverse
+defect follows by subtraction. Maps into a kernel and out
+of a quotient give the preservation assertions by the
+same universal properties. These proofs use a bounded
+number of additions per binary operation. An assertion
+about a longer row includes its number of components in
+the input bounds. On one band these rules hold with the
+explicit errors of Lemma~\ref{fs:lem:rules}. In particular
+meets and joins respect order equality: for sign-invariant
+$a,b,a',b'$ with $a\wedge b$, respectively $a\vee b$,
+sign-invariant,
+\[
+\begin{split}
+ D(a\wedge b,a'\wedge b')&\le3\big(D(a,a)+D(b,b)\big)
+        +D(a,a')+D(b,b'),\\
+ D(a'\vee b',a\vee b)&\le3\big(D(a,a)+D(b,b)\big)
+        +D(a',a)+D(b',b),
+\end{split}
+\]
+by items (1), (2) and the triangle inequality there.
+
+The signed swap in Lemma~\ref{lem:comparefinite} gives
+the distance assertion. For the other implication use
+the finite form of (D8) in Lemma~\ref{lem:heatcost}, which
+holds for any capped states with the actual self-defect
+in place of the Maxwell bound.
+\end{proof}
+
+The arrow tests are convex for pairs and subharmonic
+for simultaneous disk interpolation by
+\cite[Definition~D.3 and Proposition~E.10]{Adelic}.
+Thus uniform arrows persist under geodesic interpolation,
+barycenters and disk centers. On full bands the uniform
+localization required for this assertion is at fixed $k$.
+In particular localization of a compact continuous family
+must be checked when applying the rule to a disk.
+
+\subsection{A precision bound for the metric formula}
+
+Call a pair local if its two defects are bounded. The
+signed swap then bounds its distance. Locality is transitive
+by the defect triangle inequality. If $a,b$ are local, a
+point between them in order is local to both by valuation.
+
+\begin{lemma}\label{lem:d7rate}
+For local objects with caps of width $T$,
+\[
+ d(a,b)^2 \doteq
+      2\int_0^T \big(D(a-s,b)+D(b-s,a)\big)\,ds
+       \ \le\ T\big(D(a,b)+D(b,a)\big).
+\]
+The last inequality holds for the integral. The squared
+distance splits through the meet or the join, and
+opposite sides of a comparator diamond have equal
+distances, all up to $\doteq$.
+\end{lemma}
+\begin{proof}
+We give the quantitative details of the argument of
+\cite[Theorem~D.12]{Adelic}. Use the quadrilateral
+pairing
+\[
+ 2\langle b-a,v-u\rangle
+     =d(b,u)^2+d(a,v)^2-d(b,v)^2-d(a,u)^2 .
+\]
+For $a\preceq b$ and $u\preceq v$ in a local class this
+is nonnegative up to our error convention. Compare the
+outputs on $(a,b)$ and $(v,u)$ by contraction and use
+Lemma~\ref{lem:comparefinite}. All squared distances incur
+bounded multiples of square root errors since the distances
+are bounded. The same conclusion holds when individual
+endpoints are translated by bounded amounts from this
+class. For each actual comparator output first undo the
+translation of the endpoint to which it is order equal.
+Both its distance and length errors relative to that
+untranslated endpoint are small, by the signed swap
+and opposite defects. Now in (D2)
+\[
+  d(x+t,y)^2=d(x,y)^2+2t(\ell(x)-\ell(y))+L_Xt^2
+\]
+the last term cancels exactly when replacing an output
+by its prescribed endpoint. Use this at finite band
+radius before passage to any inner limit. There is no
+error estimate involving $L_X$.
+
+Put $m_1=a\wedge b,\ j_1=a\vee b$. Comparing $(a,b)$
+to $(a,m_1)$ and to $(j_1,b)$ by contraction proves
+$d(j_1,a)\doteq d(b,m_1)$, and likewise on the other
+two sides. Compare to $(a,a)$ for the upper bound on
+the sum of squares through $m_1$ by $d(a,b)^2$.
+The pairing inequality on the two increments out of
+$m_1$ gives the other bound. This proves both splitting
+formulas. By translation invariance and monotonicity,
+$(j_1-s)\vee b\simeq(a-s)\vee b$ for $s\ge0$. Indeed
+$b-s\preceq b$ by convexity between its self-defect
+and zero at cap width. Thus the integral reduces to
+the two comparable pairs through $j_1$.
+
+Let $b\preceq a$ and $z=(a-h)\vee b$ with $0<h\le T$.
+The one-step comparison of \cite[(D8)]{Adelic} gives,
+up to the indicated errors,
+\[
+       2h D(z,b)\le d(a,b)^2-d(z,b)^2\le 2hD(a,b).
+\]
+For the lower bound the actual higher outputs of
+$(a,b+h)$ and $(b,b)$, the first translated back by
+$h$, are order equal to $z,b$. Their length difference
+is $D(a-h,b)-D(b,b)$ and their distance is bounded.
+For the upper bound write the difference of squares
+as the sum of the pairings of $a-z$ with $a-b$ and
+$z-b$. In each replace $a-z$ by the increment from
+$z$ to $z+h$, increasing the pairing up to the stated
+errors since $a\preceq z+h$. Formula (D2) gives the
+two products of $h$ with the respective length gains.
+
+Now use $h=T/n$ and apply the estimate at the actual
+points $z_i=(a-ih)\vee b$, $0\le i\le n$. They lie
+between $b$ and $a$ up to the order errors, uniformly
+in $i$. For the transition from $z_i$ to $z_{i+1}$
+one binary lattice identity suffices, since $b-h\preceq b$.
+The endpoints are order equal to $a$ and $b$. Thus no
+iteration of an unbounded translation cost occurs.
+The two rectangular sums for the integral differ by at
+most $2TD(a,b)/n$ by monotonicity. For accuracy $1/m$
+take $n$ larger than $8mT$ times a bound for one plus
+both defects, and require the one-step errors to be at
+most $1/(16m(n+1))$, increasing $m$ by a fixed factor
+for the initial splitting. The last inequality follows
+by convexity of each defect in $s$ and vanishing at $T$.
+\end{proof}
+
+\begin{corollary}[Intervals]\label{cor:fullinterval}
+On a local interval, restriction to a residue which
+preserves the endpoint length difference up to $\doteq$
+preserves all length differences, shifted defects, distances,
+meets and joins in the same convention. It commutes up
+to $\simeq$ with geodesic interpolation, barycenters and
+disk centers for uniform data as above.
+\end{corollary}
+\begin{proof}
+As in \cite[Lemma~D.13]{Adelic}, an ordered difference
+splits under grading into two differences each bounded
+below by minus the order error by (D4). Hence the loss
+on any subinterval is bounded by the loss on the whole
+interval plus these errors on the complementary pieces.
+For a kernel use the join formula for $D(x-s,y)$,
+since $(x-s)\vee y$ remains in the interval. For a
+quotient use the meet formula for $D(x,y+s)$. Apply
+Lemma~\ref{lem:d7rate} for distance. Monotonicity and
+conservation of the relevant length differences give
+both lattice operations. For averages the projection
+or inclusion arrows give one order direction. Affinity
+of length on geodesics, the barycenter identity for
+length, and harmonicity on disks give the reverse
+direction by the common length offset.
+\end{proof}
+
+The same argument applies to a point $y$ with
+$\ell(a)\le\ell(a\wedge y)+\delta$ and $\ell(y\vee b)\le\ell(b)+\delta$:
+grade on $[a\wedge y,a]$ and on $[b,y\vee b]$. The loss at $y$ then
+moves by at most $\delta$ plus one further order error and one further
+grading error.
+
+\subsection{Saturation and clipping}
+
+In caps $[0,1]$ call $a$ pure if
+\[
+               D(a,c_t)\doteq(1-t)\ell(a)
+                    \qquad(0\le t\le1)
+\]
+uniformly. Here lengths on the right are taken on the
+finite bands, before removing a common baseline. An
+ordered local pair $y\preceq x$ is saturated if
+$d(x,y)^2\doteq\ell(x)-\ell(y)$. On a general cap
+interval $[l,u]$ subtract the lower temperature and
+use fractions of its width $T=u-l$, multiplying the
+length difference in the definition of saturation by
+$T$. These are the definitions of \cite[Sections~D8
+and D9]{Adelic} with an error requirement.
+
+\begin{lemma}\label{lem:purecost}
+Purity passes across saturated pairs in either direction.
+An ordered local pair of pure points is saturated.
+Saturation passes to the opposite side of a comparator
+diamond and is transitive. Clipping a pure point $a$ by
+\[
+             [a]_{l,u}=(a\vee c_l)\wedge c_u
+\]
+gives a pure point on $[l,u]$. If $0<v<\min(l,1-u)$
+and $a-v\preceq b\preceq a+v$, the two clips agree
+in order. All assertions have uniform precision costs.
+\end{lemma}
+\begin{proof}
+In unit caps the chord deficit
+$(1-s)D(x,y)-D(x-s,y)$ is concave, nonnegative and
+zero at the endpoints. Its maximum is at most twice
+its integral, by inscribing a triangle. Thus saturation
+is equivalent to uniform agreement with the chord by
+Lemma~\ref{lem:d7rate}. Opposite sides use the distance
+and length identities. For transitivity the pairing
+inequality on the two increments gives the lower
+bound by the sum of squares. Use the chord bound for
+the other inequality.
+
+For pure $a$ the lower clip $a\wedge c_t$ has length
+$t\ell(a)$ up to $\doteq$, and the upper clip
+$a\vee c_t$ has length $tL_X+(1-t)\ell(a)$ to the same
+accuracy. These formulas and nested meets and joins
+give the two-stage clip length
+$lL_X+(u-l)\ell(a)$ and purity in that interval.
+The lower clip is order equal to the segment from
+$c_0$ to $a$ at fraction $t$ by convexity of arrows
+and equality of lengths. Dually the upper clip is the
+segment from $a$ to $c_1$ at fraction $t$.
+
+The inequality $(a-s)\vee c_0\preceq a\wedge c_{1-s}$
+is an equality in order by the lengths just computed
+and the shift identity for defects. Thus also
+$(a+s)\wedge c_1\simeq a\vee c_s$. Clipping $a\pm v$
+to the strict interior in the statement gives the
+same clip as for $a$, proving the sandwich assertion.
+If $x$ is pure, the join with $c_0$ and the meet with
+$c_{1-s}$ as in Lemma~\ref{lem:sweeprate} give
+\[
+    D(x-s,y)\doteq (1-s)\ell(x)-\ell(y\wedge c_{1-s}).
+\]
+If $y$ is pure use $D(x,y+s)$ instead, replacing
+$y+s$ by its lower clip at one and using the second
+shift identity. This gives
+\[
+    D(x-s,y)\doteq\ell(x\vee c_s)-\ell(y\vee c_s).
+\]
+In either case agreement with the chord is precisely
+purity of the other endpoint. The expressions with
+$L_X$ cancel algebraically. The same proof after
+translation and linear change of the parameter applies
+at general widths.
+\end{proof}
+
+\begin{proposition}[The central square]\label{prop:central}
+The marker and activations in \cite[Theorem~F.14]{Adelic}
+obey its length, distance, purity, complementarity and
+clipping assertions with the above error convention
+on the unit and fixed interior intervals. In particular
+the conclusion of Corollary~\ref{cor:firstpath} can
+be strengthened on $[1/4,3/4]$. For its energy bound
+pass to that interval by slicing, as in
+\cite[Section~G6]{Adelic}, which does not increase the
+energy of a pair by \cite[Lemma~G.1]{Adelic}. Clipping
+instead could raise it by the self-energies
+$2p(c_l)^2+2p(c_u)^2$ of the two anchors. The order,
+distance and defect assertions below use the clipping
+assertions of \cite[Theorem~F.14]{Adelic}. The
+two distinguished positions agree in order with the
+two interior complex activations, and every consecutive
+pair $a,b$ obeys
+\[
+       D(a,b)\doteq D(b,a)\doteq T,\qquad
+                      d(a,b)^2\doteq 2T^2 .
+\]
+Here the path can be chosen for each requested precision
+with a primitive-recursive scale threshold. Quantitatively,
+let the stop constant of
+\cite[Section~G5]{Adelic} satisfy $C\ge7$. Then every clause of
+the first square on $[0,1]$ and on $[1/4,3/4]$ holds at
+precision $1/j$ for
+$k\ge\kappa_F(j)=\max\{k_{\rm abs},3^{(cj)^8}\}$, with
+absolute integers $c=\lceil c_F\rceil$ and $k_{\rm abs}$.
+By Corollary~\ref{fs:cor:claimD} the clamped pair satisfies
+\[
+ \max\{D(S_0,A^-),D(A^-,S_0),D(S_1,A^+),D(A^+,S_1)\}
+             \le C_F=6\log2+\Ct+1 .
+\]
+This value of $C_F$ uses the
+self-defect bound $D(a\vee L_{\rm st},a\vee L_{\rm st})\le\sigma$
+for the intermediate clamp output, which is (E3) for this
+localized Maxwell state (Remark~\ref{ce:rem:sharp}(a)). Without it
+Proposition~\ref{fs:prop:clamp} gives $C_F=9\log2+\Ct+1$, which
+serves equally below. The normalized errors of the
+clauses used below are $O(r_0^{-1/4})$; the two distances to
+the product of the real activations have $O(r_0^{-1/8})$.
+\end{proposition}
+\begin{proof}
+The first square is proved with explicit unnormalized errors
+in Section~\ref{sec:rates-square}; we summarize the steps. By
+Lemma~\ref{fs:lem:tails} and (K3) of
+Section~\ref{fs:sec:abs}, the marker satisfies $D(p,m)\le\Ct$,
+$|\ell(m)-\ell(p)|\le\Cm$ and $d(m,p)\le\Cm$, and by
+Theorem~\ref{fs:thm:unit}(ii) and Lemma~\ref{fs:lem:P} it is
+pure with $\pe(m)\le\Cm+\Ct$ and $\pe(m_2)\le2(\Cm+\Ct)$. On
+each half of the band the cap supplies one order direction
+against the corresponding anchor. After normalization these
+errors are $O(1/r_0)$ with absolute constants.
+
+An activation $a$ lies above its marker $m_0$:
+$D(m_0,a)\le\Ct$ by Lemma~\ref{fs:lem:tails}. The distance
+lower bound is Theorem~\ref{fs:thm:F8}(a), a quantitative form
+of the proof of \cite[Theorem~F.8, p.~140]{Adelic} in which the
+only constant is that of \cite[Lemma~F.5, p.~139]{Adelic} and
+the crossing step, with the cancellation of the quantum
+translation, is the crossing bound (U); together they cost twice the
+displacement. With the bounded phase
+displacements of \cite[Proposition~F.12, p.~144]{Adelic} it
+gives $d(a,m_0)\ge\sqrt{r_0}-(2\CP+2\CS+2\Cm)$ unnormalized, and
+$|\ell(a)-\ell(m_0)-r_0|\le E_\ell$,
+$|D(a,m_0)-r_0|\le E_\ell+\Ct$
+(Theorem~\ref{fs:thm:unit}(i)). On the digit block of length
+$\log_2K$ immediately below zero, the residue of the activation
+has length at least the hot length minus $\lambda\Delta_1$,
+$\lambda=\sqrt{\log K}$, $\Delta_1=2(\CP+\CS)$
+(Theorem~\ref{fs:thm:F8}(c), the residue form of
+\cite[Corollary~F.9, p.~142]{Adelic}). Lemma~\ref{fs:lem:P}
+turns this hot residue into purity,
+$\pe(a)\le\lambda\Delta_1+\Ct+\CL$, without the metric formula
+(D7) and without Lemmas~\ref{lem:d7rate}
+and~\ref{lem:purecost}.
+
+For several tests on disjoint factors,
+Theorem~\ref{fs:thm:F8}(a),(b) gives
+$d(x,p)\ge T\sqrt{s\log K}-2\sum_i(\delta_i+\CS)$ for $s$ tests
+with displacements $\delta_i$, and the midpoint inequality
+bounds the distance of two points attaining the squared
+distance bound. The tests pass to the join of the conjugate
+activations by conjugation with the unit label shear
+(Lemma~\ref{fs:lem:transfer}): for $a\preceq b$ with caps of
+width $T$,
+\[
+ \disp_b\le2\disp_a+2\sqrt{2T\,D(a,b)}+\CSo(1+\sqrt{W\log2}).
+\]
+The displacement of $a$ enters twice, once in the conjugated
+gate and once in cancelling the original phase; the shear term
+is bounded by (D3) in the direction of
+Proposition~\ref{fs:prop:arrows}, and the last term bounds the
+carries. The conjugate activation passes its test by
+Lemma~\ref{fs:lem:refl}. Adding and subtracting the two queries
+at half frequency gives the two real tests. The meet is then
+order equal to the marker pair with explicit error
+(Theorem~\ref{fs:thm:unit}(iii)), and the join is order equal
+to the product of the real activations by the quantitative
+uniqueness argument with shift $h=r_0^{-1/4}$
+(Theorem~\ref{fs:thm:unit}(iv)); the edges to that product and
+the chords are Theorem~\ref{fs:thm:unit}(v),(vi). For clipping
+to $[1/4,3/4]$ use the slices of Lemma~\ref{fs:lem:clip}. In
+lowering the top, the phase ghost is moved toward the lower
+temperature by the same fraction: by Theorem~\ref{gg:thm:main},
+under (GC), the path $t\mapsto\gamma(t)\otimes g_t$ is the
+geodesic of products, so displacement is convex along it
+(Corollary~\ref{gg:cor:N}). At the cold endpoint the cost is at
+most $\Cdr=4\sqrt2\pi$ by \cite[Lemma~F.2, p.~134]{Adelic}. In
+raising the bottom keep the ghost at the top
+(Remark~\ref{gg:rem:clip}). This is Lemma~\ref{fs:lem:I0tests}.
+The same arguments on the narrower interval identify the
+narrower activations, with the explicit errors of
+Theorem~\ref{fs:thm:I0}.
+
+Finally the path in Corollary~\ref{cor:firstpath}
+may use $v=1/8$ with arbitrarily small comparison
+tolerance. Apply the sandwich assertion to the
+distinguished pair, using the clamping discrepancy of
+Proposition~\ref{fs:prop:clamp}: for stop constant $C\ge7$
+both defects between the clamped and the unclamped
+activations are at most $C_F=6\log2+\Ct+1$ in unnormalized
+units, using Remark~\ref{ce:rem:sharp}(a) for the self-defect of
+the intermediate output, and at most $9\log2+\Ct+1$ without it. (\cite[Section~G5]{Adelic} chooses $C$ only
+sufficiently large; the bound needs $Ck\ge(2\lceil4k\rceil+1)
+\log2$.) The first square just proved supplies the
+two directional defects and distance for this pair.
+Propagate each directed defect separately using
+the proof of Lemma~\ref{lem:sweeprate}, which gives
+the same estimate before adding the reverse direction.
+For the metric formula only two shifts are needed.
+Propagate the estimates at $s=0$ and $s=1/8$. Indeed
+each directed defect of the distinguished pair agrees
+with its chord by saturation of the two edges through
+the join and the splitting in Lemma~\ref{lem:d7rate}; with
+explicit errors this is Theorem~\ref{fs:thm:I0}(vi).
+For $T=1/2$ each chord deficit is nonnegative, concave
+and vanishes at both ends, so its maximum is at most
+four times its value at $1/8$. Hence these two
+propagations suffice on the whole path.
+The within-edge distances are bounded by the distance
+recursion of Lemma~\ref{lem:heatcost}. There are at
+most $N+1$ propagations. Take the energy tolerance
+small enough for their sum, then apply
+Corollary~\ref{cor:firstpath} and increase $r_0$ for
+the distance term of the sweep estimate. The distance
+recursion depends on path length and the distinguished
+position tolerance, independently of the requested
+energy. This ordering of choices gives the asserted
+primitive-recursive threshold.
+
+For the grid of Proposition~\ref{prop:fullgrid} write
+$W_{01},W_{10}$ for the sliced nodes at the two distinguished
+positions and $W_{00}=W_{01}\wedge W_{10}$,
+$W_{11}=W_{01}\vee W_{10}$. Suppose the distinguished positions
+agree in order with the two interior complex activations to
+normalized precision $\eta$, and let $m$ and $R$ be the marker and
+the real activation on $[1/4,3/4]$. The meet and join rules in
+the proof of Lemma~\ref{lem:ordercost}, applied to the clauses
+(F1) of Corollary~\ref{fs:cor:claimD} at precision $1/j$, give
+\[
+ D(W_{00},m\otimes m),\ D(R\otimes R,W_{11})\le(14\eta+1/j)\,r_0
+\]
+in unnormalized units, for $k\ge\kappa_F(j)$.
+\end{proof}

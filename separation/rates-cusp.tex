@@ -1,0 +1,1586 @@
+% !TEX root = separation.tex
+\section{The cusp height and the motion rate}\label{sec:rates-cusp}
+
+This section proves Lemma~\ref{lem:compacttheta},
+Proposition~\ref{prop:thetastart} and the motion test of
+Corollary~\ref{cor:firstpath} with explicit dependence on the
+cusp height $H$. The preprint \cite{Adelic} states
+$d(\cR(S),S)=o(\sqrt r)$ only. In the proof of
+\cite[Theorem~F.16, pp.~149--159]{Adelic} the constants of the
+theta comparison are uniform on compact parameter sets, and the
+cusp tail contributes a term of order $r/H$. We locate every
+place where $H$ enters \cite[Sections~F9--F14]{Adelic} and bound
+each such dependence. All of it is classical and polynomial. On
+the reduced modular domain the log singular values of the theta
+matrix grow linearly in $\Im\tau$
+(Proposition~\ref{ch:prop:logsv}), the lattice exit radius grows
+linearly (Lemma~\ref{ch:lem:exit}), and the real frame grows like
+$\sqrt{\Im\tau}$ (Lemma~\ref{ch:lem:frame}). The only
+exponential quantities, of size $e^{O(\Im\tau)}$, multiply
+$e^{-2k}$ and enter only through a scale threshold linear in $H$
+(Lemma~\ref{ch:lem:hole}). The resulting core constants are
+polynomial in $H$ (Theorem~\ref{ch:thm:core}). With a comparison
+field of energy at most $8\pi/\log k$ and Selberg's eigenvalue
+bound for the cusp tail, they give the motion bound of
+Theorem~\ref{ch:thm:motion} and the elementary modulus of
+Theorem~\ref{ch:thm:claimC}. The clamp error is bounded in
+Section~\ref{ch:sec:clamp} (Theorem~\ref{ce:thm:K}).
+
+The proofs use stated results of \cite{Adelic}, the estimates of
+Sections~\ref{rd:sec:scale} and~\ref{rd:sec:fields}, and the quantitative forms of
+\cite[Proposition~F.18, Lemma~F.19, Proposition~F.21,
+Corollary~F.13]{Adelic} and of the exact passages of the proof of
+\cite[Theorem~F.16]{Adelic} proved in Section~\ref{sec:rates-sub}.
+
+\subsection{Setting and cited statements}\label{ch:sec:setting}
+
+\paragraph{Units.} We use the units of \cite[Section~D2]{Adelic},
+$k\ge3$ and $r=\log k\ge1$ (written $r_0$ in
+Section~\ref{sec:theta}): distances $d$, transport energies $J$,
+the elliptic energy density $H(\cdot,\cdot)$ of pairs, and the
+normalized distance $\hd=d/\sqrt r$. To avoid a clash, the cusp
+height is always the letter $H$ with no argument. Let
+$Y=\Gamma(3)\backslash\HH$ with its curvature $-1$ metric, so
+$A_Y=\area(Y)=4\pi$, and $\ee(z)=\exp(2\pi\ii z)$. For
+$\tau=x+\ii y\in\HH$ put $\Lam=\Lam_\tau=\Z+\tau\Z$,
+$z_f=f_1+\tau f_2$ for $f\in\R^2$, and
+\[
+ m(z)=\min\{1,\dist(z,\Lam)\},\qquad
+ \ell(z)=\lp\frac1{\dist(z,\Lam)},\qquad
+ \lambda(g)=\lp\frac1{\dist(g,\Z^2)}\quad(g\in\R^2).
+\]
+The Dirichlet energy of a scalar function is
+$E(u)=\frac12\int|\nabla u|^2\,\dd A$ (``with the usual factor
+$1/2$'', \cite[p.~54]{Adelic}). We write
+$\cF=\{|\Re\tau|\le\frac12,\ |\tau|\ge1\}$ for the standard
+fundamental domain of $\mathrm{SL}_2(\Z)$ and
+$\cF_H=\{\tau\in\cF:\Im\tau\le H\}$ for the reduced domain of
+height $H$. The clamped distinguished pair is $S$, and $\cR$ is
+heat for time $t_0=kr^{3/5}$ followed by clamping
+\cite[Section~G5, pp.~167--168]{Adelic}.
+
+\paragraph{Cited statements.} Page numbers refer to
+\cite{Adelic}. Besides the statements cited in
+Sections~\ref{sec:rates-grid} and~\ref{sec:rates-square} we use
+the following.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(CH\arabic{enumi})}
+\item\label{ch:P:F2} \emph{Lemma~F.2} (p.~134): at a state fixed
+by the unitary factors and imaginary powers, displacement is at
+most the limiting drift. The drift is the root mean square of the
+log singular values after a single scalar normalization
+(Section~F1, p.~133). In the units of Section~D2 it carries the
+factor $\kappa_u/k$ of the normalization (P1).
+\item\label{ch:P:F4} \emph{Lemma~F.4} (pp.~138--139).
+The GHZ labels have a common tap at $l$, the ghost is at $u$
+and both temperatures are bounded. For symmetric bounded
+frequencies and $|z|\le e^{-ak}$ with $a\ge a_0>0$, (F2)
+gives $\disp(\Phi_z)\le Ce^{-ca}$ for large $k$.
+Lemma~\ref{rd:lem:phase} gives the uniform threshold at $a=2$.
+For a diagonal gate depending on the ghost through $T$,
+part~(2) bounds displacement by drift plus $C\sqrt{H(T)}$.
+When $S$ is read at $u\ge l$ and the other labels at $l$,
+part~(3) gives drift plus $C\sqrt{H(T\mid S)}$ for a gate
+depending on the labels through $T$. Both entropy estimates
+require independently repeated statistics on a fixed alphabet
+and bounded drift in the cloud limit.
+\item\label{ch:P:F5} \emph{Lemma~F.5} (p.~139): for bounded
+symmetric frequencies, bounded $z$ determined by $T$, a state
+with lower cap $l$ and a ghost at $u\ge l$, both temperatures
+bounded, the displacement at replica level one is at most $C$
+after flowing toward the reading of $T$ for time $u-l$. We write $C_5$ for this constant
+with $l,u\in[0,1]$, $|z|\le1$ and frequencies of modulus at most
+$2\pi$. Also the text after the lemma (p.~139): ``with the ghost
+fixed, flow toward any coordinate reading cannot increase phase
+displacement''.
+\item\label{ch:P:F10} \emph{Lemma~F.10} (p.~142), last sentence:
+the exit law is the law of the radial boundary values of a
+bounded holomorphic disk centred at the starting point. The
+quantitative part is reproved in Lemma~\ref{ch:lem:exit}.
+\item\label{ch:P:F11} \emph{Proposition~F.11} (p.~143): $v$ has
+lower cap $l$, $d(v,p)^2\le T^2r+C_v$, and displacement $O(1)$
+for bounded symmetric frequency lists. Text after it (p.~144):
+the activation $a$ satisfies $d(a,p)\le T\sqrt r+C_a$.
+\emph{Proposition~F.12} (p.~144): the displacement of $a$ is
+$O(1)$ uniformly in $k$. Text (p.~146): $a$ and $v$ both pass and
+are compared by Theorem~F.8, so $a$ has lower cap $l$. Under
+(RC), Lemma~\ref{rd:lem:btransfer} gives one absolute constant
+$B_0$ that bounds the two displacements (for lists with entries
+of modulus at most $2\pi$) and the excesses $\sqrt{C_v}$, $C_a$,
+for $k$ beyond an absolute threshold $k_0$.
+\item\label{ch:P:F17} \emph{Lemma~F.17} (p.~150), and the formulas
+of Section~F9 (pp.~149--150): the definitions of $\theta$, $T_j$,
+$S$, $R$, $G_\tau(f,p)$, the shifted mesh, $P\asymp\sqrt k$, and
+``$\theta'(0)=-2\pi\eta^3$'' (p.~151).
+\item\label{ch:P:C18} \emph{Proposition~C.18} (p.~84), (C2), and
+\emph{Proposition~C.22} (p.~88), (C4).
+In the cusped case with finite monodromy, a test field extending
+H\"older continuously to a compactified finite trivializing
+cover can be used in (C4) with its finite energy on the closed
+surface divided by the covering degree (p.~89). We verify this
+condition in the proof of Proposition~\ref{sl:prop:L1}.
+\item\label{ch:P:E6} \emph{Theorem~E.6} (p.~120):
+$\mathrm{GL}_m(\R)$ acts by $W$-isometries, continuously,
+compatibly with products.
+\item\label{ch:P:E7m} End of Section~E7 (p.~128): the marker has
+both tails at zero and $d(m,p)=O(1)$ uniformly in $k$. Under (RC)
+(or (T)) and Lemma~\ref{rd:lem:btransfer} we write $C_m$ for the
+resulting absolute bound for the complex marker
+$m_{\R}^{\otimes2}$.
+\end{enumerate}
+External results: Selberg's eigenvalue bound
+\cite{Selberg}; the maximal Azuma--Hoeffding inequality
+\cite{McDiarmid}; the annulus formula and the strong Markov
+property for planar Brownian motion \cite{MortersPeres}; the
+Gibbs inequality \cite[Theorem~2.6.3]{CoverThomas}; Sturm's
+barycentre contraction \cite[Theorem~6.3]{Sturm}; convexity of
+the displacement of an isometry of a CAT(0) space
+\cite[II.6.2]{BH}; the theta transformation formulas
+\cite[20.7.26, 20.7.30, 23.18.5--7]{DLMF}.
+
+\subsection{Statements}\label{ch:sec:statements}
+
+\begin{definition}[Core, collars, fields]\label{ch:def:core}
+For $H\ge4$ let $T_H\subset Y$ be the union of the four cusp
+tails of height $H$ (Lemma~\ref{ch:lem:cusps}), $Y_H=Y\setminus
+T_H$ the \emph{core}, and let $\Psi_H$ be the theta field of
+\cite[Sections~F10--F12]{Adelic} built with cusp cutoff at height
+$H$ and base shift $b=(N/3,0)$ (the field $\Psi$ of
+\cite[p.~157]{Adelic}). For each admissible shift $b'$ in (AS)
+let $\psi^{b'}$ be the field on that sheet before Lipschitz
+approximation and deck averaging, and let $c^{b'}$ be the
+corresponding classical knot centre. Write
+$A(\tau)_{\rm band}$ for the canonical restriction of
+$A(\tau)=g_\tau A^+$ \cite[p.~149]{Adelic} with the constant
+spectators appended. All distances between band-dependent
+objects are upper limits over expanding symmetric bands at fixed
+$k$ (the full band convention).
+\end{definition}
+
+The absolute constants used below are listed in
+Remark~\ref{ch:rem:constants}. The integer $k_{\rm abs}$ is the
+largest of the absolute thresholds listed there. For $\tau\in\cF$
+write $y=\Im\tau$.
+
+\begin{theorem}[Core estimate]\label{ch:thm:core}
+Let $H\ge4$ and
+$k\ge K_0(H):=k_{\rm abs}+16H+97$. Then:
+\begin{enumerate}
+\item $J(\Psi_H)\le C_E/k+K_1(H)/k^2$ per covering degree, with
+$K_1(H)=C_E(29.4+3.41H)^2$;
+\item for every $\tau\in\cF_H$ and admissible shift $b'$,
+$d(\psi^{b'}(\tau),c^{b'}(\tau))\le K_Q(H)-1$.
+For the base shift $b$ we have
+$d(\Psi_H(\tau),c^b(\tau))\le K_Q(H)$.
+Each classical knot centre $c^{b'}(\tau)$ has lower cap $0$,
+lies at distance at most
+$\sqrt r+B_H$ from the step, and has displacement at most $B_H$
+for the phase test of \cite[Theorem~F.8]{Adelic} with row
+$(1,\tau)$; at other points of the core the same holds in the
+form transported by $\mathrm{SL}_2(\Z)$
+(Corollary~\ref{sl:cor:reduction});
+\item for every $\tau$ in the core,
+$d\big(\Psi_H(\tau),A(\tau)_{\rm band}\big)^2\le K_3(H)(1+\sqrt r)$.
+\end{enumerate}
+The functions $K_Q,B_H,K_3$ are the explicit expressions
+\eqref{ch:eq:KQ}, \eqref{ch:eq:BH} and \eqref{ch:eq:K3} of
+Section~\ref{ch:sec:proofcore}. They satisfy
+$K_3(H)\le C_*(1+H)^6$, where $C_*$ is a polynomial in the
+absolute constants of Remark~\ref{ch:rem:constants}.
+\end{theorem}
+
+\begin{theorem}[Motion bound]\label{ch:thm:motion}
+Let the stop constant
+of \cite[Section~G5]{Adelic} satisfy $C\ge7$. For $H\ge4$ and
+$k\ge\max\{k_\Theta,K_0(H),K_1(H)\}$,
+\[
+ \hd(\cR(S),S)^2\le\frac{4711}H+\frac{312\,K_3(H)}{\sqrt r}
+ +\frac{1440\,(9\log2+\Ct+1)}r
+ +\frac{4621}{r^2}+\frac{368(C_E+1)}{kr}+1.28\,(C_E+1)\,r^{-2/5}.
+\]
+The same bound holds for $\hd(S',S)^2$, where $S'$ is the heated
+base value of $S$ before the last clamp.
+\end{theorem}
+
+Here $k_\Theta$ is the absolute threshold of
+Lemma~\ref{er:lem:theta}, and $\Ct$ is the absolute constant of
+Lemma~\ref{ce:lem:dilates}. The cutoff (CS) enters through
+Proposition~\ref{sl:prop:L2}.
+
+\begin{theorem}[Motion modulus]\label{ch:thm:claimC}
+Under the hypotheses of Theorem~\ref{ch:thm:motion} put
+$H(j)=9422j$ and
+\[
+\begin{split}
+ \varrho(j)&=\max\big\{(3120\,j\,K_3(H(j)))^2,\
+ 14400\,(9\log2+\Ct+1)\,j,\ 215j,\
+ (12.8(C_E+1)j)^{5/2}\big\},\\
+ \varphi_M(j)&=\max\big\{K_0(H(j)),\ K_1(H(j)),\
+ \lceil3680(C_E+1)j\rceil,\ \lceil\exp\varrho(j)\rceil\big\}.
+\end{split}
+\]
+Then $\hd(\cR(S),S)^2\le1/j$ for all $j\ge1$ and
+$k\ge\max\{k_\Theta,\varphi_M(j)\}$. The function $\varphi_M$ is
+elementary, hence primitive recursive, and
+$\varphi_M(j)\le\exp(C'j^{14})$ with $C'$ depending only on the
+absolute constants.
+\end{theorem}
+
+\begin{remark}[Any primitive-recursive dependence suffices]\label{ch:rem:anyPR}
+In Theorem~\ref{ch:thm:claimC} only the following matters:
+$K_0,K_1,K_3$ are bounded by primitive-recursive functions of $H$,
+and the coefficient of $1/H$ in Theorem~\ref{ch:thm:motion} is
+absolute. The coefficient $4711$ is absolute because the tail
+term uses only $\beta_B^2\le\frac{185}9r$
+(Lemma~\ref{ch:lem:Bfield}) and the area $12/H$
+(Lemma~\ref{ch:lem:cusps}). It uses no core constant.
+\end{remark}
+
+\subsection{Modular reduction and the cusp tails}\label{ch:sec:reduce}
+
+\begin{lemma}[Cusps of $\Gamma(3)$]\label{ch:lem:cusps}
+$Y$ has four cusps, each of width $3$. For $H\ge1$ the regions of
+height $>H$ in the four cusp coordinates are disjoint embedded
+tails. Their union $T_H$ has area $12/H$, and
+$\area(Y_H)=4\pi-12/H\ge9.56$ for $H\ge4$. Every point of $Y_H$
+is the image of some $\gamma\tau$ with $\tau\in\cF_H$ and
+$\gamma\in\mathrm{SL}_2(\Z)$. Every point of a cusp collar
+$\{H\le y_{\rm cusp}\le H+3\}$ is the image of some $\gamma\tau$
+with $\tau\in\cF$ and $H\le\Im\tau\le H+3$.
+\end{lemma}
+\begin{proof}
+$\bar\Gamma(3)$ has index $|\mathrm{PSL}_2(\F_3)|=12$ in
+$\mathrm{PSL}_2(\Z)$. The stabilizer of $\infty$ in
+$\mathrm{PSL}_2(\F_3)$ is the image of the upper unipotents, of
+order $3$. So there are $12/3=4$ cusps, each of width $3$. The
+horoball $\{\Im\tau>1\}$ is precisely invariant under the
+stabilizer of $\infty$ in $\mathrm{PSL}_2(\Z)$. Hence its
+$\mathrm{PSL}_2(\Z)$-translates are disjoint or equal, and for
+$H\ge1$ each tail is the embedded image of
+$\{\Im\tau>H\}/(\tau\mapsto\tau+3)$, of area
+$\int_H^\infty3y^{-2}\,\dd y=3/H$. For the last two assertions
+reduce a representative into $\cF$. The reduced point has
+$\Im\tau>H\ge1$ exactly when the original point lies in the tail
+at the cusp $\delta^{-1}\infty$, where $\delta$ is the reducing
+element. The imaginary part in the cusp coordinate is then
+$\Im\tau$.
+\end{proof}
+
+\begin{lemma}[Lattice geometry on $\cF$]\label{ch:lem:lattice}
+For $\tau\in\cF$ and $(u,v)\in\R^2$, $|u+\tau v|\ge|(u,v)|/\sqrt2$.
+Hence $\dist(z_g,\Lam)\ge\dist(g,\Z^2)/\sqrt2$, the matrix
+$M_\tau$ with columns $1,\tau$ satisfies
+$\|M_\tau^{-1}\|\le\sqrt2$ and $\|M_\tau\|\le1.5+y$, distinct
+points of $\frac12\Lam$ are at distance at least $\frac12$, and
+the covering radius of $\Lam$ is at most $d_0:=1+y$.
+\end{lemma}
+\begin{proof}
+$|u+\tau v|^2=u^2+2xuv+|\tau|^2v^2\ge u^2-|uv|+v^2\ge
+\frac12(u^2+v^2)$, since $|x|\le\frac12$ and $|\tau|\ge1$. The
+shortest nonzero vector of $\Lam$ is $1$. The covering radius is
+at most $\frac12(1+|\tau|)\le\frac12(1.5+y)\le1+y$.
+\end{proof}
+
+\begin{lemma}[Modular covariance of the blocks]\label{ch:lem:covariance}
+For $\gamma\in\mathrm{SL}_2(\Z)$ there are a linear map
+$L=L_\gamma\in\mathrm{SL}_2(\Z)$ acting on $f$ and $p$, diagonal
+unitaries $D$ and a unitary $U$ such that
+$G_{\gamma\tau}(Lf,Lp)=D\,G_\tau(f,p)\,U$. In particular the two
+blocks have the same singular values. The mesh of $f$ with shift
+$\beta_0\in(\frac13\Z/\Z)^2\setminus\{0\}$ goes to the mesh with
+shift $L\beta_0$, which is again in
+$(\frac13\Z/\Z)^2\setminus\{0\}$, and $L$ preserves the grid
+$(\frac1N\Z/\Z)^2$ of $p$.
+\end{lemma}
+\begin{proof}
+It suffices to treat the generators. For $\tau\mapsto\tau+1$
+with $f\mapsto(f_1-f_2,f_2)$ the variable $z_f$ is unchanged, and
+the series give the multiplier $\ee(1/12)$ on $S$ and the right
+multiplier $\ee(-1/24)\mathrm{diag}(1,\ii)$ on $R$. For
+$\tau\mapsto-1/\tau$ with $f\mapsto(f_2,-f_1)$,
+$z_f\mapsto z_f/\tau$; Poisson summation multiplies $S$ by
+$-\ii$ and $R$ on the right by the binary Fourier matrix. These
+are the formulas displayed in the proof of
+\cite[Lemma~F.17]{Adelic} (pp.~150--151). They follow from
+\cite[20.7.26, 20.7.30, 23.18.5--7]{DLMF}. In both cases the two
+rows receive the same right unitary and scalar phases, and $w$
+(hence $p$) transforms by the same $L$. An invertible matrix
+modulo~$3$ maps nonzero vectors to nonzero vectors.
+\end{proof}
+
+\begin{remark}[Numerical check]\label{ch:rem:numerics}
+The Siegel product formula, the addition identity, the
+determinant formula of Proposition~\ref{ch:prop:logsv}\,(1), the
+invariance of block singular values under both generators, and
+the bounds of Lemmas~\ref{ch:lem:siegel}, \ref{ch:lem:Rbound}
+and Proposition~\ref{ch:prop:logsv}\,(3) were also checked
+numerically to $30$ digits at random points with $\Im\tau\le40$,
+including points near the exceptional sets. This is a check only;
+the proofs are the ones given.
+\end{remark}
+
+\subsection{Theta functions on the reduced domain}\label{ch:sec:theta}
+
+Throughout this subsection $\tau\in\cF$, so $y\ge\sqrt3/2$ and
+$|\ee(\tau)|\le\epsilon:=e^{-\pi\sqrt3}<0.00434$. The definitions
+are those of \cite[p.~150]{Adelic}:
+\[
+\theta(z)=\sum_{n\in\Z+\frac12}\ee\big(\tfrac{n^2\tau}2+n(z+\tfrac12)\big),\qquad
+T_j(z)=\sum_{n\in2\Z+j}\ee\big(\tfrac{n^2\tau}4+nz\big),
+\]
+\[
+S(f)=\frac{\ee(f_2z_f/2)\theta(z_f)}{\eta},\qquad
+R(f)=\frac{\ee(f_2z_f)(T_0,T_1)(z_f)}{\eta}.
+\]
+
+\begin{lemma}[Eta and the Siegel function]\label{ch:lem:siegel}
+\begin{enumerate}
+\item $0.995\,e^{-\pi y/12}\le|\eta(\tau)|\le1.005\,e^{-\pi y/12}$.
+\item $|S(f+t)|=|S(f)|$ for $t\in\Z^2$ and $|S(-f)|=|S(f)|$.
+\item For $f\notin\Z^2$:
+$0.687\,e^{-\pi y/6}m(z_f)\le|S(f)|\le2.15\,e^{\pi y/12}$.
+\item $0.683\,e^{-\pi y/4}m(z)\le|\theta(z)|\le2.02\,e^{\pi(\Im z)^2/y}$
+for all $z\in\C$.
+\item $|\theta'(n+l\tau)|=2\pi|\eta|^3e^{\pi l^2y}\ge6.19\,e^{\pi y(l^2-1/4)}$
+for $n,l\in\Z$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $|\eta|=e^{-\pi y/12}\prod|1-\ee(\tau)^n|$ and
+$\sum_n\epsilon^n\le\epsilon/(1-\epsilon)<0.0044$.
+
+(2) $S(f+t)^2=\ee([t,f])S(f)^2$ \cite[p.~150]{Adelic}, and
+$[t,f]$ is real. Oddness of $\theta$ gives $S(-f)=-S(f)$.
+
+(3) By (2) we may assume $f_2\in[0,\frac12]$, replacing $f$ by
+$\pm f+t$; this changes $z_f$ by a sign and a lattice vector, so
+$m(z_f)$ is unchanged. Jacobi's product in the form displayed in
+\cite[p.~150]{Adelic} (valid for $f_2\in[0,1)$) is
+\[
+S(f)=-\ii\,\ee\big(\tfrac12B_2(f_2)\tau+\tfrac12f_1(f_2-1)\big)(1-X)
+\prod_{m\ge1}(1-q^mX)(1-q^mX^{-1}),\qquad q=\ee(\tau),\ X=\ee(z_f).
+\]
+The prefactor has modulus
+$e^{-\pi yB_2(f_2)}\in[e^{-\pi y/6},e^{\pi y/12}]$, since
+$B_2([0,\frac12])=[-\frac1{12},\frac16]$. Further
+$|q^mX|\le\epsilon^m$ and
+$|q^mX^{-1}|=e^{-2\pi y(m-f_2)}\le\epsilon^{m-1/2}$. The sum of
+these moduli is at most
+$(\epsilon+\epsilon^{1/2})/(1-\epsilon)<0.0705$, and each is at
+most $0.066$. So the product lies in
+$[e^{-0.141},e^{0.0705}]\subset[0.868,1.074]$. Clearly
+$|1-X|\le2$. For the lower bound write $z_f=a+\ii b$,
+$b=yf_2\ge0$. If $b\ge\frac14$ then $|1-X|\ge1-e^{-\pi/2}>0.792$.
+If $b<\frac14$, then
+$|1-X|^2=(1-e^{-2\pi b})^2+4e^{-2\pi b}\sin^2\pi a\ge(3.16b)^2
++3.32\dist(a,\Z)^2\ge3.32\dist(z_f,\Z)^2$, using concavity of
+$1-e^{-t}$ on $[0,\pi/2]$ and $|\sin\pi a|\ge2\dist(a,\Z)$. Hence
+$|1-X|\ge0.792\min\{1,\dist(z_f,\Z)\}\ge0.792\,m(z_f)$, and
+$0.792\cdot0.868>0.687$.
+
+(4) Every $z$ equals $z_f$ for a unique real $f$, and
+$\theta(z_f)=\eta\,\ee(-f_2z_f/2)S(f)$ with
+$|\ee(-f_2z_f/2)|=e^{\pi f_2^2y}\ge1$. The lower bound follows from
+(1) and (3): $0.995\cdot0.687>0.683$. For the upper bound
+complete the square:
+$|\theta(z)|\le e^{\pi(\Im z)^2/y}\sum_{n\in\Z+\frac12}
+e^{-\pi y(n+\Im z/y)^2}$. For a unit-step progression the sum is
+at most $1+2\sum_{i\ge1}e^{-\pi y(i-\frac12)^2}\le2.02$.
+
+(5) Iterating $\theta(z+\tau)=-\ee(-\tau/2-z)\theta(z)$ and
+$\theta(z+1)=-\theta(z)$ gives
+$\theta(z+n+l\tau)=\pm\ee(-l^2\tau/2-lz)\theta(z)$. Differentiate at
+$0$, where $\theta(0)=0$, and use $\theta'(0)=-2\pi\eta^3$ and (1):
+$2\pi\cdot0.995^3>6.19$.
+\end{proof}
+
+The weaker bounds $|\theta(z)|\ge e^{-6-3\pi y/4}m(z)/3$ for
+$\frac12\le y$ and $|\theta'(0)|\ge2\pi e^{-6-\pi y/4}$, which
+follow directly from the Jacobi product on $|f_2|\le\frac12$ with
+$\log(1-x)\ge-2x$ for $0\le x\le\frac12$, also suffice below at
+the cost of larger numerical constants.
+
+\begin{lemma}[Second-order theta functions]\label{ch:lem:Rbound}
+For every real $g$ and $j=0,1$: $|\ee(g_2z_g)T_j(z_g)|\le1.52$,
+hence each entry of $\eta R(g)$ has modulus at most $1.52$. For
+every $z$: $|T_j(z)|\le1.52\,e^{2\pi(\Im z)^2/y}$.
+\end{lemma}
+\begin{proof}
+$|\ee(g_2z_g)\ee(n^2\tau/4+nz_g)|=\exp(-\frac{\pi y}2(n+2g_2)^2)$.
+The points $n+2g_2$, $n\in2\Z+j$, form a progression with step
+$2$. With $c=\pi y/2\ge1.36$ the sum is at most
+$1+2\sum_{i\ge1}e^{-c(2i-1)^2}<1.52$. The second bound is the same
+computation after completing the square.
+\end{proof}
+
+\subsection{The theta matrix and its grid moments}\label{ch:sec:matrix}
+
+The block of \cite[p.~150]{Adelic} is
+$G_\tau(f,p)_\sigma=\ee([f,\sigma w])R(f+\sigma w)/S(f)^2$ for
+$\sigma=\pm1$, where $2w\equiv p\bmod\Z^2$, $p\ne0$. It is the
+identity at $p=0$.
+
+\begin{proposition}[Determinant and log singular values]\label{ch:prop:logsv}
+Let $\tau\in\cF$, $2f\notin\Z^2$ and $p\notin\Z^2$.
+\begin{enumerate}
+\item $\det G_\tau(f,p)=\varepsilon\,S(2f)S(2w)/S(f)^4$ with
+$|\varepsilon|=1$, and $|S(2w)|=|S(p)|$.
+\item $\|G_\tau(f,p)\|_F\le6.5\,e^{5\pi y/12}m(z_f)^{-2}$ and
+$|\det G_\tau(f,p)|\ge0.022\,e^{-2\pi y/3}m(z_{2f})m(z_p)$.
+\item Both singular values satisfy
+$|\log\sigma_i|\le8.47+3.41\,y+3\lambda(2f)+\lambda(p)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) By the addition identity
+$\det\begin{pmatrix}T_0(z+u)&T_1(z+u)\\T_0(z-u)&T_1(z-u)\end{pmatrix}
+=\theta(2z)\theta(2u)$ \cite[p.~150]{Adelic}, with $z=z_f$,
+$u=z_w$,
+\[
+\det\begin{pmatrix}R(f+w)\\R(f-w)\end{pmatrix}
+=\frac{\ee(2f_2z_f+2w_2z_w)\theta(2z_f)\theta(2z_w)}{\eta^2},
+\]
+because $(f_2+w_2)(z_f+z_w)+(f_2-w_2)(z_f-z_w)=2f_2z_f+2w_2z_w$.
+Also $S(f)^4=\ee(2f_2z_f)\theta(z_f)^4/\eta^4$,
+$S(2f)=\ee(2f_2z_f)\theta(2z_f)/\eta$ and
+$S(2w)=\ee(2w_2z_w)\theta(2z_w)/\eta$. Dividing gives the formula;
+the phases $\ee([f,\pm w])$ have modulus one.
+Lemma~\ref{ch:lem:siegel}\,(2) gives $|S(2w)|=|S(p)|$.
+
+(2) By Lemma~\ref{ch:lem:Rbound} each row has norm at most
+$1.52\sqrt2/|\eta|$, so $\|G\|_F\le3.04/(|\eta||S(f)|^2)$. Now
+apply Lemma~\ref{ch:lem:siegel}\,(1),(3):
+$3.04/(0.995\cdot0.687^2)<6.48$. For the determinant use (1) and
+Lemma~\ref{ch:lem:siegel}\,(3) for $S(2f)$, $S(p)$ (lower bounds)
+and $S(f)$ (upper bound): $0.687^2/2.15^4>0.022$.
+
+(3) For a $2\times2$ matrix,
+$|\log\sigma_i|\le\lp\|G\|_F+\lp(1/|\det G|)$: indeed
+$\log\sigma_1\le\log\|G\|_F$, $\sigma_1\ge|\det G|^{1/2}$,
+$\log\sigma_2\ge\log|\det G|-\log\|G\|_F$ and
+$\sigma_2\le|\det G|^{1/2}\le\|G\|_F/\sqrt2$. By (2),
+\[
+ |\log\sigma_i|\le5.69+\tfrac{13\pi}{12}y+2\ell(z_f)+\ell(z_{2f})+\ell(z_p).
+\]
+By Lemma~\ref{ch:lem:lattice}, $\ell(z_g)\le\frac12\log2+\lambda(g)$.
+Also $\lambda(f)\le\log2+\lambda(2f)$. Collecting, the constant is
+$5.69+4\log2<8.47$, and $13\pi/12<3.41$.
+\end{proof}
+
+\begin{lemma}[Grid counts and moments]\label{ch:lem:grid}
+Let $M\ge2$ and $N\ge2$ be powers of two. Let $f$ be uniform on
+$\beta_0+(\frac1M\Z/\Z)^2$ with
+$\beta_0\in(\frac13\Z/\Z)^2\setminus\{0\}$, and $p$ uniform on
+$(\frac1N\Z/\Z)^2$, independent. Then for $s>0$
+\[
+\Pr\big(\dist(2f,\Z^2)<s\big)\le\min\{1,64s^2\},\qquad
+\Pr\big(p\ne0,\ \dist(p,\Z^2)<s\big)\le\min\{1,9s^2\},
+\]
+$\mathbb E\lambda(2f)^2\le6.91$ and
+$\mathbb E[\lambda(p)^2;p\ne0]\le2.81$. Consequently the drift
+statistic
+$\Delta(\tau):=\big(\mathbb E_{f,p}\tfrac12\sum_i(\log\sigma_i)^2\big)^{1/2}$
+of the gate satisfies $\Delta(\tau)\le18.1+3.41y$ for
+$\tau\in\cF$, uniformly in $N,M$ and in the admissible shift.
+\end{lemma}
+\begin{proof}
+Some coordinate of $\beta_0$, say the first, is $\pm\frac13$. Then
+$2f_1$ lies in $\pm\frac23+\frac2M\Z$ and
+$|\pm\frac23+\frac{2i}M-n|=|{\pm2M}+6i-3nM|/(3M)\ge\frac1{3M}$,
+since the numerator is $\equiv\pm2M\not\equiv0\pmod3$. So the event
+is empty for $s<\frac1{3M}$. The values of $2f_i$ form a
+progression of step $\frac2M$ with $M/2$ points, each taken twice.
+At most $sM+1$ of them lie within $s$ of $\Z$, a fraction at most
+$2s+\frac2M\le8s$ when $s\ge\frac1{3M}$. The coordinates are
+independent, which gives $64s^2$. For $p\ne0$,
+$\dist(p,\Z^2)\ge\frac1N$ and each coordinate has a fraction at
+most $(2sN+1)/N\le3s$ within $s$ of $\Z$. For a variable $D$ with
+$\Pr(D<s)\le\min\{1,Cs^2\}$ we have
+$\mathbb E(\lp\frac1D)^2=\int_0^\infty2u\Pr(D<e^{-u})\,\dd u\le
+u_0^2+u_0+\frac12$ with $u_0=\frac12\log C$. This gives $6.91$
+for $C=64$ and $2.81$ for $C=9$. By
+Proposition~\ref{ch:prop:logsv}\,(3) and Minkowski's inequality,
+$\Delta\le8.47+3.41y+3\sqrt{6.91}+\sqrt{2.81}<18.1+3.41y$. The
+single-scalar normalization of \cite[Section~F1]{Adelic} only
+lowers the root mean square, since it recentres the logarithms.
+\end{proof}
+
+\subsection{Interpolation, modification and the hole perturbation}\label{ch:sec:interp}
+
+Let $U(z)=\theta(2z)$. It has period one and simple zeros on
+$\frac12\Lam$ \cite[p.~154]{Adelic}. For a class
+$c\in\frac12\Lam/\Lam$ put
+$F_c(z)=U(z)\sum_t\pi\cot\pi(z-t)/U'(t)$, the sum over the nodes
+$t\in c+\Lam$ modulo~$1$, one for each $l\equiv l_c\pmod2$ with
+$2t=n+l\tau$.
+
+\begin{lemma}[Interpolating functions]\label{ch:lem:interp}
+$F_c$ is entire, equals $1$ on $c+\Lam$ and $0$ on the other
+three classes, and $\lp|F_c(z)|\le3.6+0.79y+29.1|z|^2$ for all
+$z\in\C$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{ch:lem:siegel}\,(5),
+$1/|U'(t)|=1/(2|\theta'(2t)|)\le0.081\,e^{\pi y/4}e^{-\pi yl^2}$,
+and $\sum_le^{-\pi yl^2}\le1.14$. So the series converges normally
+off the nodes. The values at the nodes follow by removal of
+singularities, as in \cite[p.~154]{Adelic}. For $u\notin\Z$,
+$|\pi\cot\pi u|\le4/\min\{1,\dist(u,\Z)\}$: if $|\Im u|\ge\frac12$
+then $|\cot\pi u|\le\coth(\pi/2)<1.1$, and otherwise
+$|\sin\pi u|\ge2\dist(u,\Z)$ and $|\cos\pi u|\le\cosh(\pi/2)<2.51$.
+Since $t+\Z\subset\frac12\Lam$, at points with
+$\dist(z,\frac12\Lam)\ge\frac18$ we get
+$|F_c(z)|\le|U(z)|\cdot32\cdot0.0925\,e^{\pi y/4}\le
+5.98\,e^{\pi y/4+4\pi(\Im z)^2/y}$ by
+Lemma~\ref{ch:lem:siegel}\,(4). The disks of radius $\frac18$
+about the points of $\frac12\Lam$ are disjoint
+(Lemma~\ref{ch:lem:lattice}). Inside them use the maximum
+principle on the boundary circle, where
+$(\Im z')^2\le2(\Im z)^2+\frac18$. With $4\pi/y\le14.51$ this
+gives the bound.
+\end{proof}
+
+In the proof of \cite[Lemma~F.19]{Adelic} the block for $p\ne0$ is
+multiplied by the scalar $\theta(z)^2$ and right multiplied by an
+entire special linear matrix $E(z)$. $E(z)$ is a fixed finite
+product of $n_{\rm el}$ elementary unipotents with coefficients
+$c\,F_{c'}(z)$, $|c|\le c_{\rm el}$. Finally its first column is
+divided by $U(z)$. The integer $n_{\rm el}$ and the number
+$c_{\rm el}$ are absolute: they come from a fixed elementary
+factorization of four special unitary matrices, and
+$n_{\rm el}\le24$, $c_{\rm el}\le4$ (Remark~\ref{eq:rem:nel}).
+For $\zeta\notin\frac12\Lam$ put
+\[
+ \Bf(\zeta)=1+|\zeta|^2+\lp\frac1{\dist(\zeta,\tfrac12\Lam)}
+ \qquad\text{(the quantity $B(f)$ of \cite[p.~154]{Adelic})}.
+\]
+
+\begin{lemma}[Log moduli of the factors]\label{ch:lem:mod}
+With $c_B(y):=30+1.6y+\lp c_{\rm el}$, each of
+$\big|\log|\theta(\zeta)|^2\big|$, $\big|\log|U(\zeta)|\big|$ and
+$\lp|c\,F_{c'}(\zeta)|$ is at most $c_B(y)\Bf(\zeta)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{ch:lem:siegel}\,(4),
+$\lp|\theta(\zeta)|^2\le1.42+7.26|\zeta|^2$ and
+$\lp|\theta(\zeta)|^{-2}\le0.77+1.58y+2\ell(\zeta)$, with
+$\ell(\zeta)\le\lp(1/\dist(\zeta,\frac12\Lam))$ because
+$\Lam\subset\frac12\Lam$. For $U$:
+$\lp|U(\zeta)|\le0.71+14.51|\zeta|^2$ and
+$\lp|U(\zeta)|^{-1}\le0.39+0.79y+\lp(1/(2\dist(\zeta,\frac12\Lam)))$.
+For the coefficients use Lemma~\ref{ch:lem:interp}. Each right side
+is at most $c_B(y)\Bf(\zeta)$.
+\end{proof}
+
+Fix $\beta=(\frac13,0)$, so the hole centres are $z_\beta+\Lam$
+with $z_\beta=\frac13$. They are at distance at least $\frac16$
+from $\frac12\Lam$: for $u+\tau v\in\frac13-\frac12\Lam$ with
+$v\in\frac12\Z$, either $v=0$ and $|u|\ge\frac16$, or
+$|u+\tau v|\ge\frac y2\ge0.43$. For $p\ne0$ take the lift
+$w=\tilde p/2$ with $\tilde p\in[-\frac12,\frac12)^2$. Other lifts
+change the block by a common right unitary
+\cite[p.~150]{Adelic}, so $B_p$ below changes by unitary
+conjugation. Put $B_p(\delta)=G(z_\beta,p)^{-1}G(z_\beta+\delta,p)$,
+where $G(z,p)$ is the block as a function of $z=z_f$
+\cite[pp.~150, 155]{Adelic}.
+
+\begin{lemma}[Hole perturbation]\label{ch:lem:hole}
+Let $\rho_P(y)=10^{-7}e^{-8(1+y)}$. For every $p\ne0$, $B_p$ is
+holomorphic on $|\delta|\le\rho_P$, $B_p(0)=I$,
+$\|B_p(\delta)-I\|\le0.07$ there, and $\det B_p$ does not depend
+on $p$. Consequently $\|B_p(\delta)-I\|\le e^{-k}$ for
+$|\delta|\le e^{-2k}$ whenever $k\ge\log(1/\rho_P)$. The Taylor coefficients of $B_p-I$ at
+$0$ are at most $\rho_P^{-j}$, uniformly in $p$ and in the levels.
+The estimate of \cite[Section~F3]{Adelic} for such families,
+``$(C_1ke^{-ak})^j\le e^{-ajk/2}$ for large $k$'' with
+$C_1=\rho_P^{-1}$, $a=2$, holds for
+$k\ge2\log(1/\rho_P)=14\log 10+16+16y$. In particular $k\ge48.3+16y$ suffices.
+\end{lemma}
+\begin{proof}
+As a function of $z$ the row $\sigma$ equals
+$\eta\,\ee(w_2z_w)\theta(z)^{-2}\cdot\ee(2\sigma w_2z)(T_0,T_1)(z+\sigma z_w)$.
+This is the simplification $\ee(2\sigma w_2z_f+w_2z_w)$ of
+\cite[p.~150]{Adelic}, which one checks directly. Let $N(z)$ be the
+matrix of the last factors. Then
+$B_p(\delta)=s(\delta)N(z_\beta)^{-1}N(z_\beta+\delta)$ with
+$s(\delta)=(\theta(z_\beta)/\theta(z_\beta+\delta))^2$, and
+$\det N(z)=\theta(2z)\theta(2z_w)$, independent of the exponential
+factors. Hence
+$\det B_p=s(\delta)^2\theta(2z_\beta+2\delta)/\theta(2z_\beta)$,
+independent of $p$.
+
+Replace the second row $r_2$ by $(r_2-r_1)/|w|$ in both matrices.
+This common left operation leaves $B_p$ unchanged; call the result
+$N'$. Let $D_{1/4}=\{|z-\frac13|\le\frac14\}$. There
+$|\Im z|\le\frac14$ and $|\Im z_w|\le y/4$.
+Lemma~\ref{ch:lem:Rbound} gives
+$|\ee(2tw_2z)T_j(z+tz_w)|\le3.35\,e^{0.85(1+y)}$ for $|t|\le1$.
+Cauchy's estimate on disks of radius $\frac14$ gives
+$|T_j'|\le6.08\,e^{2(1+y)}$. Since $|z_w|\le|w|(1.5+y)$,
+$|\partial_t[\ee(2tw_2z)T_j(z+tz_w)]|\le|w|\,45.4\,e^{3(1+y)}$.
+Hence $\|N'(z)\|_F\le M_1:=128.5\,e^{3(1+y)}$ on $D_{1/4}$. At the
+centre,
+$|\det N'(z_\beta)|=|\theta(\frac23)||\theta(2z_w)|/|w|\ge
+0.22\,e^{-\pi y/2}$ by Lemma~\ref{ch:lem:siegel}\,(4), since
+$\dist(\frac23,\Lam)=\frac13$ and
+$m(2z_w)\ge\min\{1,\sqrt2|w|\}$ (Lemma~\ref{ch:lem:lattice},
+$|w|\le\sqrt2/4$). Cauchy on $D_{1/8}$ gives
+$\|N'(z_\beta+\delta)-N'(z_\beta)\|\le8M_1|\delta|$ for
+$|\delta|\le\frac18$, so
+$\|N'(z_\beta)^{-1}N'(z_\beta+\delta)-I\|\le
+8M_1^2|\delta|/(0.22e^{-\pi y/2})\le6\cdot10^5e^{7.6(1+y)}|\delta|$.
+For the scalar, $|\theta(\frac13)|\ge0.227\,e^{-\pi y/4}$ and
+$|\theta'|\le20.3$ on $D_{1/8}$, so
+$|s(\delta)-1|\le540\,e^{0.79y}|\delta|$ when
+$|\delta|\le0.0056\,e^{-0.79y}$. Together
+$\|B_p(\delta)-I\|\le|s(\delta)|\cdot6\cdot10^5e^{7.6(1+y)}|\delta|
++|s(\delta)-1|\le7\cdot10^5e^{7.6(1+y)}|\delta|\le0.07$ on
+$|\delta|\le\rho_P$, since $|s(\delta)|\le1.01$ there. Schwarz's
+lemma gives $\|B_p(\delta)-I\|\le0.07|\delta|/\rho_P$, which is at
+most $e^{-k}$ for $|\delta|\le e^{-2k}$ and $k\ge\log(1/\rho_P)$.
+Cauchy's estimate gives the Taylor bounds. Finally
+$\rho_P^{-1}ke^{-2k}\le e^{-k}$ when $ke^{-k}\le\rho_P$, and this
+holds for $k\ge2\log(1/\rho_P)$ because $k\le e^{k/2}$.
+\end{proof}
+
+\subsection{Lattice exits and knot coefficients}\label{ch:sec:exit}
+
+\begin{lemma}[Exit estimate with explicit lattice dependence]\label{ch:lem:exit}
+Let $\tau\in\cF$, $d_0=1+y$, $k\ge1$ with $\log(2d_0)\le2k$.
+Remove disks of radius $e^{-2k}$ about $z_\beta+\Lam$ and
+truncate by any parallelogram. For planar Brownian motion stopped
+on exit, let $D_*$ be the maximal distance from the start before
+exit. Then for $A\ge1$
+\[
+ \Pr\big(D_*>18.7\,d_0A\sqrt k\big)\le5e^{-A},\qquad
+ \mathbb ED_*^2\le2923\,d_0^2k,\qquad
+ \mathbb ED_*^4\le1.5\cdot10^7d_0^4k^2.
+\]
+\end{lemma}
+\begin{proof}
+We follow \cite[proof of Lemma~F.10]{Adelic} and track the
+constants. Let $\sigma_0=0$, and let $\sigma_{i+1}$ be the first
+time after $\sigma_i$ at which $|B_t-B_{\sigma_i}|=3d_0$. From any
+point $x$ outside the holes, the nearest hole centre $c$ has
+$|x-c|\le d_0$ (Lemma~\ref{ch:lem:lattice}). By the annulus
+formula \cite[Theorem~3.17]{MortersPeres}, the probability of
+hitting $B(c,e^{-2k})$ before leaving $B(c,2d_0)\subset B(x,3d_0)$
+is at least $p_*=\log2/(\log(2d_0)+2k)\ge\log2/(4k)$. By the
+strong Markov property the probability of surviving
+$n=\lceil A/p_*\rceil\le6.78Ak$ steps is at most $e^{-A}$. The
+increments $B_{\sigma_{i+1}}-B_{\sigma_i}$ are independent and
+rotation invariant of length $3d_0$, so each coordinate is a
+martingale with increments bounded by $3d_0$. The maximal
+Azuma--Hoeffding inequality \cite{McDiarmid} gives
+$\Pr(\max_{i\le n}|B_{\sigma_i}-B_0|\ge6d_0\sqrt{nA})\le4e^{-A}$. On
+the complement of both events,
+$D_*\le3d_0+6d_0\sqrt{nA}\le3d_0+15.7\,d_0A\sqrt k\le18.7\,d_0A\sqrt k$
+(as $6\sqrt{6.78}<15.63$ and $A\ge1$). The moments follow by
+integrating the tail with $a=18.7\,d_0\sqrt k$:
+$\mathbb ED_*^2\le a^2(1+20/e)$ and
+$\mathbb ED_*^4\le a^4(1+20\cdot16/e)$. Stopping at the outer
+boundary only helps. The identification of the exit law with a
+holomorphic disk is the last sentence of
+\cite[Lemma~F.10]{Adelic} ((CH\ref{ch:P:F10})).
+\end{proof}
+
+\begin{lemma}[Knot coefficients]\label{ch:lem:knot}
+Let $\sqrt k\le P<2\sqrt k$ be the power of two of
+\cite[p.~149]{Adelic}, $\tau\in\cF$ with $\log(2(1+y))\le2k$, and
+let $n(f)$ be the hole index on success ($n(f)=0$ on failure).
+Then $e(f):=(n(f)+\beta-f)/P$ satisfies
+\[
+ M_2(\tau):=\mathbb E_\partial\mathbb E_f|e(f)|^2\le1.2\cdot10^4(1+y)^2 .
+\]
+Any integer vector $m$ with $|m_i|\le|e_i|+1$ has
+$\mathbb E|m|^2\le2.5\cdot10^4(1+y)^2$ and entropy
+$H(m)\le h(\tau):=2\log(1+281(1+y))+1\le12.3+2\log(1+y)$.
+\end{lemma}
+\begin{proof}
+On success $z_{n+\beta}-z_f=\zeta(f)-\delta-z_f$ with
+$|\delta|\le e^{-2k}$ and $|\zeta(f)-z_f|\le D_*$. So by
+Lemma~\ref{ch:lem:lattice} $|n+\beta-f|\le\sqrt2(D_*+1)$ and
+$\mathbb E|e|^2\le4(2923d_0^2k+1)/k$ by Lemma~\ref{ch:lem:exit}. On
+failure $|\beta-f|\le\sqrt2$. Then $|m|^2\le2|e|^2+4$. For the
+entropy compare with the law proportional to $e^{-|j|^2/\Lambda}$
+on $\Z^2$, $\Lambda=\max\{1,\mathbb E|m|^2\}$
+\cite[Theorem~2.6.3]{CoverThomas}, as in
+\cite[proof of Proposition~F.11]{Adelic}:
+$H(m)\le\log\big(\sum_{j\in\Z}e^{-j^2/\Lambda}\big)^2+1\le
+2\log(1+\sqrt{\pi\Lambda})+1$.
+\end{proof}
+
+\subsection{Real frames}\label{ch:sec:frames}
+
+\begin{lemma}[Frames]\label{ch:lem:frame}
+For $\tau\in\cF$ put
+$g_\tau=\begin{pmatrix}\sqrt y&-x/\sqrt y\\0&1/\sqrt y\end{pmatrix}$.
+Then $(1,\tau)g_\tau=\sqrt y(1,\ii)$, $\det g_\tau=1$,
+$(1,\ii)g_\tau^{-1}=c(1,\tau)$ with $c=y^{-1/2}$, and
+$\|g_\tau\|=\|g_\tau^{-1}\|\le\sqrt{y+1.443}$. For the complex
+marker $m$, $d(g_\tau m,m)\le2\sqrt{\log\|g_\tau\|}$. For every
+state $v$ on which $g_\tau$ acts (for the auxiliary state of
+Proposition~F.11 in the sense of the convention (FT)),
+\[
+ d(g_\tau v,p)\le d(v,p)+2d(m,p)+2\sqrt{\log\|g_\tau\|}.
+\]
+\end{lemma}
+\begin{proof}
+The matrix identities are direct, and
+$\|g\|_F^2=y+(x^2+1)/y\le y+1.4434$, with near-equality at the
+corners $\tau=\pm\frac12+\ii\frac{\sqrt3}2$. Since $\det g=1$,
+$\|g\|^2=\|g\|_F^2-\|g\|^{-2}\le\|g\|_F^2-\|g\|_F^{-2}$. If
+$y\ge0.87$ then $(x^2+1)/y\le1.25/0.87<1.437$; if $y<0.87$ then
+$\|g\|_F^2<2.32$ and $\|g\|_F^{-2}>0.43$. In both cases
+$\|g\|^2\le y+1.443$. Two choices of the frame differ by a
+rotation, which fixes $A^+$ \cite[p.~149]{Adelic}. Write
+$g=U\mathrm{diag}(\lambda,\lambda^{-1})V$ with
+$U,V\in\mathrm O(2)$ and $\lambda=\|g\|$. In the two real
+coordinates $m=m_{\R}^{\otimes2}$ \cite[Theorem~F.14]{Adelic}.
+Orthogonal mixing fixes it (Maxwell invariance,
+\cite[Definition~E.11, p.~125]{Adelic}) and acts isometrically
+(\cite[Section~E8, p.~130]{Adelic} and (CH\ref{ch:P:E6})). Hence
+$d(gm,m)^2=d(g_tm_{\R},m_{\R})^2+d(g_{-t}m_{\R},m_{\R})^2$ with
+$t=\log\lambda$, since squared distances of tensor factors add
+\cite[Theorem~B.12, p.~39]{Adelic}. By
+\cite[Lemma~E.12, p.~125]{Adelic} as used in the proof of
+Lemma~\ref{er:lem:stops} (dimension $1$, $T=1$), each term is at
+most $2|t|$. The last inequality is the triangle inequality
+through $gm$ and $m$, using that $g$ acts by an isometry; on
+finite transforms it holds on each band and passes to the upper
+limit.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{ch:thm:core}}\label{ch:sec:proofcore}
+
+Fix $H\ge4$ and $k\ge K_0(H)=k_{\rm abs}+16H+97$. Then
+$k\ge2\log(1/\rho_P(y))$ for $y\le H+3$ (Lemma~\ref{ch:lem:hole}),
+and $\log(2d_0)\le2k$. By Corollary~\ref{sl:cor:reduction}, which
+uses (AS), and Lemma~\ref{ch:lem:cusps} it suffices to treat
+$\tau\in\cF_H$ for (2) and (3), and $\tau\in\cF$ with
+$H\le y\le H+3$ for (1), with any admissible shift. The reduction
+is exact: the constants at a core point are those of the reduced
+point, and the $+1$ of the Lipschitz approximation is counted
+once.
+
+\emph{(1)} By Theorem~\ref{eq:thm:E}, which uses (QS) and (P1),
+$J(\Psi_H)\le C_E/k+C_E(1+\Delta_c(H))^2/k^2$ with
+$\Delta_c(H)=\sup\{\Delta(\tau):\tau\in\cF,\ H\le y\le H+3\}\le
+28.4+3.41H$ by Lemma~\ref{ch:lem:grid}. This is (1). It concerns
+only the field $\Psi_H$ built with the base shift $b=(N/3,0)$, so
+Theorem~\ref{eq:thm:E} is used at the base shift only; the other
+admissible shifts enter only (2) and (3).
+
+\emph{(2).} By Corollary~\ref{eq:cor:Q}, which uses (QS), (P1)
+and (AS), for every admissible shift $b'$ and every $\tau\in\cF_H$ the
+field $\psi^{b'}$ of the sheet with shift $b'$, before the
+Lipschitz approximation, satisfies
+\[
+ d\big(\psi^{b'}(\tau),c^{b'}(\tau)\big)\le
+ C_Q\Big(1+\frac{c_B(y)}k(\beta_c+\beta_\partial)\Big),
+\]
+and Corollary~\ref{sl:cor:reduction} adds $1$ once for
+$\Psi_H$. The two moments are
+\[
+ \beta_c=(\mathbb E_f\Bf(z_f)^2)^{1/2},\qquad
+ \beta_\partial=(\mathbb E_\partial\mathbb E_f[\Bf(\zeta(f))^2;\ \text{success}])^{1/2}.
+\]
+The grid statistic $\Delta(\tau)$ does not enter, and the hole
+drift is that of the unmodified block $G(z_\beta,p)$ with the
+factor $\kappa_u/k$; both are absorbed into $C_Q$ there. On
+success $\dist(\zeta,\frac12\Lam)\ge\frac16-e^{-2k}\ge\frac17$ by
+the hole distance above, and
+$|\zeta|\le|z_f|+D_*\le1.5+y+D_*$. Lemma~\ref{ch:lem:exit} gives
+\[
+ \beta_\partial/k\le1+\log7+\sqrt8\big((1.5+H)^2+3873(1+H)^2k\big)/k
+ \le1.1\cdot10^4(1+H)^2.
+\]
+The centre values give
+$\beta_c/k\le(5+(1.5+H)^2)/k\le7.25(1+H)^2$, by
+Lemma~\ref{ch:lem:grid} and
+$\dist(z_f,\frac12\Lam)\ge\dist(2f,\Z^2)/(2\sqrt2)$. Together
+$(\beta_c+\beta_\partial)/k\le1.2\cdot10^4(1+H)^2$. Since $c_B$
+increases in $y\le H$,
+\begin{equation}\label{ch:eq:KQ}
+ d\big(\Psi_H(\tau),c^b(\tau)\big)\le K_Q(H):=
+ C_Q\big(1+1.2\cdot10^4c_B(H)(1+H)^2\big)+1 .
+\end{equation}
+For the rest of the proof fix any admissible shift $b'$ and
+write $c(\tau)=c^{b'}(\tau)$. By Theorem~\ref{ri:thm:R} and
+Lemma~\ref{ch:lem:knot}, this centre has lower cap $0$ and
+satisfies $d(c(\tau),p)\le\sqrt r+2\sqrt{13.7+2\log(1+H)}$.
+Its displacement is at most
+\[
+B_R(H):=C_R\big(1+978(1.5+H)(1+H)+\sqrt{12.3+2\log(1+H)}\big)
+\]
+for the phase test with row $(1,\tau)$. Indeed the bound
+$B_R'(\tau)=C_R\big(1+2\sqrt2\pi(1.5+y)(\sqrt2+\sqrt{M_2(\tau)})
++\sqrt{h(\tau)}\big)$ of that theorem increases with $y$, and at
+$y=H\ge4$, $2\sqrt2\pi(\sqrt2+\sqrt{1.2\cdot10^4}(1+H))\le
+975.96(1+H)$. Put
+\begin{multline}\label{ch:eq:BH}
+ B_H:=\max\Big\{B_R(H),\ \lceil\sqrt H\,\rceil C_I\big(1+2\sqrt{H+1.443}\big),\\
+ 2\sqrt{13.7+2\log(1+H)},\ B_0+2C_m+\sqrt{2\log(H+1.443)}\Big\}.
+\end{multline}
+This proves (2). The second entry and the last are used for
+$g_\tau v$ below.
+
+\emph{(3).} By Lemma~\ref{ch:lem:frame} and (CH\ref{ch:P:F11}),
+$d(g_\tau v,p)\le\sqrt r+B_0+2C_m+\sqrt{2\log(y+1.443)}\le
+\sqrt r+B_H$. By Theorem~\ref{ri:thm:I}, which uses (FT), with
+$G=g_\tau$, $g_\tau v$ has lower cap $0$ and passes the test for
+$z=c(1,\tau)\fr s$, $c=y^{-1/2}$, with displacement at most
+$C_I(1+\|g_\tau\|+\|g_\tau^{-1}\|)\le C_I(1+2\sqrt{H+1.443})$.
+Since $\Phi_{(1,\tau)\fr s}(w)=\Phi_{z}(w/c)
+=\Phi_z(w/(c\lceil\sqrt y\rceil))^{\lceil\sqrt y\rceil}$ and
+$|w/(c\lceil\sqrt y\rceil)|\le|w|$, the displacement for the
+$(1,\tau)$-test is at most
+$\lceil\sqrt H\rceil C_I(1+2\sqrt{H+1.443})\le B_H$. So $c(\tau)$
+and $g_\tau v$ satisfy the hypotheses of
+Lemma~\ref{lem:thetaunique}, which uses (U), with $B=B_H$ and
+$n_\tau\le H+3$:
+$d(c(\tau),g_\tau v)^2\le\big(4B_H^2+8(3B_H+2(H+3)C_5)\big)(1+\sqrt r)$.
+At $\tau=\ii$, (CH\ref{ch:P:F11}) and Lemma~\ref{lem:thetaunique}
+with $B=B_0$, $n_{\ii}=2$ give
+$d(a,v)^2\le(4B_0^2+8(3B_0+4C_5))(1+\sqrt r)$. Since $g_\tau$ acts
+isometrically, $d(g_\tau v,g_\tau a)=d(v,a)$, and $g_\tau a=A(\tau)$.
+The comparisons may be made on canonical restrictions with
+spectators appended, uniformly along band-dependent test points,
+by Proposition~\ref{ri:prop:CR}. For a lift $\gamma\tau$ use
+$b'=L_\gamma^{-1}b$ at the reduced point $\tau$. By
+Corollary~\ref{sl:cor:reduction} the first leg, from $\Psi_H$
+to the transported centre, costs at most $K_Q(H)$. The other
+two distances are unchanged by the label isometry. Thus by
+$(x+y+z)^2\le3(x^2+y^2+z^2)$, writing $q$ for the core point,
+\begin{gather}
+ d\big(\Psi_H(q),A(q)_{\rm band}\big)^2\le K_3(H)(1+\sqrt r),\notag\\
+ K_3(H):=3K_Q(H)^2+12(B_H^2+B_0^2)+24\big(3B_H+3B_0+2(H+5)C_5\big).
+ \label{ch:eq:K3}
+\end{gather}
+Finally $c_B(H)=O(1+H)$, so $K_Q=O((1+H)^3)$. Also
+$B_R=O((1+H)^2)$ and the other entries of $B_H$ are $O(1+H)$.
+Hence $K_3(H)\le C_*(1+H)^6$. \qed
+
+\begin{remark}\label{ch:rem:KQ}
+By Corollary~\ref{eq:cor:Q} the displayed form of the knot
+comparison may also contain the nonnegative terms
+$C_Q\Delta(\tau)$ and $C_Q\Delta_\beta(\tau)$, whether
+$\Delta_\beta$ is read for the modified or the unmodified block.
+Adding the bounds $\Delta\le18.1+3.41H$ and
+$\Delta_\beta\le18+5.9H+n_{\rm el}(\log(1+c_{\rm el})+6.9+0.8H)$
+(Proposition~\ref{ch:prop:logsv}\,(3), Lemmas~\ref{ch:lem:grid},
+\ref{ch:lem:siegel}\,(4) and~\ref{ch:lem:interp}) gives a larger
+admissible value of $K_Q$, still of order $(1+H)^3$. None of the
+exponents below changes.
+\end{remark}
+
+\subsection{The cusp tail and the motion}\label{ch:sec:motion}
+
+\begin{lemma}[A comparison field of small energy]\label{ch:lem:Bfield}
+Let $b$ be the barycentre of $g_sS_0$ for $s$ uniform on
+$[0,r]$, and let $B=F_{(b,b)}$ be the homogeneous field of the
+diagonal pair $(b,b)$. Then $J(B)\le8\pi/r$. For $k\ge k_\Theta$
+the constant distance $\beta_B:=d((b,b),S)$ satisfies
+$\beta_B^2\le\frac{185}9r$.
+\end{lemma}
+\begin{proof}
+$S_0$ is a node, a localized Maxwell state of real dimension $2$
+on $[0,1]$. By \cite[Lemma~E.12, p.~125]{Adelic} as in the proof
+of Lemma~\ref{er:lem:stops}, $d(g_sS_0,S_0)\le2\sqrt{|s|}$. By
+Sturm's inequality \cite[Theorem~6.3]{Sturm},
+$d(b,S_0)\le\frac1r\int_0^r2\sqrt s\,\dd s=\frac43\sqrt r$. For
+$0<h\le r$, $g_hb$ is the barycentre over $[h,r+h]$. Couple the
+two laws by moving mass $h/r$ by $d(S_0,g_rS_0)\le2\sqrt r$. So
+$d(b,g_hb)\le2h/\sqrt r$ and $p(b)\le2/\sqrt r$. The point $b$ is
+Maxwell (the Maxwell set is closed and convex) and localized
+(Theorem~E.6, since $r\le k$, and barycentres). So the diagonal
+formula \cite[Section~G2, p.~162]{Adelic} gives
+$H(b,b)=2p(b)^2\le8/r$, and Lemma~\ref{er:lem:homog} gives
+$J(B)=\pi H(b,b)\le8\pi/r$. Finally
+$d(b,S_1)\le d(b,S_0)+d(S_0,S_1)\le(\frac43+3)\sqrt r$ for
+$k\ge k_\Theta$ (($\Theta4$) of Lemma~\ref{er:lem:theta}), so
+$\beta_B^2\le(\frac{16}9+\frac{169}9)r$.
+\end{proof}
+
+This field $B$ replaces the marker field of
+\cite[p.~159]{Adelic}. It uses only stated results, and its
+energy tends to zero.
+
+\begin{lemma}[Poincar\'e inequality on $Y$]\label{ch:lem:poincare}
+For $u\in H^1(Y)$ with mean $\bar u$,
+$\|u-\bar u\|_{L^2(Y)}^2\le\frac{16}3\int_Y|\nabla u|^2\,\dd A
+=\frac{32}3E(u)$.
+\end{lemma}
+\begin{proof}
+$Y=\Gamma(3)\backslash\HH$ is a congruence surface. By Selberg's
+theorem \cite{Selberg} (see \cite[Chapter~11]{Iwaniec}) every
+nonzero eigenvalue of the Laplacian satisfies $\lambda\ge3/16$,
+and the continuous spectrum is $[\frac14,\infty)$. So the bottom
+of the spectrum on the orthogonal complement of the constants is
+at least $3/16$. Apply the variational characterization on the
+form domain $H^1(Y)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ch:thm:motion}]
+Write $\varepsilon=d\big(S,(A^-,A^+)\big)$,
+$\rho=1+\sqrt r$ and
+$E_H(\tau)=d(\Psi_H(\tau),A(\tau)_{\rm band})$. By
+Theorem~\ref{ce:thm:K}, $\varepsilon\le C_K=3\sqrt{2(9\log2+\Ct+1)}$
+for $k\ge k_K$, where $k_K\le k_{\rm abs}$. Let $F_0'$ be the
+band-restricted, spectator-enlarged field of $S$ and
+$G=\Psi_H^{\otimes2}\otimes{}$spectators; by (SB) they are
+sections of one flat bundle. By the Cayley identification
+\cite[pp.~168--169]{Adelic}, $F_{(A^-,A^+)}=A(\cdot)^{\otimes2}$. Linear
+changes are isometric, restriction contracts, and squared
+distances of tensor factors add. The Cayley change of the two
+copies is unitary but not integral, so canonical restriction
+$\rho_n$ does not commute with it exactly (Theorem~E.6 commutes
+only with integral changes): $\rho_nF_{(A^-,A^+)}$ and
+$(\rho_nA)^{\otimes2}$ differ by a band error that tends to zero
+as $n\to\infty$, uniformly on the compact core by (E1). In the
+full band convention of Definition~\ref{ch:def:core}, where
+distances are upper limits as $n\to\infty$, this error does not
+appear. Hence on the core
+$d(F_0',G)\le\varepsilon+\sqrt2E_H\le\varepsilon+\sqrt{2K_3(H)\rho}$
+by Theorem~\ref{ch:thm:core}\,(3). At a core point $q$ outside $\cF_H$ this
+uses the chart covariance of Section~\ref{sl:sec:main}: with $\tau\in\cF_H$ the
+reduced point and $b'=L_\gamma^{-1}b$ the shift there, the deck barycentre
+gives only $E_H(q)\le1+d(\psi^{b'}(\tau),c^{b'}(\tau))+d(c^{b'}(\tau),A(\tau))$,
+not an equality, and the proof of Theorem~\ref{ch:thm:core}\,(3) bounds the
+square of the right side by $K_3(H)\rho$. With $|Y_H|\le4\pi$,
+\[
+ \textstyle\int_{Y_H}d(F_0',G)^2\le4\pi(2\varepsilon^2+4K_3\rho).
+\]
+On the tail $T_H$, with $B$ from Lemma~\ref{ch:lem:Bfield},
+band-restricted and spectator-enlarged in the same way (which only
+contracts), and $u=d(B,G)$:
+$d(F_0',G)\le\beta_B+\bar u+|u-\bar u|$. Averaging
+$u\le\beta_B+d(F_0',G)$ over the core, with $|Y_H|\ge9.56$
+(Lemma~\ref{ch:lem:cusps}), gives
+$\bar u\le\beta_B+\varepsilon+\sqrt{2K_3\rho}+\sqrt{V/9.56}$, where
+$V=\|u-\bar u\|^2$. Hence
+$3\beta_B^2+3\bar u^2\le15\beta_B^2+12\varepsilon^2+24K_3\rho+12V/9.56$.
+Then
+\[
+ \textstyle\int_{T_H}d(F_0',G)^2\le\frac{12}H(15\beta_B^2+12\varepsilon^2+24K_3\rho)
+ +\big(3+\frac{144}{9.56H}\big)V .
+\]
+By Proposition~\ref{sl:prop:L2}, Lemma~\ref{ch:lem:poincare},
+Lemma~\ref{ch:lem:Bfield}, Theorem~\ref{ch:thm:core}\,(1) and
+$k\ge K_1(H)$ (so $J(\Psi_H)\le(C_E+1)/k$, and $J(G)=2J(\Psi_H)$
+by additivity on tensor products, \cite[Theorem~E.15]{Adelic}),
+$V\le\frac{64}3(8\pi/r+2(C_E+1)/k)$. With $H\ge4$ and
+$\beta_B^2\le\frac{185}9r$, the integrated distance $\delta$ in
+the full band convention satisfies
+\[
+ \delta^2\le\frac{3700\,r}H+61.14\,\varepsilon^2+122.3\,K_3\rho+\frac{3629}r
+ +\frac{288.9(C_E+1)}k .
+\]
+By Proposition~\ref{sl:prop:L1}, which uses (SB) and (BL),
+$\sqrt{A_Y}\,d(S',S)\le2\delta+\sqrt{2t_0J(G)}$, so
+$d(S',S)^2\le(8\delta^2+4t_0J(G))/(4\pi)\le
+\frac2\pi(\delta^2+(C_E+1)r^{3/5})$. Clamping is nonexpansive
+\cite[Section~G5, p.~167]{Adelic}, so
+$d(\cR(S),S)=d(\cl S',\cl(A^-,A^+))\le d(S',S)+\varepsilon$.
+Therefore
+$d(\cR(S),S)^2\le\frac4\pi(\delta^2+(C_E+1)r^{3/5})+2\varepsilon^2$.
+Divide by $r$ and use $\rho/r\le2/\sqrt r$:
+$\frac4\pi\cdot3700<4711$, $(\frac4\pi\cdot61.14+2)C_K^2<80C_K^2
+=1440(9\log2+\Ct+1)$, $\frac4\pi\cdot122.3\cdot2<312$,
+$\frac4\pi\cdot3629<4621$, $\frac4\pi\cdot288.9<368$,
+$\frac4\pi<1.28$. The bound for $d(S',S)^2$ is smaller.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ch:thm:claimC}]
+Let $j\ge1$, $H=H(j)=9422j\ge4$ and
+$k\ge\max\{k_\Theta,\varphi_M(j)\}$. Then $k\ge K_0(H),K_1(H)$, so
+Theorem~\ref{ch:thm:motion} applies. We have $4711/H\le1/(2j)$,
+and each of the remaining five terms is at most $1/(10j)$. For the
+term $312K_3/\sqrt r$ this is $r\ge(3120jK_3(H))^2$. For
+$1440(9\log2+\Ct+1)/r$ it is $r\ge14400(9\log2+\Ct+1)j$. For
+$4621/r^2$ it is $r^2\ge46210j$, which follows from $r\ge215j$. For
+$368(C_E+1)/(kr)$ it is $k\ge3680(C_E+1)j$ (as $r\ge1$). For
+$1.28(C_E+1)r^{-2/5}$ it is $r\ge(12.8(C_E+1)j)^{5/2}$. All of
+these hold since $r=\log k\ge\varrho(j)$. The sum is at most
+$1/j$.
+
+The constants $C_E,\Ct,C_Q,C_R,C_I,C_5,B_0,C_m,n_{\rm el},
+c_{\rm el},k_{\rm abs},k_\Theta$ are fixed numbers. Replace each by
+an integer upper bound. Then $K_0,K_1,K_Q,B_H,K_3$ are
+compositions of polynomials, $\sqrt{\cdot}$, $\log$,
+$\lceil\cdot\rceil$ and $\max$, each bounded by an integer
+polynomial in $H$. So $j\mapsto\varphi_M(j)$ is bounded by $\exp$
+of a polynomial in $j$ of degree $14$, coming from
+$(jK_3(9422j))^2$ with $K_3=O(H^6)$. Bounded exponentiation of a
+polynomial is elementary in the sense of Kalm\'ar and therefore
+primitive recursive. Whatever the values of the absolute
+constants, $j\mapsto\max\{\text{constant},f(j)\}$ is primitive
+recursive (Remark~\ref{rd:rem:effective}).
+\end{proof}
+
+\begin{remark}[Order of quantifiers]\label{ch:rem:order}
+The test field $\Psi_H$ in the variational inequality may depend
+on $j$ and $k$. $\cR(S)$ and $S$ do not depend on $H$, so choosing
+$H=H(j)$ is legitimate. This is the order used in
+Corollary~\ref{cor:firstpath}: first $H$, then $r$.
+\end{remark}
+
+%======================================================================
+\subsection{The clamp error}\label{ch:sec:clamp}
+
+The preprint states that the clamped initial field is ``within
+$o(\sqrt r)$ of this tensor square by order equality and (D7)''
+\cite[p.~169]{Adelic}. We prove an $O(1)$ bound without (D7).
+
+\paragraph{Objects.} We work at a fixed scale $k\ge3$ on the cap
+interval $[0,1]$ of \cite[Section~G5]{Adelic}, so the cap width is
+$T=1$. All objects are pad points on two real wires (one complex
+scalar). $m$ is the real Maxwell marker \cite[p.~128]{Adelic},
+$m_2=m\otimes m$ the complex marker, a localized complex Maxwell
+state of real dimension~$2$, and $g_t$ is scalar dilation by
+$e^t$ \cite[p.~125]{Adelic}. $A^+$ is the complex activation and
+$A^-=\varsigma A^+$, where $\varsigma$ negates the second real
+coordinate \cite[Section~F8, p.~146]{Adelic}. The stops
+\cite[p.~167]{Adelic}: $L$ is the barycentre of $g_tm_2$ for $t$
+uniform on $[Ck,(C+1)k]$, and $U$ the barycentre for $t$ uniform
+on $[-(C+1)k,-Ck]$; we write $\mu_L,\mu_U$ for these laws. The
+clamp is $\cl a=(a\vee L)\wedge U$, where $\vee$ and $\wedge$ are
+the higher and lower outputs of the ordinary comparator.
+$S=(S_0,S_1)=(\cl A^-,\cl A^+)$ is the clamped pair, and by the
+Cayley basis computation on pp.~168--169 the tensor square of the base
+activation is $(A^-,A^+)$. Distances of pairs are product
+distances; by \cite[Theorem~B.12]{Adelic} this agrees with the
+tensor product reading,
+$d(S,(A^-,A^+))^2=d(S_0,A^-)^2+d(S_1,A^+)^2$. The defect is
+$D(y,x)=e_1(x\to y)$ \cite[Definition~D.3]{Adelic}; on the pad
+$D$ denotes $D_0$ of Proposition~E.10. Write $\sigma=\log2$.
+
+\paragraph{Cited statements.} Page numbers refer to
+\cite{Adelic}. ``Text'' is as in Section~\ref{sec:readings}.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(CE\arabic{enumi})}
+\item\label{ce:Q:caps} \emph{Caps} (pp.~104--105): each cap
+condition defines a closed convex set, and tensor products
+inherit common caps. \emph{Proposition~D.6} (p.~105), (D3).
+\emph{Theorem~D.9} (p.~108): graded factors inherit the caps. Text
+in the proof of D.9 and on p.~109: the comparator is grading after
+the shear by the difference of labels; the sheared state keeps
+the common caps.
+\item\label{ce:Q:D6} \emph{Section~D6 text} (p.~107): grading is
+nonexpansive and fixes split products. \emph{Comparator
+paragraph} (p.~109), (D5).
+\item\label{ce:Q:E1} \emph{Section~E1}. Definition~E.1 (p.~115):
+localized points, localization at scale $S$. Text (p.~115):
+``Every restriction of a pad point is capped''; ``By density
+$\rho_nx\to x$ for every pad point $x$''; localized points are
+closed under barycentres of uniformly localized data with bounded
+separable support; the pad space is convex. Text (p.~116),
+one-sided estimates: high tails above $j$ imply
+$\ell(x)\ge\ell(p_j)-O(1)$, low tails below $j$ imply
+$\ell(x)\le\ell(p_j)+O(1)$, ``With fixed cap and tail bounds all
+constants here are independent of $j$.'' Definition of tails
+(p.~116): high tails above $j$ means splitting off the positions
+at or above $j+i$ with error $Ce^{-ci}$ for all $i$ above a fixed
+offset; low tails below $j$ uses the positions strictly below
+$j-i$.
+\item\label{ce:Q:E6} \emph{Theorem~E.6} (p.~120):
+$\mathrm{GL}_m(\R)$ acts continuously by $W$-isometries,
+compatibly with products. For integral matrices the action on a
+common band after canonical restriction is the cyclic
+automorphism.
+\item\label{ce:Q:E4} \emph{Section~E4a text} (p.~122): grading on
+the pad is nonexpansive and preserves localization; the
+comparator is equivariant under simultaneous linear changes; ``An
+integral section gives the computation on localized inputs to
+exponential accuracy by the finite comparator''.
+\item\label{ce:Q:E9} \emph{Lemma~E.9} (p.~123): ``High tails above
+$j$ on either input pass to the higher output, and high tails on
+both pass to the lower output. Low tails below $j$ on either input
+pass to the lower output, and low tails on both pass to the higher
+output. The exponential constants and starting offsets may change
+uniformly.''
+\item\label{ce:Q:E10} \emph{Proposition~E.10} (p.~124): $D_0$ is
+the supremum of the finite defects over all finite bands; it is
+lower semicontinuous, convex, and invariant under simultaneous
+linear changes; for two localized inputs
+\[
+ D_0(a,b)=\ell(a)-\ell(a_-)=\ell(a_+)-\ell(b).\tag{E2}
+\]
+\item\label{ce:Q:E11} \emph{Definition~E.11} (p.~125): a state on a
+real scalar wire is Maxwell if all its tensor powers are invariant
+under orthogonal mixing of the copies; for a complex scalar use
+unitary mixing. Text (p.~125): the condition is closed and convex;
+comparison preserves it; the tensor square of a real Maxwell state
+is complex Maxwell.
+\item\label{ce:Q:E12} \emph{Lemma~E.12} (p.~125): for a localized
+Maxwell state $a$ of real dimension $\mathsf m$ and cap width $T$,
+\[
+ D(g_ta,g_va)=\mathsf mT\log\frac{\sqrt{e^{2t}+e^{2v}}}{e^t}.\tag{E3}
+\]
+Text (p.~128): ``both self-defects of a localized Maxwell state
+equal $\mathsf mT(\log2)/2$ before division by $r$''.
+\item\label{ce:Q:E13} \emph{Theorem~E.13} (p.~126): the
+constructed Maxwell state has ``high tails above $0$ and low tails
+below $-2R$ with uniform constants. In particular \dots\ localized
+at scale $R+1$.'' Here $R=\lceil4k\rceil$ (Proposition~F.11,
+p.~143). The text on p.~144 applies this to the activation.
+Section~F8 (p.~146): $A^\pm$ are complex Maxwell.
+\item\label{ce:Q:E8} \emph{Section~E8 text}. End of Section~E7
+(p.~128): the marker has both tails at zero, $d(m,p)=O(1)$ and
+$\ell(m)=O(1)$ ``uniformly in $k$''. Full band convention, item~2
+(p.~129). Comparison with steps (p.~130): ``Here the $O(1)$ bounds
+on lengths and distances are before division by $r$''; ``for a
+Maxwell marker $m$ the dilate $g_tm$ has both tails at
+$\lfloor t/\log2\rfloor$ and lies within $O(1)$ of that step,
+uniformly for arbitrary real $t$.''
+\item\label{ce:Q:G5} \emph{Section~G5 text} (pp.~167--169): the
+stops, the clamp, the choice of $C$ (``sufficiently large''), the
+clamped pair and the Cayley basis.
+\end{enumerate}
+From Section~\ref{sec:rates-square} we use the finite band
+convention (Convention~\ref{fs:conv:FB}), the exact lattice rules
+of Lemma~\ref{fs:lem:rules} and the signed swap of
+Lemma~\ref{fs:lem:swap}. For sign-invariant states $a,b,c$ in the
+anchor parallel set on like label groups with caps in $[l,u]$, on
+a finite band, the rules used are:
+\begin{enumerate}
+\renewcommand{\labelenumi}{(CN\arabic{enumi})}
+\item\label{ce:N:join} $D(a\vee b,c)\le D(a,c)+D(b,c)$ and
+$D(c,a\wedge b)\le D(c,a)+D(c,b)$;
+\item\label{ce:N:arrow} $D(a,a\vee b)\le2D(a,a)+D(b,b)$, also with
+$a,b$ exchanged;
+\item\label{ce:N:length} $D(a,b)-D(b,a)=\ell(a)-\ell(b)$,
+$\ell(a\wedge b)=\ell(a)-D(a,b)$, $\ell(a\vee b)=\ell(b)+D(a,b)$;
+\item\label{ce:N:tri} $D(a,c)\le D(a,b)+D(b,c)$;
+\item\label{ce:N:self} $D(a\vee b,a\vee b)\le3\big(D(a,a)+D(b,b)\big)$;
+\item\label{ce:N:swap} (signed swap) for sign-invariant $x,y$ with
+caps in an interval of width $T$,
+$d(x,y)\le2\sqrt{T\,D(y,x)}+\sqrt{T\,D(x,y)}$.
+\end{enumerate}
+These are exact and use only Lemma~D.4, (D3), (D4), (D5), the
+identity after Definition~D.3 and Theorem~B.12.
+
+\begin{theorem}[Clamp error]\label{ce:thm:K}
+Let the stop constant of
+\cite[Section~G5]{Adelic} satisfy $C\ge7$. Let $\Ct$, $k_\tau$ be
+the absolute constants of Lemma~\ref{ce:lem:dilates}. For
+$k\ge k_K:=\max\{3,k_\tau\}$ and $a\in\{A^-,A^+\}$:
+\begin{enumerate}
+\item $D(a,\cl a)\le9\sigma+\Ct+e^{-4Ck}$ and $D(\cl a,a)\le9\sigma+\Ct$;
+\item $d(a,\cl a)\le3\sqrt{9\sigma+\Ct+e^{-4Ck}}$, and
+$d(\cl A^-,A^-)=d(\cl A^+,A^+)$;
+\item $d\big(S,(A^-,A^+)\big)\le3\sqrt{2(9\sigma+\Ct+e^{-4Ck})}\le
+C_K:=3\sqrt{2(9\log2+\Ct+1)}$.
+\end{enumerate}
+Since $k_\tau=3$, $k_K=3$. All
+defects and distances are unnormalized.
+\end{theorem}
+
+By Proposition~\ref{fs:prop:clamp}, whose proof uses
+Lemma~\ref{ce:lem:dilates}\,(2), the defects in item~(1) are also
+at most $C_F=6\log2+\Ct+1$ when $D(a\vee L,a\vee L)\le\sigma$, which
+holds by Remark~\ref{ce:rem:sharp}\,(a); with it item~(3) holds with
+$C_K=3\sqrt{2C_F}$. The proof below does not depend on that
+proposition. The constant $C_K$ enters
+Theorem~\ref{ch:thm:motion} only through
+$80C_K^2=1440(9\log2+\Ct+1)$.
+
+\begin{lemma}[Jensen]\label{ce:lem:jensen}
+Let $Z$ be a complete CAT(0) space,
+$\phi\colon Z\to[0,\infty]$ convex and lower semicontinuous, and
+$\nu$ a Borel probability measure on $Z$ with compact support.
+Suppose $\phi$ is finite at every finite inductive mean of points
+of the support. Then $\phi(b(\nu))\le\int\phi\,\dd\nu$, where
+$b(\nu)$ is the barycentre.
+\end{lemma}
+\begin{proof}
+We may assume $\int\phi\,\dd\nu<\infty$. Let $Y_1,Y_2,\dots$ be
+independent with law $\nu$. Put $S_1=Y_1$, and let $S_n$ be the
+point at fraction $1/n$ on the geodesic from $S_{n-1}$ to $Y_n$.
+By Sturm's law of large numbers \cite[Section~4]{Sturm},
+$S_n\to b(\nu)$ almost surely; the support is bounded. Convexity
+gives $\phi(S_n)\le\frac{n-1}n\phi(S_{n-1})+\frac1n\phi(Y_n)$, and
+by induction $\phi(S_n)\le\frac1n\sum_{i\le n}\phi(Y_i)$. All terms
+are finite by hypothesis. By the strong law of large numbers on
+$\R$ the right side tends to $\int\phi\,\dd\nu$ almost surely.
+Lower semicontinuity gives $\phi(b(\nu))\le\liminf\phi(S_n)$.
+\end{proof}
+
+\begin{lemma}[Barycentres of couplings]\label{ce:lem:coupling}
+Let $Z_1,Z_2$ be complete CAT(0) spaces and $Z_1\times Z_2$ their
+product with $d^2=d_1^2+d_2^2$. If $\nu$ on the product has
+compactly supported marginals $\nu_1,\nu_2$, then
+$b(\nu)=(b(\nu_1),b(\nu_2))$.
+\end{lemma}
+\begin{proof}
+$b(\nu)$ is the unique minimizer of
+$z\mapsto\int d(z,w)^2\,\dd\nu(w)=\int d_1(z_1,w_1)^2\,\dd\nu_1
++\int d_2(z_2,w_2)^2\,\dd\nu_2$. The two terms are minimized
+separately.
+\end{proof}
+
+We apply these with $Z$ the product of two copies of the pad on
+$[0,1]$ (two wires). It is a closed convex subset of the ambient
+pad, a completed inductive limit of CAT(0) spaces (Section~E1).
+We take $\phi=D_0$, which is convex and lower semicontinuous on
+pairs by (CE\ref{ce:Q:E10}). The supports below are images of
+compact intervals under $t\mapsto g_tm_2$, which is continuous by
+(CE\ref{ce:Q:E6}). Finite inductive means of such points lie on
+geodesics between localized points. Localized points are closed
+under geodesics (Section~E1, p.~115), and $D_0$ is finite on
+localized points (CE\ref{ce:Q:E10}).
+
+\begin{lemma}[Stops]\label{ce:lem:stops}
+For every $C>0$ and $k\ge3$:
+\begin{enumerate}
+\item $L$ and $U$ are localized pad points, and every canonical
+restriction $L_n,U_n$ has caps $[0,1]$.
+\item $(-1)\cdot L=L$, $\varsigma L=L$, and likewise for $U$. Also
+$(-1)\cdot A^+=A^+$.
+\item $D(L,L)\le\sigma$, $D(U,U)\le\sigma$ and $D(A^+,A^+)=\sigma$.
+\item $D(L,U)\le e^{-4Ck}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The dilates $g_tm_2$, $|t|\le(C+1)k$, are uniformly localized
+at scale $O((C+1)k)$ by (CE\ref{ce:Q:E6}). Barycentres of uniformly
+localized data with bounded support are localized and lie in the
+convex pad (CE\ref{ce:Q:E1}). Restrictions of pad points are
+capped (CE\ref{ce:Q:E1}). Section~G5 itself states ``localization
+at scale $k$'' for the stops.
+
+(2) The orthogonal group of one copy is $\{\pm1\}$. So
+Definition~E.11 with a single copy gives $(-1)\cdot m=m$. For the
+complex Maxwell $A^+$, the unitary group of one copy contains
+$-1$, acting as $-I$ on the two real wires; hence
+$(-1)\cdot A^+=A^+$. By compatibility with products
+(CE\ref{ce:Q:E6}), $-I$ and $\varsigma=\mathrm{diag}(1,-1)$ fix
+$m_2=m\otimes m$. They commute with the scalar $g_t$, so they fix
+each $g_tm_2$. They act by isometries, and isometries carry
+barycentres to barycentres.
+
+(3) By Lemma~\ref{ce:lem:coupling}, $(L,L)$ is the barycentre of
+the law of $(g_tm_2,g_tm_2)$, $t\sim\mu_L$.
+Lemma~\ref{ce:lem:jensen} and (E3) with $t=v$, $\mathsf m=2$,
+$T=1$ give
+$D(L,L)\le\int D(g_tm_2,g_tm_2)\,\dd\mu_L(t)=2\log\sqrt2=\sigma$.
+The same argument applies to $U$. For $A^+$ apply (E3) with
+$t=v=0$; $A^+$ is localized (CE\ref{ce:Q:E13}) and complex Maxwell
+(Section~F8).
+
+(4) $(L,U)$ is the barycentre of $\mu_L\otimes\mu_U$ pushed forward
+by $(t,v)\mapsto(g_tm_2,g_vm_2)$. For $t\ge Ck$ and $v\le-Ck$, (E3)
+gives $D(g_tm_2,g_vm_2)=\log(1+e^{2(v-t)})\le e^{2(v-t)}\le
+e^{-4Ck}$. Apply Lemma~\ref{ce:lem:jensen}.
+\end{proof}
+
+\begin{lemma}[Dilates against the activation]\label{ce:lem:dilates}
+There are absolute $\Ct$ and
+$k_\tau=3$ such that for
+$k\ge k_\tau$:
+\begin{enumerate}
+\item $D(g_tm_2,A^+)\le\Ct$ for every $t\ge0$;
+\item $D(A^+,g_vm_2)\le\Ct$ for every $v\le-2R\log2$,
+$R=\lceil4k\rceil$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Threshold monotonicity.} If $x$ has high tails above $0$
+with constants $(C_1,c_1,i_1)$, then it has high tails above every
+$j\ge0$ with the same constants. Indeed, for $i\ge i_1$ the
+positions at or above $j+i$ are the positions at or above
+$i'=j+i\ge i_1$. They split off with error
+$C_1e^{-c_1i'}\le C_1e^{-c_1i}$. Likewise, low tails below $-2R$
+imply low tails below every $j'\le-2R$ with the same constants.
+The positions strictly below $j'-i$ are those strictly below
+$-2R-i'$ with $i'=i+(-2R-j')\ge i$.
+
+\emph{Data.} By (CE\ref{ce:Q:E13}), $A^+$ has high tails above $0$
+and low tails below $-2R$ on both wires. By (CE\ref{ce:Q:E8}),
+$g_tm$ has both tails at $j=\lfloor t/\log2\rfloor$. On two wires,
+$g_tm_2=g_tm\otimes g_tm$ has both tails at $j$ on both wires. The
+splitting errors combine by Theorem~B.12, at the cost of a factor
+$\sqrt2$. Under (T) all these constants are independent of $k$ and
+$t$. Let $\Theta$ be the resulting fixed tail data, enlarged by
+Lemma~E.9 to cover the outputs below. Let $c_\ell$ be the constant
+of the Section~E1 one-sided estimates for $\Theta$, cap width $1$
+and two wires. Under (T) it is absolute and independent of the
+threshold. Put $\Ct=2c_\ell$.
+
+(1) Let $t\ge0$, $j=\lfloor t/\log2\rfloor\ge0$, $y=g_tm_2$. Both
+$y$ and $A^+$ have high tails above $j$. By Lemma~E.9 the lower
+output $y_-$ of the comparator on $(y,A^+)$ has high tails above
+$j$ with constants in $\Theta$. It is localized, because grading
+on the pad preserves localization (CE\ref{ce:Q:E4}). By (E2),
+$D(y,A^+)=\ell(y)-\ell(y_-)$. By the one-sided estimates,
+$\ell(y)\le\ell(p_j)+c_\ell$ ($y$ has low tails below $j$) and
+$\ell(y_-)\ge\ell(p_j)-c_\ell$. Hence $D(y,A^+)\le2c_\ell$.
+
+(2) Let $v\le-2R\log2$, $j'=\lfloor v/\log2\rfloor\le-2R$,
+$y=g_vm_2$. Both $A^+$ and $y$ have low tails below $j'$. By
+Lemma~E.9 the higher output $A^+_+$ of the comparator on $(A^+,y)$
+has low tails below $j'$. By the second form of (E2),
+$D(A^+,y)=\ell(A^+_+)-\ell(y)\le(\ell(p_{j'})+c_\ell)-(\ell(p_{j'})-c_\ell)$,
+using the high tails of $y$ above $j'$. This is the argument of
+\cite[p.~130]{Adelic} for ``$b\le m$''.
+\end{proof}
+
+\begin{lemma}[Stops against the activation]\label{ce:lem:stopsact}
+Assume $C\ge7$ and $k\ge k_\tau$.
+Then $D(L,A^+)\le\Ct$ and $D(A^+,U)\le\Ct$.
+\end{lemma}
+\begin{proof}
+$(L,A^+)$ is the barycentre of the law of $(g_tm_2,A^+)$,
+$t\sim\mu_L$ (Lemma~\ref{ce:lem:coupling} with a Dirac marginal).
+For $t\in[Ck,(C+1)k]$ we have $t\ge0$, so
+Lemmas~\ref{ce:lem:jensen} and~\ref{ce:lem:dilates}\,(1) give
+$D(L,A^+)\le\Ct$. For $U$ we need $-Ck\le-2R\log2$, that is
+$Ck\ge2\lceil4k\rceil\log2$. Since $\lceil4k\rceil\le5k$ and
+$10\log2<6.94$, this holds for $C\ge7$ and all $k\ge1$. Then apply
+Lemma~\ref{ce:lem:dilates}\,(2) and Lemma~\ref{ce:lem:jensen}.
+\end{proof}
+
+\begin{remark}[The stop constant]\label{ce:rem:stopconst}
+\cite[Section~G5]{Adelic} chooses $C$ ``sufficiently large'' for
+macroscopic order. The $O(1)$ bounds need $Ck\ge2R\log2$: the stop
+displacement must exceed the low-tail radius $2R$ of the
+activation. $C\ge7$ is compatible with the choice of
+\cite{Adelic}. The dilation speeds of the stops,
+$p(L),p(U)\le2/\sqrt k$ (Lemma~\ref{er:lem:stops}), do not depend
+on $C$.
+\end{remark}
+
+Fix $k\ge k_\tau$ and $C\ge7$. For a band radius $n$ put
+$a=\rho_nA^+$, $L_n=\rho_nL$, $U_n=\rho_nU$. Let $x_n$ be the
+higher output of the finite comparator on $(a,L_n)$ (either
+order), and let $\bar a_n$ be the lower output on $(x_n,U_n)$
+(either order).
+
+\begin{lemma}[Inputs on the band]\label{ce:lem:inputs}
+$a,L_n,U_n$ are sign-invariant states in the anchor parallel set
+on the band, with caps $[0,1]$. So are $x_n$ and $\bar a_n$.
+Moreover
+\[
+ D(a,a),\,D(L_n,L_n),\,D(U_n,U_n)\le\sigma,\qquad
+ D(L_n,a),\,D(a,U_n)\le\Ct,\qquad D(L_n,U_n)\le e^{-4Ck}.
+\]
+\end{lemma}
+\begin{proof}
+Canonical restrictions of pad points lie in the parallel set of
+the band and are capped (CE\ref{ce:Q:E1}). Negation is integral,
+so it commutes with restriction (CE\ref{ce:Q:E6}; Section~E8,
+item~1). With Lemma~\ref{ce:lem:stops}\,(2) this gives sign
+invariance. The finite comparator is an integral shear followed
+by grading, so its outputs keep the common caps
+(CE\ref{ce:Q:caps}). It is equivariant under simultaneous
+negation, which preserves the diagonal and difference flags. So
+outputs of sign-invariant inputs are sign-invariant. Each finite
+defect between restrictions is at most the pad defect, by the
+supremum formula (CE\ref{ce:Q:E10}). Apply
+Lemmas~\ref{ce:lem:stops} and~\ref{ce:lem:stopsact}.
+\end{proof}
+
+\begin{proposition}[Clamp defects, exact]\label{ce:prop:finite}
+On every band,
+\[
+\begin{gathered}
+ D(a,x_n)\le3\sigma,\quad D(x_n,a)\le3\sigma+\Ct,\quad
+ D(x_n,x_n)\le6\sigma,\quad D(x_n,U_n)\le\Ct+e^{-4Ck},\\
+ D(\bar a_n,x_n)\le D(x_n,x_n),\qquad
+ D(x_n,\bar a_n)\le D(x_n,x_n)+D(x_n,U_n),\\
+ D(a,\bar a_n)\le9\sigma+\Ct+e^{-4Ck},\qquad D(\bar a_n,a)\le9\sigma+\Ct .
+\end{gathered}
+\]
+\end{proposition}
+\begin{proof}
+All rules are (CN\ref{ce:N:join})--(CN\ref{ce:N:self}),
+applicable by Lemma~\ref{ce:lem:inputs}. Write $x=x_n$,
+$\bar a=\bar a_n$.
+\begin{itemize}
+\item By (CN\ref{ce:N:arrow}): $D(a,x)\le2D(a,a)+D(L_n,L_n)\le3\sigma$.
+\item By (CN\ref{ce:N:length}): $\ell(x)=\ell(L_n)+D(a,L_n)$ for the
+order $(a,L_n)$, and $D(a,L_n)-D(L_n,a)=\ell(a)-\ell(L_n)$. Hence
+$\ell(x)-\ell(a)=D(L_n,a)$. For the order $(L_n,a)$ this is the
+rule directly. Then
+$D(x,a)=D(a,x)+\ell(x)-\ell(a)=D(a,x)+D(L_n,a)\le3\sigma+\Ct$.
+\item By (CN\ref{ce:N:self}): $D(x,x)\le3(D(a,a)+D(L_n,L_n))\le6\sigma$.
+\item By the join rule (CN\ref{ce:N:join}):
+$D(x,U_n)\le D(a,U_n)+D(L_n,U_n)\le\Ct+e^{-4Ck}$.
+\item By the meet rule (CN\ref{ce:N:join}) with $c=x$:
+$D(x,\bar a)\le D(x,x)+D(x,U_n)$.
+\item By (CN\ref{ce:N:length}): $\ell(\bar a)=\ell(x)-D(x,U_n)$ (for
+the order $(U_n,x)$ use the identity once more), so
+$D(\bar a,x)=D(x,\bar a)+\ell(\bar a)-\ell(x)=D(x,\bar a)-D(x,U_n)
+\le D(x,x)$.
+\item By (CN\ref{ce:N:tri}):
+$D(a,\bar a)\le D(a,x)+D(x,\bar a)\le3\sigma+6\sigma+\Ct+e^{-4Ck}$,
+and $D(\bar a,a)\le D(\bar a,x)+D(x,a)\le6\sigma+3\sigma+\Ct$.
+\qedhere
+\end{itemize}
+\end{proof}
+
+The proposition uses no property of the intermediate output $x_n$
+beyond the exact rules. In particular it needs neither the Maxwell
+property of $A^+\vee L$ nor a finite-$k$ bound for its self-defect
+or for $D(A^+\vee L,U)$, neither of which is stated in
+\cite{Adelic}.
+
+\begin{lemma}[Passage to the pad]\label{ce:lem:pad}
+$\bar a_n\to S_1=\cl A^+$ and $\rho_nA^+\to A^+$ in the ambient
+pad, as $n\to\infty$ at fixed $k$.
+\end{lemma}
+\begin{proof}
+$\rho_nA^+\to A^+$ by density (CE\ref{ce:Q:E1}). The inputs
+$A^+,L,U$ are localized (CE\ref{ce:Q:E13},
+Lemma~\ref{ce:lem:stops}). By (CE\ref{ce:Q:E4}) the finite
+comparator on canonical restrictions of localized inputs converges
+to the pad comparator: $x_n\to x:=A^+\vee L$. Also $x$ is
+localized, because grading on the pad preserves localization
+(CE\ref{ce:Q:E4}). The finite comparator is an integral linear
+change followed by grading, so it is nonexpansive on pairs
+(CE\ref{ce:Q:D6}, CE\ref{ce:Q:E6}). Hence
+\[
+ d(\bar a_n,\,\rho_nx\wedge U_n)\le d(x_n,\rho_nx)\le d(x_n,x)+d(x,\rho_nx)\to0.
+\]
+Again by (CE\ref{ce:Q:E4}), $\rho_nx\wedge U_n\to x\wedge U=S_1$.
+\end{proof}
+
+This is the full band convention (Convention~\ref{fs:conv:FB};
+Section~E8, item~2) made explicit for the two-stage circuit.
+
+\begin{proof}[Proof of Theorem~\ref{ce:thm:K}]
+(1) Let $n\to\infty$ in Proposition~\ref{ce:prop:finite}. The
+finite defects $D(\rho_nA^+,\bar a_n)$ and $D(\bar a_n,\rho_nA^+)$
+are bounded uniformly in $n$, so the bounds hold for the inner
+limits. These are the pad defects of $(A^+,\cl A^+)$ by
+Section~E8, item~2 (Convention~\ref{fs:conv:FB}). Only item~(2) is
+needed below, and item~(2) uses only the finite bounds.
+
+(2) By Lemma~\ref{ce:lem:inputs}, $\rho_nA^+$ and $\bar a_n$ are
+sign-invariant with caps $[0,1]$, so the signed swap
+(CN\ref{ce:N:swap}) with $T=1$ and Proposition~\ref{ce:prop:finite}
+give
+\[
+ d(\rho_nA^+,\bar a_n)\le2\sqrt{9\sigma+\Ct}+\sqrt{9\sigma+\Ct+e^{-4Ck}}
+ \le3\sqrt{9\sigma+\Ct+e^{-4Ck}} .
+\]
+By Lemma~\ref{ce:lem:pad} and the triangle inequality,
+$d(A^+,\cl A^+)\le\liminf_nd(\rho_nA^+,\bar a_n)$, which gives the
+bound for $a=A^+$. For $A^-$: $\varsigma$ is an isometry
+(CE\ref{ce:Q:E6}) and fixes $L$ and $U$
+(Lemma~\ref{ce:lem:stops}). The comparator is equivariant under
+simultaneous linear changes (CE\ref{ce:Q:E4}). Hence
+$\cl A^-=\cl(\varsigma A^+)=\varsigma\,\cl A^+$ and
+$d(\cl A^-,A^-)=d(\varsigma\cl A^+,\varsigma A^+)=d(\cl A^+,A^+)$.
+Item~(1) for $A^-$ follows in the same way, since $D$ is invariant
+under simultaneous linear changes (CE\ref{ce:Q:E10}).
+
+(3) By the product distance on pairs,
+$d(S,(A^-,A^+))^2=d(S_0,A^-)^2+d(S_1,A^+)^2=2\,d(\cl A^+,A^+)^2$.
+Finally $e^{-4Ck}\le1$.
+\end{proof}
+
+Applying the clamp twice moves a node by no more than applying it
+once: $d(\cl\cl a,\cl a)\le d(\cl a,a)$ by nonexpansiveness of the
+clamp.
+
+\begin{remark}[Sharper constants]\label{ce:rem:sharp}
+Two improvements are available. Neither is needed here. The defect
+error of a clamp in Lemma~\ref{go:lem:cond23} also does not use
+them. It uses Lemma~\ref{fs:lem:rules}(7) instead, which gives
+$D(L,L)+D(U,U)$ per directed defect.
+
+(a) \emph{(E3) for the intermediate output.} $x=A^+\vee L$ is a
+localized Maxwell state of real dimension $2$. It is localized by
+Lemma~\ref{ce:lem:pad}. It is Maxwell because $g_tm_2$ is Maxwell
+(unitary mixing of copies commutes with the scalar $g_t$), the
+Maxwell set is closed and convex (so $L$ is Maxwell), and
+comparison preserves the condition (CE\ref{ce:Q:E11}). So (E3)
+gives $D(x,x)=\sigma$ on the pad, as the text on p.~128 states for
+localized Maxwell states. At band $n$ the circuit output $x_n$ has
+the same self-defect in the inner limit (Section~E8, item~2:
+``replacing a circuit output by its canonical representative
+preserves all these defects in the inner limit''). With
+$D(x,x)=\sigma+o_n(1)$, Proposition~\ref{ce:prop:finite} gives
+$D(a,\bar a_n),D(\bar a_n,a)\le4\sigma+\Ct+e^{-4Ck}+o_n(1)$. In
+Theorem~\ref{ce:thm:K} this gives $C_K=3\sqrt{2(4\log2+\Ct+1)}$.
+
+(b) \emph{Sharper arrows.} Applying (D4) directly gives
+$D(a,a\vee b)\le D(a,a)$ and $D(a\wedge b,a)\le D(a,a)$, sharper
+than (CN\ref{ce:N:arrow}). For the first, take the projection
+$f(u,v)=u$ from $a\otimes b$, graded by the diagonal, to $a$,
+graded entirely in kernel degree. Then
+$e_f(a\otimes b\to a)=e_1(a\to a)=D(a,a)$ because $b$ is a
+spectator. (D4) bounds the kernel term
+$e_1(a\vee b\to a)=D(a,a\vee b)$ by this. Entropies of separate
+readings add on products (Section~D3), and the reading $W-U$ does
+not involve the labels of $b$. The second is dual: use the
+inclusion $u\mapsto(u,0)$, with source in quotient degree. This is
+the computation in the proof of Lemma~\ref{lem:comparefinite}.
+With (b) alone, $D(a,x_n)\le\sigma$ and
+$D(x_n,x_n)\le D(a,x_n)+D(L_n,x_n)\le2\sigma$ exactly, so both clamp
+defects are at most $3\sigma+\Ct+e^{-4Ck}$. With (a) and (b) they
+are at most $2\sigma+\Ct+e^{-4Ck}+o_n(1)$.
+\end{remark}
+
+\begin{remark}[A second route]\label{ce:rem:manuscript}
+One may instead apply Lemma~\ref{lem:comparefinite} twice. That
+lemma says: if $a,b$ have common caps of width $W$ and $z$ bounds
+both self-defects of each input and $D(a,b)$, then the outputs
+satisfy $\max\{d(m,a),d(j,b)\}\le3\sqrt{4Wz}$. With the inputs
+above (all at band $n$, $W=1$, sign invariance): for the first
+comparison, inputs in the order $(L_n,a)$, higher output $x_n$
+compared with $a$, $z_1=\max\{\sigma,\Ct\}$, using
+$D(L_n,a)\le\Ct$ (Lemma~\ref{ce:lem:stopsact}); for the second
+comparison, inputs $(x_n,U_n)$, lower output $\bar a_n$ compared
+with $x_n$,
+$z_2=\max\{D(x_n,x_n),\sigma,D(x_n,U_n)\}\le\max\{6\sigma,\Ct+e^{-4Ck}\}$
+by Proposition~\ref{ce:prop:finite}. The triangle inequality gives
+$d(a,\bar a_n)\le6\sqrt{z_1}+6\sqrt{z_2}$. The self-defect of
+$A^\pm\vee L$ and the defect $D(A^\pm\vee L,U)$ needed here are
+supplied by Proposition~\ref{ce:prop:finite}, or by
+Remark~\ref{ce:rem:sharp}\,(a) via (E3).
+\end{remark}
+
+\subsection{Absolute constants}\label{ch:sec:constants}
+
+\begin{remark}[The constants of this section]\label{ch:rem:constants}
+The following constants are absolute in the sense of
+Remark~\ref{rd:rem:effective}. None of their values is computed.
+\begin{enumerate}
+\item The fixed-scale estimates give $C_5$ by
+\cite[Lemma~F.5, p.~139]{Adelic} with $l,u\in[0,1]$, $|z|\le1$
+and frequencies at most $2\pi$, and $C_4$ by Lemma~F.4(3)
+there. In the latter estimate the cost of refining the reading
+and returning is $2(u-l)\sqrt{H(T\mid S)}$. The factor $\kappa_u$
+is fixed by the normalization (P1).
+\item For (F2) at $a=2$ we use $C_{F2},k_{F2}$ from
+Lemma~\ref{rd:lem:phase}. Other constants obtained from (RC)
+by Lemmas~\ref{rd:lem:transfer} and~\ref{rd:lem:btransfer} are $B_0$
+and its threshold $k_0$ ((CH\ref{ch:P:F11})); $C_m$
+((CH\ref{ch:P:E7m}); at most $\sqrt2$ times the real bound by
+Theorem~B.12); $k_\Theta$ (Lemma~\ref{er:lem:theta}; only
+($\Theta4$) is used in this section). By (T),
+$\Ct$ (Lemma~\ref{ce:lem:dilates}) is absolute without transfer.
+\item Constants built from these: $C_E$ and $k_E=3$
+(Theorem~\ref{eq:thm:E}); $C_Q$ and $k_Q$
+(Corollary~\ref{eq:cor:Q}); $n_{\rm el}\le24$ and $c_{\rm el}\le4$
+(Remark~\ref{eq:rem:nel}); $C_R=\max\{1+C_{F2},C_4\}$ and
+$k_R=k_{F2}$ (Theorem~\ref{ri:thm:R}); $C_I=B_0+4\pi+2C_4$ and
+$k_I=k_0$ (Theorem~\ref{ri:thm:I}); $C_K$ and $k_K$
+(Theorem~\ref{ce:thm:K}); the stop constant $C\ge7$.
+\end{enumerate}
+$k_{\rm abs}$ is the maximum of $k_E,k_Q,k_R,k_I,k_K,k_\Theta$, the
+thresholds in item~1, and the threshold $k_1$ of
+Lemma~\ref{go:lem:B0}. Derived explicitly from these:
+$K_0(H)=k_{\rm abs}+16H+97$, $K_1(H)=C_E(29.4+3.41H)^2$,
+$K_Q$ \eqref{ch:eq:KQ}, $B_H$ \eqref{ch:eq:BH}, $K_3$
+\eqref{ch:eq:K3}, $\varphi_M$ (Theorem~\ref{ch:thm:claimC}).
+Explicit classical constants: $\Delta\le18.1+3.41y$,
+$c_B=30+1.6y+\lp c_{\rm el}$, $\rho_P=10^{-7}e^{-8(1+y)}$,
+$\Pr(D_*>18.7d_0A\sqrt k)\le5e^{-A}$, $M_2\le1.2\cdot10^4(1+y)^2$,
+$h\le12.3+2\log(1+y)$, $\|g_\tau\|\le\sqrt{y+1.443}$,
+$J(B)\le8\pi/r$, $\beta_B^2\le\frac{185}9r$, tail area $12/H$,
+Poincar\'e constant $16/3$, $\sigma=\log2$,
+$C_K=3\sqrt{2(9\log2+\Ct+1)}$.
+\end{remark}

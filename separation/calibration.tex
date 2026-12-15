@@ -1,0 +1,431 @@
+% !TEX root = separation.tex
+\section{A fixed mode count for a prescribed accuracy}\label{sec:calibration}
+
+In \cite[Lemma~11.4]{Mon} the mode parameter tends to zero
+sufficiently slowly compared with the normalized transport
+energy. We give a choice in the other direction. We first
+choose one mode parameter for a given accuracy and then give
+a sufficient upper bound on the energy. This avoids dependence
+of the list of tests in Proposition~\ref{prop:volumetest} on
+an unknown rate of energy decay.
+
+\subsection{Tails from the two caps}
+
+For two cloud points $v,w$ let $X_{vw}$ be the relative
+variable in distance units $\sqrt2/R_0$ times raw units.
+Write
+\[
+     d(v,w)=\|X_{vw}\|_2,\qquad
+     \sigma_b(v,w)=\|(|X_{vw}|-b)_+\|_2,\quad b\ge0.
+\]
+Convex domination by sums of increasing quantiles
+\cite[proof of Lemma~B.5]{Adelic}, (PS1) of
+Section~\ref{rd:sec:proofsteps}, implies
+\begin{equation}\label{eq:excess}
+    \sigma_{b+c}(u,w)\le\sigma_b(u,v)+\sigma_c(v,w).
+\end{equation}
+The same argument gives the triangle inequality for
+$\|X_{vw}\|_4$ when finite. Also $\sigma_b^2$ is convex
+along geodesics in either entry by the integrated tail
+formula of \cite[Section~11.4]{Mon} (see (MP6)).
+
+\begin{lemma}[Clipping a capped input]\label{lem:capclip}
+After translation, take caps $[0,U_*]$ on labels with
+$L_X\le W$. Let $v$ be the recentered state and $o$ the
+recentered lower anchor. At fixed $k$, for each fixed $b>0$
+and $\zeta>0$ the finite realizations of
+\cite[Section~11.4]{Mon} can be chosen to satisfy
+\[
+                \sigma_b(v,o)\le 10^6 U_*^2 W/b+\zeta .
+\]
+The choice can be made simultaneously for any finite list of
+states and cutoffs and all sufficiently large dyadic replica
+counts. The bound also holds along segments between the
+realized states with the same lower anchor.
+\end{lemma}
+\begin{proof}
+First, the bottom and top anchors after recentering have a
+relative variable with fourth norm at most $100U_*\sqrt W$.
+Here are details on the constant. A wire at temperature $ak$
+against the origin has fourth norm $3^{1/4}\sqrt2|a|\sqrt{L_X}$
+by \cite[Theorem~B.13]{Adelic}. In the two-wire construction
+of \cite[Lemma~H.3]{Adelic}, (PS2), take $a=U_*$ and the second
+parameter $2a$, in units of $k$. Each endpoint is a product
+of wires with temperatures at most $4ak$, up to a permutation
+fixing the origin. Change one factor at a time. Both endpoints
+therefore have fourth norm relative to the origin at most
+$16a\sqrt W$. This bound persists at their midpoint since
+the fourth moment is a positive integral of the two tail
+integrals with weight $12t^2$ on $t\ge0$, convex along
+geodesics. The same holds for the second midpoint in that
+proof, which replaces the extra template by a wire at
+$5ak/2$. Cancel the extra factor using the triangle inequality.
+This proves the stated bound, including the trivial case
+$a=0$. Consequently the excess at cutoff $b'$ for a change
+between anchors is at most $10^4 U_*^2W/b'$.
+
+Use the signed exchanges in \cite[Section~11.4]{Mon} between
+the input and $m$ fresh lower anchors. Compare the original
+product with each placement by three shears. For a shear
+which does not fix that product, change the fresh anchor to
+the upper anchor, apply the shear and change back in the
+image. Thus there are at most six changes of anchor up to
+isometry. All intervening equalities hold in stabilization
+and can be tested to arbitrarily small distance in the
+realization. By \eqref{eq:excess} with threshold $b/6$ per
+change and zero on these last tests, the excess at $b$ is
+at most $36\cdot10^4 U_*^2 W/b$ plus arbitrarily small error.
+By convexity of the squared excess the same holds for the
+successive mean of the placements. This mean is within
+$3U_*\sqrt{2W/m}$ of the product of lower anchors in
+stabilization by Lemma~\ref{lem:comparefinite} and the
+product metric. First take $m$ large, then the realization
+error small and use \eqref{eq:excess} with zero threshold
+on this last step. Common factors cancel. Convexity proves
+the assertion on segments.
+\end{proof}
+
+In particular the disk clipping in \cite[Section~11.4]{Mon}
+can use any $L\ge 2\cdot 10^6 U_*^2W/\xi$ with realization
+errors small enough to allow distance $\xi$. Indeed clipping
+between shifts by $\pm LR_0$ has error $\sigma_{\sqrt2 L}$
+by the two-chain formula. Disk comparison propagates the
+boundary bound to the interior. This controls the constant
+$L$ in \eqref{eq:realize} in terms of caps, label size and
+the portion of the accuracy allocated to clipping.
+
+\subsection{Recovering one input}
+
+Use the three points in \cite[Section~11.5]{Mon}. The origin
+$o$ has both systems at the bottom, $E$ has the external
+reading, and $P$ adds the recentered main input to $E$.
+Write $a=d(o,E)$ and $D_0=d(E,P)$. Let $U$ be the
+determinant-one gate in \cite[(11.2)]{Mon}, put $u=UE$ and
+$d_*=d(E,u)$. The dependence on the two sampling angles
+is implicit. Let $E(Z)$ multiply the temperatures of the
+external reading by $Z$. Common passive factors are understood.
+
+Choose $A\ge2$ bounding $a,D_0$, the exponents $C_0$ in
+the sampling radii, and the number of steps of each loop.
+Enlarge it so that, for $v=o,P$, the available realizations
+satisfy
+\begin{equation}\label{eq:capbound}
+   \sigma_b(o,v)\le A/b+\zeta ,
+       \qquad |X_{o,Uo}|\le A
+\end{equation}
+at the required cutoffs, with $\zeta$ arbitrarily small.
+The first bound follows from Lemma~\ref{lem:capclip} for
+the main factor and its anchor calculation for the two
+external temperatures, using threshold $b/3$ for each.
+For example $10^8(1+U_*^2)(1+W)$ suffices for the first
+bound when $W$ bounds the label sizes of the three factors.
+The second bound uses the scaled log norms of $U^{\pm1}$
+on the sampling circle. Here $o$ is the origin on all active
+registers and $U$ acts trivially on the passive factors.
+
+Let $\mu$ be the mode parameter, a dyadic number in $(0,1]$.
+Assume the short-path and annular hypotheses used in
+\cite[Section~11.6]{Mon}, with $c'=4c<1$ and
+$\exp(-C_0k)\le c/2$. Suppose on the outer circle the
+relative variable of the origin and its image is bounded
+in absolute value by $A\mu/k$. Let $\Delta_{\rm id}$ bound
+the loss below $\sqrt2 a$ in the ideal tangent distance.
+For example, if the shear block has image containing
+$2^j$ times the label group and there are $m$ real
+coordinates, the discarded-digit argument in that section
+gives
+\[
+        \Delta_{\rm id}\le
+                  4U_*\sqrt{jm\log 2/r_0}.
+\]
+Indeed discarding those digits moves each reading by at most
+$U_*\sqrt{jm\log 2/r_0}$, also in the tangent cone by
+convexity. The retained readings are independent and have
+tangent distance $\sqrt2$ times the retained amplitude.
+
+\begin{proposition}[A sufficient energy and accuracy]\label{prop:recover}
+For desired root mean square error $0<\chi\le1$ put
+\[
+ p_0=\frac{\chi^2}{100 A\,3^{40}},\qquad
+ b=128A/p_0,\qquad
+ l_0=p_0^2/(128 b).
+\]
+Suppose in the realizations on the phase net that
+\[
+   |D_0^2-a^2|\le p_0,\qquad
+   \Delta_{\rm id}\le p_0/2,\qquad
+   \mu\le p_0/(2A^2),\qquad
+   \mathbb E|X_{v,Uv}|\le l_0\quad(v=o,P).
+\]
+The last expectation concerns the relative law at each net
+point. Use \eqref{eq:capbound} at $b$ with $\zeta\le p_0/32$
+and a net on which $d_*^2$ changes by at most $p_0$ from
+any angle to its nearest net point. Then the point
+\[
+               X=[u,E(Z)]_{1/Z},\qquad
+                    Z\ge \max\{2,2A/\chi\} ,
+\]
+recovers $P$ to root mean square distance at most $\chi$
+under the nearest-point image of uniform phases.
+\end{proposition}
+\begin{proof}
+For $v=o,P$, the chain through $o,Uo$ gives
+$\sigma_{3b}(v,Uv)\le 2A/b+2\zeta$ by isometry and
+\eqref{eq:excess}. The part of $|X_{v,Uv}|$ truncated at
+$3b$ has second moment at most $3b l_0$. Thus
+\[
+          d(v,Uv)\le\sqrt{3b l_0}+2A/b+2\zeta\le p_0 .
+\]
+In particular $d(o,u)\le a+p_0$ by comparing $o$ with $Uo$,
+and $d(P,u)\le D_0+p_0$ by comparing $P$ with $UP$.
+We record the product identities used here and below. Write
+$o=(o_{\rm ext},o_{\rm main})$, $E=(E_{\rm ext},o_{\rm main})$
+and $P=(E_{\rm ext},P_{\rm main})$ in the external and main
+registers. Common passive factors contribute zero. Thus
+$d(o,P)^2=a^2+D_0^2$. Changing the external upper temperatures
+by the factor $Z$ follows the same constant-speed anchor ray in
+each external register, and leaves the main register at its
+origin. Consequently with $t=1/Z$ and $B'=E(Z)$ one has
+\[
+ E=[o,B']_t,\qquad d(o,B')=Za,\qquad
+ d(P,B')^2=D_0^2+(Z-1)^2a^2.
+\]
+The last identity adds the squared main-register distance to
+the squared distance between the two external readings.
+Apply the CAT(0) quadrilateral inequality to $o,E,P,u$,
+using $d(o,P)^2=a^2+D_0^2$. At the net points
+$d_*^2\le2a^2+(4A+3)p_0$, hence everywhere
+$d_*^2\le2a^2+(4A+4)p_0$.
+
+For each fixed $s$ write $\nu$ for exit measure in $w$
+from $c$ conditioned on exiting the annulus on the inner
+circle. The proof of \cite[Lemma~H.14, (H12)--(H13)]{Adelic},
+with the truncation in (PS3), gives
+\[
+   \left(\mathbb E_\nu d_*^2\right)^{1/2}
+           \ge\sqrt2 a-\Delta_{\rm id}-\frac{A\mu}{kh}
+           \ge\sqrt2 a-p_0 ,
+ \qquad h=\frac{\log 4}{C_0k+\log c'} .
+\]
+Here $h$ is the unconditional inner exit probability.
+The truncation in (H12) is bounded by the outer support
+bound, and division by $h$ costs at most $C_0 k$.
+The projection of $\nu$ dominates $3^{-40}$ times uniform
+measure. For each arc apply Harnack's inequality to its
+exit probability along $|w|=c$ using disks of radius $c/3$
+and steps of length at most $c/6$. At most $40$ steps
+suffice, with factor at most three each. The average of
+the exit probability over starting points on this circle
+is $h$ times the relative length of the arc by rotation.
+The distance is invariant under branch changes by inertia
+conjugation as in \cite[Section~11.6]{Mon}.
+
+The $\nu$-mean of $2a^2-d_*^2$ is at most $3Ap_0$
+(also when $\sqrt2a<p_0$). Its negative part is at most
+$(4A+4)p_0$. Thus the mean of its positive part for uniform
+phases, then rounded to the net, is at most
+$3^{40}(7A+4)p_0+p_0$. Apply squared-distance convexity first
+to $X=[u,B']_t$ and then to $E=[o,B']_t$:
+\[
+\begin{aligned}
+ d(P,X)^2 &\le (1-t)d(P,u)^2+t d(P,B')^2-t(1-t)d(u,B')^2,\\
+ t d(u,B')^2 &\ge d_*^2-(1-t)d(o,u)^2+t(1-t)d(o,B')^2.
+\end{aligned}
+\]
+Substitute the product identities. The unperturbed external
+terms combine to $(1-t)^2a^2$. The two side-square errors
+contribute at most $(2A+1)p_0((1-t)+(1-t)^2)$, and $D_0^2$
+differs from $a^2$ by at most $p_0$. Since $t\in[0,1]$ this yields
+\[
+ d(P,X)^2\le t^2 a^2+(1-t)(2a^2-d_*^2)+(4A+3)p_0 .
+\]
+Taking the mean and substituting the prescribed $p_0$ gives the
+assertion.
+\end{proof}
+
+\begin{corollary}[Choice before the grids]\label{cor:mode}
+In the preceding setting let $D$ be the number of modes,
+$\mu\sqrt{r_0}\le\lambda_0 D<2\mu\sqrt{r_0}$. Enlarge $A$
+so that for each Cauchy step the scalar changes of modes
+have total positive log norm at most $AkD$ after weighting
+each by its output mode count divided by $D$. Take $\mu$ the
+largest dyadic power at most
+\[
+                \min\{p_0/(2A^2),\, l_0/(100 A^2)\}.
+\]
+The last hypothesis of Proposition~\ref{prop:recover} holds
+if at each step in both loops
+\begin{enumerate}
+\item the realized transport energy of the holes in raw
+units divided by cover degree is at most
+$\mu l_0 k r_0/(100 A)$, and
+\item each permutation step has error at most $l_0/(100 A)$
+in distance units.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Write $J_{\rm holes}$ for the indicated energy per degree.
+By \cite[Theorem~C.29, (C7), and proof of Lemma~H.9]{Adelic}
+the leak per register dimension and input mode in distance
+units is at most
+\[
+ \frac{\sqrt2}{R_0}\left(
+       \frac{J_{\rm holes}}{2\pi\lambda_0 D}
+                              + Ak\lambda_0 D\right)
+     \le \frac{4l_0}{100A}.
+\]
+Indeed the scalar changes contribute at most $\lambda_0$
+times their positive log norms per output dimension before
+conversion to distance units. The permutation leak is at
+most the distance. The determinant-one factorization uses
+three elementary block additions of loop operators and a
+signed exchange. By the composition inequality
+\cite[Lemma~C.28 and Section~H4d]{Adelic}, the total directed
+gap is at most $3A$ times the maximum step bound. The reverse
+gap is equal by determinant one. Their sum bounds the required
+first moment by $l_0$.
+\end{proof}
+
+This result uses the normalized energies of the realized
+tuples. It suffices to attain half the indicated energy
+and distance bounds before realization, since one can
+impose arbitrarily small additive errors in those tests
+at fixed $k$ by \cite[Section~H4c]{Adelic}. The cutoff
+for $n_0$ can depend on the chosen phases, covers, and
+grids. It is absent from \eqref{eq:transportscale}.
+
+\subsection{From recovery to lattice expressions}
+
+We record how the remaining approximation sizes depend on
+the data. This matters because the lattice expressions give
+the row counts and dimensions in Lemma~\ref{lem:test}.
+
+\begin{lemma}\label{lem:ppsize}
+For the expressions in \cite[Lemma~11.1(1)]{Mon}, suppose
+there are given upper bounds for the expression tree sizes,
+the absolute temperatures in units of $k$, the label sizes
+$L_X$, and the positive log norms of the gates and inverses
+multiplied by $\sqrt2\lambda_0/R_0$ in the cloud limit.
+Assume these bounds are at least one. For any positive rational
+error the number of lattice operations, the clipping parameter
+$M$ of Section~\ref{sec:transport}, and the row to output
+dimension ratios there have primitive-recursive bounds in
+these data and the reciprocal error.
+\end{lemma}
+\begin{proof}
+Use the common wire construction of
+\cite[Section~13.1]{Mon}. For each leaf one adds one
+auxiliary copy per template and takes one midpoint. Its
+endpoint temperatures are at most four times the original
+bound. Equalize bit counts by padding with origins, then
+pad each endpoint to the concatenation of the endpoint
+temperature lists as in that proof. The number of groups
+is bounded by the sum of the numbers of breakpoints plus
+one, further multiplied by the number of lists if each
+list is split separately. The total rate
+$\lambda_0^2\log d_{\rm wires}/r_0$ is bounded by the
+sum of the padded endpoint rates in the cloud. A register
+of polynomial dimension in $B$ contributes zero to this
+rate for fixed earlier data.
+
+Write $s,H,W_1$ for bounds on the number of groups per
+endpoint, the absolute temperature and the total rate
+at this stage. By the wire distance formula the auxiliary
+factor to be removed has distance at most
+$B_1=10sH\sqrt{1+W_1}$ from the origin. Indeed apply the
+apartment formula to the auxiliary templates and the wire
+formula to the padding, or use convexity at the midpoint.
+Fix an integer $a\ge1$ and aim for error $1/a$ for each
+expression. Take $\lceil 16B_1^2a^2\rceil$ placements, of
+which all but one use origins. The successive mean has error
+at most $1/(4a)$ by the product formula. The successive mean
+adds a chain of chords above each leaf, so the depth of the
+enlarged tree exceeds the original depth $h_1$ by at most the
+number $P$ of placements, the midpoint included. The leaf count
+entering $a$ is that of the original tree. Thus the depth
+$h\le h_1+P$ of the enlarged tree, its
+rate and group counts are bounded by primitive-recursive
+functions of all the data and $a$.
+
+Each resulting endpoint has the form $V G_b$ for a common
+wire baseline $G_b$. Measure shifts in units of $R_0/\sqrt2$
+for the following estimate. Along
+$G_b,O,V O,V G_b$, the first and last relative laws are
+centered Gaussians by the wire law in
+\cite[Theorem~B.13]{Adelic} and the isometric action of $V$.
+Measure temperatures in the units in which a Gaussian wire
+law of normalized rate $\rho$ at temperature $t$ has variance
+$\rho t^2$, and let $H$ bound the temperatures in these units.
+A wire at temperature $ak$ against the origin has fourth norm
+$3^{1/4}\sqrt2|a|\sqrt{L_X}$ (proof of Lemma~\ref{lem:capclip}),
+hence variance $2a^2L_X$, so with rate $L_X$ this unit is
+$k/\sqrt2$. A bound in these units is therefore also a bound in
+units of $k$, and $B_1$ above remains valid with this $H$. The sum
+$W_2$ of the
+two variances satisfies
+\[
+  W_2\le2W_1'H^2,
+\]
+where $W_1'$ is the rate bound of the enlarged tree. Indeed each
+group contributes its normalized rate times the square of its
+temperature, the rates of the groups of one endpoint add up to
+at most $W_1'$, and there are two Gaussian laws.
+The middle law is supported in $[-B_V,B_V]$ by the
+singular value bound, where $B_V$ bounds the sum of the
+scaled log norms for the gates and their inverses.
+Permutations fix the origin.
+
+Clipping a centered Gaussian of variance $v$ at radius $b>0$
+costs at most $2v/b$. To see this, use
+$\mathbb E|Z|^4=3v^2$ and
+$(|Z|-b)_+^2\le |Z|^4/(4b^2)$ in the relative distance
+formula. The two ordered clipping tails along the chain
+combine with the sum of the three cutoffs by
+\cite[Lemma~B.5]{Adelic}, or by splitting the gain
+integration threshold in proportion to the two excess
+distances at each concatenation. Thus the error at radius
+$B_V+2b$ is at most $2W_2/b$. Take
+$b=1+8aW_2$ and an integer $M\ge B_V+2b$. Clipping at the raw shifts
+$\pm M R_0$ costs at most $1/(4a)$, so each clipped leaf is
+within $1/(2a)$ of its target, clipping being a contraction.
+
+For a geodesic fraction $t$ between clipped inputs $X,Y$
+use the join of
+$X[tv]\wedge Y[-(1-t)v]$ over a mesh of
+$[-2M,2M]$, with shifts here in units of
+$R_0$. In a relative coordinate $z$ the maximum over the
+whole interval is $tz$, attained at $v=z$. Thus the distance
+error is at most $\sqrt2$ times the mesh spacing by the
+two-chain formula. Clip the result again. The errors along
+a path add by convexity and clipping contraction. Take
+$q=16M(h+1)a$ and the $q+2$ points of $q+1$ equal gaps,
+with spacing $4M/(q+1)$. The $h$ chords on a path then cost
+at most $4\sqrt2\,Mh/(q+1)\le1/(2a)$, and the expression is
+within $1/a$ of its target.
+Taking $a$ at least the number of original leaves times the
+reciprocal of the desired error also covers separate tensor
+factors. A clipped leaf uses three block columns.
+A clipped chord whose children use $L_1,L_2$ block columns
+uses at most $(q+2)(L_1+L_2)+2$. This gives at most
+$[2(q+3)]^{h+1}$ block columns by induction. Each meet adds
+one block of equations. The scores of the surviving
+occurrences include the cap shifts, at most $2M$ for each
+chord above an occurrence, and a terminal threshold of
+modulus at most $2M$. Each score therefore has modulus at
+most $(2h+3)M$. The two presentations in
+\cite[(13.1)]{Mon} use only a bounded number of additional
+copies and projections, with the full array as output.
+This proves the assertion about row counts and ratios.
+\end{proof}
+
+For a finite tree of input replacements one can take
+$\chi$ in Proposition~\ref{prop:recover} to be the allotted
+error divided by the number of occurrences. Tensor one
+replacement at a time and use convexity of distance on
+geodesics followed by the triangle inequality in $L^2$.
+Net spacing may be arbitrarily small at fixed $k$ by the
+continuity argument of \cite[Lemma~11.3]{Mon}. The energy
+bound in Corollary~\ref{cor:mode}, the calibration of
+$D_0^2$ and the permutation comparison must hold uniformly
+at these net points. They do not follow from the finite
+test count.

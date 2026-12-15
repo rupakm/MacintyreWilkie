@@ -1,0 +1,1701 @@
+\documentclass[acmsmall,screen,nonacm]{acmart}
+\setcopyright{none}
+\settopmatter{printacmref=false,printfolios=true}
+\usepackage{amsmath,amsfonts}
+\input{macros}
+\newif\ifincludeappendices 
+% \includeappendicestrue % Uncomment to include the appendices and their introduction.
+ 
+\title{
+The complexity of deciding ${\mathbb R}_{\mathrm{exp}}$, Part II: Separation bounds
+% Separation at regular exponential zeros\\and the bit complexity of real exponentiation
+}
+
+ \author{Toghrul Karimov}
+ \affiliation{%
+   \institution{Max Planck Institute for Software Systems}
+   \country{Germany}}
+ \email{toghrul@mpi-sws.org}
+ 
+ \author{Rupak Majumdar} 
+ \affiliation{%
+   \institution{Max Planck Institute for Software Systems}
+   \country{Germany}}
+ \email{rupak@mpi-sws.org}
+ 
+ \author{Jo\"el Ouaknine}
+ \affiliation{%
+ \institution{Max Planck Institute for Software Systems}
+ \country{Germany}}
+ \email{joel@mpi-sws.org}
+
+ \author{James B. Worrell}
+ \affiliation{%
+ \institution{Oxford University}
+ \country{United Kingdom}}
+ \email{james.worrell@ox.ac.uk}
+
+\renewcommand{\shortauthors}{Karimov et al.}
+\authorsaddresses{}
+
+\newcommand{\Q}{\mathbb Q}
+\renewcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\U}{\mathcal U}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\htq}{\operatorname{ht}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\SC}{\cite{SC}}
+\newcommand{\Mon}{\cite{Mon}}
+% Environments and notation for Sections 26--31 (uniform estimates and rates).
+\AtEndPreamble{%
+  \theoremstyle{acmdefinition}%
+  \newtheorem{remark}[theorem]{Remark}%
+  \newtheorem{convention}[theorem]{Convention}%
+  \newtheorem{construction}[theorem]{Construction}%
+  \theoremstyle{acmplain}}
+\newcommand{\hd}{\widehat d}
+\newcommand{\hD}{\widehat D}
+\newcommand{\hl}{\widehat\ell}
+\newcommand{\disp}{\operatorname{disp}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Ct}{C_{\tau}}
+\newcommand{\lp}{\log^{+}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{lip}}
+\newcommand{\chd}{\operatorname{ch}}
+\newcommand{\frc}{\operatorname{fr}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\hbin}{h_{\rm bin}}
+\newcommand{\Bf}{\mathsf B}
+\newcommand{\Dz}{\Delta^{0}_{\beta}}
+\newcommand{\pe}{\varpi}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\CP}{C_{\mathrm P}}
+\newcommand{\CS}{C_{\mathrm S}}
+\newcommand{\CSo}{C_{\mathrm S}'}
+\newcommand{\CL}{C_{\mathrm L}}
+\newcommand{\CDi}{C_{\mathrm D}}
+\newcommand{\Cm}{C_{\mathrm m}}
+\newcommand{\Cdr}{C_{\mathrm{dr}}}
+\newcommand{\GG}{C_{\mathrm{G2}}}
+\newcommand{\Cp}{C_{\mathrm{prof}}}
+\newcommand{\Cd}{C_{\mathrm{dist}}}
+\newcommand{\Ecl}{E_{\mathrm{cl}}}
+\newcommand{\Blo}{B'_{\mathrm{lo}}}
+\newcommand{\Bhi}{B'_{\mathrm{hi}}}
+\newcommand{\EMo}{E'_{\mathrm{Mo}}}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a separation bound for polynomials evaluated at regular
+zeros of square systems in the coordinates, their exponentials, sines
+and cosines. On a fixed box, for fixed dimension and degree and rational
+coefficients of height at most $H$, the lower bound for a
+nonzero value is $\exp(-H^C)$. The exponent is independent of the
+coefficients. The argument uses the arithmetic comparison results of
+the December 2026 preprints on monodromy, adelic comparison and
+Schanuel's conjecture.
+We give the extensions of their argument needed for moving points
+and moving equations. A separate real analytic argument treats
+singularities of the limiting equations. The companion manuscript
+derives data complexity bounds from this estimate. For rational
+instances of each fixed first-order formula the bit bound is singly
+exponential with restricted functions and elementary with global real
+exponentiation.
+
+We also bound the exponent primitive recursively in the
+dimension, degree and box radius. The main step is to show
+that a rank defect near the exponential graph forces a new
+short approximate integer relation at a scale bounded
+primitive recursively in the format and requested accuracy.
+This gives primitive-recursive bit-time decision procedures
+for the real field with restricted exponential, sine and cosine,
+its expansion by global exponentiation, and the complex field
+with exponential restricted to the unit disk.
+The argument establishes existence of the time bounds
+without computing all their absolute constants.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{The separation problem}
+Macintyre and Wilkie \cite{MW} reduce a decision problem about
+real exponentiation to exact tests at regular zeros. For a bit
+bound one would also like to know when a numerical enclosure
+containing zero certifies equality. A bound for the nonzero values
+of a test and for the nonzero Jacobian determinants gives a
+stopping rule even when the input supplies no isolating box.
+We first study the cost of increasing coefficient precision at
+fixed dimension and degree. We then let the entire description
+vary, including its quantifier structure.
+
+\subsection{Separation at fixed dimension and degree}
+For $x\in\R^m$ write
+\[
+             E(x)=(x,\exp x,\sin x,\cos x)
+\]
+with coordinatewise evaluation. The height of $u/v\in\Q$ in lowest
+terms is $\max(|u|,|v|)$. We use the maximum height of the coefficients
+of a list of polynomials. Regularity of a zero of $g(E(x))$ means
+invertibility of its Jacobian in $x$, including differentiation of
+all analytic evaluations.
+
+\begin{theorem}[Fixed dimension and degree]\label{th:sep}
+Fix $m,D$ and a positive integer $B$. There exists $C=C(m,D,B)$
+with the following property. Let $g_1,\ldots,g_m,h$ be rational
+polynomials of degree at most $D$ and height at most $H\ge 2$.
+At every regular zero $a\in[-B,B]^m$ of $g(E(x))$,
+\[
+              h(E(a))\ne0 \quad\Longrightarrow\quad
+              |h(E(a))|\ge \exp(-H^C).
+\]
+No hypothesis is made on the other real or complex zeros.
+\end{theorem}
+
+Two consequences illustrate the quantifiers. Applying the theorem
+to two copies of a system and a coordinate difference separates
+distinct regular zeros, including those of different systems.
+Applying it to $x_1=1$, $x_2=\exp(x_1)$
+gives a measure for bounded-degree polynomial values at $e,e^e$
+by testing polynomials in $x_2,\exp(x_2)$. One may adjoin $\pi$ using
+$\sin x_3=0$ at $x_3=\pi$. The degrees are arbitrary but fixed,
+and $C$ depends on them, before the height $H$ varies. This estimate is much weaker than
+an inverse power of $H$.
+
+Let $\calB$ be the ordered real field with $\exp,\sin,\cos$ restricted
+to $[-1,1]$ and extended by zero. Let $\calC$ be the complex field
+with exponential restricted to the closed unit disk and extended by
+zero. Rational data for a complex variable specify both parts.
+\begin{theorem}[Data complexity {\cite[Theorems~8.1 and~8.4]{Bounds}}]\label{th:data}
+For each fixed first-order formula $\varphi(u)$ over the rationals
+in either structure, there is a deterministic Turing machine deciding
+$\varphi(c)$ on rational data of total binary length $L$ in time
+$2^{O_\varphi(L+1)}$. If $\calB$ is expanded by global real
+exponentiation, the bound is elementary in $L$.
+\end{theorem}
+The companion manuscript derives these algorithms from the dependence
+on $H$ in Theorem~\ref{th:sep}. The formula may have any
+fixed number of quantifier alternations. The machine may depend on
+a constant whose existence is proved by contradiction. The data
+bound by itself gives no uniform running time in the formula
+length. In particular, replacing coefficient bits by additional
+variables and equations would lose the conclusion. The same
+manuscript treats Boolean combinations of instances at bounded
+quantifier rank and gives a bound in terms of the spectral width
+for bounded continuous Skolem in fixed dimension.
+
+\paragraph{Proof of the fixed-format bound.}
+A counterexample sequence determines a prime ideal of polynomial
+values too small to distinguish at a chosen scale. We first prove
+that a point on the exponential graph can be moved by an error of
+this same size to satisfy the entire ideal exactly. The essential
+arithmetic step is to force an inclusion of analytic germs. We
+carry out the comparison on a fixed ambient space, encoding the
+varying equations by linear constraints on jets. The resulting
+point may be singular for the original square system. We therefore
+prove separately that no distinct regular root can lie so close to
+a point at which sufficiently small polynomial values vanish.
+This step uses real curves and induction on the number of function
+evaluations. The decision procedure based on this bound, using
+polynomial approximation and real algebraic feasibility, is in
+\cite[Section~8]{Bounds}.
+The arithmetic step is Proposition~\ref{prop:jets}. It extends the
+comparison and mean order argument of \Mon\ and the jet construction
+of \SC\ to moving points and equations. Lemma~\ref{lem:sheets}
+allows the center to vary. Lemma~\ref{lem:open} treats the case
+where the limiting point is no longer generic.
+
+\subsection{Uniformity and short integer relations}\label{sec:short-relation}
+Theorem~\ref{th:sep} gives one exponent for each format $(m,D,B)$.
+To control its growth, we introduce a second problem involving
+only real points, polynomial equations and integer relations.
+
+Write $p=(u,x,b,c)$ in the box
+\[
+ \mathcal K_m=[6,7]\times[-1,1]^m\times[1/4,4]^m\times[-1,1]^m,
+ \qquad Z(p)=(u,x,x).
+\]
+Here $b$ represents $\exp x$ and $c$ represents $\tan(x/2)$.
+The error in these coordinates is
+\[
+ D(p)=(u-2\pi,\ x-\log b,\ x-2\arctan c),\qquad \Omega=dD .
+\]
+On the zero set of $D$, the two copies of $x$ in $Z$ are
+arguments of real exponentials and angles, respectively. The
+corresponding integer relations are given by rows of the forms
+\[
+             (0,a,0)\quad\text{and}\quad(h,0,a),
+             \qquad a\in\Z^m,\quad h\in\Z .
+\]
+Call such a row \emph{pure}. The coefficient $h$ allows an integral
+multiple of the period $2\pi$ in an angular relation.
+
+Suppose $p$ is constrained by polynomial equations $R=0$.
+An infinitesimal motion along these equations can change the
+error only in the space $\Omega_p(\ker dR_p)$. Given a matrix $B$
+of independent pure rows, the directions compatible with the
+rows lie in $\ker B$. We ask what happens if some such direction
+is missing. We make this rank test quantitative by requiring
+lower bounds on minors.
+
+\paragraph{The short relation bound.}
+For integers $s,j\ge4$ let $A(s,j)$ be the least integer $a\ge4j$
+with the following property, and set $A(s,j)=+\infty$ if none
+exists. For every power of two $K\ge2^a$, take $1\le m\le s$,
+$p\in\mathcal K_m$, at most $s$ rational polynomials $R$ of
+degrees at most $s$ vanishing at $p$, and a matrix $B$ as above,
+possibly empty. Let the columns of a rational matrix $N$ form a
+basis of $\ker B$. Put
+\[
+ M=\begin{pmatrix}dR\\ \Omega\end{pmatrix},\qquad
+ M^+=\begin{pmatrix}dR&0\\ \Omega&N\end{pmatrix}.
+\]
+Suppose the coefficients of $R$ and the entries of $B,N$ have
+height at most $K^{1/a}$. Require $dR_p$ to have full row rank,
+$M$ to have constant rank on the germ of $R=0$ at $p$, and
+$\rk M^+(p)>\rk M(p)$. Each of $dR_p,M(p),M^+(p)$ must have a
+minor of its rank of modulus at least $\exp(-K^{1-1/(2j)})$,
+with the empty minor equal to one. If
+$\|D(p)\|_\infty\le\exp(-K^{1-1/a})$, there must exist a pure row
+$v$ independent of the rows of $B$ such that
+\[
+          \|v\|_\infty\le K^{1/j},\qquad
+          |vZ(p)|\le\exp(-K^{1-1/j}).
+\]
+Here $s$ controls the polynomial data and $j$ specifies the
+desired accuracy and length of the new relation. Increasing $a$
+strengthens the hypotheses while leaving the conclusion fixed.
+
+\begin{theorem}[Uniform separation and decision]\label{th:uniform}
+The relation threshold $A(s,j)$ and the exponent $C(m,D,B)$
+of Theorem~\ref{th:sep} admit primitive-recursive majorants.
+The first-order theories of
+$\calB$, $\calC$ and the expansion of $\calB$ by global real
+exponentiation, with rational constants, have deterministic
+primitive-recursive bit-time decision procedures.
+The construction is primitive recursive in fixed integer
+majorants for the absolute constants in Lemma~\ref{lem:increment},
+the estimates (T), (TE), (F15), (U), (MP) and (QS) of
+Section~\ref{sec:readings}, and the rate estimates of
+Sections~\ref{sec:rates-grid}--\ref{sec:rates-sub}.
+\end{theorem}
+
+\paragraph{From a relation to separation.}
+On a piece where all directions in $\ker B$ are available,
+one can correct the error by moving along the piece until
+reaching the graph or the frontier. A frontier move decreases
+dimension. When a direction is missing, the short relation
+bound gives a row that increases the rank of $B$. At most
+$5m+2$ moves suffice. Theorem~\ref{th:descent} makes this
+argument quantitative, and Corollary~\ref{cor:formatexp} converts
+local correction into separation at regular roots. This part
+of the argument works relative to any majorant of $A$.
+
+\paragraph{How to bound the scale of a relation.}
+Proposition~\ref{prop:short} reduces the problem of bounding
+$A$ to bounding the
+threshold $U(F,r)$ for a single inequality on mean orders of
+vanishing, \eqref{eq:finitetest}. This requires only a finite
+number of jet orders. Proposition~\ref{prop:budget} specifies
+the accuracy needed in the corresponding measurements.
+Proposition~\ref{prop:joint} combines them at a common replica
+count. Theorem~\ref{th:uniformrow} gives the resulting
+primitive-recursive bound on $U$. We deduce
+Theorem~\ref{th:uniform} at the end of Section~\ref{sec:assembly}.
+
+\paragraph{Where uniform estimates enter.}
+At fixed scale $k$ we can wait until the replica count is large
+enough for all the prescribed comparisons. The threshold for $k$
+itself must be bounded in terms of the format and the requested
+accuracy. The qualitative comparison theorems in \cite{Adelic,Mon}
+do not state all the estimates needed for this second step.
+Several estimates come from tracking constants in the proofs
+in those papers. Section~\ref{sec:readings} gives the arguments
+for the strengthened estimates, in outline where they follow
+the cited proofs. Sections~\ref{sec:rates-grid}--\ref{sec:rates-sub}
+track the dependence on the parameters. These derivations are
+part of the proof of Theorem~\ref{th:uniform}.
+
+In particular, (F15) and (U) give the lower bound on the
+active increment in Lemma~\ref{lem:increment}. This fixes how
+many jets to use before we know the sizes of the grids.
+Estimates (T) and (TE) control tails through a growing number
+of comparisons. The theta field estimates (QS) give control as
+the truncation height grows. Finally (PS) and (MP) relate
+these geometric estimates to the finite arithmetic measurements
+in Proposition~\ref{prop:joint}. The proof of
+Theorem~\ref{th:uniform} uses these estimates with finitely many
+absolute constants, whose values need not be computed
+(Remark~\ref{rd:rem:effective}). The extra numerical bounds in
+Appendix~\ref{sec:constants} are used only there.
+
+\section{Scales and polynomial relations}\label{sec:scale}
+Suppose Theorem~\ref{th:sep} fails. Rescaling $x$ by a fixed positive
+integer reduces the box to $[-1,1]^m$ by the multiple-angle and
+power formulas, changing degree by a fixed factor and height by
+at most a fixed power. Choose counterexamples indexed by $j$ with
+$0<|h(E(a))|<\exp(-H^j)$ in this smaller box. The heights can
+be taken to tend to infinity. Indeed a bounded list of heights gives
+only finitely many systems, each with finitely many regular zeros
+in the box by o-minimality \cite{vdD}. Choose dyadic $K$ with
+$H^j/2<K\le H^j$. We suppress the index $j$ on all varying data.
+
+Fix a nonprincipal ultrafilter $\U$ on the index set.
+Estimates in this section are along $\U$. Thus $K^{o(1)}$ as an
+upper bound means at most $K^\epsilon$ on a member of $\U$ for
+each $\epsilon>0$. Call a scalar \emph{small at scale $K$} if
+\begin{equation}\label{eq:tiny}
+              |v|\le \exp(-K^{1-\epsilon})
+              \quad\text{for every fixed }0<\epsilon<1
+              \text{ along }\U .
+\end{equation}
+We also denote this upper bound by $\exp(-K^{1-o(1)})$.
+For vectors and uniform estimates on sets use the supremum norm.
+Let $\F$ be the field of rational sequences, modulo equality along
+$\U$, of height $K^{o(1)}$. Such sequences will be called low-height
+coefficients. They include all the given coefficients.
+In the ring of complex sequences of magnitude at most $K^{O(1)}$
+modulo $\U$, the small sequences form a prime ideal. Closure under
+addition and multiplication by ring elements follows by decreasing
+$\epsilon$ in \eqref{eq:tiny}. Two elements outside the ideal have
+a product outside it by taking the smaller of their two positive
+exponents $\epsilon$ and then halving it. No nonzero member of
+$\F$ is small.
+
+Use $s=2m$ and $\theta=2\pi\ii$. In affine coordinates
+$X=(t,z,y,I,v)$ with $z,y\in\C^s$, put
+\begin{equation}\label{eq:X}
+       X_*=(\theta,(a,\ii a),(\exp a,\exp(\ii a)),\ii,v_*).
+\end{equation}
+The extra real constant $0<v_*<1$ starts an approximation construction.
+Choose it so that for all large dyadic $K$, every nonzero integer
+polynomial $P$ of degree plus logarithmic maximum coefficient norm
+at most $K^{1/10}$ satisfies
+$|P(v_*)|>\exp(-K^{9/10})$. Such a choice exists. A violation for
+a nonconstant polynomial puts $v_*$ within $\exp(-K^{8/10})$ of
+a complex root by factorization. The sum of the excluded lengths
+converges, since the number of polynomials at one scale is at most
+$\exp(O(K^{2/10}))$.
+
+Define the prime ideal
+\[
+        \p=\{P\in\F[X]:P(X_*)\text{ is small at scale }K\}.
+\]
+It contains $I^2+1$, $z_{m+j}-Iz_j$ for $1\le j\le m$, and
+the polynomial equations for $g$ and $h$ after replacing
+$\cos a_j,\sin a_j$ by $(Y+Y^{-1})/2,(Y-Y^{-1})/(2I)$ with
+$Y=y_{m+j}$ and clearing denominators.
+
+\begin{lemma}[A smooth local model]\label{lem:model}
+There are finitely many $R_1,\ldots,R_c\in\p$ and a polynomial
+$D_0\notin\p$ with the following properties. On $D_0\ne0$ the
+equations $R=0$ generate $\p$ after localization and have independent
+differentials on their zero set. The matrix of forms
+\begin{equation}\label{eq:forms}
+                dt,\qquad dz_j-dy_j/y_j\quad(1\le j\le s)
+\end{equation}
+restricted to this smooth locus has constant rank $r$. We include
+$t\prod_j y_j$ among the factors of $D_0$.
+All these assertions concerning the equations and ranks hold for
+ordinary representatives on a member of $\U$.
+\end{lemma}
+\begin{proof}
+Over the characteristic-zero field $\F$ take $c=\operatorname{ht}(\p)$
+and select $c$ elements whose Jacobian has rank $c$ at the generic
+point, by the Jacobian criterion. They generate the localized ideal
+at $\p$ by regularity and Nakayama's lemma. Clear denominators in
+the expressions of a finite generating set and invert a nonzero
+minor. Adjoin the rows \eqref{eq:forms}, invert a maximal nonzero
+minor of the combined matrix and clear the ideal memberships of
+all larger minors. These are finitely many polynomial identities,
+so they hold simultaneously for representatives along $\U$.
+\end{proof}
+
+We will enlarge $D_0$ by finitely many further factors outside $\p$.
+There is some fixed $\delta>0$ with
+$|D_0(X_*)|\ge\exp(-K^{1-\delta})$ along $\U$. This remains true
+with a smaller $\delta$ under any displacement satisfying
+\eqref{eq:tiny}, by polynomial differentiation. A point satisfying
+$R=0$ at such a displacement annihilates each $P\in\p$ along $\U$,
+by its individual localized identity. This last assertion quantifies
+over fixed polynomials over $\F$. It requires no simultaneous choice
+of representatives for the entire ideal.
+
+\section{Arithmetic approximation with moving centers}\label{sec:app}
+
+We give the modifications of \cite[Sections~2 and~4]{Mon} needed
+here. The estimates on the centers and sheets in this section and
+the next refer to ordinary sequences. In a proof
+by contradiction along $\U$, we can start with a member of $\U$ on
+which the desired assertion fails and extract a subsequence satisfying any
+countable list of asymptotic conditions already valid along $\U$.
+At stage $j$ intersect the first $j$ sets and take an index larger
+than the preceding one.
+
+\input{finite-sheets}
+
+\begin{lemma}[Moving centers]\label{lem:sheets}
+Consider a convergent sequence of bounded tuples $X_*$ as in
+\eqref{eq:X}, with $K\to\infty$ dyadic. After passing to a
+subsequence there are scales $k=\lceil K^\lambda\rceil$ with
+$0<\lambda<1$, constants $0<\gamma,\alpha_0<1$, and smooth
+geometrically integral varieties $Z$ over number fields $E_0$
+of degree $k^{o(1)}$, with the following properties.
+\begin{enumerate}
+\item Each $Z$ is a finite \'etale cover of an open set in a
+coordinate space. A section over a complex polydisk, called the
+fine sheet $S$, has image in the ambient $X$-space satisfying
+$\sup_S\|X-X_*\|\le\exp(-K^{1-o(1)})$.
+For any sequence of polynomials of bounded degree with coefficients
+in a fixed number field of logarithmic height $k^{o(1)}$, every
+nonzero value on $S$ has modulus at least $\exp(-k^\gamma)$
+eventually.
+\item The sheet can be lifted in a common local chart through
+any fixed further finite \'etale cover defined near the limit
+of the centers.
+\item On the component carrying the lift, let a connected finite
+\'etale cover of degree $D$ be given, possibly depending on $k$.
+One closed point of this cover has conjugates on every lift
+of the sheet. Count the embeddings in each such
+packet over the designated embedding of the ground field,
+dividing by the absolute degree of the residue field. If $\delta'$
+is the least resulting mass and $h_b$ the absolute logarithmic
+height in fixed affine coordinates on the base of this last
+cover, the returns satisfy
+\[
+           (1+h_b+\log k)/\delta'\le D k^{\alpha_0}.
+\]
+The exponents can be fixed before the further fixed covers.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose a subtuple $A$ containing $v_*$, of maximum length
+subject to satisfying $G(A,\kappa)$ for some fixed reciprocal
+integer $\kappa\le 1/10$ on an infinite subsequence. Restrict
+to that subsequence. For each fixed sufficiently large integer
+$b$, every one-coordinate enlargement fails the condition with
+exponent $1/b$ eventually, by maximality. Thus we can let $b$
+tend to infinity sufficiently slowly to apply
+Proposition~\ref{prop:scales}. In its notation take
+\[
+  \lambda=1-\eta/8,\qquad
+  \gamma=1-\eta/8,\qquad \alpha_0=1-\eta/8.
+\]
+We have $\lambda\gamma>1-\kappa/2$ and
+$\lambda\alpha_0>1-\eta/2$. Consequently items 1 and 3 of
+that proposition give the required distance and packet bounds.
+
+For the gap use the resultant argument of item 2 with
+$K^{o(1)}$ in place of its size bound. The output sizes are
+still $K^{o(1)}$ in fixed dimension. For a fixed number field,
+clear coefficient denominators and take the field norm of
+the polynomial in $T$ after removing its zero roots. This
+preserves the size estimate since the degree of the field
+is fixed. The resulting polynomial still annihilates each
+nonzero value, and its nonzero constant coefficient is bounded
+as before. This argument also allows fixed root extractions of
+units by replacing the corresponding univariate polynomial by
+its composition with a fixed power. A retained coordinate in
+such an extraction starts with a linear equation. We shrink the
+base away from zero leading coefficients and discriminants,
+which stay nonzero throughout the disk by the gap. If a
+composition has a repeated factor at zero, remove its power
+of the variable first.
+
+A fixed spreading, meaning restriction to an open neighborhood,
+finite \'etale lift and extension of the ground field by fixed
+data, costs bounded additional degree and a fixed factor in
+$1+h_b$ as in \cite[Section~4.2]{Mon}. The local lifts exist
+on a fixed neighborhood of the limit by the analytic inverse
+function theorem.
+\end{proof}
+
+\subsection{Where comparison is available}
+We record the precise use of genericity in the comparison step.
+A transverse flag on a system with connection is a descending
+algebraic filtration $F$ with $\nabla F^j\subseteq F^{j-1}\otimes
+\Omega^1$. The extra flag of jets below is of this kind.
+
+\begin{lemma}[Comparison on an open set]\label{lem:open}
+Fix the smooth irreducible base over $\Q$, a finite list of
+compatibly presented systems and transverse flags as in
+\cite[Theorem~5.5]{Mon}, and finite seed and Laurent constructions
+for them by \cite[Theorem~8.8]{Mon}. Use the corresponding cusp
+realizations of \cite[Proposition~8.2 and Section~8.4]{Mon}.
+There is a nonempty Zariski open over $\Q$ with a fixed finite
+\'etale spreading as follows. Use a number field $E$ containing
+$\ii$ and the fixed chart and seed data. At any lift $x$ over
+this open, use a common marked chart for a chosen embedding of
+$E$. Take points $b_k$ and packets of embeddings of their data
+fields, all extending that embedding of $E$, whose images
+converge uniformly to $x$ as $k\to\infty$. Assume the
+number of packets is bounded and that in the fixed chart the
+absolute logarithmic height $h_k$ and minimum absolute packet
+mass $\delta_k$ satisfy
+\[
+ 1+h_k+\log k\le\delta_k k^\alpha,\quad 0<\alpha<1,\qquad
+ \max\{7/10,(1+\alpha)/2\}<\beta_-<\beta_+<1.
+\]
+Fix sufficiently large ranges for the flag calculus. Prescribe
+a finite list of measurements, each the size of a positive
+primitive expression in the sense of \cite[Section~5.1]{Mon},
+on the specialized states on digit bands of bounded width in
+units of $\log k$.
+The arithmetic label instructions of each measurement can vary
+with $k$. The number of copies, the number of operations, and
+the band endpoints in those units are bounded independently of
+$k$. The instructions must be transported from the same finite
+\'etale labels on both real copies at each scale, as in
+\cite[Section~10.1]{Mon}.
+Fix a nonprincipal ultrafilter $\mathcal V$ on the scale indices.
+There are choices of one embedding per packet, admissible thermal
+data and a common grid within each packet, and one sequence of
+exponents tending along
+$\mathcal V$ to a common $\beta_*\in(\beta_-,\beta_+)$
+generic for all the grids in the sense of \cite[Section~5.2a]{Mon}.
+For each prescribed measurement the difference of its normalized
+sizes in any two packets tends to zero along $\mathcal V$.
+The same open works on fixed finite direct sums of the listed
+systems. Further residue
+calculations specified only on the center labels enter as
+measurements, with the same bounds on operations and label
+groups.
+\end{lemma}
+\begin{proof}
+In \cite[Theorem~5.5]{Mon} the limiting point is generic.
+We use genericity to make the finite constructions and then
+specify the open on which the proof works. There are two
+choices at different stages. The spreading and all rank tests
+are fixed before the limit point is chosen. The exponent for
+the grid splitting is chosen after the embeddings and grids.
+
+\emph{The finite calculation.}
+Work first at a generic complex embedding of the function field.
+As in \cite[Section~8.4, pp.~61--62]{Mon}, expand tensor
+operations on Laurent flags first. The remaining operations are
+sums and subquotients, a specialization at $s=0$, and further
+sums and subquotients. Spread the finite data and the cusp
+realizations of \cite[Proposition~8.2]{Mon} together. For the
+arcs take the fibre product of the \'etale charts over the
+$s$-line over the base, using the chosen sections over $s=0$.
+Shrink to a smooth affine neighbourhood of the common section,
+shrinking the base as well. Use regular algebraic de Rham
+frames at the centre and on the arcs. In these frames the
+Taylor coefficients in $s$ of each transported seed flag are
+algebraic functions on the spread. Indeed the differential
+equation for parallel transport determines each coefficient
+from the earlier ones and the algebraic connection matrix,
+as in \cite[Lemma~8.11, pp.~60--61]{Mon}. We need only the
+leading nonzero coefficients of finitely many minors after
+clearing poles. Invert them, and impose the constant ranks used
+for the regular frames after specialization in the paragraph
+\emph{One specialization}. Retain also the smooth charts, sections
+and geometric conditions of \cite[Section~10.1]{Mon}.
+For clarity, the finite construction of Lemma~8.11 can be made
+at the generic embedding first, including its choices of bases
+over the discretely valued field of Laurent germs. Write each
+of the finitely many basis entries, inverse entries and pivots as
+a ratio of expressions in seed entries and morphisms. Every
+nonzero numerator and denominator has an initial coefficient
+regular and nonzero after shrinking. Earlier coefficients vanish
+identically, since they vanish at the generic embedding. A zero
+expression has all coefficients identically zero by the same
+argument. Thus the finite calculation, its orders and its
+specialized identities persist, without requiring the entire
+field of germs to embed at the new point.
+
+\emph{Spanning at the auxiliary section.}
+For each block let $L$ be its integral Betti local system on
+the family of punctured lines. Keep the punctures disjoint
+and the auxiliary section $w=1$ in their complement. The
+generators at this section in \cite[proof of Proposition~8.2,
+Section~8.1]{Mon} come from the spread cycles, their pairings,
+and tensor products. Their classes are flat along the section
+and remain Hodge classes in each fibre. The vector classes
+are compatible with the arithmetic sections at every dyadic
+level by functoriality of cycle classes. The condition to
+check is generation along the punctured line at the new base
+point.
+
+At the original complex fibre choose finitely many based loops
+$\gamma_j$ and generator vectors $v_j$ such that the vectors
+$\rho(\gamma_j)v_j$ form a basis of $L_1\otimes\Q$, where
+$\rho$ denotes monodromy in that fibre. Do the same for the
+dual representation and the given covectors. This is possible
+by the generating property of the constructed blocks. In the
+tensor construction, the coordinate changes fixing $0,1$
+separate the remaining punctures of different factors.
+Loops around the punctures of one factor other than $0$
+generate its monodromy by the product relation on the sphere,
+and act trivially on the other factors. Thus products of the
+chosen translates span the tensor product and its dual.
+
+On a small contractible neighbourhood of a base point, move
+each puncture inside a separate disk by an isotopy fixing the
+auxiliary section. This trivializes the family of marked lines
+there. Transporting a based loop along a path in the neighbourhood
+and transporting a vector at the section commute, by homotopy
+in the total space. In particular the two lists of translates
+are carried to lists with the same ranks. Concatenating along
+a path carries generation to every point of the connected
+component, including points of the section $s=0$. This also
+gives fixed generating paths in a neighbourhood of each such
+point. Only the paths on this neighbourhood are needed in
+\cite[Section~10.1]{Mon}.
+
+We may take the spreading irreducible over $\Q$ by retaining
+the component of the generic construction over $\Q$. Its
+geometric components are then conjugate. On these components
+one can check generation on the
+dyadic realization, as in \cite[proof of Proposition~8.2,
+\emph{Preserving the pencil monodromy}]{Mon}. Over $\Q_2$ the
+span of the topological orbit equals that of the geometric
+\'etale orbit. Indeed the former group has dense image in the
+latter under comparison, and a linear subspace of a finite
+dimensional $\Q_2$-space is closed. Conjugation transports the
+\'etale system and the generating cycle classes, including the
+pairing defining the covectors in this construction. Hence
+the conjugate orbit spans over $\Q_2$, and comparison and
+extension of scalars give full rank over $\Q$ there too.
+This use of paired covectors is specific to the constructed
+blocks. The arithmetic condition of \cite[Section~10.1]{Mon}
+itself concerns only the vectors.
+
+The finitely many exclusions for the charts, punctures, leading
+coefficients and ranks are algebraic. Take the finite spreading
+dominant on each retained component. The images of the excluded
+closed sets under the finite map are closed and proper, since
+they miss the generic fibres. Remove their finitely many
+conjugates as well. This gives the claimed open over $\Q$.
+The spanning argument requires no further exclusions on it.
+
+\emph{Specializing disks.}
+At a lift in this open choose a relatively compact marked
+chart on which each required leading coefficient stays bounded
+away from zero. Take one band containing the prescribed bands
+and sufficiently large for the intermediate residues. Then
+choose the cusp radius $|w|=\exp(-Ck)$ with $C$ sufficiently
+large for extraction. The uniformity in \cite[Theorems~5.2
+and 5.4]{Mon} allows both choices before the grids.
+
+We check the disk conditions along any sequence $\beta=\beta_k$
+with limit generic for the chosen grids. On
+$|s|=\exp(-k^\beta)$ the simultaneous Laurent frames
+and their inverses have fixed powers of $|s|^{-1}$ as bounds, and
+the holomorphic extensions across zero have bounded derivatives.
+The comparison and its inverse at the centers are bounded on this
+chart. For the dormant flags the central rational subspaces are
+sub-mixed Hodge structures. The functorial splitting as in
+\cite[Section~5.2b]{Mon} supplies the simultaneous frames in moving
+coordinates. This verifies the two frame hypotheses for residues
+in \cite[Theorem~5.2]{Mon} on the outer $s$-circle. Cusp extraction
+gives the seed states uniformly in the two phases. Replacing the
+dormant slot by its central value costs $o(1)$ by stability,
+since its change is $O(|s|)$. Apply the residue rule to the
+fixed Laurent calculation. Shrink the chart and the fixed
+$s$-disk so that the extended flags stay in compact subsets
+of their flag charts. By \cite[Theorem~5.3]{Mon} there are
+capped $W$ disks approximating the resulting flag states to
+$o(1)$ in signal distance uniformly on $|s|\le\exp(-4k^\beta/5)$.
+These disks use the extended flags and the central dormant
+flags, so are independent of $w$. On $|s|\le\exp(-C'k)$
+the active flags move by $O(\exp(-C'k))$. For sufficiently large
+fixed $C'$, stability and the disk approximation at both points
+give $o(1)$ oscillation there. These are precisely the
+disk conditions of \cite[Section~10.1]{Mon}. The rank tests at
+$s=0$ justify the fixed central identifications. Evaluating
+the fixed algebraic section at $b_k$ costs height $O(1+h_k)$.
+The constant is absorbed by increasing $\alpha$ slightly while
+keeping $1+\alpha<2\beta_-$. On enlarging a number field, take
+all lifts of the packets so their absolute masses are unchanged.
+
+\emph{Arithmetic diagrams.}
+At $s=0$ the seed chains are defined on the finite \'etale
+labels of the tangential fibre. They are flat in the marked
+chart, stable under cusp inertia, with trivial inertia on their
+outputs by \cite[Proposition~8.2]{Mon}. This accounts for all
+continuations in the cusp parameter. Take saturated intersections
+before reducing lattices modulo powers of two. The successive
+quotients are free, so reduction preserves these exact sequences.
+Clear fixed denominators for changes of commensurable lattices
+as in \cite[Section~5.2b]{Mon}. By transitivity of residues
+and the product rule in \cite[Section~8.4, p.~62]{Mon},
+each measurement is realized by a product and a residue on
+the sampling circle, followed by a residue at the centre.
+The errors from finitely many such operations tend to zero
+by contraction of grading and the product metric. In particular
+changing the prescribed instructions on the centre labels does
+not add new Laurent rank tests. Direct copies use block diagonal
+frames and products of the same disks.
+
+\emph{Choice of a common exponent.}
+Fix an enumeration $b_1,b_2,\ldots$ of a dense subset of
+$(\beta_-,\beta_+)$ consisting of rationals. Before choosing
+embeddings or grids prescribe for each measurement the list
+of its diagrams with these exponents. The seed charts, the
+cusp exponent and the bounds on ranks, band widths and operation
+counts are fixed within each list. At scale $k$ one may start
+with the first $k$ entries, extending the data field for this
+finite list and taking all lifts of the packets. This preserves
+their mass and the absolute height of the base point.
+Apply the retained-prefix assertion of
+\cite[Theorem~10.1, pp.~78--79]{Mon} to all the lists together.
+This chooses the embeddings and thermal data before we choose
+an exponent. The minimum $m_k$ of the retained lengths tends
+to infinity along $\mathcal V$, since there are finitely many
+lists. Use one admissible grid for all the blocks of each packet.
+If the packet count varies, restrict first to a member of
+$\mathcal V$ on which it is constant.
+
+For one such grid let $A,B$ denote the extreme nodes on
+one complex wire in the limiting order along $\mathcal V$.
+For a sequence of positive contractions $u=(u_k)$ put
+$I_u=A\vee uB$, $K_u=u^{-1}A\wedge B$, as in
+\cite[Section~9.1b]{Mon}. Define, in signal units,
+\[
+ f(b)=\ell(I_{u(b)})-\ell(A),\qquad
+ u(b)_k=\exp(-k^b),\quad \beta_-<b<\beta_+ .
+\]
+The grid interval has bounded length. Scalar contraction
+makes $f$ nonincreasing, by \cite[Section~9.1b]{Mon}.
+The open intervals between the right and left limits at
+distinct jumps are disjoint, so assigning a rational in
+each proves countability. There are only finitely many such
+functions, one per packet grid, each formed by taking the
+limit along the already fixed $\mathcal V$. Choose $\beta_*$
+in the interval outside the union of their jump sets.
+It need not be rational.
+
+Where $m_k>0$ take $\beta_k$ nearest to $\beta_*$ among
+$b_1,\ldots,b_{m_k}$, breaking ties by index. Values off
+this member of $\mathcal V$ may be filled in arbitrarily.
+For each $\epsilon>0$ there is a fixed $j$ with
+$|b_j-\beta_*|<\epsilon$. The set where $m_k\ge j$ belongs
+to $\mathcal V$, proving $\beta_k\to\beta_*$ along $\mathcal V$.
+For any fixed $c>0$, writing $t_k=\exp(-k^{\beta_k})$ gives
+\[
+ t_k^c=\exp\bigl(-k^{\beta_k+\log c/\log k}\bigr).
+\]
+For fixed $b^-<\beta_*<b^+$ the perturbed exponent lies between
+$b^-$ and $b^+$ on a member of $\mathcal V$. The limiting
+relative length with $t_k^c$ is thus between $f(b^+)$ and
+$f(b^-)$. Continuity at $\beta_*$ gives $f(\beta_*)$ for
+every $c$. The images are ordered, so equality of lengths
+identifies them in the limiting order. The same follows for
+the kernels by \cite[(9.1)]{Mon}. Products give the assertion
+on all the required wires. Thus the splitting and the disk
+verification above apply along the chosen sequence even if
+some individual $b_j$ are exceptional. Theorem~10.1 now
+compares all the prescribed lengths simultaneously, and
+division by the common cap width gives the assertion on sizes.
+\end{proof}
+
+\section{Jets with varying equations}\label{sec:jets}
+
+On a neighborhood of the limit choose logarithms $\ell$ of $y$
+with $\ell(y_*)=z_*$, using the branches determined by
+\eqref{eq:X}. Write $G=\mathbb G_m\ltimes\mathbb G_a^s$ with
+$(a,b)(a',b')=(aa',b+ab')$ and identity $\id=(1,0)$. Define
+\[
+ c(X)=(\theta,\ell(y)),\quad \sigma(X)=(t,z),\quad
+ \Phi=c^{-1}\sigma,\quad \Phi_p(w)=\Phi(p)^{-1}\Phi(w).
+\]
+Thus $\Phi(X_*)=\id$ and
+\begin{equation}\label{eq:phi}
+ \Phi_p(w)=\left(\frac{t(w)}{t(p)},
+ \frac{z(w)-z(p)-\log(y(w)/y(p))}{t(p)}\right).
+\end{equation}
+All positive-order Taylor coefficients of the numerator in the
+second entry are rational functions of the base point over $\Q$.
+
+Take ordinary representatives of Lemma~\ref{lem:model} along a
+convergent subsequence on which the stated ranks and identities
+hold, $R$ has low height, $R(X_*)$ is small in the ordinary
+sequence sense, and $|D_0(X_*)|\ge\exp(-K^{1-\delta})$.
+Apply Lemma~\ref{lem:sheets}. On the fine sheet $R$ vanishes
+by the gap, and $D_0$ stays nonzero. Let $V$ denote the germ
+$R=0$ at $p\in S$. By the constant rank theorem
+$Y_p=\Phi_p(V,p)$ is a smooth germ at $\id$ and the map to it
+is submersive.
+
+\begin{proposition}[Inclusion of germs]\label{prop:jets}
+After passing to a further subsequence, for each sufficiently large
+scale there is a complex algebraic subgroup $H$ of $G$, open in
+an affine plane through $\id$, such that
+\[
+              \Phi(p)\in H,\qquad (H,\id)\subseteq Y_p
+                       \quad(p\in S).
+\]
+\end{proposition}
+
+We prove the proposition in several steps. The first is a uniform
+contact argument as in \cite[Lemma~5.1]{SC}.
+
+\subsection{Contact before the choice of coordinates}
+For any plane through $\id$ of dimension $h\ge1$ write $J_H$ for
+its ideal in the analytic local ring $\OO$ at $\id$ and $J_Y$ for
+that of $Y_p$. Let $\m$ be the maximal ideal there. For a constant
+$C_0$ depending only on the number of variables and the number
+and degrees of the $R_i$,
+\begin{equation}\label{eq:contact}
+ (H,\id)\nsubseteq Y_p\quad\Longrightarrow\quad
+ \dim_\C\OO/(J_H+J_Y+\m^j)\le C_0 j^{h-1}\qquad(j\ge1).
+\end{equation}
+Indeed, choose $r$ output coordinates and additional free input
+coordinates completing $R$ and these outputs to a local invertible
+map. Hold the free inputs at their values at $p$. Inverting the
+map with $R=0$ writes the other outputs as graphs over the $r$
+selected ones. By \eqref{eq:phi}, successive inversion gives their
+Taylor coefficients in the ring generated by the coefficients of
+$R$, the coordinates of $p$ and inverses of $t(p)$, the $y_i(p)$
+and the selected determinant. Substitute a linear parametrization
+of the plane through $\id$, adjoining its entries to that ring.
+The resulting ring is Noetherian. In each of the finitely many
+charts the ideal of all coefficients of the restricted graph
+equations is generated by finitely many initial coefficients.
+Thus a nonzero restriction has order at most a fixed $b_0$.
+In the ring of $h$ variables modulo terms of order $j$, the
+multiples of a series of order $b<j$ have dimension at least
+$\binom{j-b+h-1}{h}$ by multiplication of initial forms. Subtract
+this from $\binom{j+h-1}{h}$ and enlarge the constant for
+$j\le b_0$. This proves \eqref{eq:contact}. Its left and right
+sides are invariant under affine automorphisms of the ambient
+group preserving the identity, with the plane and image transformed
+together.
+
+Choose
+\[
+ \alpha_0<\alpha<1,\qquad
+ \max(\gamma,7/10,(1+\alpha)/2)<\beta_-<\beta_+<1 .
+\]
+Let $\eta_0=\eta_0(\beta_+)>0$ be the constant in
+\cite[Lemma~9.2]{Mon}, used in Proposition~7.1 there. The lower
+bound is obtained on the marker--activation square on the fixed
+interior cap interval. Equal increments transport that bound to
+every grid edge. Its dependence on $\beta_+$ alone is needed here,
+since the grid range and the ranks of the systems will depend on
+the orders now chosen. Choose an integer $L_0>(3-\eta_0)/\eta_0$
+and then $d$ large enough that with $n=L_0d$,
+\begin{equation}\label{eq:choice}
+ n\left(1-\frac{C_0 n^{h-1}}{\binom{d+h}{h}}\right)
+   >\frac{3-\eta_0}{\eta_0}d+1
+                 \qquad(1\le h\le s+1).
+\end{equation}
+This fixes the jet orders before taking the comparison open.
+
+\subsection{The fixed systems and their flags}
+Work provisionally on the full affine coordinate space with
+$t\ne0$, $y_i\ne0,1$. Use $A_d=\Q[a,b]_{\le d}$ with action
+$\rho(g)P(u)=P(g^{-1}u)$ and integral monomial lattice. Its
+comparison is $\rho(c)$ by \cite[Section~3]{SC}. In particular
+this is a compatibly presented system in the sense of
+\cite[Section~8.1]{Mon}. It is the symmetric power of the
+degree-one system built from a Tate line and the duals of
+relative path homology from $1$ to the $y_i$, with the common
+boundary condition. Its absolute weights and Hodge indices are
+bounded by $2d$.
+
+Let $\mathcal T$ be the monomials of degree $<n$ in the affine
+coordinates $X_1,\ldots,X_M$. Put $X_0=1$. Take the system
+\[
+ U=A_d\oplus A_d^{\mathcal T}\oplus
+                 \Q(0)^{\mathcal T\times\{0,\ldots,M\}}.
+\]
+Use the de Rham frame obtained by applying $\rho(\sigma)^{-1}$
+on the polynomial summands. In this frame impose the following
+condition at $p$ for the $j$th flag step, $1\le j\le n$,
+where $\m_p$ denotes the ambient maximal ideal. We require
+\begin{equation}\label{eq:flag}
+ P(\Phi_p(w))+\sum_T T(w)P_T(\Phi_p(w))
+   +\sum_{T,i} u_{Ti}T(w)X_i(w)\ \in\ \m_p^j .
+\end{equation}
+Take the full space for $j\le0$ and zero for $j>n$.
+This extends the construction of \cite[Section~5]{SC} by trivial
+summands. Indeed \eqref{eq:flag} pairs the horizontal extension
+of the vector with a regular row, given at $w$ in the same frame
+by replacing $\Phi_p(w)$ by $\id$. The horizontal transport in
+this frame is $\rho(\Phi(w)^{-1}\Phi(p))$. The jet maps are onto
+because the terms $u_{T0}T$ already give all jets. Their kernels
+are algebraic subbundles by \eqref{eq:phi}. Differentiating the
+vanishing of each pairing of order $<j-1$ gives transversality,
+since the derivative of the row is among the tests of order $<j$.
+
+Take the open of Lemma~\ref{lem:open} for this flag, including
+the conditions $t\ne0$ and $y_i\ne0,1$.
+
+\subsection{Moving the limit into the comparison open}
+We now select one fixed positive integer $N$, integers $m_i$ and
+rationals $b_1,b_2$. Denote the new coordinates by primes and put
+\[
+ t'=t,\qquad z'_i=(z_i+m_i t)/N,\qquad
+ y'_i=\exp((\ell_i+m_i\theta)/N),\qquad
+ I'=I+b_1,\quad v'=v+b_2 .
+\]
+Algebraically this takes a finite \'etale lift by $N$th roots of
+units and makes an invertible linear change with translations.
+In the indicated logarithms,
+\[
+ \Phi'=\mathcal L\Phi,\qquad
+ \mathcal L(a,b)=(a,(b+m(a-1))/N).
+\]
+Here $m=(m_i)$ and $\mathcal L$ is an affine group automorphism.
+Thus $\Phi'_{p'}=\mathcal L\Phi_p$ in the new chart.
+
+Some choice sends the limiting point into our open. Indeed as
+$N\to\infty$ and $m/N\to u\in\R^s$, the limiting possibilities
+include
+\[
+       (\theta,\theta u,\exp(\theta u),\ii+b_1,v_*+b_2).
+\]
+These points are Zariski dense over $\Q$. Varying the two rational
+shifts removes the last two coordinates from any proposed relation.
+A polynomial in $z,\exp z$ vanishing on $\theta\R^s$ vanishes
+identically by successive one-variable continuation. The functions
+$\exp(\nu z)$ for distinct integer rows $\nu$ are independent
+over $\C[z]$, as is seen on generic real lines by dominant growth.
+Finally $\theta$ is transcendental. Since the excluded set is
+closed, one finite choice works. Keep it fixed henceforth.
+
+Use the lifted sheet of Lemma~\ref{lem:sheets} and the
+common spreading for the comparisons. The gap applies in these
+coordinates too by the fixed root extraction in that lemma.
+The inverse polynomial substitution $y_i=(y'_i)^N$ may substantially
+increase the degrees of the equations $R'_i$. Estimate
+\eqref{eq:contact} still holds with the original $C_0$ because
+the image germ has only undergone the affine map $\mathcal L$.
+We now omit primes and use the transformed coordinates until the
+end of the proof of Proposition~\ref{prop:jets}.
+
+\subsection{The subgroup and the arithmetic estimates}
+Let $\Gamma$ be the arithmetic image on the common lifted
+component over its ground field, with the path markings above.
+Use this image before passing to any varying cover for recording
+a finite marking. By the Kummer calculation
+\cite[Lemma~3.1]{SC}, the Zariski closure of the dyadic image
+on the loop and paths is the group given by
+\[
+           \mu b=r_\mu(a-1),\qquad
+           \mu\in\Z^s\text{ with }y^\mu\text{ a torsion constant},
+           \qquad r_\mu=\mu\ell/\theta\in\Q .
+\]
+The product condition is in the function field of the component.
+We use the same equations over $\C$ and call the group $H$.
+It is open in a rational affine plane of dimension $h\ge1$,
+since the first coordinate is free. Put
+\[
+ I_d=\{P\in A_d:P|_H=0\},\quad Q_d=A_d/I_d,\quad
+ q=\dim Q_d=\binom{d+h}{h},\quad e_0(P)=P(\id).
+\]
+Since $h\le s+1$ we have $q\le\binom{d+s+1}{s+1}$.
+Use saturated sublattices and their quotients.
+
+\input{kummer}
+
+\subsection{Applying the orbit estimate to the sheet}
+Apply Lemma~\ref{lem:orbit} to the field generated over the
+retained coordinates by the omitted coordinates and the chosen
+roots of the units. We can take $U=k^{o(1)}$. Indeed the number
+of coordinates is fixed, each omitted coordinate satisfies
+the equation from Lemma~\ref{lem:sheets}, and a root extraction
+substitutes a fixed power in that equation. For a retained
+coordinate the starting equation is linear. The field degree
+is bounded by the product of the degrees. The logarithms in
+the chosen chart are bounded, and the additional fixed spreading
+has bounded degree. The arithmetic image of the fundamental
+group on the sheet's algebraic component is the image over
+its function field since the marking covers are finite
+\'etale there.
+
+Thus the orbit module of $e_0$ in the dyadic dual of $Q_d$
+has index at most $k^{o(1)}$. The plane has defining equations
+$\mu b=r_\mu(a-1)$ of height $k^{o(1)}$. Multiplying them
+by monomials of degree at most $d-1$ and selecting independent
+vectors gives a basis of $I_d$ of the same height order.
+On the fine sheet
+\[
+             \mu z-r_\mu t=\mu(z-\ell)+r_\mu(\theta-t).
+\]
+The right side is $\exp(-K^{1-o(1)})$ in modulus since the
+transformed center lies on $\Phi=\id$. The left side is a
+polynomial to which the gap applies. It vanishes identically.
+Consequently $\Phi(p)\in H$ on the whole sheet.
+
+We also use the Hodge calculation of \cite[Section~4.2]{SC}.
+Each linear equation spans a Tate substructure, since comparison
+takes it to $\theta^{-1}(\mu b-r_\mu a)$ by $\mu\ell=r_\mu\theta$.
+Multiplication by $A_{d-1}$ and addition of these images give
+$I_d$, since the ideal of a plane is generated by its linear
+equations. Thus $I_d$ is a sub-mixed Hodge structure throughout
+the sheet, stable under $\Gamma$.
+
+\subsection{Imposing the moving equations on jets}
+The following step allows the coefficients of $R$ to vary even
+though the system $U$ and its transverse flag were fixed before
+the comparison open was chosen.
+
+\begin{lemma}\label{lem:wire}
+In a fixed finite sum of copies of $U$ there is a rational chain
+$B_0\subseteq B_1$ of low height, stable under $\Gamma$ and
+consisting of sub-mixed Hodge structures on the fine sheet, with
+quotient $Q_d$. In the $\sigma$ frame the flag induced by intersection
+with $B_1$ and projection to the quotient is
+\begin{equation}\label{eq:induced}
+ (F'_p)^j=\ker\big(Q_{d,\C}\longrightarrow
+              \OO/(J_H+J_Y+\m^j)\big),\qquad 1\le j\le n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the first copy let $P$ range through $A_d$ in $B_1$ and
+through $I_d$ in $B_0$. In both spaces require $P_T\in I_d$.
+Set all the polynomial summands in other copies to zero.
+Use the same linear subspace of the trivial summands for both
+chain members, as follows.
+
+Represent an arbitrary scalar jet by the coefficients of
+$f=\sum_T f_T T$. A copy of \eqref{eq:flag} with only trivial
+summands available can impose
+\[
+         f_{\rm out}-X_i f_{\rm in}=0
+      \quad\text{or}\quad
+         f_{\rm out}-u f_{\rm in}-v f_{\rm in}'=0
+                                \pmod{\m_p^j}
+\]
+by assigning its scalar coefficients accordingly. Here $u,v$
+are low-height rationals. A repeated input uses the same
+coefficient vector. Use such copies to compute $\sum_i R_i f_i$
+from arbitrary input vectors for $f_i$, by multiplying by one
+coordinate at a time and adding with rational coefficients.
+Place the output in the $i=0$ scalar slots of the first copy,
+with its other scalar slots zero. Formally the subspace is the
+image of the linear assignment from all input and intermediate
+coefficient vectors to all scalar slots. The equations for the
+computation are enforced by the flag on the additional copies.
+All intermediate jet classes admit representatives in $\mathcal T$
+at every $p$ and every $j\le n$. Hence the attainable correction
+terms in the first copy are exactly $(R)$ modulo $\m_p^j$.
+The number of copies is fixed because the transformed degrees
+are fixed. The subspace has a low-height basis by linear algebra
+in fixed dimension. It lies in a sum of trivial systems, so the
+arithmetic and Hodge conditions follow from those for $I_d$.
+
+The $P_T$ terms similarly generate the pullback of $J_H$ modulo
+$\m_p^j$ by the linear equations of the plane. Thus the test on
+$P$ is vanishing of $P\circ\Phi_p$ modulo
+$(R)+\Phi_p^*J_H+\m_p^j$, where the pullback denotes the generated
+ideal. Restricting to $V$ eliminates $(R)$, and the submersion
+$V\to Y_p$ has a local section through $p$. Pulling back along
+the section proves necessity of \eqref{eq:induced}. Pulling back
+from $Y_p$ and extending the coefficients of the ideal expression
+off the smooth germ $V$ proves sufficiency. At $j=1$ the kernel
+is exactly $\ker e_0$.
+\end{proof}
+
+\subsection{Mean order}
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:jets}]
+Apply the mean order estimate \cite[Proposition~7.1]{Mon} to the
+chain in Lemma~\ref{lem:wire}. We detail the remaining hypotheses,
+following \cite[Section~6.2]{SC}.
+The argument works on any infinite subsequence of the prepared
+scales. First restrict to a constant quotient rank $q$ and fix
+a nonprincipal ultrafilter $\mathcal V$ on that subsequence.
+Use this ultrafilter for every macroscopic limit below.
+
+First replace the active flag in Betti coordinates on the full
+system, before intersecting with the chain. Change the frame
+$\rho(c)^{-1}$ applied to the de Rham flag to $\rho(\sigma)^{-1}$
+on all polynomial summands. This changes the flag by $o(e^{-Ck})$
+for every fixed $C$, because $c=\sigma$ at the moving center,
+both frames and their inverses stay bounded, and the approximation
+error is $\exp(-K^{1-o(1)})$ with $k=\lceil K^\lambda\rceil$,
+$\lambda<1$. The resulting flag is \eqref{eq:flag}.
+
+The minors testing all intersections with the chain are rational
+functions over $\Q$ in the transformed coordinates with bounded
+degrees and subpower logarithmic coefficient heights. This follows
+by \eqref{eq:phi} and the fixed number of copies. Their nonzero
+numerators have modulus at least $\exp(-k^\gamma)$ by
+Lemma~\ref{lem:sheets}. Thus each minor vanishes everywhere or
+nowhere on the connected sheet, and dimensions are constant there.
+Pivoting gives bases of intersections. In each intersection extend
+a basis of the sum of the next smaller intersections in the two
+flags, retaining the added columns. These columns together give
+a simultaneously adapted frame. Its entries and those of its
+inverse are bounded by $\exp(O(k^\gamma))$, by the same gap
+applied to the further fixed-size minors. The Hodge and weight
+frames have the corresponding bounds as in \cite[Section~6.2]{SC}.
+Indeed all weight $2j$ grades have type $(j,j)$, so intersection
+of Hodge step $j$ and weight step $2j$ splits the weight filtration
+compatibly with the chain. Orthonormal bases in each summand
+adapted to the chain remain uniformly conditioned together by
+continuity of the splitting at the limit. The additional trivial
+summands have weight zero. Rational bases adapted to the chain
+and then to the weights on its factors have subpower height by
+integer elimination in fixed rank.
+
+The quotient has absolute weights and Hodge indices at most $2d$.
+The row $e_0$ is integral of low height, kills the first step
+throughout the fine sheet and has the required orbit index.
+For clarity, the marking cover in \cite[Proposition~7.1]{Mon}
+at depth $\lfloor\epsilon\log_2 k\rfloor$ has degree at most
+$k^{\epsilon r_0^2}$ for total rank $r_0$. Choose
+$\epsilon r_0^2<\alpha-\alpha_0$. The fine returns then give
+the required bound $k^\alpha$ on the height divided by packet
+mass, including $1+\log k$ in the numerator. The comparison on
+those packets can be made directly using Lemma~\ref{lem:open}
+and the proof of \cite[Proposition~7.1]{Mon}. Here are the details
+that allow the chain to vary. Choose $q$ translated evaluation
+rows generating the dyadic orbit lattice, by taking a basis
+modulo twice that lattice from the generating orbit. Take the
+marking cover on the full system to the stated depth and use
+packets for the original marking and the $q$ translated markings.
+The marking degree and the estimate on the packet mass apply to
+all $q+1$ packets of one algebraic point. Since
+$q=\binom{d+h}{h}$ is fixed with $d$ and $h$, the number of
+packets is bounded by $q+1$ independently of $k$, as
+Lemma~\ref{lem:open} requires, and each packet satisfies its
+height and mass hypothesis by the bound just stated. The designated ground
+field embedding in Lemma~\ref{lem:sheets} restricts to the
+embedding of the fixed data field in the common marked chart.
+Split a fixed full band
+into a bounded number of subbands of at most the marking depth.
+Before selection of embeddings prescribe, for each $i,J$, the
+center measurement obtained by the chain residue, grading to $J$,
+and pushing forward by the $i$th row. On packet $0$ it is the
+$i$th translated row. On receiving packet $i$ it is evaluation,
+since its marking agrees with the translate on this depth.
+On the full band the arithmetic transport preserves the chain,
+and saturation makes its sequences exact modulo every dyadic
+power. These are instructions on the finite labels. The varying
+chain only enters at the center. Its measurements have boundedly
+many operations and label ranks. Thus the localized comparison
+applies to all of them at once.
+
+Write $H_p=\sum_{j=1}^n\dim(F'_p)^j$ and let $\overline H$ and
+$\overline w$ be the limits of $H_p$ and $\operatorname{wt}(Q)$.
+On packet $0$ the size formula in
+\cite[Theorem~5.2]{Mon} gives the limiting size
+$2Rq+\eta^{(0)}(2\overline H-\overline w)$, with
+$\overline w\le2dq$ and $\eta^{(0)}\ge\eta_0$.
+On receiving packet $i$ evaluation maps to a line of weight
+$-2d$, active index zero and dormant index $2d$. It kills the
+first positive active step and respects the weights and dormant
+flag, so its image size is at most $2R+(3-2\eta_0)2d$ by the
+arrow and size formulas there. In the source, the contribution
+from the joint kernel on each subband is at most
+$2\log s_k/\log k$ by the elementary divisors and the two real
+copies. It tends to zero because $s_k=k^{o(1)}$. The number of
+subbands is bounded, even with a varying chain. Apply
+\cite[(5.1)]{Mon} on each source subband and sum.
+Transfer the individual row sizes by \cite[(7.1)]{Mon}.
+For a fixed receiving packet, \cite[(5.2)]{Mon} bounds the sum
+over subbands by the size of the full image. These three steps
+bound the limiting source size by $2Rq+q(3-2\eta_0)2d$.
+If $\overline H\le dq$ the required bound is immediate. Otherwise subtract $2Rq$, use the lower
+bound for $\eta^{(0)}$, and divide by $2q\eta_0$. This gives
+\begin{equation}\label{eq:mean-ultralimit}
+  \lim_{\mathcal V}\frac{H_p}{q}
+             \ \le\ \frac{3-\eta_0}{\eta_0}\,d .
+\end{equation}
+The dimensions are independent of $p$ on each sheet. Failure of
+containment at one $p$ gives, by \eqref{eq:contact} and
+\eqref{eq:induced}, a lower bound of $n(1-C_0 n^{h-1}/q)$
+for the mean on that sheet. If infinitely many scales failed,
+apply \eqref{eq:mean-ultralimit} to an infinite subsequence of
+those scales with $q$ constant. The lower bound is larger than
+its right side by \eqref{eq:choice}, a contradiction. Undo the
+coordinate change, taking the inverse
+image of the group by $\mathcal L$. This proves both assertions.
+\end{proof}
+
+\input{increment}
+
+\section{Returning to the real graph}\label{sec:lift}
+\begin{lemma}[Exact realization]\label{lem:real}
+Along $\U$ there are real $a'$ and $v'$ such that
+\[
+   X'=(\theta,(a',\ii a'),(\exp a',\exp(\ii a')),\ii,v')
+\]
+is within $\exp(-K^{1-o(1)})$ of $X_*$ and $R(X')=0$.
+Consequently for every $P\in\F[X]$,
+\begin{equation}\label{eq:dich}
+ P(X')\text{ small at scale }K\quad\Longrightarrow\quad
+                    P(X')=0\text{ along }\U .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first choose real local coordinates. Split $z=(z^+,z^-)$
+and $y=(y^+,y^-)$ into their two blocks. Complex conjugation
+followed by
+\[
+   (t,z^+,z^-,y^+,y^-,I,v)\longmapsto
+     (-t,z^+,-z^-,y^+,1/y^-,-I,v)
+\]
+fixes $X_*$. Substitution of this rational involution preserves
+$\p$ after inverting the $y_i$, since coefficients are real and
+the denominators stay bounded away from zero at $X_*$. In
+particular the pullbacks of the $R_i$ belong to the localized
+ideal, with finitely many identities to include in
+Lemma~\ref{lem:model}. Use coordinates
+\[
+ u=\left(t/\ii,z^+,z^-/\ii,y^+,
+          (y^--1)/(\ii(y^-+1)),I/\ii,v\right).
+\]
+The chart and its inverse are uniformly regular near the centers
+because $|a_j|\le1$. In these coordinates the involution with
+conjugation is ordinary conjugation. After clearing denominators
+the real and imaginary coefficient parts of the transformed
+equations vanish on $V$ near the fine sheet. Indeed the conjugate
+equations are precisely the pullbacks just considered, up to
+units. The combined real equations still have rank $c$, since
+they include the original equations in their complex span and
+vanish on the smooth germ of codimension $c$.
+
+Use as real outputs $\Psi$ the components of $\Phi$ with the
+$b$ entries of the first block multiplied by $\ii$. They are
+real on real $u$, by the chosen branches, and have differentials
+given by \eqref{eq:forms} up to fixed nonzero factors.
+Choose $c$ of the real equations, $r$ outputs and complementary
+input coordinates $u_J$ so that
+\[
+                 \mathcal D=(R_{\R},\Psi_{\rm sel},u_J)
+\]
+has invertible differential at the generic point used in
+Lemma~\ref{lem:model}. More explicitly, compute the ranks after
+the rational chart change in the fraction field of $\F[X]/\p$,
+using $I$ for $\ii$ there and omitting constant row factors from
+$\theta$. This field contains a square root of $-1$ since
+$I^2+1\in\p$. The chart is invertible there, and the rank argument
+for the real equations uses precisely the localized identities
+above. Include the numerator of the resulting nonzero minor
+and the chart denominators in $D_0$. At an ordinary point of $V$
+near $X_*$ we have $I=\ii$, so this choice evaluates to the
+asserted minor up to fixed factors. These choices precede any
+subsequence used for Proposition~\ref{prop:jets}.
+
+Suppose that for some fixed $\epsilon>0$ the required real solution
+does not exist within $\exp(-K^{1-\epsilon})$ on a member of $\U$.
+Extract from it an ordinary subsequence on which the above finite
+identities hold, the centers converge and all the estimates for
+$R,D_0$ and their coefficients hold. Apply
+Proposition~\ref{prop:jets}. Take $p$ on the fine sheet in the
+original coordinates. On a fixed chart neighborhood the first
+two derivatives of $\mathcal D$ are bounded by $K^{O(1)}$.
+At $p$, its inverse differential has norm at most
+$\exp(O(K^{1-\delta}))$ for some $\delta>0$ by the minor bound.
+The same estimates apply to the inverse function theorem centered
+at $u_*$, the real coordinate vector of $X_*$, since $p$ is
+within $\exp(-K^{1-o(1)})$ of $X_*$.
+
+For precision, take $A\ge 2$ bounding these norms, the dimension
+factors and the chart derivatives, with $\log A=O(K^{1-\delta})$.
+On a ball of radius $(4A^2)^{-1}$ about $u_*$, the map
+$u\mapsto u-D\mathcal D(u_*)^{-1}(\mathcal D(u)-w)$
+is a contraction into that ball for
+$\|w-\mathcal D(u_*)\|<(16A^3)^{-1}$. The resulting holomorphic
+inverse takes real values on real inputs by uniqueness and is
+$2A$-Lipschitz. It contains $p$ in its image.
+On the slice with $R_\R=0$, all original equations $R$ vanish
+by the identity theorem, since they vanish near $p$ there.
+Likewise on that slice all remaining outputs are functions only
+of the selected outputs. Their derivatives in $u_J$ vanish near
+$p$ by constant rank and hence vanish throughout the slice.
+Here and below we use polydisks in the maximum norm.
+
+By Proposition~\ref{prop:jets} and $\Phi(p)\in H$, the image
+$\Phi(V,p)$ contains the germ of $H$ at $\Phi(p)$, since left
+translation by $\Phi(p)$ preserves $H$. In the $\Psi$ coordinates
+this is an affine plane near that point. Each graph equation for
+the remaining outputs holds on this plane near $\Psi(p)$.
+It continues along the line segment to $\Psi(X_*)$ by the identity
+theorem, since the whole segment is within
+$\exp(-K^{1-o(1)})$ of $\Psi(p)$, well inside the inverse chart.
+Thus evaluating the inverse at
+$(0,\Psi_{\rm sel}(X_*),(u_*)_J)$ gives a real point on $R=0$
+with $\Phi=\id$. Its distance from $X_*$ is
+$\exp(-K^{1-o(1)})$ by the Lipschitz bound and smallness of
+$R_\R(X_*)$. The localized equations $I^2+1=0$ and
+$z^- = I z^+$ give precisely the claimed graph form.
+This contradicts the choice of subsequence.
+
+We have existence along $\U$ for each fixed $\epsilon$. Choose
+a single sequence of solutions by imposing the first $j$ bounds
+$\epsilon=1/2,\ldots,1/(j+1)$ for the largest feasible $j$ up
+to the index of the sequence, using arbitrary values off the
+set of existence. Then $j\to\infty$ along $\U$.
+Finally if $P(X')$ is small so is $P(X_*)$, by the derivative
+bound for that polynomial. Hence $P\in\p$ and its localized
+identity gives \eqref{eq:dich}.
+\end{proof}
+
+\section{Excluding a nearby regular root}\label{sec:local}
+The point furnished by Lemma~\ref{lem:real} satisfies the test
+equation exactly. To finish the proof we must rule out a second,
+regular zero at a distance small at scale $K$. A lower bound on
+the Jacobian determinant at the second point would be circular.
+
+Work in fixed bounded open rational boxes, with a slightly larger
+box on which all the indicated functions are analytic. Allow a
+fixed list $w$ of evaluations $\exp(x_i)$ and $\tan(x_i/2)$,
+with $|x_i|<\pi$ for coordinates carrying the latter evaluation.
+Each depends on a single coordinate and satisfies $w'=P(w)$
+with $P(Y)=Y$ or $(1+Y^2)/2$. An expression is a polynomial
+in the coordinates and the indicated evaluations. We allow
+coefficients polynomial over $\F$ in additional bounded real
+parameters $\lambda$ held fixed during differentiation.
+All dimensions, degrees and list sizes are bounded independently
+of the sequence index. We call such bounds a fixed format.
+
+\begin{lemma}[Finite sets and derivatives]\label{lem:deflate}
+For a fixed format the following operations use only finitely many
+expressions of fixed format with the same evaluations.
+\begin{enumerate}
+\item Test whether an expression vanishes as a germ on the smooth
+graph defined by a list of independent equations at a given point.
+\item Cover a finite set given by Boolean combinations of sign
+conditions by the regular zeros of a finite list of square systems.
+\end{enumerate}
+The coefficients are formed using polynomial operations over $\Q$
+on the input coefficients.
+\end{lemma}
+\begin{proof}
+Choose pivot coordinates for a nonzero Jacobian minor. Multiplying
+implicit differentiation along each free coordinate by that
+minor gives tangent vector fields with polynomial coefficients
+in the same evaluations, by the adjugate formula. Differentiation
+in each ambient coordinate itself acts on a polynomial ring by
+using the prescribed differential equations for $w$. Treat all
+coefficient entries as indeterminates with zero derivative.
+The ideal generated by an expression and all words in the tangent
+derivations applied to it is finitely generated in this polynomial
+ring. Thus finitely many word lengths suffice, uniformly under
+specialization. At a point where the minor is nonzero the fields
+span the graph tangent bundle. In graph coordinates a word of
+order $a$ acts to leading order by the $a$th power of the minor
+times the corresponding partial derivative. Analyticity gives
+the germ test.
+
+At a point of the finite set start with no equations and fix all
+signs. If the current smooth graph has positive dimension then
+some vanishing atom has nonzero germ there. Otherwise all zero
+signs persist locally, as do the strict signs by continuity,
+contradicting finiteness. Take a shortest derivative word with
+nonzero value on that atom. Omit the final differentiation to
+obtain a vanishing equation with nonzero tangential derivative.
+Adjoin it and continue. The rank increases each time, so only
+finitely many formats and words occur. Enumerating all choices
+gives the covering.
+\end{proof}
+
+\begin{lemma}[Local isolation]\label{lem:local}
+Let $c$ be a sequence of real points in a fixed compact subbox.
+Suppose that every polynomial over $\F$ in $(c,w(c),\lambda)$
+which is small at scale $K$ vanishes along $\U$. If $q$ is a
+regular zero of a square system of the above format and $q-c$
+is small at scale $K$, then $q=c$ along $\U$.
+\end{lemma}
+\begin{proof}
+Induct on the length of $w$. If there are no evaluations, the
+squared distances to $c$ of regular zeros form a finite
+semialgebraic subset of the line. Quantifier elimination with
+the coefficients, $c$ and $\lambda$ left free gives a fixed list
+of univariate sign tests defining that subset. Each member is a
+root of at least one specialized polynomial that is not identically
+zero, since otherwise all signs would be locally constant.
+Choose this polynomial along $\U$ and remove the largest power
+of the variable dividing it. Its constant coefficient is nonzero
+and hence is not small by hypothesis. All its coefficients are
+bounded by $K^{O(1)}$. A nonzero small root contradicts its
+equation. This proves the base case.
+
+Release the last evaluation $w_l(x_j)$ as an independent variable
+$y$. Set $C=(c,w_l(c_j))$ and $Q=(q,w_l(q_j))$, so $Q-C$ is
+small by the mean value theorem. Enlarge the parameter list by
+$C$ when necessary. The induction hypothesis applies at $C$
+for the remaining evaluations, since every polynomial tested
+there was already covered by the original hypothesis.
+Write $F(x,y)=0$ for the released equations, and put
+\[
+ \omega=dy-P(y)\,dx_j,\qquad
+ \Delta=\det\begin{pmatrix}F_x&F_y\\-P(y)e_j^{\mathsf T}&1\end{pmatrix}.
+\]
+On the graph of $w_l$ this is the original determinant. In a
+fixed bounded open box containing $C,Q$ in its interior, with
+closure in the analytic domain, take the smooth curve
+$M=\{F=0,\ \Delta\ne0\}$, which contains $Q$. The cofactor
+vector of the last row multiplied by $\Delta$ is a nowhere zero
+tangent field $\tau$ with $\omega(\tau)=\Delta^2$.
+In the exponential and tangent cases, respectively, use
+\[
+            \phi=y\exp(-x_j)-1,\qquad
+            \phi=\arctan y-x_j/2 .
+\]
+Each has differential a positive multiple of $\omega$ and
+vanishes on the released graph. Each connected component of
+$M$ is an open arc strictly oriented by $\phi$. Indeed a circle
+is impossible, and definability in the restricted analytic
+structure gives a limit at each end of the bounded arc. Both
+limits lie in $\overline M\setminus M$, since $\phi$ is a local
+coordinate on $M$. The two limiting values of $\phi$ strictly
+bracket its value at any interior point.
+
+We need two finite sets defined without the released evaluation.
+The first is $\overline M\setminus M$, finite by the o-minimal
+frontier inequality \cite{vdD}. It has a quantifier-free
+description of fixed format, by Gabrielov's Taylor test
+\cite[Lemmas~2.6 and~3.1]{Closure} in the parametric form of
+\cite[Section~6.4]{Bounds}. Explicitly, $M$ is the conjunction of
+the equations $F=0$, the inequality $\Delta^2>0$ and the
+inequalities of the box. Choose an integer $\kappa$ greater than
+the bound in formula~(12) of \cite{Closure}, which depends only on
+the format, and write $F_i(v,z)$ and $G(v,z)$ for the Taylor
+polynomials at $z$ of orders $\kappa^2$ and $\kappa$ of the
+equations and of the strict inequalities. Then $z$ in the box lies
+in $\overline M$ if and only if
+\[
+ \forall\rho>0\ \exists v\quad \|v-z\|_\infty\le\rho,\quad
+ |F_i(v,z)|\le\|v-z\|_\infty^{\kappa^2},\quad
+ G(v,z)>\|v-z\|_\infty^{\kappa}
+\]
+for every equation and strict inequality. The Taylor coefficients
+are polynomials over $\Q$ in $z$, the coefficient entries and the
+remaining evaluations at $z$, by the differential equations of the
+evaluations; the released variable $y$ is a coordinate of $z$.
+Replace these evaluations by free variables and eliminate only
+$\rho$ and $v$, by real algebraic quantifier elimination. The
+result is a Boolean combination of sign conditions on polynomials
+of fixed format in $z$, the coefficients and the remaining
+evaluations at $z$. So is $\overline M\setminus M$, which is the
+set required by Lemma~\ref{lem:deflate}(2).
+The second set consists of critical points of
+$f=\|(x,y)-C\|_2^2$ on arcs where $f$ is nonconstant. They are
+specified by $\tau f=0$ and nonvanishing of the germ of $\tau f$
+on $M$, a test of Lemma~\ref{lem:deflate}. Analyticity makes these
+critical points isolated on each such arc, hence finite by
+o-minimality. This argument uses $\phi$ only for orientation.
+
+By Lemma~\ref{lem:deflate} and induction every point of either
+finite set within a small distance of $C$ must equal $C$ along
+$\U$. Indeed from a contrary sequence one can select a single
+covering system along $\U$ because the list is finite.
+Minimize $f$ on the compact closure of the arc through $Q$.
+A minimum occurs at an end or at one of the indicated critical
+points, taking an end if $f$ is constant. Its distance to $C$
+is at most $\|Q-C\|_2$, hence the minimizing point equals $C$.
+But $\phi(C)=\phi(Q)=0$, so strict increase including the ends
+forces $Q=C$. This completes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sep}]
+Use $c=a'$ from Lemma~\ref{lem:real}. Each value $\tan(c_j/2)$
+equals $(y^-_j-1)/(I(y^-_j+1))$ at $X'$, with denominators
+bounded away from zero. Thus \eqref{eq:dich} gives the hypothesis
+of Lemma~\ref{lem:local} after clearing denominators. Conversely
+sine and cosine are $2w/(1+w^2)$ and $(1-w^2)/(1+w^2)$ for
+$w=\tan(x/2)$. Clearing these positive denominators preserves
+regularity. Apply the lemma to $q=a$ and the original square
+system. It gives $a=a'$ along $\U$. Since the cleared test
+polynomial belongs to $\p$, it vanishes at $X'$ along $\U$.
+This contradicts $h(E(a))\ne0$.
+\end{proof}
+
+% Sections 7 and 8 of earlier versions (decision procedures at fixed
+% format, bounded linear flows) are now Sections 8 and 9 of the
+% companion manuscript bounds.tex. The later sections keep their
+% numbers, which the formalization and the README refer to.
+\setcounter{section}{8}
+
+\input{rank-descent}
+
+\input{generation}
+
+\input{models}
+
+\input{cusp}
+
+\input{row-errors}
+\input{grading}
+\input{transport}
+\input{calibration}
+\input{path}
+\input{theta}
+\input{uniform}
+\input{grid}
+\input{flag-cost}
+\input{disk-cost}
+\input{slopes}
+\input{betti}
+\input{assembly}
+
+% Uniform estimates and quantitative forms of the
+% results of Sections 17--20 that cite it. Always included.
+\input{readings}
+\input{rates-grid}
+\input{rates-square}
+\input{rates-ghost}
+\input{rates-cusp}
+\input{rates-subclaims}
+
+% Explicit values of the absolute constants. Always included.
+\appendix
+\input{constants}
+
+\begin{thebibliography}{10}
+\bibitem{Adelic}
+OpenAI. \emph{Adelic comparison for tensors and Hodge filtrations}.
+December 2026.
+\href{https://github.com/openai/math/blob/2c4c41bc/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{OpenAI Math Release preprint}.
+\bibitem{BasuTri}
+S. Basu. \emph{Algorithmic semi-algebraic geometry and topology
+-- recent progress and open problems}.
+Contemp. Math. 453 (2008), 139--212.
+\href{https://www.math.purdue.edu/~sbasu/ams_final_submission.pdf}{Author's copy}.
+\bibitem{BergNik}
+I. D. Berg and I. G. Nikolaev. \emph{Quasilinearization and
+curvature of Aleksandrov spaces}. Geom. Dedicata 133 (2008), 195--218.
+\bibitem{BH}
+M. R. Bridson and A. Haefliger. \emph{Metric Spaces of
+Non-Positive Curvature}. Grundlehren 319, Springer, 1999.
+\bibitem{CoverThomas}
+T. M. Cover and J. A. Thomas. \emph{Elements of Information
+Theory}. Second edition, Wiley, 2006.
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}.
+Chapters~20 and~23. \href{https://dlmf.nist.gov}{https://dlmf.nist.gov}.
+\bibitem{Iwaniec}
+H. Iwaniec. \emph{Spectral Methods of Automorphic Forms}. Second
+edition, Graduate Studies in Mathematics 53, AMS, 2002.
+\bibitem{Mahler}
+K. Mahler. \emph{An inequality for the discriminant of a
+polynomial}. Michigan Math. J. 11 (1964), 257--262.
+\bibitem{McDiarmid}
+C. McDiarmid. \emph{On the method of bounded differences}. In
+Surveys in Combinatorics, LMS Lecture Note Ser. 141, Cambridge
+University Press, 1989, 148--188.
+\bibitem{MortersPeres}
+P. M\"orters and Y. Peres. \emph{Brownian Motion}. Cambridge
+University Press, 2010.
+\bibitem{Selberg}
+A. Selberg. \emph{On the estimation of Fourier coefficients of
+modular forms}. Proc. Sympos. Pure Math. 8 (1965), 1--15.
+\bibitem{Simpson}
+C. T. Simpson. \emph{Constructing variations of Hodge structure
+using Yang--Mills theory and applications to uniformization}.
+J. Amer. Math. Soc. 1 (1988), 867--918.
+\bibitem{Sturm}
+K.-T. Sturm. \emph{Probability measures on metric spaces of
+nonpositive curvature}. In Heat kernels and analysis on manifolds,
+graphs, and metric spaces, Contemp. Math. 338 (2003), 357--390.
+\bibitem{BPR}
+S. Basu, R. Pollack and M.-F. Roy.
+\emph{Algorithms in Real Algebraic Geometry}.
+Second edition, Springer, 2006.
+\bibitem{BPRTri}
+S. Basu, D. V. Pasechnik and M.-F. Roy.
+\emph{Computing the Betti numbers of semi-algebraic sets
+defined by partly quadratic systems of polynomials}.
+\href{https://www.math.purdue.edu/~sbasu/joa.pdf}{Author's copy}.
+\bibitem{Bounds}
+T. Karimov, R. Majumdar, J. Ouaknine and J. B. Worrell.
+\emph{The complexity of deciding $\mathbb R_{\mathrm{exp}}$, Part I: Reductions}. Companion manuscript.
+\bibitem{Closure}
+A. Gabrielov. \emph{Frontier and closure of a semi-Pfaffian set}.
+Discrete Comput. Geom. 19 (1998), 605--617.
+\href{https://doi.org/10.1007/PL00009371}{doi:10.1007/PL00009371}.
+\bibitem{Dube}
+T. W. Dub\'e. \emph{The structure of polynomial ideals and
+Gr\"obner bases}. SIAM J. Comput. 19 (1990), 750--773.
+\href{https://doi.org/10.1137/0219053}{doi:10.1137/0219053}.
+\bibitem{DCP}
+C. De Concini and C. Procesi. \emph{Hyperplane arrangements and
+holonomy equations}. Selecta Math. (N.S.) 1 (1995), 495--535.
+\bibitem{SGA7}
+P. Deligne and N. Katz. \emph{Groupes de monodromie en
+g\'eom\'etrie alg\'ebrique (SGA~7~II)}. Lecture Notes in Math.
+340, Springer, 1973.
+\bibitem{Kato}
+T. Kato. \emph{Perturbation Theory for Linear Operators}. Second
+edition, Grundlehren 132, Springer, 1976.
+\bibitem{Kollar}
+J. Koll\'ar. \emph{Sharp effective Nullstellensatz}. J. Amer.
+Math. Soc. 1 (1988), 963--975.
+\bibitem{Lamotke}
+K. Lamotke. \emph{The topology of complex projective varieties
+after S.~Lefschetz}. Topology 20 (1981), 15--51.
+\bibitem{HammLe}
+H. Hamm and L\^e D\~ung Tr\'ang. \emph{Un th\'eor\`eme de Zariski
+du type de Lefschetz}. Ann. Sci. \'Ecole Norm. Sup. (4) 6 (1973),
+317--355.
+\bibitem{Li}
+L. Li. \emph{Wonderful compactification of an arrangement of
+subvarieties}. Michigan Math. J. 58 (2009), 535--563.
+\href{https://arxiv.org/abs/math/0611412}{Preprint}.
+\bibitem{MW}
+A. Macintyre and A. J. Wilkie. \emph{On the decidability of the
+real exponential field}. In P. Odifreddi, ed., Kreiseliana,
+A K Peters, 1996, 441--467.
+\bibitem{Milne}
+J. S. Milne. \emph{Lectures on \'Etale Cohomology}.
+\href{https://people.mpim-bonn.mpg.de/gaitsgde/grad_2009/milneLEC.pdf}{Lecture notes}.
+\bibitem{MZV}
+OpenAI. \emph{Algebraic independence of odd zeta values}.
+December 2026.
+\href{https://github.com/openai/math/blob/2c4c41bc/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{OpenAI Math Release preprint}.
+\bibitem{Mon}
+OpenAI. \emph{Monodromy and algebraic relations among periods}.
+December 2026.
+\href{https://github.com/openai/math/blob/2c4c41bc/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{OpenAI Math Release preprint}.
+\bibitem{SS}
+C. Sabbah and C. Schnell. \emph{Degenerating complex variations
+of Hodge structure in dimension one}. 2022.
+\href{https://arxiv.org/abs/2206.08166}{Preprint}.
+\bibitem{SW}
+C. Schoemann and S. Wiedmann.
+\emph{Another proof of Grothendieck's theorem on the splitting
+of vector bundles on the projective line}. 2017.
+\href{https://arxiv.org/abs/1712.03056}{Preprint}.
+\bibitem{Schmid}
+W. Schmid. \emph{Variation of Hodge structure. The singularities of
+the period mapping}. Invent. Math. 22 (1973), 211--319.
+\bibitem{SC}
+OpenAI. \emph{Schanuel's conjecture}.
+December 2026.
+\href{https://github.com/openai/math/blob/2c4c41bc/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{OpenAI Math Release preprint}.
+\bibitem{vdD}
+L. van den Dries. \emph{Tame Topology and O-minimal Structures}.
+Cambridge University Press, 1998.
+\bibitem{Zariski}
+O. Zariski. \emph{A theorem on the Poincar\'e group of an algebraic
+hypersurface}. Ann. of Math. (2) 38 (1937), 131--141.
+\end{thebibliography}
+\end{document}

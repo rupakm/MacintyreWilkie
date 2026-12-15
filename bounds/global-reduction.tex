@@ -1,0 +1,853 @@
+% !TEX root = bounds.tex
+\section{Global exponentiation with one separation parameter}\label{sec:globalpr}
+
+\revision{A quantified variable can enter a global exponential at arbitrarily large
+values. The compact search for regular witnesses therefore cannot be
+applied to that variable directly. We eliminate it symbolically: partition
+each fiber into intervals, describe on each interval how the terms depend
+on that variable, and express the existence of a solution in terms of the
+remaining coordinates. The numerical questions asked during this construction
+are first-order questions in $\B$, where we already have a bit bound.
+
+There are two costs to control. The written definitions and numerical cutoffs
+can grow after each call to the restricted algorithm. The number of successive
+rounds must be bounded from the original formula alone. In the theorem $P$
+bounds the growth in one round and $R$ bounds how many rounds are needed.}
+
+\begin{theorem}[Uniform reduction to restricted separation]\label{globalpr}
+There are increasing primitive-recursive functions $P,R$, each
+at least the successor function, with the following property.
+For a nondecreasing function $b\colon\N\to\N$ write
+\[
+             D_b(s)=P\big(s+b(P(s))\big).
+\]
+\begin{enumerate}
+\item If $\lambda$ admits a primitive-recursive majorant, there is a
+primitive-recursive bit-time decision procedure for the full
+first-order theory of $\mathcal G$.
+The same procedure can take a formula with free variables and
+return an equivalent existential formula in $\mathcal G$ with the same
+free variables, in primitive-recursive bit time.
+\item For any nondecreasing primitive-recursive majorant $b$ of
+$\lambda$ such that $b(s)$ also bounds the time to compute $b(s)$,
+both tasks take time at most
+\begin{equation}\label{eq:globalpr}
+                 D_b^{\circ R(n)}(R(n))
+\end{equation}
+on inputs of length $n$. This bound also covers the output length.
+\end{enumerate}
+One can replace $\lambda$ by the pairwise separation function $\sigma$
+of Theorem~\ref{pairwise} after changing $P$. A primitive-recursive
+majorant of $\delta$ in \eqref{eq:disjoint} also suffices by
+Theorem~\ref{th:disjoint}.
+\end{theorem}
+
+The inputs here may have arbitrarily many variables, symbols
+and quantifier alternations. In particular the iteration count in
+\eqref{eq:globalpr} is independent of the separation function.
+This reduction treats the growth of $\lambda$ as a separate
+question. The same restricted numerical problem suffices for
+all three theories.
+
+\paragraph{Relation to preparation theorems.}
+We follow the logarithmic--exponential preparation method of
+Binyamini, Carmon and Novikov \cite[Sections~2--3]{BCN}, building
+on Lion and Rolin \cite{LR} and van den Dries and Speissegger
+\cite{vdDPrep}. Theorem~2.12 of \cite{BCN} bounds the number
+and format of cylinders. In the language with global exponential
+and restricted sine, their Theorem~2.21 bounds the dimension and degree
+of an existential description of the complement of a projection.
+Their input and output polynomials can have real coefficients. For a bit reduction we must
+also construct the functions used in those descriptions over
+the rationals and control all numerical cutoffs. We give a
+one-variable preparation argument for the restricted base,
+including a bound for rational exponents by complex continuation.
+We then adapt the induction of \cite[Section~3]{BCN}, tracking
+separately the number of global operations in a term and the
+lengths of definitions in the restricted language. We need
+no polynomial dependence on degrees.
+
+\subsection{Operations in the restricted structure}
+
+A \emph{base function} is a total function specified by a
+parameter-free formula for its graph in $\B$. Rational constants
+are allowed. Partial functions will be extended by zero, with
+their domains recorded separately. A base formula with real
+parameters is handled by keeping the parameters as additional
+variables. In particular all uniformity assertions below apply
+to the whole family of their values. We use the polynomial
+boundedness and o-minimality of $\B$ as a reduct of the restricted
+analytic field \cite{vdDM}.
+
+We record the relevant construction costs.
+\begin{enumerate}
+\item For base formulas of length $s$ a primitive-recursive
+function $J(s)$ bounds the formats and lengths in conversion to
+existential formulas on a cube, and the number and lengths of
+the restricted feasibility queries in the conversion. This is
+the projection and complement construction in the proof of
+Theorem~\ref{restrictedFO}, leaving the parameters free.
+In particular its symbolic bounds allow any branches of the
+oracle answers. Unbounded variables can be represented by
+$x/(1-x^2)$ with $-1<x<1$.
+\item There is a primitive-recursive bound on the number of
+connected components of each one-dimensional fiber of such a
+formula. After the preceding conversion, projection cannot
+increase the component count. Use the semi-Pfaffian component
+bound \cite[Section~3]{GabrielovVorobjov2004} on the cube, splitting signs and
+adding box conditions. The chains here have bounded differential
+degrees and length linear in the number of analytic arguments.
+This gives a bound in terms of $J(s)$ with no dependence on the
+values of the parameters.
+\item Consequently one can list the boundary points of such
+fibers by base functions, with domain conditions, in
+primitive-recursive symbolic size. Specify the $i$th point in
+order by a formula for the boundary and the number of earlier
+points, up to the preceding uniform cap. Midpoints, translations
+by one for unbounded ends, and zero for the whole line give
+definable selections. Repeating coordinate by coordinate gives
+definable choice in any dimension with primitive-recursive
+symbolic bounds. These constructions use formulas only. Empty
+domains cause no difficulty.
+\item There is a primitive-recursive $J_1$ such that a uniquely
+specified finite real number $a$ given by a parameter-free base
+formula of length $s$ satisfies
+\begin{equation}\label{eq:baseheight}
+          a\ne0\quad\Longrightarrow\quad
+          |\log_2 |a||\le 1+\lambda(J_1(s)).
+\end{equation}
+Indeed, use the existential conversion for its graph and represent
+$a$ by $v/(1-v^2)$ as above. Apply Lemma~\ref{lex} to a feasible
+sign condition and use \eqref{lambda} on $v$ and $1-v^2$.
+Both have absolute value at most one. Uniqueness identifies
+the value represented by this particular witness.
+\end{enumerate}
+We freely use formulas for derivatives, continuity, extrema,
+limits and suprema in the base structure. These are first-order
+definitions, with the ordinary domain conditions. For instance
+a function of a tuple can be partitioned into finitely many
+base-definable sets of continuity by removing its relative points
+of continuity and iterating on the remainder. By o-minimal cell
+decomposition the remainder has strictly smaller dimension each
+time \cite{vdDries}. At most the ambient dimension plus one rounds
+are required.
+
+\begin{lemma}[Height of a definable power]\label{lem:powheight}
+There is a primitive-recursive $J_2$ with the following property.
+If a base formula of length $s$ with any real parameters defines
+$u\mapsto u^\alpha$ on $u>0$, then $\alpha$ is rational and its
+reduced numerator and denominator have absolute values at most
+$J_2(s)$.
+\end{lemma}
+\begin{proof}
+It suffices to treat $\alpha>0$, since reciprocation of the
+output treats negative exponents and zero is immediate. Work
+over $0<u<1$ with $0<v=u^\alpha<1$. Convert the graph to a
+finite union of projections of sign conditions as above. Keep
+$u,v$ as bounded coordinates. For each fixed $u$ use
+Lemma~\ref{lex} on the other variables, including $v$.
+The construction there differentiates only in those variables,
+so it gives a list of systems
+\[
+                    G(u,z)=0,\qquad v=z_1,
+                    \qquad \det G_z\ne0
+\]
+of primitive-recursively bounded size, with the parameters fixed.
+The systems are analytic on a neighborhood of the box. In
+particular any restricted graphs at their endpoints have already
+been split into analytic sign conditions. At each $u$ at least one
+regular solution satisfies the original signs.
+
+For a sequence $u\downarrow0$ choose one system and one sign
+condition on a subsequence and let the bounded solutions converge.
+The curve selection lemma of \L ojasiewicz for semianalytic sets
+\cite[Lemma~2.6]{Trotman} gives a real analytic arc through this limit with the
+chosen conditions for positive arc parameter. Write its first two
+coordinates as $u(t),v(t)$, both tending to zero. Their orders
+$k,l$ are positive integers and $v(t)=u(t)^\alpha$ implies
+$\alpha=l/k$ by taking logarithms. Write $\alpha=p/q$ in lowest
+terms.
+
+Extend the arc holomorphically to a small complex disk.
+The equations and $v^q=u^p$ persist, and the determinant is
+nonzero on a punctured disk after shrinking. A holomorphic
+coordinate change writes $u=\tau^k$, by taking a $k$th root
+of the leading unit. Then $v$ is a constant times $\tau^l$.
+At a sufficiently small fixed positive $u$, the $k$ choices of
+$\tau$ give at least $k/\gcd(k,l)=q$ distinct regular complex
+solutions of $G(u,z)=0$ near the limit. No bound on the order
+of the parametrization itself is needed.
+
+All these solutions lie in the box with real and imaginary parts
+in $(-2,2)$. In real coordinates the Jacobian determinant is
+$|\det G_z|^2$. The real and imaginary parts of the complex
+exponential, sine and cosine on this box are Pfaffian with
+controlled format by the addition formulas, using $e^x,e^{-x}$
+and $\tan(x/2),1/(1+\tan^2(x/2))$ for each real coordinate.
+These functions are analytic on a neighborhood of the box.
+Khovanskii's regular zero bound \cite[Theorem~3.1]{GabrielovVorobjov2004} therefore
+bounds $q$ by a primitive-recursive function of $s$. Apply the
+same proof to the inverse graph to bound $p$.
+\end{proof}
+
+\subsection{Preparation in one variable over the restricted base}
+
+A cylinder over a set of $x$ is either a graph $y=a(x)$ or an
+open interval $a(x)<y<b(x)$ in each fiber. Infinite walls are
+allowed. We require no continuity in $x$. We first give a
+version of the base preparation in \cite[Theorem~3.9]{BCN}
+with rational descriptions. A \emph{unit} here means a positive
+function bounded above and bounded away from zero uniformly
+over the piece, including variation in the parameters.
+
+\begin{lemma}[Base preparation]\label{lem:baseprep}
+Given a finite list of base functions $f_i(x,y)$ one can partition
+into base cylinders so that on an interval cylinder
+\begin{equation}\label{eq:baseprep}
+           f_i=a_i(x)|y-c(x)|^{\rho_i}u_i(x,y),
+           \qquad 0<|y-c(x)|\le |y|.
+\end{equation}
+The common center is zero or satisfies
+$|y-c(x)|<|y|/2$. The coefficients, centers and units are base
+functions, the $\rho_i$ are rational and zero coefficients are
+allowed. The signs of the coefficients can be fixed on the base.
+The descriptions and exponent heights have primitive-recursive
+bounds in the input length, without computing any unit bounds.
+For each unit one can then find an integer $M\ge1$ with
+$2^{-M}\le u_i\le2^M$ by testing restricted sentences, with
+$M$ bounded by $2+\lambda(J_3(s))$ for a primitive-recursive
+$J_3$ and input length $s$.
+\end{lemma}
+
+\begin{proof}
+Cut each fiber at zero and partition into points and intervals
+where each function either vanishes or is continuously differentiable
+of constant nonzero sign with logarithmic derivative
+$g=f_y/f$ of constant sign and monotone. These cuts have uniform
+descriptions by the base operations above. For example, take
+the loci of local smoothness and local constancy or strict
+monotonicity and cut at their boundaries, using the o-minimal
+monotonicity theorem. For each interval use the closer finite
+endpoint $c$ as center, splitting at a midpoint when necessary.
+Write $t=|y-c|$. We first show that each
+\[
+                        q=(y-c)g
+\]
+is bounded in absolute value over its whole family of pieces.
+
+Suppose otherwise. There are intervals with a point $y_*$ at
+which $t_* |g(y_*)|$ is arbitrarily large. From $y_*$ one can
+move a distance $t_*$ inside the original interval in a direction
+where $|g|$ is nondecreasing. For any large real $K$, if
+$t_*|g(y_*)|> 2K(K+1)$ there is a starting point $b$ in that
+direction with $G=|g(b)|>0$ such that on the next length $K/G$
+we have $G\le |g|\le(1+1/K)G$. Indeed, if the bound fails move
+to the end of that length and repeat. The sum of lengths is at
+most $K(K+1)/|g(y_*)|$, so infinite repetition would contradict
+continuity at an interior limit. The existence conditions are
+base-definable in $K$, with the other parameters variable.
+Use definable choice and denote the direction by $\epsilon=\pm1$.
+For $0\le v\le K$ the positive ratios
+\[
+                   \frac{f(x,b+\epsilon v/G)}{f(x,b)}
+\]
+or their reciprocals, chosen according to the derivative sign,
+have logarithms between $v$ and $(1+1/K)v$ by integration.
+Their pointwise limit as $K\to\infty$ would define $e^v$ for
+all $v\ge0$ in the polynomially bounded base. This proves the
+bound on $q$.
+
+On each of the two orientations write $f$ in the $t$ coordinate.
+Then $q=tf_t/f$. Consider any $\rho$ for which there are intervals
+of arbitrarily large multiplicative length on which $q$ is
+arbitrarily close to $\rho$, with both requirements imposed
+simultaneously. For $K>1$ choose definably a fiber and $t_0>0$
+such that $[t_0/K,Kt_0]$ lies in its interval and $|q-\rho|<1/K$
+there. For fixed $v>0$ integration gives
+\[
+       \left|\log\frac{f(x,vt_0)}{f(x,t_0)}-\rho\log v\right|
+                      \le |\log v|/K \qquad(K>\max(v,1/v)).
+\]
+The ratio itself and its limit are defined by base formulas with
+$\rho$ as a parameter. No logarithm is used in their definitions.
+The limit defines $v^\rho$ on the whole positive half-line.
+Its formula length is bounded primitive recursively from the
+original data, since the choice and the limit are given by the
+operations above. By Lemma~\ref{lem:powheight} all possible $\rho$
+belong to a single finite list $L$ of rationals of bounded height.
+Take all rationals up to this height, including zero.
+
+We justify that using the nearest member of $L$ suffices for
+bounded multiplicative error. Split the fibers into intervals of
+monotonicity of $q$ and cut at the midpoints between consecutive
+members of $L$ in the range of $q$, retaining point pieces.
+For $\eta>0$ let $B(\eta)$ be the supremum of $b/a$ over all
+closed subintervals $[a,b]$ of any resulting piece on which
+$\operatorname{dist}(q,L)\ge\eta$, including $1$ in the supremum.
+This is finite. Otherwise, subdivide the bounded range of $q$
+into finitely many bands of arbitrarily small width. By
+monotonicity their inverse images are intervals, so some band
+still admits arbitrarily large ratios. Using closed subintervals
+inside those intervals changes no unbounded supremum.
+Letting the widths tend to zero and taking a converging
+subsequence of the band centers produces a $\rho$ as above
+at distance at least $\eta$ from $L$, a contradiction.
+The function $B$ is base-definable, so $B(1/z)$ is polynomially
+bounded as $z\to+\infty$.
+
+On a piece with nearest exponent $\rho$ the set where
+$|q-\rho|\ge\eta$ is a union of at most two intervals. If $A$
+bounds $|q-\rho|$, integration by levels on any compact
+subinterval gives
+\[
+               \int |q-\rho|\,\frac{dt}{t}
+                 \ \le\ 2\int_0^A\log B(\eta)\,d\eta<\infty .
+\]
+The right side is uniform, since $\log(1/\eta)$ is integrable
+at zero and $B$ is nonincreasing. Thus $f/t^\rho$ has bounded
+multiplicative variation on each fiber, uniformly in the family.
+Choose $a_i$ by evaluating this quotient at a definable sample
+of the fiber and divide by $a_i$ to obtain $u_i$. For a zero
+function use coefficient zero, exponent zero and unit one.
+
+All the constructions can use the same cuts for the list of
+functions. Cut each interval once more where $|y-c|=|y|/2$.
+This is at most one point of the fiber, since $y-c$ and $y$ have
+constant signs there. Where $|y-c|\ge |y|/2$, switch to center
+zero and absorb $(|y-c|/|y|)^{\rho_i}$ into the units. This factor
+lies between $2^{-|\rho_i|}$ and $2^{|\rho_i|}$, which preserves
+the uniform bounds. No numerical bound used in the compactness or integral
+arguments is needed for writing these definitions. Indeed rational
+powers have semialgebraic graphs, and all partitions and samples
+use only base formulas and the finite cap on $L$. Finally take
+the supremum of $1,u_i,1/u_i$ over the piece, including $1$
+also for an empty piece. This is a finite parameter-free
+base-definable number. Apply \eqref{eq:baseheight} and test
+successive integer bounds $2^M$ to obtain the last assertion.
+\end{proof}
+
+We will use the notation $\operatorname{clog}_B z$ for the natural logarithm
+on $[e^{-B},e^B]$, extended by zero, for a positive integer $B$.
+It has a base description by solving $\exp_I(v/B)^B=z$ for
+$-B\le v\le B$. Here $\exp_I$ denotes the exponential restricted
+to $I$. Thus logarithms of units with the preceding bounds are
+base operations. Likewise $\exp$ on $[-B,B]$ is a base operation
+by the same identity. These conventions apply to constructed
+formulas even if $B$ is very large.
+
+\subsection{Eliminating a variable under logarithms}
+
+Use terms made by composing base functions, unrestricted real
+exponential and logarithm, the latter zero on nonpositive inputs.
+We call these LE-terms, following \cite{BCN}. The base of a
+cylinder may now be described by a Boolean combination of signs
+of LE-terms in $x$, and its walls may be LE-terms in $x$.
+There is no need to decide which bases are empty. To take a
+common refinement, form all intersections and split the bases
+by the order of the finitely many candidate walls. Use an actual
+wall from the list on each piece, with the first in the list
+breaking ties. A sample in each nonempty fiber is again an
+LE-term in $x$.
+
+A term is \emph{logarithmic in $y$} if no path from a $y$-leaf
+to the root meets a global exponential. Its depth is the maximum
+number of logarithms on such a path, taken to be zero if there
+is no such path. The subterms independent of $y$ can be arbitrary
+LE-terms. We use a scale
+\begin{equation}\label{eq:logscale}
+    Y_0=y-\theta_0(x),\qquad
+    Y_j=\log|Y_{j-1}|-\theta_j(x)\quad(1\le j\le l).
+\end{equation}
+On the piece in use all $Y_j$ have fixed nonzero sign,
+$|Y_0|\le |y|$, and $|Y_j|\le |\log|Y_{j-1}||$ for $j>0$.
+Centers are LE-terms independent of $y$. These weak inequalities
+suffice for our estimates. Cutting a scale coordinate at a
+function of $x$ amounts to cutting the original fiber at an
+LE-wall. Undo the translations and logarithms successively,
+using the specified signs. In particular a cylinder decomposition
+in the variable $Y_1$ pulls back to cylinders in $y$ after
+intersecting with the current piece.
+
+\begin{lemma}[Logarithmic preparation]\label{lem:logprep}
+A finite list of terms logarithmic in $y$ of depth at most $l$
+admits a constructible partition into cylinders on which its
+signs depend only on $x$, by LE-tests. On every interval cylinder
+there is a common scale of length at most $l+1$ on which
+each term has the form
+\begin{equation}\label{eq:lognormal}
+        a(x)\prod_{j=0}^d |Y_j|^{\rho_j}
+                   U(\phi(x),Y_d,\ldots,Y_0),\qquad d\le l ,
+\end{equation}
+where $\rho_j\in\Q$, $a$ and the entries of $\phi$ are LE-terms,
+and $U$ is a base function which is a unit on the indicated
+arguments, with a known integer bound on $|\log U|$.
+\end{lemma}
+
+\begin{proof}
+We give the construction in detail to account for the calls to
+smaller depths in \cite[Section~3.2]{BCN}. At any stage a graph
+cylinder is finished by substitution of its wall for $y$.
+Depth zero is Lemma~\ref{lem:baseprep}, with a single common
+tuple $\phi$ of all $y$-independent arguments of the base
+functions. Pull back its cylinders by $x\mapsto\phi(x)$.
+
+Let $l>0$. First put the terms into the form
+\begin{equation}\label{eq:alls}
+                   F_i(\phi(x),Y_l,\ldots,Y_0),
+                   \qquad F_i\text{ base functions}.
+\end{equation}
+To see this, prepare simultaneously the arguments of the
+outermost $y$-dependent logarithms by the induction hypothesis.
+Include $y$ itself. On a positive argument the logarithm of
+\eqref{eq:lognormal} is
+\[
+           \log a+\sum_{j=0}^d\rho_j\log |Y_j|+\log U .
+\]
+The last summand is a base operation using the given bound.
+All but the last scale logarithm are already translations of
+scale entries. Adjoin $Y_{d+1}=\log |Y_d|$ with zero center,
+cutting at $Y_d=\pm1$ to fix its sign and treating equality as
+a graph. On nonpositive arguments use zero. This proves
+\eqref{eq:alls}, since $y=Y_0+\theta_0$ and all intervening
+base operations compose. If fewer than $l+1$ scale coordinates
+occur, the resulting terms have smaller depth and induction
+applies immediately.
+
+Apply Lemma~\ref{lem:baseprep} to the list $F_i$ in the last
+independent coordinate $w_0$ with the other arguments denoted
+by $z=(\phi(x),w_l,\ldots,w_1)$. Write
+$z_*=(\phi(x),Y_l,\ldots,Y_1)$. We must first pull back the
+base domains and comparisons of $Y_0$ with their walls
+$\alpha(z_*)$. The following observation handles both walls
+and nonzero centers.
+
+\paragraph{Reduction near a comparable value.}
+Let $\alpha$ be a base function. Regarding $Y_1$ as independent,
+prepare the list
+\[
+                    \alpha(z_*),\quad Y_1,\ldots,Y_l
+\]
+by induction at depth $l-1$ and pull the cylinders back.
+On each interval cylinder the new scale has the form
+\[
+      Z_0=Y_1-\zeta_0,\qquad
+      Z_j=\log|Z_{j-1}|-\zeta_j\quad(1\le j\le d),\qquad d\le l-1 .
+\]
+All old $Y_1,\ldots,Y_l$ can be expressed by base operations
+on this scale and terms independent of $y$, by their prepared
+expressions. If $d<l-1$, even after substituting for $Y_1$,
+all of \eqref{eq:alls} already have depth at most $l-1$.
+Otherwise write the prepared expression of $\alpha$ as
+\[
+              A(x)\prod_{j=0}^d |Z_j|^{\nu_j}U,\qquad
+              |\log U|\le B .
+\]
+On a further partition we will have terms of depth at most $l-1$
+agreeing with any given base expressions in $(z_*,Y_0)$ wherever
+\begin{equation}\label{eq:comparable}
+                   \tfrac12< |Y_0/\alpha(z_*)| <2 .
+\end{equation}
+If $A=0$ this requirement is vacuous. All replacements below
+are totalized, so their values elsewhere need not satisfy any
+identity.
+
+Take an integer $M>4$, sufficiently large that for $v>M$
+\[
+        B+1+\Big(\sum_j|\nu_j|\Big)\log v < v/2 .
+\]
+For example $M=64(2+B+\sum_j\lceil|\nu_j|\rceil)^2$ suffices.
+Cut at $\pm M$ in each $Z_j$, using scale inversion. If any
+$|Z_j|\le M$, the logarithm defining it is replaceable by a
+base function. For $j>0$ use
+$\operatorname{clog}_M(|Z_{j-1}|/\exp\zeta_j)$, and for $j=0$ use
+$\operatorname{clog}_M(|Y_0|/\exp(\theta_1+\zeta_0))$.
+The number of logarithms along every path is now at most $l-1$.
+
+Suppose all $|Z_j|>M$. Then $|Z_j|\le\log|Z_{j-1}|$ for $j>0$.
+On \eqref{eq:comparable}, taking logarithms gives
+\[
+       |Z_0-W|
+       \le B+1+\Big(\sum_j|\nu_j|\Big)\log|Z_0|
+       < |Z_0|/2,\qquad
+       W=\log |A|-\theta_1-\zeta_0 .
+\]
+If $d>0$, replace $\log|Z_0|$ in $Z_1$ by
+$\log |W|+\operatorname{clog}_2(|Z_0/W|)$, where
+$\operatorname{clog}_2$ denotes the clipped natural logarithm with
+bound $2$ defined above. This removes one logarithm depending
+on $y$. If $d=0$ and $l=1$, the same estimate gives
+\[
+         \left|\log\frac{|Y_0|}{|A|\,|W|^{\nu_0}}\right|
+                           \le B+1+|\nu_0|.
+\]
+Recover $\log|Y_0|$ by adding the logarithm of the denominator
+to the clipped logarithm of this ratio with integer bound
+$B+2+\lceil|\nu_0|\rceil$. Again one logarithm depending on $y$
+has been removed. The replacements apply on the whole
+comparable region of each piece without first testing membership
+in that region.
+
+\paragraph{Pullback of the partition.}
+Partition the domains in $z$ further into sets of continuity
+of their walls by the base construction above. Apply induction
+with independent variable $Y_1$ to the indicators of these
+domains, pulling back to $y$. The resulting membership tests
+depend only on $x$. Each wall $\alpha(z_*)$ is now continuous
+on each fiber in use. The preceding observation gives a term
+of smaller depth agreeing with $Y_0-\alpha(z_*)$ wherever
+\eqref{eq:comparable} holds. Partition by its sign by induction.
+The true difference has constant sign on each resulting fiber.
+Indeed, otherwise by continuity there would be a zero with
+arbitrarily close nonzeros in the same interval. At a zero,
+$Y_0\ne0$, so a neighborhood satisfies \eqref{eq:comparable},
+contradicting constant sign of the replacement there.
+The actual sign is determined at a sample of the fiber, an
+LE-test in $x$. Perform the wall constructions separately and
+take their common refinement. This determines membership also
+in graph cells of the base partition.
+
+\paragraph{Pullback of the functions.}
+On a graph $Y_0=\alpha(z_*)$ condition \eqref{eq:comparable}
+holds throughout. On an interval with nonzero center
+$c(z_*)$, the center condition of Lemma~\ref{lem:baseprep}
+gives \eqref{eq:comparable} with $\alpha=c$ throughout.
+In either case apply the observation and then induction to the
+entire list of replacements for \eqref{eq:alls}.
+
+In the remaining case the center is zero and
+\[
+                  F_i=|Y_0|^{\rho_i}a_i(z_*)u_i(z_*,Y_0).
+\]
+With $Y_1$ independent, prepare the $a_i$ together with
+$Y_1,\ldots,Y_l$ as above. Prepend $Y_0$ to the new scale
+$Z_0,\ldots,Z_d$. This is a scale, since
+$Z_0=\log|Y_0|-(\theta_1+\zeta_0)$ and
+$|Z_0|\le |Y_1|\le|\log|Y_0||$. Substituting the prepared
+expressions for the old entries in the units is a base operation
+on the new scale and the enlarged tuple of $y$-independent
+terms. Logarithmic bounds for multiplied units add. This gives
+\eqref{eq:lognormal}. Splitting on signs of $a(x)$ completes
+the construction.
+\end{proof}
+
+\subsection{Removing the unrestricted exponentials}
+
+\begin{lemma}[One projection]\label{lem:oneproj}
+For a sign of an LE-term in $(x,y)$ one can construct a partition
+into cylinders, with LE-walls and Boolean combinations of LE-signs
+on the bases, on which that sign is known.
+\end{lemma}
+\begin{proof}
+Use the syntactic induction of \cite[Definition~3.11 and
+Section~3.1]{BCN}. Contract adjacent base operations. Global
+exponentials and logarithms are counted only on paths from $y$.
+Let $e$ be the maximum number of exponentials on such a path.
+If $e=0$ use Lemma~\ref{lem:logprep}. Otherwise mark the
+exponential subterms themselves having level $e$, counting
+syntactically identical subterms once. None lies above another.
+Let $m$ be their number, $l$ the greatest number of logarithms
+above a marked occurrence and $q$ the number of distinct marked
+subterms with an occurrence at that depth. Induct in lexicographic
+order on $(e,m,l,q)$.
+
+Choose a marked $E=\exp s$ at depth $l$. Insert identity base
+operations if necessary so each occurrence at this depth has
+a base parent $G_i$, which is either the root or directly under
+a logarithm. The other arguments of these parents contain no
+occurrence of $E$ after all direct copies are identified. Indeed
+any deeper occurrence would have another logarithm above it
+or would be under another exponential, both impossible. The
+same reasoning shows that other marked subterms inside these
+parents occur directly as arguments. Write the parents together
+as $G_i(z,E)$ with the other arguments concatenated into $z$.
+
+Use Lemma~\ref{lem:baseprep} in the last slot of the $G_i$.
+Pull back domain tests by the terms $z$. For a wall $\alpha(z)$,
+the comparison of $E$ with the wall is automatic for nonpositive
+$\alpha$ and otherwise given by the sign of $s-\log\alpha(z)$.
+All these tests lack $E$ and have lower $(e,m)$, since $s$
+has level below $e$. Thus induction and common refinement
+determine the piece. On a graph replace every occurrence of $E$
+by its wall. For a nonzero center $c$ the inequalities
+$2/3<E/c<2$ imply that we can replace every occurrence of $E$
+by
+\[
+                        c\,\exp_I(s-\log c).
+\]
+In each case the number of distinct marked subterms decreases
+or the level drops.
+
+For zero center the prepared expressions are
+$G_i=a_i(z)\exp(\rho_i s)u_i(z,E)$. If the parent is the
+root, its sign is that of $a_i$, a lower test. Otherwise replace
+every targeted logarithm of a parent with positive coefficient by
+\[
+                    \log a_i(z)+\rho_i s+\operatorname{clog}_{B_i}u_i(z,E),
+\]
+using a clipped logarithm with the known bound, and replace it
+by zero for nonpositive coefficient. The coefficient signs were
+fixed on the base pieces. Occurrences of $E$ retained in the
+unit now have at least one fewer global logarithm above them.
+No new level-$e$ subterm has appeared, and no other marked
+occurrence has gained depth. The last two components therefore
+decrease lexicographically if the first two have not decreased.
+All recursive calls concern expressions constructed from the
+current term and its base preparation. In particular the tests
+used to choose the piece are not inserted into the term to which
+the induction is next applied.
+\end{proof}
+
+For a Boolean combination take the common refinement of the
+individual partitions. The truth of the matrix on a piece is
+known from the signs there. Projection is the union of the bases
+of the true pieces, with nonemptiness checked by the wall order.
+A universal quantifier uses negation. Repeating over the bound
+variables leaves a Boolean combination of signs of LE-terms in
+the remaining free variables. For sentence inputs these terms
+are closed.
+
+\subsection{Cost of the construction}\label{sec:projectioncost}
+\begin{proof}[Proof of Theorem~\ref{globalpr}]
+We first bound the cost of the steps involving base formulas.
+Call a collection of operations a round when each operation uses
+only data available before the round. The operations can be run
+sequentially on a bit machine. This convention tracks which
+numerical outputs are used to form larger numerical queries.
+
+\paragraph{Base operations and numerical searches.}
+Use Theorem~\ref{restrictedFO} with the given majorant $b$ on base
+sentences and for existential conversion. Suppose the available records
+have total length $s$. The number and lengths of the feasibility queries
+in a batch are bounded primitive recursively in $s$, uniformly over
+all answers. For a query of length $t$ the format bound
+$E^{\circ(2a+4)}(t+2)$ is primitive recursive in $t$, since $a\le t$.
+Thus for the explicit time estimate, with $b$ as in part~2, a batch
+including its budget computations fits in $P(s+b(P(s)))$ after enlarging
+$P$. For part~1 take any primitive-recursive majorant $b$ of
+$\lambda$. Its running
+maximum and the cost of evaluating it are primitive-recursively bounded,
+so each batch has primitive-recursive cost.
+
+Base preparation first constructs the piece and unit graphs.
+At the resulting length $s'$, the test for one unit and a
+proposed integer $M$ is a base sentence formed from that unit
+graph and the bounds $2^{-M},2^M$. Its length is bounded
+primitive recursively in $s'+M$. The first valid $M$ is at most
+$2+\lambda(J_3(s'))$ by Lemma~\ref{lem:baseprep}. Given a
+majorant $b$ use the corresponding bound with $b$ in place of
+$\lambda$. One application of $D_b$ therefore bounds the
+total length of all trials through the first successful one,
+over all the prepared pieces. A second application bounds the
+time spent deciding those trials. Each test depends only on
+the unit graph and the trial integer. Earlier answers determine
+when to stop. Forming the clipped base graphs from the accepted
+bounds takes primitive-recursively bounded work in the resulting
+length. All the pieces at a stage thus use a fixed number of
+successive rounds for the cutoff searches.
+
+\paragraph{Closed terms.}
+Evaluate from the leaves upwards, representing a value by a
+base formula defining it uniquely. Compose base functions by
+their graph definitions. For an exponential with argument $z$,
+find the integer $h$ with
+$h\log 2\le z<(h+1)\log 2$ and use
+$2^h\exp_I(z-h\log 2)$. Here $\log 2$ is the unique solution
+of $\exp_I(v)=2$ in $I$. For a logarithm test positivity first.
+For $z>0$ find $h$ with $2^h\le z<2^{h+1}$ and use
+$h\log 2+\operatorname{clog}_1(z/2^h)$ with the clipped logarithm.
+One can try integers in increasing absolute value. By
+\eqref{eq:baseheight}, in the exponential case the magnitude of
+$h$ is bounded by $4+2^{2+\lambda(J_1(s))}$ and in the logarithm
+case by $3+\lambda(J_1(s))$, for a current description of
+length $s$. Thus even writing $2^h$ in ordinary rational notation,
+constructing all trials and deciding them costs only a constant
+number of rounds per term level, by the preceding estimates.
+Run one level for all independent subterms before the next level.
+
+\paragraph{Controlling the number of rounds.}
+We give details because a recursion that invokes an earlier
+procedure an input-dependent number of times on its successive
+outputs need not be primitive recursive. Measure the shape of
+a term by its number of tree nodes, counting each base operation
+as one node regardless of the length of its defining formula.
+Its arguments still count. Track the maximum shape of an
+individual wall or sign test separately from the total written
+length. In base conditions keep Boolean combinations as lists
+of sign tests with Boolean connectives. The number of cases,
+the number of copies of a test in such a list, and the lengths
+of all base definitions count toward total length but do not
+increase the maximum shape. In particular, refinement uses
+orders of pairs of walls and keeps one old wall at a time,
+instead of forming a term taking a maximum over the entire list.
+
+Here are elementary accounting rules for this measure.
+\begin{enumerate}
+\item From a list of $k$ terms of maximum shape $a$, taking all
+subterms and the tuple of independent arguments uses at most
+$ka$ positions. Pulling back a base function or predicate by
+such a tuple uses one new base node and its arguments, even
+if the defining formula uses an argument many times. Rational
+powers, clipped logarithms, and comparisons with integer bounds
+are single base operations. Substitution of terms of shape
+$\le b$ for variables in a term of shape $a$ costs at most
+$a(1+b)$ nodes. A graph substitution, an inverse scale cut,
+a fiber sample and a pairwise wall order use only these rules
+and a number of elementary term operations bounded by a fixed
+polynomial in the input shapes and scale length. Occurrences
+of constant data in base formulas have no effect on these rules.
+\item In Lemma~\ref{lem:logprep} count the length $k$ of the
+simultaneously prepared list as part of the shape input. At
+depth zero the list uses one common argument tuple and one
+base preparation. At positive depth the calls at smaller depth
+can be arranged in a fixed number of successive groups. First
+prepare the arguments of the outer logarithms. Then, separately
+for each base domain and each wall, prepare its indicator or
+the wall together with the old scale in the $Y_1$ variable.
+Next prepare the reduced wall differences. After refinement
+prepare a selected center together with the old scale, or
+prepare the whole list of coefficients and the old scale in
+the zero-center case. Finally prepare the reduced functions
+where a center or graph was comparable. Any early return to
+lower depth takes at most one more group.
+
+Each call in a group is separate for each piece or wall.
+Their number may depend on all preceding numerical work.
+But the list in any \emph{one} call consists of at most the
+subterms of the current list, its coefficients, a single
+indicator, wall or center, and the scale entries, with the
+replacements displayed in the proof. In particular one never
+prepares all the walls in one lower-depth call. Thus the
+length and shapes of that list are bounded primitive recursively
+in the preceding shapes, list length and depth, independently
+of numerical data. The independent arguments in a unit can
+likewise be kept as a tuple of the inherited independent
+arguments and the expressions used in that single construction.
+There is no concatenation over a collection of alternative pieces.
+
+Let $a$ bound the shape of each term, the number of terms
+passed to one preparation, and the lengths of its scale and
+argument tuples. Take an increasing primitive-recursive map
+$J$ bounding the change in $a$ in one group of local operations
+by the first rule. Include in this bound the construction of
+the next group's input tuples and assembly from its outputs.
+The output bound of a group of independent calls is the maximum
+of their individual output bounds. Refinement copies existing
+tests and adds pairwise comparisons of individual walls, so
+assembly has the same local shape bound for any number of pieces.
+
+Choose a fixed $c$ bounding the number of successive recursive
+groups and the number of intervening local groups. Set $b_0=c$
+and $b_{l+1}=c(1+b_l)$. By induction on depth, the running shape
+bound from input $a$ is at most $J^{\circ b_l}(a)$, and each
+dependency path contains at most $b_l$ local groups. The
+numerical rounds are bounded by a fixed multiple of $b_l$ by
+the base preparation calculation. The number of simultaneous
+branches and their Boolean intersections are charged to the
+written length of the current records.
+\item In Lemma~\ref{lem:oneproj} the immediate recursive calls
+are for individual terms. They have shapes bounded by an
+increasing primitive-recursive function $J'(a)$ of the current
+shape alone. Indeed one base preparation is applied to at most
+$a$ parents, with argument positions taken from the term.
+Each child is obtained by the displayed substitutions, without
+using any returned wall as input to another child. This is
+why we retain the domain conditions as separate Boolean tests.
+The four rank components are bounded by the current shape.
+\end{enumerate}
+
+For clarity, a lexicographically decreasing sequence of $j$-tuples
+with these controls has primitive-recursively bounded length
+for fixed $j$. For $j=1$ there are at most $a+1$ entries.
+Given a bound $L_j(a)$, divide a $(j+1)$-sequence into at most
+$a+1$ blocks of constant first component. Starting with $u=a$,
+allow $L_j(u)+1$ steps per block, the last allowance paying for
+the transition that drops the first component. More explicitly,
+enlarge $J'$ to be increasing and at least the successor and set
+\[
+ u_0=a,\qquad v_i=L_j(u_i)+1,\qquad
+ u_{i+1}= (J')^{\circ v_i}(u_i),\qquad
+ L_{j+1}(a)=\sum_{i=0}^{a}v_i .
+\]
+We can take $L_1(a)=a+1$. The tail ranks at the start of the next
+block are bounded by the new $u_i$ even if they increase at the
+transition. The recursion for each fixed $j$ uses only primitive
+recursion and composition. Use $L_4$. Thus the number of successive stages
+down the exponential induction and the shapes reaching the
+logarithmic induction are bounded primitive recursively in
+the initial shape. On return one only refines cylinders,
+retaining single walls and pairwise comparisons as above.
+These refinements have the same kind of shape bound by
+iteration along the depth of the tree.
+
+For a Boolean matrix decompose its individual tests separately.
+One projection therefore takes at most $R_0(a)$ rounds and
+leaves maximum individual test shape at most $R_0(a)$ for a
+fixed increasing primitive-recursive $R_0$, regardless of
+the number of tests. Execute independent branches by dependency
+level. Each group writes the work records for the next group
+before that group uses them. If a round begins at length $s$,
+the existing branches and their inputs count toward that length.
+Outside the cutoff searches, constructing their queries,
+processing them and writing their outputs costs at most
+$D_b(s)$ after enlarging $P$. The cutoff searches use the
+additional rounds already allowed. These time bounds also
+bound the new written lengths. Starting after prenex conversion,
+let $a_0$ bound the initial shape and let $d$ count the quantifiers
+in that prefix. These are both primitive-recursively bounded in
+$n$. Enlarge $R_0$ to include refinement and formation of pairwise
+wall tests and set $a_{i+1}=R_0(a_i)$ for $i<d$. A bound on the
+total number of rounds is
+\[
+             1+\sum_{i<d}R_0(a_i)+C(a_d+1)
+\]
+for a fixed $C$ paying for batched closed-term evaluation and the
+final Boolean tests. A numerical search within a stage may produce
+a large rational cutoff or many pieces. The cutoff is stored in a
+base graph formula, and each individual output uses just one case.
+Neither changes the shape recurrence. The number of simultaneous
+calls is bounded by a primitive-recursive operation on the total
+written data at that round, and was charged there to $P$. Both
+the initial length and the displayed round count have a common
+primitive-recursive majorant $R(n)$. The bounds per round now give \eqref{eq:globalpr} for part~2.
+For part~1 the iteration of primitive-recursive operations a
+primitive-recursively bounded number of times is again primitive recursive.
+The polynomial change
+of argument in Theorem~\ref{pairwise} is absorbed in $P$.
+
+\paragraph{Returning an existential formula.}
+For a formula with free variables $x$, apply the projection
+construction to the quantified variables only. The preparation
+and comparison of walls are uniform over their base coordinates,
+which now include $x$. In particular, the cutoff searches still
+ask closed base sentences. They test a cutoff for the whole graph
+of the relevant unit, quantifying over its base arguments. There
+is no numerical evaluation of the remaining LE-terms.
+
+Flatten the terms in the resulting Boolean combination of sign
+conditions. Give every term occurrence an auxiliary value variable
+and impose the graph of its operation on the values of its
+immediate arguments. The global exponential already belongs
+to the language. The graph of the logarithm extended by zero
+is given by
+\[
+ (z>0\ \wedge\ \exp(w)=z)\ \vee\ (z\le0\ \wedge\ w=0).
+\]
+For each auxiliary base function, use its recorded graph formula
+and convert it to an existential formula by
+Theorem~\ref{restrictedFO}, keeping both its arguments and output
+free. Include all graph conditions as conjuncts around the
+Boolean combination of tests on the value variables. Since each
+graph specifies a unique value at its arguments, this step also
+preserves negated tests. Move all value variables and graph
+witnesses to a single existential block. Add $x_i=x_i$ for any
+free variable that disappeared in the projection.
+
+The projection rounds are bounded as above. At the end, the
+number of graph conversions and their input lengths are bounded
+by the length of the written description. They form one batch
+of restricted computations, bounded by the same base operation
+estimate with $b$. Putting the graph conditions
+together has elementary cost in their total length. Thus a fixed
+number of further rounds, absorbed by enlarging $P$ and $R$,
+gives the asserted time and length bounds.
+\end{proof}

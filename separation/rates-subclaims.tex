@@ -1,0 +1,1745 @@
+% !TEX root = separation.tex
+\section{Energy, knot comparison, classical readings, change of frame and exact passages}\label{sec:rates-sub}
+
+This section proves the five inputs of the core estimate
+(Theorem~\ref{ch:thm:core}) and of the motion bound
+(Theorem~\ref{ch:thm:motion}) that the preprint states only with
+constants uniform on compact parameter sets, or proves without
+stating them. They are: the energy of the theta field
+(Theorem~\ref{eq:thm:E}), the comparison of the theta field with the
+classical knots (Theorem~\ref{eq:thm:Q}), the classical knot centre
+(Theorem~\ref{ri:thm:R}), the change of frame
+(Theorem~\ref{ri:thm:I} and Proposition~\ref{ri:prop:CR}), and three
+exact passages in the proof of \cite[Theorem~F.16, p.~149]{Adelic}
+(Propositions~\ref{sl:prop:L1}, \ref{sl:prop:L2}, \ref{sl:prop:L3}
+and Corollary~\ref{sl:cor:reduction}). We use the notation of
+Section~\ref{sec:rates-cusp}. Thus $H\ge4$ is the cusp height,
+$\Psi_H$ is the theta field with cusp cutoff at height $H$,
+$\cF=\{|\Re\tau|\le\frac12,\ |\tau|\ge1\}$ and
+$\cF_H=\cF\cap\{\Im\tau\le H\}$, $y=\Im\tau$,
+$\Lam=\Lam_\tau=\Z+\tau\Z$, $z_f=f_1+\tau f_2$ and
+$\ee(z)=\exp(2\pi\ii z)$. The drift statistic of the gate is
+$\Delta(\tau)\le18.1+3.41y$ (Lemma~\ref{ch:lem:grid}); $c_B(y)$,
+$\rho_P(y)$, $M_2(\tau)$, $h(\tau)$ and the frame $g_\tau$ are those
+of Lemmas~\ref{ch:lem:mod}, \ref{ch:lem:hole}, \ref{ch:lem:knot}
+and~\ref{ch:lem:frame}. We use (QS), (P1), (FT), (D$\infty$),
+(SB), (BL) and (AS) from Section~\ref{rd:sec:fields}. In
+particular, the two approximation errors in (QS8) are retained
+in the energy and distance bounds. Transfer from (RC) is used in this section
+only through the absolute constant $B_0$ of
+Section~\ref{sec:rates-cusp}.
+
+%======================================================================
+\subsection{The energy of the theta field and the knot comparison}\label{eq:sec:main}
+
+We track the dependence on cusp height in
+\cite[Proposition~F.18, Lemma~F.19 and Section~F12, pp.~152--157]{Adelic}. In the energy the height
+enters only through the collar distance. In the knot comparison all
+errors combine by the triangle inequality with absolute coefficients.
+Put
+\[
+ \Delta_c(H)=\sup\{\Delta(\tau):\tau\in\cF,\ H\le y\le H+3\}\le28.4+3.41H,
+ \qquad a_*=\tfrac{7\pi}{12}\kappa_u,\qquad c_b=8\pi\sqrt{\log2}\,\kappa_u,
+\]
+where $\kappa_u$ is the unit factor of the drift (P1). Put
+$\Bf(\zeta)=1+|\zeta|^2+\lp(1/\dist(\zeta,\frac12\Lam))$, and
+\[
+ \beta_c=\big(\mathbb E_f\Bf(z_f)^2\big)^{1/2},\qquad
+ \beta_\partial=\big(\mathbb E_\partial\mathbb E_f[\Bf(\zeta(f))^2;\ \text{success}]\big)^{1/2},
+\]
+where $\mathbb E_\partial$ is the mean over the boundary of the common
+disk of Lemma~F.10 and $\zeta(f)$ is the disk coordinate started at
+$z_f$. Let $c(\tau)$ be the $W$ centre of the classical knots.
+
+\subsubsection{Cited statements}\label{eq:sec:setting}
+Page numbers refer to \cite{Adelic}. ``Text'' means a sentence of
+running prose that is not a step of a proof.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(EQ\arabic{enumi})}
+\item\label{eq:S:C16} Proposition~C.16 (p.~81): $J(f)=E(f)+\beta(f)$
+with $|\beta(f)|\le\area(f)$, $J\ge0$, additivity under regular cuts.
+Hence $J=E$ for maps whose image lies in a curve.
+Here $E(u)=\frac12\int\operatorname{tr}q_u\,\dd A$ is the Dirichlet
+energy, with $q_u$ the Gram form of metric differentiation
+(Section~C9, p.~83).
+\item\label{eq:S:C18} Proposition~C.18 (p.~84), (C3): for Lipschitz
+$f,g$ on a closed surface with finite monodromy, $d=d(f,g)$ and
+$t=\sin^2\theta$ with $\theta$ Lipschitz,
+$J(f_t)+J(g_t)-J(f)-J(g)\le\int d^2|\nabla\theta|^2\dd A$.
+\item\label{eq:S:C19} Proposition~C.19 (p.~85): if $f$ is Lipschitz and
+$W$ on an open region $U$, and $g$ is Lipschitz and agrees with $f$
+outside a compact subset of $U$, then $J(g)\ge J(f)$.
+\item\label{eq:S:C20} Proposition~C.20 (p.~86), the gauge difference
+rule: under hypotheses (1), (2) there,
+$J(g_1)+J(f_0)=J(g_0)+J(f_1)$ as extended nonnegative numbers.
+\item\label{eq:S:F1} Section~F1, text (p.~133): gates of bounded drift
+act by $W$-isometries. After Lemma~F.2 (p.~134): for a positive
+one-copy diagonal $g$ at a point fixed by its imaginary powers,
+$s\mapsto g^sp$ is a geodesic of speed equal to the drift. Varying all
+diagonal exponents gives a Euclidean apartment modulo scalars. By (P1)
+the drift carries the factor $\kappa_u/k$.
+\item\label{eq:S:F2} Lemma~F.2 (p.~134) and its controlled forms
+(p.~134): at a state fixed by the unitary factors and imaginary powers,
+displacement is at most the drift.
+\item\label{eq:S:F3} Lemma~F.3 (pp.~134--135), (F1).
+Assume the labels $X$ control diagonal $\mathrm{SU}(2)$
+operations on a fresh bit at temperature $l$. For an off-diagonal
+matrix unit $E$ on a ghost bit at $u$ the bound is
+$\disp(I+f(X)E)\le C_{F3}e^{-c_{F3}a}$ for $|f|\le e^{-ak}$, $a\ge0$.
+The constants depend only on the temperature bound, which we take to
+be $1$.
+\item\label{eq:S:F4} Lemma~F.4(2) (p.~138): a diagonal gate that depends
+on the ghost through a statistic $T$ has displacement at most its drift
+plus $C_{F4}\sqrt{H(T)}$, with $C_{F4}$ depending only on the
+temperature bounds. The labels have a common tap at $l$,
+the ghost is at $u$, and $T$ is independently repeated on a
+fixed finite alphabet with bounded gate drift in the cloud limit.
+\item\label{eq:S:F17} Lemma~F.17 and its proof (pp.~150--151).
+For $t\in\Z^2$ the identity
+\[
+ \cG_\tau(f+t,p)_\sigma=\ee([t,\sigma p])\cG_\tau(f,p)_\sigma
+\]
+represents translation by $-t$ in the output coordinate $a$.
+The cusp orders are
+$v_j(f,p)=\min_\sigma D(f_2+\sigma w_2+j/2)^2-D(f_2+\frac12)^2+\frac1{24}$
+for $p\ne0$, with $v_j(f,0)=0$ and $D(x)=\dist(x,\Z)$.
+\item\label{eq:S:D2} Section~D2, text (p.~101): on the anchor line
+$d(c_s,c_t)^2=L(t-s)^2$ with $L=\log|X|$. Anchor lines tensor on
+lists, with $L$ additive.
+\item\label{eq:S:B5} Section~B5 (p.~39): the four-point bound
+$|d(x_1,y_3)^2+d(x_2,y_2)^2-d(x_1,y_2)^2-d(x_2,y_3)^2|\le2d(x_1,x_2)d(y_2,y_3)$.
+\item\label{eq:S:F20} Lemma~F.20 (p.~156) and Section~F12, text
+(p.~157): motion toward the bottom end of $a-b'$ for time $1+D$ takes
+the $W$ centre of the quantum knots with mask to that of the classical
+knots. These motions are contractions and do not raise energy.
+\item\label{eq:S:sub} Distances between $W$ interpolants are
+subharmonic (Section~C1, p.~54). For $W$ disks with finite-range data,
+displacement at the centre is at most its boundary mean (Section~F6,
+p.~143; used in the proof of Proposition~F.11).
+\item\label{eq:S:C9} Section~C9 (pp.~84, 86): Jensen's inequality for
+barycentres of fields with a common Lipschitz bound, and Lipschitz
+approximation of H\"older fields with converging energies.
+\end{enumerate}
+From Section~\ref{sec:rates-cusp} we use
+Lemmas~\ref{ch:lem:cusps} (total cusp width $W_c=12$ per degree),
+\ref{ch:lem:lattice}, \ref{ch:lem:covariance},
+Proposition~\ref{ch:prop:logsv}, and Lemmas~\ref{ch:lem:grid}
+($\Delta\le18.1+3.41y$), \ref{ch:lem:interp}, \ref{ch:lem:mod}
+($\lp$ of the factors at most $c_B(y)\Bf$), \ref{ch:lem:hole}
+and~\ref{ch:lem:exit}, which are proved there from classical facts,
+and the chart covariance of Proposition~\ref{sl:prop:L3}.
+
+\subsubsection{Statements}
+
+\begin{theorem}[Energy of the theta field]\label{eq:thm:E}
+For $H\ge4$ and $k\ge3$, per covering degree,
+\[
+ J(\Psi_H)\le\frac{12c_b+13}k
+ +\frac{3\pi^2(\kappa_u\Delta_c(H)+2a_*)^2+18a_*^2}{k^2}.
+\]
+Hence $J(\Psi_H)\le C_E/k+C_E(1+\Delta_c(H))^2/k^2$ for $k\ge k_E:=3$, with
+\[
+ C_E=\max\big\{12c_b+13,\ 3\pi^2\max\{\kappa_u,2a_*\}^2+18a_*^2\big\}.
+\]
+\end{theorem}
+
+\begin{theorem}[Knot comparison]\label{eq:thm:Q}
+There are absolute constants $c_0$,
+$C_{\rm hole}$ and $c_2\ge1$, given in \eqref{eq:eq:c0},
+Lemma~\ref{eq:lem:holeconst} and \eqref{eq:eq:c2} in terms of the
+constants of \cite[Lemmas~F.3, F.4, pp.~134--138]{Adelic}, with the
+following property. Let $H\ge4$, $\tau\in\cF_H$ and
+$k\ge\max\{3,\log c_2\}+2\log(1/\rho_P(y))$. For the base
+shift $b=(N/3,0)$ and its centre $c(\tau)=c^b(\tau)$ we have
+\begin{equation}\label{eq:eq:Qsharp}
+ d\big(\Psi_H(\tau),c(\tau)\big)\le2+C_{\rm hole}+2n_fc_0
+ +\frac{n_f\kappa_u}k\Big(2\log2+c_B(y)(\beta_c+\beta_\partial)\Big)
+ +\frac{\kappa_u}k\Dz(\tau),
+\end{equation}
+where $n_f=2+2n_{\rm el}\le50$ and $\Dz(\tau)\le13.45+3.41y$ is the root
+mean square over $p$ of the log singular values of the
+\emph{unmodified} block $\cG(z_\beta,p)$. On the sheet with admissible
+shift $b'$, the field $\psi^{b'}$ before the Lipschitz approximation
+satisfies the same bound against the centre $c^{b'}(\tau)$ of that
+sheet, with $1+C_{\rm hole}$ in place of $2+C_{\rm hole}$.
+\end{theorem}
+
+\begin{corollary}\label{eq:cor:Q}
+Under the hypotheses of Theorem~\ref{eq:thm:Q},
+\begin{gather}
+ d\big(\Psi_H(\tau),c(\tau)\big)\le C_Q\Big(1+\frac{c_B(y)}k(\beta_c+\beta_\partial)\Big)+1,
+ \label{eq:eq:KQs}\\
+ C_Q:=\max\{1+C_{\rm hole}+2n_fc_0+2n_f\kappa_u\log2,\ (n_f+2.14)\kappa_u\}.\notag
+\end{gather}
+For the field of the sheet with admissible shift $b'$, before the
+Lipschitz approximation, the same holds without the final $+1$:
+$d(\psi^{b'}(\tau),c^{b'}(\tau))\le C_Q\big(1+\frac{c_B(y)}k(\beta_c+\beta_\partial)\big)$.
+In particular, for $k\ge k_Q+2\log(1/\rho_P(y))$ with
+$k_Q=\max\{3,\log c_2\}$,
+\[
+ d\big(\Psi_H(\tau),c(\tau)\big)\le C_Q\Big(1+\Delta(\tau)
+ +\frac{c_B(y)}k(\beta_c+\beta_\partial)+\Delta_\beta(\tau)\Big)+1
+\]
+whether $\Delta_\beta$ denotes the drift statistic of the modified or
+of the unmodified block at $z_\beta$.
+\end{corollary}
+\begin{proof}
+$\Bf\ge1$ gives $\beta_c\ge1$. Since $13.45\le2.14\cdot30$ and
+$3.41\le2.14\cdot1.6$, and $c_B(y)\ge30+1.6y$,
+$\kappa_u\Dz/k\le2.14\kappa_uc_B(y)\beta_c/k$. Insert this in
+\eqref{eq:eq:Qsharp} and use $k\ge1$; for $\psi^{b'}$ insert it in the
+bound with $1+C_{\rm hole}$. The second display only adds the
+nonnegative terms $C_Q\Delta(\tau)$ and $C_Q\Delta_\beta(\tau)$.
+\end{proof}
+
+\begin{remark}[Two corrections]\label{eq:rem:corr}
+The grid statistic $\Delta(\tau)$ does not enter Lemma~F.19. The grid
+estimate at the centre enters only through $\beta_c$ (step (Q3)
+below). The hole drift is that of the \emph{unmodified} block
+$\cG(z_\beta,\cdot)$: the lattice-shift identity used to evaluate on a
+hole holds for $\cG$ and not for the modified block $\tilde G$, since
+the interpolating functions are not $\Lam$-periodic (step (Q4)). Both
+corrections make the bound smaller. The terms that grow with $H$ carry
+the factor $\kappa_u/k$ of the drift.
+\end{remark}
+
+\subsubsection{Two elementary facts}
+
+\begin{lemma}[Energies of height-dependent maps]\label{eq:lem:conf}
+On a cusp neighbourhood $\{y>H\}/(\tau\mapsto\tau+w)$ with the
+hyperbolic metric:
+\begin{enumerate}
+\item for a Lipschitz scalar $\theta(y)$ and a bounded measurable
+$\phi\ge0$, $\int\phi\,|\nabla\theta|^2\dd A=\iint\phi\,\theta'(y)^2\,\dd x\,\dd y$;
+\item if $u(x+\ii y)=\gamma(y)$ for a curve $\gamma$ of constant speed
+$s$ on $y\in[y_0,y_1]$, then $E(u)=\frac12ws^2(y_1-y_0)$ on that strip,
+and $J(u)=E(u)$ on it.
+\end{enumerate}
+In particular these quantities do not depend on $H$.
+\end{lemma}
+\begin{proof}
+The metric is $y^{-2}(\dd x^2+\dd y^2)$, so $|\nabla\theta|^2=y^2\theta'^2$
+and $\dd A=y^{-2}\dd x\,\dd y$. For (2), $q_u(\partial_x)=0$ and
+$q_u(\partial_y)=s^2$ by metric differentiation, so
+$\operatorname{tr}q_u\,\dd A=s^2\,\dd x\,\dd y$. The image lies in a curve,
+so $J=E$ by (EQ\ref{eq:S:C16}).
+\end{proof}
+
+\begin{lemma}[Busemann functions]\label{eq:lem:buse}
+Let $\gamma$ be a geodesic ray of speed $a$ from $x_0$ in a CAT(0)
+space. Then $b(x)=\lim_{T\to\infty}(d(x,\gamma(T))^2-a^2T^2)/(2T)$
+exists, $b(x_0)=0$, and for all $x$ and $L>0$
+\[
+ \frac{d(x,\gamma(L))^2-d(x_0,\gamma(L))^2}{2L}\le b(x)-b(x_0)+\frac{d(x,x_0)^2}{2L}.
+\]
+If $\gamma'$ is a second ray from $x_0$ with scaled Busemann function
+$b'$, then $|(b-b')(x)-(b-b')(x')|\le d(x,x')\limsup_Td(\gamma(T),\gamma'(T))/T$.
+\end{lemma}
+\begin{proof}
+$d(x,\gamma(T))-aT$ is nonincreasing and bounded below, with limit
+$\beta(x)$. So $(d^2-a^2T^2)/(2T)=(d-aT)(d+aT)/(2T)\to a\beta(x)$. Put
+$s=L/T$. The CAT(0) inequality on the segment from $x_0$ to $\gamma(T)$
+gives
+$d(x,\gamma(L))^2\le(1-s)d(x,x_0)^2+s\,d(x,\gamma(T))^2-s(1-s)a^2T^2$.
+Subtract $d(x_0,\gamma(L))^2=s^2a^2T^2$ and let $T\to\infty$:
+$d(x,\gamma(L))^2-a^2L^2\le d(x,x_0)^2+2Lb(x)$. The second assertion is
+(EQ\ref{eq:S:B5}) for $x,x',\gamma'(T),\gamma(T)$, divided by $2T$.
+\end{proof}
+
+\subsubsection{Proof of Theorem~\ref{eq:thm:E}}\label{eq:sec:E}
+
+We follow \cite[pp.~152--153]{Adelic}. Fix $k,N,M,D$. Pass to the
+finite normal cover of \cite[p.~152]{Adelic} and divide energies by its
+degree. The cover depends on the levels, not on $H$. By
+Lemma~\ref{ch:lem:cusps} the lifted cusp widths, divided by the degree,
+sum to $W_c=12$. Let $\cG$ be the gate in the respective chart. The
+inputs are $I$ ($f$ in $\mathrm{GHZ}[-D,0]$, $(p,j)$ at $Q$ at $1$)
+and $I_*$ ($f$ in $\mathrm{GHZ}[-D,1]$).
+
+\emph{(E1) The ray speed.} The ray $r_*(s)$ multiplies input columns by
+$\exp(2\pi sv_j(f,p))$. Diagonal phases fix $I_*$. By
+(EQ\ref{eq:S:F1}) $r_*$ is a geodesic whose speed $a$ equals the drift
+of $\mathrm{diag}\,\exp(2\pi v_j)$. By (EQ\ref{eq:S:F17}),
+$D^2\in[0,\frac14]$ gives $v_j\in[-\frac5{24},\frac7{24}]$. Hence
+$a\le(\kappa_u/k)\cdot2\pi\cdot\frac7{24}=a_*/k$. Recentring by a scalar
+only lowers the root mean square. No $H$ enters.
+
+\emph{(E2) The reference field.} $\psi_*=\cG I_*$ on the core and
+$\psi_*=\cG r_*(y-H)$ on each lifted tail. It is Lipschitz and $W$ on
+the open tails, by (QS2).
+
+\emph{(E3) The collar distance; the only entry of $H$.} Let
+$H+1\le y\le H+2$ and $s=y-H\in[1,2]$. $\cG$ acts isometrically
+(EQ\ref{eq:S:F1}). Hence
+\[
+ d(\psi_*,O_*)\le d(\cG r_*(s),\cG I_*)+d(\cG I_*,O_*)=as+d(\cG I_*,O_*)\le
+ \frac{2a_*+\kappa_u\Delta(\tau)}k .
+\]
+For the last term identify input and output, so that $\cG$ is a
+conditional matrix on the last register controlled by $f$
+\cite[p.~152]{Adelic}. Then (EQ\ref{eq:S:F2}) and (P1) bound it by
+$(\kappa_u/k)\Delta(\tau)$. Reducing $x$ to $|x|\le\frac12$ is a modular
+translation. It preserves the singular values of the blocks and changes
+only the admissible shift (Lemma~\ref{ch:lem:covariance}). The bound
+of Lemma~\ref{ch:lem:grid} is uniform in the shift. Since
+$y\ge H+1\ge5$, the reduced point lies in $\cF$. Hence on the collars
+$d(\psi_*,O_*)\le(\kappa_u\Delta_c(H)+2a_*)/k$. This replaces the
+sentence ``On compact subsets of $\HH$, the root mean square of its log
+singular values is bounded'' of Lemma~F.17 (p.~150), the only
+compactness step in the proof of Proposition~F.18 that yields a number.
+
+\emph{(E4) Interpolation (C3).} Take
+$\theta=\frac\pi2\min\{1,\max\{0,y-H-1\}\}$ on each lifted cusp and
+$\theta=0$ on the core. Let $f=\psi_*$, $g=O_*$ and $t=\sin^2\theta$.
+Then $U:=f_t$ equals $\psi_*$ on the core and $O_*$ on the far tails,
+and $V:=g_t$ is the complementary field. $J(O_*)=0$, because $O_*$ is
+constant by (QS3) and $J(O_*)=E(O_*)+\beta(O_*)$ with $E(O_*)=0$ and
+$|\beta(O_*)|\le\area(O_*)=0$ (EQ\ref{eq:S:C16}). By
+(EQ\ref{eq:S:C18}), Lemma~\ref{eq:lem:conf}(1) and (E3),
+\[
+ J(U)+J(V)\le J(\psi_*)+\tfrac{\pi^2}4W_c\sup_{\rm collars}d(\psi_*,O_*)^2
+ \le J(\psi_*)+\frac{3\pi^2(\kappa_u\Delta_c(H)+2a_*)^2}{k^2}.
+\]
+The coefficient $\frac{\pi^2}4W_c=3\pi^2$ does not depend on $H$,
+although the collars have hyperbolic area $W_c/((H+1)(H+2))$: the
+factor $y^2$ in $|\nabla\theta|^2$ cancels the factor $y^{-2}$ in
+$\dd A$.
+
+\emph{(E5) Minimality.} $U$ agrees with $\psi_*$ outside
+$\{y\ge H+1\}\cup\{\text{centres}\}$, which is compact in the open $W$
+region $\{y>H\}\cup\{\text{centres}\}$. By (EQ\ref{eq:S:C19}),
+$J(U)\ge J(\psi_*)$, and $J(\psi_*)<\infty$ since $\psi_*$ is Lipschitz.
+So $J(V)\le3\pi^2(\kappa_u\Delta_c(H)+2a_*)^2/k^2$.
+
+\emph{(E6) The gauge difference rule.} Truncate the reference input rays
+constantly above $H+3$, and call the result $X'$. Let $Y'$ be the input
+of $V$: $\cG^{-1}O_*$ on the core, joined on the collars to the same
+truncated rays. Take $U_0=\{\text{core}\}\cup\{y<H+\frac52\}$. Then
+$X'=Y'$ and $\psi_*=V$ outside the compact set
+$\{\text{core}\}\cup\{y\le H+2\}\subset U_0$, and $\psi_*=\cG X'$, $V=\cG Y'$
+on $U_0$. With (QS1), (EQ\ref{eq:S:C20}) gives
+$J(V)+J(X')=J(\psi_*)+J(Y')$. Since $J(Y')\ge0$,
+$J(\psi_*)\le J(V)+J(X')$. $X'$ is constant on the core and above $H+3$;
+on $H\le y\le H+3$ it is the ray, with speed $a$. By
+Lemma~\ref{eq:lem:conf}(2), $J(X')=E(X')=\frac12W_c\cdot3a^2\le18a_*^2/k^2$.
+Hence
+\[
+ J(\psi_*)\le\frac{3\pi^2(\kappa_u\Delta_c(H)+2a_*)^2+18a_*^2}{k^2}.
+\]
+
+\emph{(E7) Temperature change.} $\psi$ is $\cG I$ on the core. On the
+tails $\cG$ is applied to the constant-speed geodesic from $I$ to
+$r_*(L)$ over $H\le y\le H+L$, followed by the ray. Truncate both
+inputs above $H+L+1$. They differ only on the core and on
+$H\le y\le H+L$, and on the core both are constant. Then
+(EQ\ref{eq:S:C20}), Lemma~\ref{eq:lem:conf}(2) and
+Lemma~\ref{eq:lem:buse} give
+\[
+ J(\psi)-J(\psi_*)=W_c\,\frac{d(I,r_*(L))^2-d(I_*,r_*(L))^2}{2L}
+ \le W_c\Big(b_*(I)-b_*(I_*)+\frac{d(I,I_*)^2}{2L}\Big).
+\]
+Here $d(I,I_*)^2=2\log M$ (EQ\ref{eq:S:D2}). Choose $L\ge k\log M$,
+which depends on the levels only. Then the last term is at most $1/k$.
+
+\emph{(E8) The Busemann difference.} Cool the binary digits of $f$ one
+at a time. Each change has length $\sqrt{\log2}$ (EQ\ref{eq:S:D2}).
+In each chart $v_j$ depends on $f$ only through $f_2$. Each term
+$D(\cdot)^2$ is $1$-Lipschitz, so $v_j$ is $2$-Lipschitz in $f_2$.
+Changing a digit of depth $j$ moves $f_2$ by at most $2^{1-j}$,
+allowing a factor $2$ for the mesh offset, so the rates change by at
+most $4\cdot2^{-j}$. Let $b'$ belong to the ray with this digit omitted
+from the rates. In the diagonal apartment the rays separate at speed at
+most $(\kappa_u/k)\cdot2\pi\cdot4\cdot2^{-j}$ (EQ\ref{eq:S:F1}). By
+Lemma~\ref{eq:lem:buse}, $b_*-b'$ changes by at most
+$\sqrt{\log2}\cdot8\pi\kappa_u2^{-j}/k$ under the change, and by (QS4)
+$b'$ does not change. Digits of $f_1$ do not affect the rates. Summing
+over $j\ge1$ gives $b_*(I)-b_*(I_*)\le c_b/k$. Hence
+$J(\psi)\le J(\psi_*)+12(c_b+1)/k$. The cusp orders do not depend on
+$\tau$, so no $H$ enters.
+
+\emph{(E9) Section~F12.} Tensoring with the constant mask preserves
+energy. Motion toward the bottom end does not raise it
+(EQ\ref{eq:S:F20}). The limit $D\to\infty$ keeps (F5) by lower
+semicontinuity (Section~C7 and (QS8)). The Lipschitz approximation of
+Section~C9 adds at most $1/k$ (QS8). The barycentre of the deck
+translates does not increase the energy, by Jensen (EQ\ref{eq:S:C9}).
+So $J(\Psi_H)\le J(\psi)+1/k$.
+
+\begin{proof}[Proof of Theorem~\ref{eq:thm:E}]
+Combine (E6), (E8) and (E9). Further
+$(\kappa_u\Delta_c+2a_*)^2\le\max\{\kappa_u,2a_*\}^2(1+\Delta_c)^2$ and
+$18a_*^2\le18a_*^2(1+\Delta_c)^2$. None of (E1)--(E9) needs a threshold
+on $k$, so $k_E=3$.
+\end{proof}
+
+\begin{remark}[Where $H$ could enter]\label{eq:rem:Echeck}
+The minimality argument (E5) is Proposition~C.19, an inequality without
+constants. The gauge difference rule (E6), (E7) is Proposition~C.20, an
+equality. Its hypotheses are qualitative (QS1). They are used on the
+compact set $\{\text{core}\}\cup\{y\le H+3\}$, where Lipschitz and
+H\"older constants may depend on $H$; these constants enter no
+inequality. The energies that remain, of the truncated rays (E6) and of
+the temperature change (E7), are Dirichlet integrals of maps that
+depend only on $y$, and by Lemma~\ref{eq:lem:conf} they are independent
+of $H$. The interpolation cost (E4) is independent of $H$ for the same
+reason. So $\Delta_c(H)$, through (E3), is the only entry of $H$.
+\end{remark}
+
+\subsubsection{Proof of Theorem~\ref{eq:thm:Q}}\label{eq:sec:Q}
+
+Fix $H\ge4$, $\tau\in\cF_H$, an admissible shift, and the levels. Take
+$\beta=(\frac13,0)$, so $z_\beta=\frac13$. Put $d_0=1+y$, so that
+$\log(2d_0)\le2k$, and take $k\ge\max\{3,\log c_2\}+2\log(1/\rho_P(y))$.
+The proof of Lemma~F.19 multiplies the block for $p\ne0$ by
+$\theta(z)^2$, right multiplies by $E(z)$, a product of $n_{\rm el}$
+elementary unipotents with coefficients $c(p)F_{c'}(z)$,
+$|c(p)|\le c_{\rm el}$, and divides the first column by $U(z)=\theta(2z)$.
+
+\begin{remark}[$n_{\rm el}\le24$, $c_{\rm el}\le4$]\label{eq:rem:nel}
+The bounded factorization of special unitary matrices in the proof of
+Lemma~F.19 rests on compactness of $\mathrm{SU}_2$, not of a set of
+$\tau$. Explicitly, let
+$M=\left(\begin{smallmatrix}\alpha&-\bar\gamma\\ \gamma&\bar\alpha\end{smallmatrix}\right)$.
+If $|\gamma|\ge2^{-1/2}$ then $M=U(x)L(\gamma)U(z)$ with
+$x=(\alpha-1)/\gamma$, $z=(\bar\alpha-1)/\gamma$, and
+$|x|,|z|\le1+\sqrt2$. Otherwise $M=U(1)L(-1)U(1)\cdot(JM)$ with
+$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, and the
+$(2,1)$ entry of $JM$ is $\alpha$, $|\alpha|>2^{-1/2}$. So six factors
+with coefficients at most $2+\sqrt2<4$ suffice for each of the four
+classes.
+\end{remark}
+
+\begin{lemma}[Displacement of the modification]\label{eq:lem:mod}
+Let $\zeta=\zeta(f)$ be a list off $\frac12\Lam$ and
+$\|\Bf\|=(\mathbb E_f\Bf(\zeta(f))^2)^{1/2}$. Then
+\[
+ d\big(\tilde G(\zeta)I,\cG(\zeta)I\big)\le n_fc_0+\frac{n_f\kappa_u}k\big(\log2+c_B(y)\|\Bf\|\big),
+ \qquad n_f=2+2n_{\rm el},
+\]
+\begin{equation}\label{eq:eq:c0}
+ c_0:=\max\{C_{F4}\sqrt{2\log2},\ 2\sqrt{\log2}\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\tilde G=\cG R_1\cdots R_n$, where the $R_i$ are the scalar, the
+elementary factors and the column factor. $\cG$ is an isometry, so the
+left side is $d(R_1\cdots R_nI,I)\le\sum_id(R_iI,I)$, as in
+\cite[p.~155]{Adelic}: ``It suffices to sum displacements at $I$ of
+the right factors''.
+
+The scalar $\theta(\zeta)^2$ and the column factor
+$\mathrm{diag}(U(\zeta)^{-1},1)$ (both on $p\ne0$) are diagonal. They
+depend on the ghost only through $T=(j,\mathbf1[p=0])$, so
+$H(T)\le2\log2$. By Lemma~\ref{ch:lem:mod} their log moduli are at most
+$c_B(y)\Bf(\zeta)$. By (EQ\ref{eq:S:F4}) and (P1) each moves $I$ by at
+most $C_{F4}\sqrt{2\log2}+(\kappa_u/k)c_B(y)\|\Bf\|$.
+
+Write each elementary coefficient as $c(p)F(\zeta)$ and
+$c(p)/c_{\rm el}=u_1(p)+u_2(p)$ with $|u_i|=1$. Then
+$X(c(p)F)=X(c_{\rm el}u_1F)X(c_{\rm el}u_2F)$, and
+$X(c_{\rm el}uF)=D_uX(c_{\rm el}F)D_u^{-1}$ with $D_u$ a diagonal unitary on
+the ghost fixing $I$ (QS6). So each of the $2n_{\rm el}$ pieces moves
+$I$ exactly as much as $X(c_{\rm el}F(\zeta(f)))$. A unipotent with
+entry $x$ has $|\log\sigma_i|=\operatorname{arsinh}(|x|/2)\le\log2+\lp|x|$,
+and $\lp|c_{\rm el}F(\zeta)|\le c_B(y)\Bf(\zeta)$
+(Lemma~\ref{ch:lem:mod}). Moving the bit to the tap at $0$ and back
+costs at most $2\sqrt{\log2}$ (EQ\ref{eq:S:D2}); in between
+(EQ\ref{eq:S:F2}) applies. So each piece moves $I$ by at most
+$2\sqrt{\log2}+(\kappa_u/k)(\log2+c_B(y)\|\Bf\|)$. Sum the $2+2n_{\rm el}$
+bounds.
+\end{proof}
+
+\begin{remark}
+\cite[p.~155]{Adelic} writes this bound as
+$(C+C\,\mathbb E_f\Bf^2)^{1/2}/k$. With (EQ\ref{eq:S:F4}) and
+(EQ\ref{eq:S:D2}) the constant part $n_fc_0$ is $O(1)$ rather than
+$O(1/k)$. This is immaterial for Lemma~F.19, whose conclusion is a
+bounded distance. The term that grows with $H$ carries the factor
+$\kappa_u/k$.
+\end{remark}
+
+\begin{lemma}[The perturbation on a hole]\label{eq:lem:holeconst}
+There is an absolute $c_2\ge1$, given in \eqref{eq:eq:c2}, such that
+for $k\ge\log(c_2/\rho_P(y))$, every $p\ne0$ and every
+$|\delta|\le e^{-2k}$, $d(B_p(\delta)I,I)\le C_{\rm hole}$, where
+\[
+ C_{\rm hole}:=\frac{12\,C_{F3}}{e^{c_{F3}}-1}+C_{F4}\sqrt{\log2}+\frac{\kappa_u}{30} .
+\]
+The family may depend on $f$ through $\delta=\delta(f)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{ch:lem:hole}, on $|\delta|\le\rho_P$ we have
+$\|B_p(\delta)-I\|\le0.07|\delta|/\rho_P$, and $\det B_p$ does not depend
+on $p$. Hence $|\det B_p-1|\le0.15|\delta|/\rho_P$, and
+$\hat B_p=B_p/\sqrt{\det B_p}$ satisfies
+$\|\hat B_p(\delta)-I\|\le0.16|\delta|/\rho_P$.
+
+Near the identity, $\mathrm{SL}_2(\C)$ factors as a product of three
+elementary matrices in fixed unitary bases, with coefficients
+$\beta_i(X)$ holomorphic and vanishing at $X=I$ (inverse function
+theorem, as in \cite[p.~138]{Adelic}). Fix absolute $r_1\in(0,0.16]$ and $M_0$
+with $|\beta_i(X)|\le M_0$ for $\|X-I\|\le r_1$, and put
+\begin{equation}\label{eq:eq:c2}
+ c_2:=\max\{1,M_0\}\cdot0.16/r_1 .
+\end{equation}
+Since $r_1\le0.16$, the disk $|\delta|\le r_1\rho_P/0.16$ lies in
+$|\delta|\le\rho_P$, where the bound on $\|\hat B_p-I\|$ holds, and
+there $\|\hat B_p(\delta)-I\|\le r_1$. Cauchy's estimate on this disk bounds the Taylor
+coefficients of $\beta_i(\hat B_p(\delta))$ by $(c_2/\rho_P)^j$,
+uniformly in $p$. Since $|\delta|\le e^{-2k}$ and $k\ge\log(c_2/\rho_P)$,
+the $j$-th term has modulus at most $e^{-jk}$. Elementary matrices of
+one type multiply by adding coefficients, so each factor is a product
+over $j$ of single terms. Each term takes two applications of (F1)
+(two unit phases, (QS6)), and isolating a pair costs another factor $2$
+\cite[p.~138]{Adelic}. The GHZ register of $f$ in $I$ has a
+tap at $0$, which supplies control on the fresh bit at $l=0$.
+The ghost bit is at $u=1$. By (EQ\ref{eq:S:F3}) with $a=j$ the three
+factors contribute at most $3\cdot2\cdot2\sum_{j\ge1}C_{F3}e^{-c_{F3}j}$.
+The scalar $\sqrt{\det B_p}$ depends on the ghost only through
+$\mathbf1[p=0]$ and has log modulus at most $0.1$, so by
+(EQ\ref{eq:S:F4}) it costs at most
+$C_{F4}\sqrt{\log2}+0.1\kappa_u/k\le C_{F4}\sqrt{\log2}+\kappa_u/30$ for $k\ge3$.
+\end{proof}
+
+Lemma~\ref{ch:lem:hole} gives the threshold $2\log(1/\rho_P)$ for the
+Taylor bounds of $B_p-I$. Lemma~F.3 needs Taylor bounds for the
+elementary coefficients of $\hat B_p$. These cost the absolute factor
+$c_2$, so the threshold becomes
+$\log(c_2/\rho_P)\le\log c_2+2\log(1/\rho_P)$.
+
+\begin{lemma}[The hole drift]\label{eq:lem:Dz}
+$\Dz(\tau)\le8.47+3\log3+\sqrt{2.81}+3.41y\le13.45+3.41y$.
+\end{lemma}
+\begin{proof}
+Apply Proposition~\ref{ch:prop:logsv}(3) with $f=\beta$, so that
+$\lambda(2\beta)=\lambda((\frac23,0))=\log3$. Then use Minkowski's
+inequality and $\mathbb E[\lambda(p)^2;p\ne0]\le2.81$
+(Lemma~\ref{ch:lem:grid}). The block $p=0$ is the identity.
+\end{proof}
+
+\emph{(Q1) Disks and exits.} For each $z_f$ take the disk of Lemma~F.10
+with holes of radius $e^{-2k}$ at $z_\beta+\Lam$ and a common outer
+parallelogram of radius $R$. Exhaust by parallelograms
+whose sides stay a fixed positive distance from the half-lattice
+and hole centres. In lattice coordinates we can choose the same
+fractional offset at each step, avoiding finitely many residues.
+If $z_f$ already lies in a closed
+hole, use the constant disk at $z_f$. This is a success with
+$D_*=0$ and $|\delta(f)|\le e^{-2k}$.
+Lemma~\ref{ch:lem:exit} replaces the
+uniform constants of Lemma~F.10 by $\mathbb ED_*^4\le1.5\cdot10^7d_0^4k^2$.
+
+\emph{(Q2) Removing the singularities.} $\tilde G$ and its inverse are
+entire (QS5). The bound $\lp|F|\le C(1+|z|^2)$, ``uniform on compact
+parameter sets'' in Lemma~F.19, is replaced by
+Lemma~\ref{ch:lem:interp}, $\lp|F_c(z)|\le3.6+0.79y+29.1|z|^2$. The log
+moduli of the factors are bounded by Lemma~\ref{ch:lem:mod}.
+
+\emph{(Q3) The centre.} By Lemma~\ref{eq:lem:mod} with $\zeta=z_f$,
+$d(\cG(\tau)I,\tilde G(z_\cdot)I)\le n_fc_0+(n_f\kappa_u/k)(\log2+c_B(y)\beta_c)$.
+The grid estimate at the centre enters here, through $\beta_c$ (by
+Lemma~\ref{ch:lem:grid} and
+$\dist(z_f,\frac12\Lam)\ge\dist(2f,\Z^2)/(2\sqrt2)$). It does not enter
+through $\Delta(\tau)$. The comparison point of Lemma~F.19 is
+$\cG(\tau)I$ itself, so the drift of $\cG(\tau)$ is not needed.
+
+\emph{(Q4) Evaluation on a hole.} On success
+$\zeta(f)=z_{n(f)+\beta}+\delta(f)$ with $|\delta|\le e^{-2k}$. By
+(EQ\ref{eq:S:F17}), $\cG(\zeta,p)=T_{-n(f)}\cG(z_\beta,p)B_p(\delta)$,
+where the translation $T_{-n}$ of $a$ is an isometry carrying the
+reference knot $\kappa_0$ to the quantum knot $\kappa_{n(f)}$. This
+identity holds for $\cG$, not for $\tilde G$: under $z\mapsto z+\tau$ the
+factors $\theta(z)^2$ and $U(z)$ acquire the multipliers $\ee(-\tau-2z)$
+and $\ee(-2\tau-4z)$, which are not unimodular, and $F_c$ is not
+$\tau$-periodic (it has period $1$, and a second period would make it
+bounded, hence constant by Liouville's theorem, but it takes the values
+$0$ and $1$). So
+\[
+ d(\cG(\zeta)I,\kappa_{n(f)})\le d(B_p(\delta)I,I)+d(\cG(z_\beta)I,\kappa_0)
+ \le C_{\rm hole}+\frac{\kappa_u}k\Dz(\tau),
+\]
+by Lemma~\ref{eq:lem:holeconst} and by (EQ\ref{eq:S:F2}) with
+Lemma~\ref{eq:lem:Dz}: $\cG(z_\beta,\cdot)$ is independent of $f$ and acts
+on the hot quantum register, which is fixed by unitaries. This replaces
+``Away from $p=0$ compactness gives the same bounds'' and ``the matched
+drift estimate and the grid estimate for $p$'' \cite[p.~155]{Adelic}.
+
+\emph{(Q5) The boundary error on success.} By Lemma~\ref{eq:lem:mod} on
+the boundary list, (Q4), and Cauchy--Schwarz over the boundary,
+\[
+ \mathbb E_\partial\big[d(\tilde G(\zeta)I,\kappa_{n(f)});\text{success}\big]\le
+ n_fc_0+\frac{n_f\kappa_u}k\big(\log2+c_B(y)\beta_\partial\big)+C_{\rm hole}+\frac{\kappa_u}k\Dz .
+\]
+On success $\dist(\zeta,\frac12\Lam)\ge\frac16-e^{-2k}\ge\frac17$. The
+value $\frac16$ is the distance from $z_\beta+\Lam$ to $\frac12\Lam$: for
+$u+\tau v$ with $u\in\frac13+\frac12\Z$ and $v\in\frac12\Z$, either $v=0$
+and $|u|\ge\frac16$, or $|u+\tau v|\ge\frac y2\ge0.43$.
+
+\emph{(Q6) Failure.} By (QS7) and Lemma~\ref{ch:lem:exit} with a union
+bound over the finite list of $f$, the failure term is at most $1$ for
+$R$ large enough at fixed $k,N,M,\tau$. The radius $R$ is a choice in
+the comparison, not a constant of the bound.
+
+\emph{(Q7) Comparison of centres.} The centre value of the $W$ map
+$\zeta\mapsto\tilde G(\zeta)I$ is $\tilde G(z_\cdot)I$ (QS5). The $W$
+centre of the quantum knots is the centre value of the $W$ disk with the
+knot data. By (EQ\ref{eq:S:sub}) their distance is at most the mean
+boundary distance. With (Q3), (Q5) and (Q6),
+\[
+ d\big(\cG(\tau)I,\ \text{centre of quantum knots}\big)\le1+C_{\rm hole}+2n_fc_0
+ +\frac{n_f\kappa_u}k\big(2\log2+c_B(y)(\beta_c+\beta_\partial)\big)+\frac{\kappa_u}k\Dz .
+\]
+This is Lemma~F.19 with explicit constants.
+
+\emph{(Q8) Descent (Section~F12).} On the core $\psi=\cG I$. Tensor with
+the constant mask, which preserves distances (QS8). Move toward the
+bottom end of $a-b'$ for time $1+D$. The motion is a contraction, and
+by Lemma~F.20 it takes the centre of the quantum knots to the centre of
+the classical knots (EQ\ref{eq:S:F20}). Relabelling by a local frame
+$a'=La+t(f)$ leaves the end unchanged \cite[p.~157]{Adelic}. So the bound
+of (Q7) holds for the moved field against the classical knots, and it
+passes to $D\to\infty$ (QS8).
+
+\emph{(Q9) Lipschitz approximation and deck averaging.}
+Steps (Q3)--(Q8) compare each $\psi^{b'}(\tau)$ with its own
+centre $c^{b'}(\tau)$. For the base shift $b$, the limiting field
+$\psi^b$ is equivariant under the deck group by the gate and label
+identities in Proposition~\ref{sl:prop:L3}. Let $\hat\psi$ be
+the Lipschitz approximation in (QS8). For each deck transformation $h$,
+\[
+ d\big(h\hat\psi(h^{-1}\tau),\psi^b(\tau)\big)
+   =d\big(\hat\psi(h^{-1}\tau),\psi^b(h^{-1}\tau)\big)\le1.
+\]
+The closed unit ball about $\psi^b(\tau)$ is convex, so it
+contains the barycentre $\Psi_H(\tau)$ of these translates.
+Thus deck averaging costs at most one in the comparison with
+$c^b(\tau)$. This argument requires no identification of
+centres for different shifts.
+
+\begin{proof}[Proof of Theorem~\ref{eq:thm:Q}]
+(Q7)--(Q9) give \eqref{eq:eq:Qsharp}: add $1$ for (Q9) to the bound of
+(Q7). The thresholds used are $k\ge3$, $\log(2d_0)\le2k$,
+$e^{-2k}\le\rho_P$, and $k\ge\log(c_2/\rho_P)$
+(Lemma~\ref{eq:lem:holeconst}). All follow from the hypothesis.
+\end{proof}
+
+\begin{remark}[Uses of compactness]\label{eq:rem:audit}
+Every appeal to compactness in the proofs of Proposition~F.18,
+Lemma~F.19 and Section~F12 is accounted for above. The qualitative ones
+(the Lipschitz and H\"older actions of the gauge on compact parameter
+sets, the boundedness of the matrices at fixed levels, ``At fixed
+truncation the entire matrices and their inverses range over compact
+sets'', and the failure term at fixed levels) enter no inequality and
+are covered by (QS). The quantitative ones are replaced by explicit
+classical estimates: the log singular values by Lemma~\ref{ch:lem:grid}
+in (E3), the total cusp width by Lemma~\ref{ch:lem:cusps}, the
+factorization of $\mathrm{SU}_2$ by Remark~\ref{eq:rem:nel}, the
+interpolation by Lemma~\ref{ch:lem:interp}, the factor bounds by
+Lemma~\ref{ch:lem:mod}, the exit moments by Lemma~\ref{ch:lem:exit},
+and the holes by Lemma~\ref{ch:lem:hole} and
+Lemma~\ref{eq:lem:holeconst}. No step uses transfer to make a constant
+uniform in $H$.
+\end{remark}
+
+\begin{remark}[Use in the core estimate]\label{eq:rem:effect}
+Theorem~\ref{eq:thm:E} gives Theorem~\ref{ch:thm:core}(1) with
+$K_1(H)=C_E(29.4+3.41H)^2$. It is needed only for the field with the
+base shift $b$. Corollary~\ref{eq:cor:Q} in the form for
+$\psi^{b'}$, at every admissible shift $b'$, and
+Corollary~\ref{sl:cor:reduction} give the bound \eqref{ch:eq:KQ},
+$K_Q(H)=C_Q(1+1.2\cdot10^4c_B(H)(1+H)^2)+1$, in which no terms coming
+from $\Delta$ and $\Delta_\beta$ occur. The larger admissible value of
+Remark~\ref{ch:rem:KQ}, which contains them, is also of order
+$(1+H)^3$. In either case $K_3(H)\le C_*(1+H)^6$ and the modulus of
+Theorem~\ref{ch:thm:claimC} are unchanged. The thresholds $k_E=3$ and
+$k_Q=\max\{3,\log c_2\}$ need no transfer.
+\end{remark}
+
+\begin{remark}[Constants]\label{eq:rem:constants}
+The constants $\kappa_u$ (P1), $C_{F3},c_{F3}$ of (F1) at
+temperature bound $1$, $C_{F4}$ of Lemma~F.4(2), and $r_1,M_0$ of the
+local factorization of $\mathrm{SL}_2(\C)$ (which give $c_2$) are
+constants of stated non-asymptotic results or of a fixed $2\times2$
+factorization. They do not depend on $H$, $k$ or the levels. Their
+values are not computed. In terms of them $a_*$, $c_b$, $C_E$, $c_0$,
+$C_{\rm hole}$, $C_Q$ and $k_Q$ are explicit.
+\end{remark}
+
+%======================================================================
+\subsection{The classical readings and the change of frame}\label{ri:sec:main}
+
+We read the proofs of \cite[Proposition~F.21, p.~158]{Adelic} and of
+the translation-and-carry argument of \cite[Proposition~F.12,
+p.~144]{Adelic} with explicit inputs. The classical knot centre
+satisfies the bound of Theorem~\ref{ri:thm:R}. Its phase-test drift is
+controlled by the coefficient vector $\fr s+e(f)$, not by $e(f)$ alone.
+The phase displacement of $Gv$ is linear in $\|G\|$
+(Theorem~\ref{ri:thm:I}). Compactness of $\cF_H$ is used only for terms
+that vanish in the band limit (Proposition~\ref{ri:prop:CR}).
+
+We use the cap interval $[0,1]$ of Section~F9, so $l=0$, $u=1$, $T=1$.
+For a real label vector $X$ write $\fl X$ for its integer part (the
+digits at positions $\ge0$, the \emph{coarse labels}) and
+$\fr X=X-\fl X\in[0,1)^2$. The band of radius $N$ has labels in
+$(2^{-N}\Z\cap[0,2^N))^2$, a set of $2^{4N}$ points
+\cite[Section~E1, p.~114]{Adelic}. For a statistic $T$, $H(T)$ is
+Shannon entropy in nats at replica level one, and $\hbin$ is the binary
+entropy. $\Phi_z(w)=\exp(kwz(X))$ is the diagonal phase of
+\cite[Section~F3, p.~137]{Adelic}, and $\disp_x(g)=d(x,gx)$. All
+frequency lists are symmetric with entries of modulus at most $2\pi$.
+Composition of phases adds exponents, and
+$\disp_x(g_1g_2)\le\disp_x(g_1)+\disp_x(g_2)$.
+
+\subsubsection{Cited statements}\label{ri:sec:cited}
+\begin{enumerate}
+\renewcommand{\labelenumi}{(RI\arabic{enumi})}
+\item\label{ri:S:D1} Lemma~D.2 (p.~102), (D1):
+$d(r_S(s),r_T(s))\le s\big(\sqrt{H(S\mid T)}+\sqrt{H(T\mid S)}\big)$.
+\item\label{ri:S:caps} Caps (Definition~D.5 and control rule (1),
+pp.~104--105). Each cap condition defines a closed convex $W$-closed
+set. A lower cap allows arbitrary permutations of a fresh register at
+$l$ controlled by the given label, and ``the lower condition is
+independent of labeling and group law''.
+\item\label{ri:S:C4} Proposition~C.4 (p.~60) and the text after it
+(p.~61): for two interpolants $d(u,u')$ is subharmonic. We call this
+$W$ comparison.
+\item\label{ri:S:F1} Lemma~F.1 (p.~133), and text (p.~133):
+``Displacement is convex and $W$-subharmonic.'' Text (p.~143): bounded
+subharmonic comparisons pass to $W$ disks with bounded measurable
+boundary data of finite range.
+\item\label{ri:S:drift} Text (Section~F3, p.~137): for $\Phi_z(w)$ ``the
+drift is at most $\sqrt2\,\|wz(X)\|_2$ in our units''. With $|w|\le2\pi$
+this is at most $2\sqrt2\pi\,(\mathbb E|z|^2)^{1/2}$.
+\item\label{ri:S:F4} Lemma~F.4 (pp.~138--139).
+Use the common tap at $l$ and ghost temperature $u$ as in
+(CH\ref{ch:P:F4}). For bounded symmetric frequencies and
+$|z|\le e^{-ak}$, $a\ge a_0>0$, part~(1) gives
+$\disp(\Phi_z)\le Ce^{-ca}$ for large $k$, uniformly in the
+list size. It also gives this estimate for fixed $k$ as
+$a\to\infty$. For $a=2$ we use the uniform bound $C_{F2}$
+and threshold $k_{F2}$ of Lemma~\ref{rd:lem:phase}.
+If $S$ is read at $u\ge l$ and the remaining labels at $l$,
+part~(3) bounds displacement of a diagonal gate depending on
+the labels through $T$ by drift plus $C_4\sqrt{H(T\mid S)}$.
+The statistics are independently repeated on a fixed alphabet
+and drift is bounded in the cloud limit.
+\item\label{ri:S:E2} Text (Section~E2, pp.~116--117): readings started at the
+cold anchor whose statistic consists of the digits at positions $\ge0$
+and an arbitrary function of the digits in $[-R,0)$ have the lower cap.
+So do the points of their closed convex $W$ hull.
+\item\label{ri:S:E3} Text (Section~E3b, pp.~118--119): an implementation of
+$g$, $|\det g|=1$, is a piecewise affine, measure-preserving bijection
+of the rescaled cube with common derivative $g$ and a bounded number of
+cutting hyperplanes, together with a grid permutation agreeing with it
+to within boundedly many grid units outside an exponentially small
+fraction of the grid. ``Implementations compose and invert.''
+``Elimination into elementary shears and a possible reflection
+supplies implementations for every $g$ of absolute determinant one,
+with uniform bounds on compact sets.''
+\item\label{ri:S:E5} Proposition~E.5 (p.~120): implementations on
+canonical restrictions of a localized point converge in the ambient pad
+to $gx$. Theorem~E.6 (p.~120): the action of
+$\mathrm{GL}_m(\mathbb R)$ is continuous and by $W$-isometries.
+\item\label{ri:S:E1} Text (Section~E1, pp.~114--115): canonical
+restriction $\rho_n$ is nonexpansive, and $\rho_nx\to x$ for every pad
+point, uniformly on compact sets.
+\item\label{ri:S:F19} Lemma~F.19 (p.~154), last sentence: ``The outer
+truncation can be taken sufficiently large depending on $k,N,M,\tau$
+and independently of $D$.''
+\item\label{ri:S:F9} The coordinates of Section~F9 (p.~149):
+$Ps+b=a+f\pmod N$, $s\in(\frac1{PM}\Z/\frac NP\Z)^2$, $b=(N/3,0)$,
+$P\asymp\sqrt k$ a power of two with $P\mid N$. The knots of
+Section~F11 (pp.~153--154) and F12 (pp.~155--157, especially Lemma~F.20 on p.~156). The classical
+knot has $a+n(f)$ read at $1$ and the other label coordinates read at
+$0$.
+\end{enumerate}
+From Section~\ref{sec:rates-cusp} we use Lemmas~\ref{ch:lem:lattice},
+\ref{ch:lem:exit}, \ref{ch:lem:knot}, \ref{ch:lem:frame}, the absolute
+constant $B_0$ of (CH\ref{ch:P:F11}) and $C_m$ of
+(CH\ref{ch:P:E7m}), and Lemma~\ref{lem:thetaunique}.
+
+\subsubsection{The classical knot centre}
+
+Fix $\tau\in\cF$, the levels $k,N,M,D$, an admissible mesh shift
+$b$ as in (AS), and the power of two $\sqrt k\le P<2\sqrt k$.
+The hole centres have offset $\beta=(\frac13,0)$ for every $b$. Let $\partial$ denote the
+boundary parameter of the common disk of \cite[Section~F11]{Adelic}.
+On success $\zeta(f)=z_{n(f)+\beta}+\delta(f)$ with
+$|\delta(f)|\le e^{-2k}$. Put $e(f)=(n(f)+\beta-f)/P$, with $n(f)=0$ on
+failure, as in Lemma~\ref{ch:lem:knot}. Put
+\[
+ B_R'(\tau):=C_R\Big(1+2\sqrt2\pi(1.5+y)\big(\sqrt2+\sqrt{M_2(\tau)}\big)
+ +\sqrt{h(\tau)}\Big),\qquad C_R=\max\{1+C_{F2},C_4\}.
+\]
+
+\begin{theorem}[Classical knot centre]\label{ri:thm:R}
+Let $\tau\in\cF$, with any admissible shift,
+$k\ge k_R:=k_{F2}$ and $\log(2(1+y))\le2k$. Then $c(\tau)$ has lower
+cap $0$,
+\[
+ d(c(\tau),p)\le\sqrt{2\log P+h(\tau)}+\sqrt{h(\tau)}\le\sqrt r+2\sqrt{1.39+h(\tau)},
+\]
+and for $z=(1,\tau)\fr s$ and every symmetric list with entries of
+modulus at most $2\pi$,
+\[
+ \disp_{c(\tau)}(\Phi_z)\le 1+C_{F2}+2\sqrt2\pi(1.5+y)\big(\sqrt2+\sqrt{M_2(\tau)}\big)
+ +C_4\sqrt{h(\tau)}\le B_R'(\tau).
+\]
+The bounds are uniform in $N,M,D$ and in the list size.
+\end{theorem}
+
+\begin{proof}
+We follow the proof of \cite[Proposition~F.21, p.~158]{Adelic}. We
+first fix $D$ and the truncation, and pass to $D=\infty$ at the end.
+
+\emph{Step 1 (lower cap).} Each classical knot is a reading started at
+the cold anchor, with $a+n(f)$ read at $1$ and the rest at $0$. So it
+has lower cap $0$ (RI\ref{ri:S:E2}). The lower cap condition is closed,
+convex and $W$-closed (RI\ref{ri:S:caps}), so the $W$ centre has it.
+
+\emph{Step 2 (the integral corrections).} On the boundary the hot
+reading is $S=a+n(f)\bmod N$. By (RI\ref{ri:S:F9}),
+$(S-b)/P=s+(n(f)-f)/P$ modulo $N/P$, that is,
+\begin{equation}\label{ri:eq:cong}
+ \fr s+e(f)\equiv\frac{S+\beta-b}P\pmod{\Z^2}.
+\end{equation}
+Put $c_0(S)=\fr{(S+\beta-b)/P}\in[0,1)^2$ and
+$m=\fr s+e(f)-c_0(S)\in\Z^2$. Since $\fr s,c_0\in[0,1)^2$,
+$|m_i|<1+|e_i|$. Likewise $\fl s=\fl{(S+\beta-b)/P}+m'$ with
+$m'=\fl{(S+\beta-b)/P-e}-\fl{(S+\beta-b)/P}$, so $|m'_i|<1+|e_i|$. Hence
+$S_0=\fl s$ is a function of $(S,m')$, and the coefficient vector
+$\fr s+e(f)$ is a function of $(S,m)$. By Lemma~\ref{ch:lem:knot}, which
+needs $\log(2(1+y))\le2k$ through Lemma~\ref{ch:lem:exit}, both $m$ and
+$m'$ have entropy at most $h(\tau)$ for the joint law over boundary and
+labels. By concavity of entropy, and since conditioning lowers entropy,
+\begin{equation}\label{ri:eq:entropy}
+ \mathbb E_\partial H_\partial(S_0\mid S)\le h(\tau),\qquad
+ \mathbb E_\partial H_\partial(m\mid S)\le h(\tau),
+\end{equation}
+where $H_\partial$ is computed over the labels at the boundary point
+$\partial$. On failure the same holds with $e=(\beta-f)/P$.
+
+\emph{Step 3 (distance).} $S$ is uniform on $(\Z/N\Z)^2$ and $S_0$ on
+$(\Z/\frac NP\Z)^2$, so $H(S)-H(S_0)=2\log P$, and by the chain rule
+$H(S\mid S_0)=2\log P+H(S_0\mid S)$. The knot is the reading $r_S(1)$
+and the step is $r_{S_0}(1)$, from the same base. By (D1)
+(RI\ref{ri:S:D1}) with $s=1$,
+$d(\text{knot}_\partial,p)\le\sqrt{2\log P+H_\partial(S_0\mid S)}+\sqrt{H_\partial(S_0\mid S)}$.
+$W$ comparison (RI\ref{ri:S:C4}) with the constant $p$ bounds
+$d(c_D(\tau),p)$ by the boundary mean. Jensen's inequality for the
+concave square root and \eqref{ri:eq:entropy} give the first bound.
+Then $2\log P<r+2\log2<r+1.39$ and
+$\sqrt{r+1.39+h}\le\sqrt r+\sqrt{1.39+h}$.
+
+\emph{Step 4 (holomorphic variation).} Replace the query
+$z=(1,\tau)\fr s$ on the disk by $z_\partial=(1,\tau)\fr s+(\zeta(f)-z_f)/P$.
+It is holomorphic in the disk parameter and equals $z$ at the centre.
+By Lemma~F.1 the gates applied to the $W$ disk of knots give a $W$ map,
+and $d(u,\Phi_{z_\partial}u)$ is $W$-subharmonic (RI\ref{ri:S:F1},
+RI\ref{ri:S:C4}). The boundary data have finite range at fixed
+truncation. Hence
+$\disp_{c_D(\tau)}(\Phi_z)\le\mathbb E_\partial\disp_{\text{knot}_\partial}(\Phi_{z_\partial})$.
+
+\emph{Step 5 (success: the hole).} On success
+$z_\partial=(1,\tau)(\fr s+e(f))+\delta(f)/P$, since $z_g=(1,\tau)g$ is
+linear in $g$, and $|\delta/P|\le e^{-2k}$. (If $z_f$ starts inside a
+hole, the disk is constant and $|z_f-z_{n+\beta}|\le e^{-2k}$; the same
+holds.) By (F2) with $a=2$ (RI\ref{ri:S:F4}(1)), the phase
+$\Phi_{\delta/P}$ has displacement at most $C_{F2}$ for $k\ge k_{F2}$,
+independently of $\tau$.
+
+\emph{Step 6 (success: drift and entropy).} The remaining gate
+$\Phi_{(1,\tau)(\fr s+e)}$ depends on the labels through $T=(S,m)$, by
+Step~2. At the knot, $S$ is read at $u=1$ and the other labels at
+$l=0$. Lemma~F.4(3) (RI\ref{ri:S:F4}) bounds its displacement by its
+drift plus $C_4\sqrt{H_\partial(m\mid S)}$. By (RI\ref{ri:S:drift}) and
+$|(1,\tau)g|\le(1.5+y)|g|$ (Lemma~\ref{ch:lem:lattice}), the drift is at
+most $2\sqrt2\pi(1.5+y)(\mathbb E_f|\fr s+e|^2)^{1/2}$. Minkowski's
+inequality and $|\fr s|<\sqrt2$ bound this by
+$2\sqrt2\pi(1.5+y)(\sqrt2+(\mathbb E_f|e|^2)^{1/2})$. Take the boundary
+mean. Jensen and \eqref{ri:eq:entropy} give at most
+$2\sqrt2\pi(1.5+y)(\sqrt2+\sqrt{M_2})+C_4\sqrt h$.
+
+\emph{Step 7 (failure).} On failure compare the knot with the reading
+$r_{\rm full}(1)$ of all labels at $1$. At fixed levels the alphabet is
+finite, and by (D1) the distance is at most
+$\sqrt{\log|\text{alphabet}|}=:c_{\rm lev}$, independent of $D$. At
+$r_{\rm full}(1)$ the gate depends only on what is read, so Lemma~F.4(3)
+with $H(T\mid S)=0$ bounds its displacement by its drift, which is at
+most $2\sqrt2\pi(\sqrt2(1.5+y)+2R_{\rm out})$, where $R_{\rm out}$ bounds
+$|\zeta-z_f|$ on the truncated domain. So the displacement on failure is
+at most $2c_{\rm lev}+2\sqrt2\pi(\sqrt2(1.5+y)+2R_{\rm out})$, linear in
+$R_{\rm out}$. A failure for $f$ forces $D_*(f)\ge R_{\rm out}-|z_f|$. By
+Lemma~\ref{ch:lem:exit} and a union bound over the finite list of $f$,
+the failure probability is at most
+$5|\{f\}|\exp\big(-(R_{\rm out}-|z_f|_{\max})/(18.7(1+y)\sqrt k)\big)$.
+So the failure contribution to the boundary mean tends to $0$ as
+$R_{\rm out}\to\infty$ at fixed $k,N,M,\tau$, uniformly in $D$ and in
+the list size. Choose the truncation so that it is at most $1$, as
+(RI\ref{ri:S:F19}) permits. The bound does not depend on $\tau$,
+although the choice of truncation does. The choice is compatible with
+the one in Theorem~\ref{eq:thm:Q}, since both conditions hold for all
+large truncations.
+
+\emph{Step 8 ($D\to\infty$).} Steps 1--7 give the three assertions for
+$c_D(\tau)$ with bounds independent of $D$. (D$\infty$) passes them to
+$c(\tau)$. Adding Steps 5--7 gives the displacement bound. Each of its
+four terms is at most $C_R$ times the corresponding term of $B_R'$.
+\end{proof}
+
+\begin{remark}[The term $\sqrt2$]\label{ri:rem:Rerror}
+The coefficient vector of $(1,\tau)$ in the drift is $\fr s+e(f)$ by
+\eqref{ri:eq:cong}, not $e(f)$. The query at the centre is the test
+itself, whose coefficient is $\fr s$, and this term cannot be removed.
+The bound with $\sqrt{M_2(\tau)}$ in place of $\sqrt2+\sqrt{M_2(\tau)}$
+is false as a statement about the actual mean $M_2(\tau)$: the mean can
+be much smaller than $1$, while the drift term $4\pi(1.5+y)$ coming from
+$\fr s$ grows with $y$, so $C_R$ cannot absorb it. With the explicit
+bound on $M_2$ the correction is absorbed by the next corollary.
+\end{remark}
+
+\begin{corollary}[The entry $B_R(H)$]\label{ri:cor:BR}
+For $H\ge4$, $\tau\in\cF_H$ and $k\ge\max\{k_R,\frac12\log(2(1+H))\}$,
+\[
+ B_R'(\tau)\le B_R(H):=C_R\big(1+978(1.5+H)(1+H)+\sqrt{12.3+2\log(1+H)}\big),
+\]
+the first entry of \eqref{ch:eq:BH}.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{ch:lem:knot}, $\sqrt{M_2}\le109.55(1+y)$ and
+$h\le12.3+2\log(1+y)$. Now $2\sqrt2\pi<8.8858$, $8.8858\sqrt2<12.567$
+and $8.8858\cdot109.55<973.44$. Hence
+$2\sqrt2\pi(1.5+y)(\sqrt2+\sqrt{M_2})\le(1.5+H)(12.567+973.44(1+H))
+<975.96(1.5+H)(1+H)$, using $y\le H$ and $1+H\ge5$.
+\end{proof}
+
+\subsubsection{The change of frame}
+
+Fix $G\in\mathrm{GL}_2(\mathbb R)$ with $|\det G|=1$. Its singular
+values are $\sigma,\sigma^{-1}$ with $\sigma\ge1$, so
+$\|G\|=\|G^{-1}\|=\sigma\ge1$. Let $\pi=\pi_N$ be an implementation of
+$G$ on the band of radius $N$ (RI\ref{ri:S:E3}). In label units it
+consists of pieces $P_1,\dots,P_J$ of the cube $Q_N=[0,2^N)^2$, cut by
+$L$ lines, with $A(X)=GX+t_j$ on $P_j$. The grid permutation satisfies
+$|\pi(X)-A(X)|\le\kappa2^{-N}$ outside a set of fraction $e_N$. Here
+$L$ and $\kappa$ do not depend on $N$, and $e_N\to0$ exponentially. On
+a compact set of $G$ they can be chosen uniformly (RI\ref{ri:S:E3}).
+The test on $\pi v$ reads the fractional labels of $Y=\pi(X)$. Define
+the difference vector $b_N(X):=G^{-1}\fr{\pi(X)}-\fr X$.
+
+\begin{lemma}[Coarse prediction]\label{ri:lem:carry}
+There are a set $\mathcal B_N$ of labels with fraction
+$q_N\le L\,2^{1-N}+e_N$, a statistic $T$ of $X$, a function $\beta$ of
+$(\fl X,T)$ and a function $\varrho$ of $X$ such that, for $N$ with
+$\kappa2^{-N}\le\frac12$:
+\begin{enumerate}
+\item $b_N=\beta(\fl X,T)+\varrho$, with $|\varrho|\le\|G\|\kappa2^{-N}$
+everywhere and $\varrho=0$ on $\mathcal B_N$;
+\item $|b_N|<\sqrt2(1+\|G\|)$ everywhere, hence
+$|\beta|<\sqrt2(1+\|G\|)+\|G\|\kappa2^{-N}$;
+\item $H(T)\le\hbin(q_N)+2\log(2\sqrt2\|G\|+4)+4q_NN\log2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(2) is deterministic: $|G^{-1}\fr Y|\le\|G^{-1}\|\sqrt2$ and
+$|\fr X|<\sqrt2$.
+
+Let $\mathcal B_N$ consist of the exceptional labels of $\pi$ and the
+labels whose unit cell $\fl X+[0,1)^2$ meets a cutting line. In the
+rescaled cube a line meets at most $2^{N+1}$ of the $4^N$ unit cells,
+which gives the bound on $q_N$. Off $\mathcal B_N$ the piece
+$j=j(\fl X)$ is determined by the coarse labels. Put
+$\hat Y=G\fl X+t_j$, a function of $\fl X$. Then
+$\pi(X)-\hat Y=G\fr X+\epsilon$ with $|G\fr X|<\sqrt2\|G\|$ and
+$|\epsilon|\le\kappa2^{-N}$. For reals,
+$\fl u-\fl{u'}\in(u-u'-1,u-u'+1)$. So the integer vector
+$c:=\fl{\pi(X)}-\fl{\hat Y}$ has $|c_i|<\sqrt2\|G\|+1+\kappa2^{-N}$ and
+takes at most $(2\sqrt2\|G\|+4)^2$ values. Off $\mathcal B_N$,
+\[
+ b_N=G^{-1}\big(GX+t_j+\epsilon-\fl{\hat Y}-c\big)-\fr X
+ =\fl X+G^{-1}\big(t_j-\fl{\hat Y}-c\big)+G^{-1}\epsilon .
+\]
+Put $T=(0,c)$, $\beta=\fl X+G^{-1}(t_j-\fl{\hat Y}-c)$ and
+$\varrho=G^{-1}\epsilon$ there. On $\mathcal B_N$ put $T=(1,X)$,
+$\beta=b_N(X)$ and $\varrho=0$. $X$ takes $2^{4N}$ values. Then
+$H(T)\le\hbin(q_N)+(1-q_N)H(c)+q_N\log2^{4N}$, which gives (3).
+\end{proof}
+
+\begin{remark}[The shear decomposition]\label{ri:rem:shears}
+Put a maximal entry $a$ of $G$ in the pivot by signed permutations, so
+$|a|\ge1/\sqrt2$. Two eliminations with coefficients at most $1$ leave
+$\mathrm{diag}(a,\pm a^{-1})$, and
+$U(a)L(-a^{-1})U(a)\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)=\mathrm{diag}(a,a^{-1})$.
+So three shears with coefficients at most $|a|+|a|^{-1}$ and a signed
+permutation give $G$, and by (RI\ref{ri:S:E3}) an implementation of $G$
+by composition. In Lemma~\ref{ri:lem:carry} the decomposition enters
+only through $L$, $\kappa$ and $e_N$, that is, through $q_N$ and
+$\varrho$. These vanish in the band limit at fixed $G$. The surviving
+bounds (2), (3) use only the composite affine model with derivative
+$G$.
+\end{remark}
+
+\begin{theorem}[Change of frame]\label{ri:thm:I}
+Let $|\det G|=1$ and $k\ge k_0$, the threshold of the
+constant $B_0$ of (CH\ref{ch:P:F11}). For every choice of
+implementations $\pi_N$:
+\begin{enumerate}
+\item each $\pi_Nv_N$ has lower cap $0$;
+\item for $z_G=(1,\ii)G^{-1}\fr Y$ and every symmetric list with entries
+of modulus at most $2\pi$,
+\[
+ \limsup_{N\to\infty}\disp_{\pi_Nv_N}(\Phi_{z_G})\le B_I(G)
+ :=B_0+4\pi(1+\|G\|)+C_4\sqrt{2\log(2\sqrt2\|G\|+4)} ;
+\]
+\item if $G=G_N$ varies in a compact set, then
+$\limsup_N\big(\disp_{\pi_Nv_N}(\Phi_{z_{G_N}})-B_I(G_N)\big)\le0$.
+\end{enumerate}
+In particular $B_I(G)\le C_I(1+\|G\|+\|G^{-1}\|)$ with
+$C_I=B_0+4\pi+2C_4$, for $k\ge k_I:=k_0$.
+\end{theorem}
+
+\begin{proof}
+(1) Write $Y=\pi(X)$. The lower-cap test for $\pi v_N$ adds $Y$ into a
+fresh register at $l$. Pulled back by $\pi$, this is the permutation
+$x\mapsto x+\pi(X)$ of the fresh register, controlled by $X$. Control
+rule~(1) (RI\ref{ri:S:caps}) says it fixes $v_N\otimes c_l$. So
+$\pi v_N$ has lower cap $0$. This is also the sentence ``Permuting the
+labels preserves the anchor parallel set and the lower cap'' in
+\cite[proof of Proposition~E.5, p.~120]{Adelic}.
+
+(2) Conjugating a label-diagonal gate by a label permutation gives the
+label-diagonal gate of the composed function. Since $\pi$ acts
+isometrically, $\disp_{\pi v_N}(\Phi_{z_G})=\disp_{v_N}(\Phi_{z_G\circ\pi})$.
+By Lemma~\ref{ri:lem:carry},
+$z_G\circ\pi=(1,\ii)\fr X+(1,\ii)\beta(\fl X,T)+(1,\ii)\varrho$, and the
+phase is the product of the three phases. We bound the three
+displacements at $v_N$.
+
+\emph{The original test.} $(1,\ii)\fr X=x+\ii y$ is the test of
+\cite[Proposition~F.11, p.~143]{Adelic}. Its displacement at $v$ is at
+most $B_0$ in the band upper limit, for $k\ge k_0$.
+
+\emph{The recorded difference.} Take a generating reading of $v_N$. Its
+statistic $S$, read at $u$, contains the coarse labels $\fl X$
+(RI\ref{ri:S:E2}), and the remaining labels are read at $l$. The gate
+$\Phi_{(1,\ii)\beta}$ depends on the labels through $T'=(\fl X,T)$, and
+$H(T'\mid S)\le H(T)$. Since $|(1,\ii)g|=|g|$, (RI\ref{ri:S:drift}) and
+Lemma~\ref{ri:lem:carry}(2) bound its drift by
+$2\sqrt2\pi(\sqrt2(1+\|G\|)+\|G\|\kappa2^{-N})$. Lemma~F.4(3) bounds the
+displacement at the reading by
+$4\pi(1+\|G\|)+2\sqrt2\pi\|G\|\kappa2^{-N}+C_4\sqrt{H(T)}$, for every
+generating reading. Displacement is convex and $W$-subharmonic
+(RI\ref{ri:S:F1}), so the bound passes to the closed convex $W$ hull,
+hence to $v_N$.
+
+\emph{The grid error.} $|(1,\ii)\varrho|\le\|G\|\kappa2^{-N}=e^{-a_Nk}$
+with $a_N\to\infty$ as $N\to\infty$ at fixed $k$. Lemma~F.4(1) at fixed
+$k$ (RI\ref{ri:S:F4}) gives displacement $o(1)$ on generating readings,
+and (RI\ref{ri:S:F1}) passes this to $v_N$.
+
+Add the three bounds and let $N\to\infty$. Then $q_N\to0$ and
+$q_NN\to0$, so $\limsup H(T)\le2\log(2\sqrt2\|G\|+4)$, and the
+$\kappa2^{-N}$ terms vanish.
+
+(3) On a compact set $L,\kappa,e_N$ are uniform (RI\ref{ri:S:E3}), so
+all vanishing terms vanish uniformly.
+
+For the last assertion, $\log(2\sqrt2x+4)\le\log(6.83x)\le1.93+(x-1)$ for
+$x\ge1$, so $\sqrt{2\log(2\sqrt2x+4)}\le\sqrt{1.86+2x}\le1.37+1.42\sqrt x\le2(1+2x)$.
+With $\|G\|=\|G^{-1}\|$ this gives $B_I(G)\le(B_0+4\pi+2C_4)(1+2\|G\|)$.
+\end{proof}
+
+\begin{remark}[The exponent]\label{ri:rem:exponent}
+The bound of Theorem~\ref{ri:thm:I} is linear in $\|G\|$. A bound by
+$C_I(1+\|G\|+\|G^{-1}\|)^2$ is also valid but not sharp. The argument of
+\cite[proof of Proposition~F.12, p.~144]{Adelic} gives the second moment
+of the difference vector quadratic in $\|G\|$, so the drift is linear,
+and the conditional entropy of the coarse correction logarithmic. The
+proof needs neither the number of affine pieces nor the exceptional
+entropy, beyond the fact that they vanish in the band limit for each
+fixed $G$: ``The exceptional entropy vanishes as the band grows for
+each fixed matrix'' \cite[p.~146]{Adelic}.
+\end{remark}
+
+\begin{remark}[$v$ and not $a$]\label{ri:rem:va}
+\cite[Corollary~F.13, p.~146]{Adelic} transforms the activation $a$, and
+its proof ``replaces $a$ by $v$ at zero macroscopic distance''. Only
+$d(a,v)=o(\sqrt r)$ is known, so for $Ga$ the proof gives passing, not
+an $O(1)$ displacement. The proof of Theorem~\ref{ch:thm:core}(3) uses
+$g_\tau v$. The comparison with $g_\tau a$ goes through
+Lemma~\ref{lem:thetaunique} at $\tau=\ii$ and isometry.
+\end{remark}
+
+\subsubsection{Canonical restrictions and band-dependent test points}
+
+\begin{proposition}[Canonical restrictions]\label{ri:prop:CR}
+Fix $H\ge4$ and $k\ge K_0(H)$ as in
+Theorem~\ref{ch:thm:core}, and let $\tau_N\in\cF_H$ be any sequence.
+Along a subsequence realizing any given upper limit, choose
+$\tau_N\to\tau_\infty\in\cF_H$, put $G_\infty=g_{\tau_\infty}$ and let
+$\pi_N^\infty$ implement $G_\infty$. Then, with $\varepsilon_N\to0$:
+\begin{enumerate}
+\item $c(\tau_N)$ has lower cap $0$,
+$d(c(\tau_N),p)\le\sqrt r+2\sqrt{1.39+h(\tau_N)}$, and its displacement
+for the row $(1,\tau_\infty)$ is at most $B_R'(\tau_N)+\varepsilon_N$;
+\item $\pi^\infty_Nv_N$ has lower cap $0$, its distance from $p$ is at
+most $\sqrt r+B_0+2C_m+2\sqrt{\log\|G_\infty\|}+\varepsilon_N$, and its
+displacement for the row $(1,\tau_\infty)$ is at most
+$\lceil\sqrt H\rceil B_I(G_\infty)+\varepsilon_N$;
+\item $d(\pi^\infty_Nv_N,\pi^\infty_N\rho_Na)=d(v_N,\rho_Na)$;
+\item $d\big(\pi^\infty_N\rho_Na,\rho_N(g_{\tau_N}a)\big)\to0$, and
+$\rho_N(g_{\tau_N}a)$ is $A(\tau_N)_{\rm band}$ at band $N$.
+\end{enumerate}
+Appending constant spectators changes none of these quantities.
+\end{proposition}
+
+\begin{proof}
+(1) Theorem~\ref{ri:thm:R} at $\tau_N$ is uniform in the levels. The
+rows differ by $(\tau_N-\tau_\infty)\fr s_2$, of modulus at most
+$|\tau_N-\tau_\infty|\to0$. On each boundary knot this phase has
+displacement $o(1)$ by Lemma~F.4(1) at fixed $k$, and $W$ comparison
+carries the bound to the centre. This is \cite[p.~159]{Adelic}: ``For the
+classical centers the change to the limiting test row produces a
+uniformly vanishing phase parameter \dots\ Use (F2) at fixed $k$ on the
+boundary readings and then $W$ comparison.''
+
+(2) The lower cap and the displacement for the row
+$(1,\ii)G_\infty^{-1}=c(1,\tau_\infty)$, $c=y_\infty^{-1/2}$, are
+Theorem~\ref{ri:thm:I} at the fixed matrix $G_\infty$. The passage to
+the row $(1,\tau_\infty)$ divides the frequencies by $c$ and splits the
+phase into $\lceil\sqrt{y_\infty}\rceil\le\lceil\sqrt H\rceil$ equal
+factors with frequencies of modulus at most $2\pi$, as in the proof of
+Theorem~\ref{ch:thm:core}(3). For the distance, at band $N$,
+\[
+ d(\pi^\infty_Nv_N,p)\le d(v_N,\rho_Nm)+d(\pi^\infty_N\rho_Nm,\rho_Nm)+d(\rho_Nm,p),
+\]
+using $d(\pi^\infty_Nv_N,\pi^\infty_N\rho_Nm)=d(v_N,\rho_Nm)$, as in
+Lemma~\ref{ch:lem:frame}. By Proposition~E.5 and (RI\ref{ri:S:E1}),
+\[
+ d(\pi^\infty_N\rho_Nm,\rho_Nm)\to d(G_\infty m,m)\le2\sqrt{\log\|G_\infty\|}.
+\]
+The other terms are bounded by $d(v,p)+2C_m+o(1)$, by
+(CH\ref{ch:P:F11}) and (CH\ref{ch:P:E7m}).
+
+(3) $\pi^\infty_N$ is an isometry.
+
+(4) Proposition~E.5 at the fixed matrix $G_\infty$ gives
+$\pi^\infty_N\rho_Na\to G_\infty a$, and (RI\ref{ri:S:E1}) gives
+$\rho_N(G_\infty a)\to G_\infty a$. By nonexpansiveness of $\rho_N$ and
+continuity of the action (Theorem~E.6),
+\[
+ d(\rho_N(G_\infty a),\rho_N(g_{\tau_N}a))\le d(G_\infty a,g_{\tau_N}a)\to0,
+\]
+since the frame $\tau\mapsto g_\tau$ of Lemma~\ref{ch:lem:frame} is
+continuous. This is \cite[pp.~158--159]{Adelic}: ``Continuity of the
+group action and contraction of restriction give vanishing error for the
+canonical values.'' Spectators are constant tensor factors.
+\end{proof}
+
+\begin{remark}[What compactness does here]\label{ri:rem:compact}
+Proposition~\ref{ri:prop:CR} uses the compactness of $\cF_H$ for fixed
+$H$, and continuity at fixed $k$, only to make the errors
+$\varepsilon_N$ tend to $0$ as $N\to\infty$ with $k$ and $H$ fixed. The
+full band convention takes this limit first, so the $\varepsilon_N$
+contribute nothing to the bounds of Theorem~\ref{ch:thm:core}. The main
+terms are explicit and monotone in $y\le H$. Items (1) and (2) are the
+hypotheses of Lemma~\ref{lem:thetaunique} for the row $(1,\tau_\infty)$
+with $B=B_H+\varepsilon_N$ and $n_{\tau_\infty}\le H+3$. That lemma is
+applied at each fixed band; its bound is continuous in $B$, so the use
+with $B+\varepsilon_N$, $\varepsilon_N\to0$, gives the band upper limit.
+Items (3) and (4) give the rest of the chain in the proof of
+Theorem~\ref{ch:thm:core}(3).
+\end{remark}
+
+\begin{remark}[Use in the core estimate]\label{ri:rem:effect}
+By Corollary~\ref{ri:cor:BR} the first entry of \eqref{ch:eq:BH} holds
+with $C_R=\max\{1+C_{F2},C_4\}$ and $k_R=k_{F2}$. The second entry holds
+with $C_I=B_0+4\pi+2C_4$, since
+$B_I(g_\tau)\le C_I(1+2\|g_\tau\|)\le C_I(1+2\sqrt{H+1.443})$, with
+exponent $1$. It may be
+lowered to
+\[
+ B_I^\sharp(H):=\lceil\sqrt H\,\rceil\Big(B_0+4\pi\big(1+\sqrt{H+1.443}\big)
+ +C_4\sqrt{2\log\big(2\sqrt2\sqrt{H+1.443}+4\big)}\Big)=O(H).
+\]
+$K_3(H)\le C_*(1+H)^6$ and the modulus of Theorem~\ref{ch:thm:claimC}
+do not change. Lemma~\ref{rd:lem:phase} gives $C_{F2},k_{F2}$
+uniformly over the thermal data. The fixed-scale entropy bound
+of Lemma~F.4(3) gives $C_4$. The constant $B_0$ is absolute
+by (RC) and Lemma~\ref{rd:lem:btransfer}. These constants are
+not computed
+(Remark~\ref{rd:rem:effective}).
+\end{remark}
+
+%======================================================================
+\subsection{The exact passages: motion, Dirichlet bound and chart covariance}\label{sl:sec:main}
+
+This subsection proves three passages in the proof of
+\cite[Theorem~F.16, p.~149]{Adelic}: the motion bound
+(Proposition~\ref{sl:prop:L1}), the Dirichlet bound on the cusped curve
+(Proposition~\ref{sl:prop:L2}), and covariance under
+$\mathrm{SL}_2(\Z)$ of the constructions of Sections~F10--F13
+(Proposition~\ref{sl:prop:L3} and Corollary~\ref{sl:cor:reduction}).
+None of them has a constant, and none depends on $H$, on $k$ or on the
+levels. Each holds at every fixed $k$; (RC) is not used.
+
+\subsubsection{Conventions and cited statements}\label{sl:sec:setting}
+
+Let $Y=\Gamma(3)\backslash\HH$ with its curvature $-1$ metric,
+$A_Y=4\pi$, and $E(u)=\frac12\int|\nabla u|^2\,\dd A$ for real
+functions. We write $\cE$ for the same Dirichlet energy on pieces of
+other surfaces. For
+$\gamma=\left(\begin{smallmatrix}a&b_\gamma\\ c&d\end{smallmatrix}\right)\in\mathrm{SL}_2(\Z)$
+put $L_\gamma=\mathrm{diag}(1,-1)\gamma\,\mathrm{diag}(1,-1)$ and
+$\lambda=\lambda_\gamma(\tau)=c\tau+d$.
+
+\emph{Height.} By Lemma~\ref{ch:lem:cusps} the four cusp tails of height
+$>1$ are disjoint and embedded. Let $y_c$ be the height in the cusp
+coordinate of the cusp $c$, and put $s=\log y_c$ on the tail of $c$ and
+$s=0$ on the rest of $Y$. Then $s$ is $1$-Lipschitz for the hyperbolic
+metric, since $|\nabla\log y|=1$. In each tail $\dd A=e^{-s}\dd x\,\dd s$
+with $x$ in an interval of length $3$. So for $R\ge0$, $p\ge0$,
+\begin{equation}\label{sl:eq:area}
+\area\{R<s<R+1\}\le12e^{-R},\qquad
+\int_{\{s>R\}}(1+s)^p\,\dd A=12\int_R^\infty(1+s)^pe^{-s}\,\dd s .
+\end{equation}
+
+\emph{Bands and fields.} Fix $k$, the levels $N,M,P$, the cusp height
+$H\ge4$ and a symmetric band indexed by $n$. Write $\rho_n$ for
+canonical restriction to the band \cite[Section~E1, p.~114]{Adelic}.
+Let $S$ be the clamped pair and $F=F_S$ its homogeneous field
+(Section~\ref{sec:rates-grid}). Put
+\[
+ F'_{0,n}=\rho_nF\otimes\varsigma_n,\qquad G_n=\Psi_H^{\otimes2}\otimes\varsigma'_n,
+\]
+where $\varsigma_n,\varsigma'_n$ are constant spectator states, chosen
+so that both fields are sections of the same bundle $\mathfrak X_n$
+by (SB). Put $\delta_n=d_2(F'_{0,n},G_n)$, the $L^2$ distance
+over $Y$. In the full band convention (Definition~\ref{ch:def:core}),
+$\delta=\limsup_n\delta_n$ and $J(G)=\limsup_nJ(G_n)$. Let $F_t$ be the
+$J$-heat flow of $F$ and $S_t=F_t(0)$ its base value, so that
+$S'=S_{t_0}$ is the heated base value (item~(A\ref{er:A:G5R}) of
+Section~\ref{sec:rates-grid}).
+
+\begin{definition}[Admissible fields]\label{sl:def:adm}
+A section $f$ of a flat bundle over $Y$ with complete CAT(0) fibre is
+\emph{admissible} if it is locally Lipschitz for the hyperbolic metric,
+with local Lipschitz constant $\Lip_qf\le C_f(1+s(q))^{m_f}$ for some
+$C_f,m_f\ge0$. This is the class of \cite[Section~C10, p.~87]{Adelic},
+where the weight is a power of the distance to a base point, which is
+at most $s$ plus the diameter of $\{s=0\}$.
+\end{definition}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{(SL\arabic{enumi})}
+\item\label{sl:S:C18} Proposition~C.18 (p.~84). For Lipschitz fields
+$f,g$ on a closed surface with trivial or finite monodromy,
+$d=d(f,g)$ and Lipschitz $t$ with values in $[0,1]$:
+$J(f_t)+J(g_t)-J(f)-J(g)\le\frac12\big(\cE((1-2t)d)-\cE(d)\big)$ (C2).
+\item\label{sl:S:C16} Proposition~C.16 (p.~81). On compact pieces there
+is a primitive $\beta$, additive under regular cuts, with
+$|\beta(f)|\le\area(f)$, agreeing with the closed-surface value on
+closed surfaces. The local energy $J=\cE+\beta$ is nonnegative. Text
+(p.~194): ``the bound $0\le J\le2\cE$ on pieces (Proposition~C.16)''.
+\item\label{sl:S:C10} Section~C10, text (p.~87): admissible fields have
+finite Dirichlet energy and finite $J$; with cusps and finite monodromy,
+$J$ is convex; ``The energies converge as the bands recede, since the
+local energy is bounded by twice the Dirichlet density''. Lemma~C.21 and
+the text after it (p.~88): relaxation does not change the energy of
+admissible fields.
+\item\label{sl:S:C22} Proposition~C.22 (p.~88), (C4), with the
+finite-monodromy test on p.~89 recalled in (CH\ref{ch:P:C18}).
+\item\label{sl:S:C25} Proposition~C.24, (C6) (p.~90), and
+Theorem~C.25 (p.~91). For admissible initial data the flow is
+locally Lipschitz in space and locally H\"older of exponent
+$1/2$ in time. It commutes with $W$ isometries and preserves
+homogeneity (Corollary~C.26, p.~92).
+\item\label{sl:S:E1} Section~E1, text (pp.~114--115): canonical
+restriction $\rho_I$ is a contraction; ``By density $\rho_nx\to x$ for
+every pad point $x$, uniformly on compact sets''.
+\item\label{sl:S:E6} Theorem~E.6 (p.~120): $\mathrm{GL}_m(\mathbb R)$
+acts by $W$-isometries; for integral matrices the action after
+canonical restriction to a common band is the cyclic group
+automorphism. Theorem~B.12 (p.~39): squared distances of tensor factors
+add.
+\item\label{sl:S:E15} Section~E9, Theorem~E.15 and the preceding text
+(p.~130): restriction to a common band gives finite monodromy by exact
+label permutations; for integral monodromy
+$J(f)=\lim_nJ(\rho_nf)=\sup_IJ(\rho_If)$, also on cusped surfaces with
+polynomial Lipschitz bounds; energy adds on tensor products.
+\item\label{sl:S:F9} Section~F9, text (pp.~148--149):
+$(1,\gamma\tau)L_\gamma=(1,\tau)/\lambda$ and $A(\gamma\tau)=L_\gamma A(\tau)$;
+two frames differ by a rotation, which fixes $A^+$; the shift
+$b=(N/3,0)$ ``ensures that the mesh of spacing $1/M$ for $f$ avoids
+$\frac12\Z^2$, including after a unimodular integral change of
+coordinates''.
+\item\label{sl:S:F17} Lemma~F.17 (p.~150): the gate intertwines output
+monodromy with a constant finite input monodromy (a permutation of $f$
+and a unitary on $(p,j)$ independent of $f$). The formulas in its proof
+give the generator multipliers, translation of $f$ as translation of
+$a$, and ``The frequency $p$ becomes $Lp$''; these give
+Lemma~\ref{ch:lem:covariance}:
+$\cG_{\gamma\tau}(Lf,Lp)=D\,\cG_\tau(f,p)\,U$.
+\item\label{sl:S:F10} Section~F10, text (p.~152): ``Both prescriptions
+are invariant under the input action \dots\ Thus each prescription gives
+the same state in different cusp charts.''
+\item\label{sl:S:F12} Section~F12, Lemma~F.20 (p.~156) and text
+(p.~157): ``Relabeling the statistic $a-b'$ by $L$ leaves its bottom end
+unchanged and expresses it as $a'-t(f)-Lb'$. This is the form used in
+Lemma~F.20, so the lemma applies on every sheet.'' Also $\Psi$ is
+obtained from the limit field by a Lipschitz approximation ``within
+distance one'' followed by the barycentre of all deck translates; ``On
+restriction to the punctured surface it belongs to the admissible class
+of Section~C10''; ``a Lipschitz field upstairs gives no mass to the
+finitely many added points''.
+\end{enumerate}
+We also use Lemma~\ref{er:lem:homog}
+($d_2(F_X,F_{X'})^2=A_Y\,d(X,X')^2$ and $J(F_X)=\pi H(X)$),
+Lemmas~\ref{ch:lem:cusps}, \ref{ch:lem:lattice}
+and~\ref{ch:lem:covariance}, Sturm's barycentre contraction
+\cite[Theorem~6.3]{Sturm}, Rademacher's theorem, and, only in
+Remark~\ref{sl:rem:literal}, the theta transformation formulas
+\cite[20.7.26, 20.7.30, 23.18.5--7]{DLMF}.
+
+\subsubsection{The motion bound}
+
+\begin{proposition}[Motion bound]\label{sl:prop:L1}
+For every $t>0$,
+\[
+ \sqrt{A_Y}\,d(S_t,S)\le2\delta+\sqrt{2t\,J(G)} .
+\]
+In particular $\sqrt{A_Y}\,d(S',S)\le2\delta+\sqrt{2t_0J(G)}$. The
+inequality holds at every fixed $k$, $H$ and set of levels, with no
+constant.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the restricted flow.} Fix $n$. By (SB), $F'_{0,n}$ and
+$G_n$ are sections of $\mathfrak X_n$. $F'_{0,n}$ is admissible with
+constant local Lipschitz bound (Lemma~\ref{sl:lem:homadm} below), and
+$G_n$ is admissible by (SL\ref{sl:S:F12}). Their distance to a fixed
+section grows at most polynomially in $s$ (Lemma~\ref{sl:lem:growth}),
+so $\delta_n<\infty$ by \eqref{sl:eq:area}. Both have finite energy:
+$J(F'_{0,n})\le J(F)<\infty$ by (SL\ref{sl:S:E15}), and
+$J(G_n)<\infty$ by \cite[(F5), p.~152]{Adelic}. Relaxation does not
+change these values (SL\ref{sl:S:C10}), and $G_n$ is an allowed test by
+(SL\ref{sl:S:C22}). Indeed the restricted bundle has finite
+monodromy by (SL\ref{sl:S:E15}). On a common finite trivializing
+cover the Lipschitz approximation in (QS8) extends to the added
+points. Deck translates and their finite barycentre retain this
+property by barycentre contraction. Tensoring two copies with
+the constant spectators preserves Lipschitz continuity by the
+product distance formula. Thus $G_n$ has the required H\"older
+extension.
+The added points have zero energy mass and passage to a common
+refinement preserves energy per degree. Let $F'_{t,n}$ be the flow from $F'_{0,n}$. By (C4)
+with $s=0$, test $G_n$ and $J\ge0$,
+\[
+ d_2(F'_{t,n},G_n)^2\le\delta_n^2+2tJ(G_n),\qquad\text{so}\qquad
+ d_2(F'_{t,n},F'_{0,n})\le2\delta_n+\sqrt{2tJ(G_n)} ,
+\]
+by $\sqrt{a^2+b^2}\le a+b$ and the triangle inequality in $L^2$.
+
+\emph{Step 2: the band limit.} By (BL), $F'_{t,n}=F^{(n)}_t\otimes\varsigma_n$.
+By Theorem~B.12 (SL\ref{sl:S:E6}),
+$d(x\otimes\varsigma,y\otimes\varsigma)=d(x,y)$. So pointwise
+$d(F'_{t,n},F'_{0,n})=d(F^{(n)}_t,\rho_nF)$. Let $K\subset Y$ be compact
+and $\tilde K\subset\HH$ a compact set mapping onto it. On $\tilde K$,
+$F^{(n)}_t\to F_t$ by (BL) and $\rho_nF\to F$ by (SL\ref{sl:S:E1})
+uniformly. Hence
+\[
+ \int_Kd(F_t,F)^2\,\dd A=\lim_n\int_Kd(F^{(n)}_t,\rho_nF)^2\,\dd A
+ \le\limsup_n\big(2\delta_n+\sqrt{2tJ(G_n)}\big)^2
+ \le\big(2\delta+\sqrt{2tJ(G)}\big)^2 .
+\]
+The integrand is a function on $Y$ because $F_t$ and $F$ are
+homogeneous with the same monodromy. Exhausting $Y$ by compact sets
+gives $d_2(F_t,F)\le2\delta+\sqrt{2tJ(G)}$.
+
+\emph{Step 3: homogeneity.} $F_t$ is homogeneous (SL\ref{sl:S:C25}) with
+base value $S_t$, so $F_t=F_{S_t}$. By Lemma~\ref{er:lem:homog},
+$d_2(F_t,F)^2=A_Y\,d(S_t,S)^2$.
+\end{proof}
+
+\begin{remark}\label{sl:rem:L1}
+Step~2 is needed because $S'$ is the base value of the flow of the
+\emph{unrestricted} field, while (C4) is applied to the restricted one.
+The step uses only (BL) and exact facts. The bound of
+Theorem~\ref{eq:thm:E} on $J(\Psi_H)$ is uniform in the levels, so the
+bound $J(G)\le2(C_E+1)/k$ used in the proof of
+Theorem~\ref{ch:thm:motion} holds for the upper limit.
+\end{remark}
+
+\subsubsection{The Dirichlet bound}
+
+\begin{lemma}[Restricted homogeneous fields]\label{sl:lem:homadm}
+Let $X$ have Lipschitz orbit and $B=\rho_nF_X\otimes\varsigma_n$. Then
+$\Lip_qB\le\ell_X$ for every $q$, where $\ell_X<\infty$ is the local
+Lipschitz constant of $F_X$ at the base point. Moreover
+$J(B)\le J(F_X)=\pi H(X)$.
+\end{lemma}
+\begin{proof}
+$F_X(g\cdot0)=g\cdot X$ and $g$ acts isometrically
+(item~(A\ref{er:A:lin}) of Section~\ref{sec:rates-grid} and
+(SL\ref{sl:S:E6})). So the local Lipschitz constant of $F_X$ is the same
+at every point. It is finite because the orbit is Lipschitz. $\rho_n$ is
+a contraction (SL\ref{sl:S:E1}), and tensoring with a constant is
+isometric (Theorem~B.12). For the energy, $F_X$ has integral monodromy,
+so (SL\ref{sl:S:E15}) gives $J(\rho_nF_X)\le J(F_X)$. A constant factor
+adds zero energy (SL\ref{sl:S:E15}). Finally $J(F_X)=\pi H(X)$ by
+Lemma~\ref{er:lem:homog}.
+\end{proof}
+
+\begin{lemma}[Growth]\label{sl:lem:growth}
+Let $Y'\to Y$ be a finite unramified cover, $f$ an admissible field on
+$Y'$ with trivial monodromy, and $o$ a point of the fibre. Then
+$d(f(q),o)\le a_f+C_f(1+s(q))^{m_f+1}$ on $Y'$, where $s$ is pulled back
+from $Y$ and $a_f=\max_{\{s=0\}}d(f,o)$.
+\end{lemma}
+\begin{proof}
+$\{s=0\}$ is compact in $Y'$, so $a_f<\infty$. A point of a tail is
+joined to $\{s=0\}$ by a vertical geodesic of length $s(q)$ inside the
+tail, along which the local Lipschitz constant is at most
+$C_f(1+s(q))^{m_f}$.
+\end{proof}
+
+Let $\mathfrak X$ be a bundle as in (SB) with finite monodromy $\rho$.
+Let $Y'\to Y$ be the finite unramified normal cover of degree $n'$
+given by $\ker\rho$, and $\bar Y'$ its compactification, a closed
+Riemann surface. On $Y'$, sections of $\mathfrak X$ are maps
+$\tilde f:Y'\to X$ into the fibre. Fix $o\in X$ and $R\ge1$, and put
+$\chi_R=\min\{1,(s-R)^+\}$. This function is $1$-Lipschitz for the
+hyperbolic metric; it vanishes on $\{s\le R\}$ and equals one on
+$\{s\ge R+1\}$. For $\tilde f:Y'\to X$ let $f^R(q)$ be the point at
+fraction $\chi_R(q)$ on the geodesic from $\tilde f(q)$ to $o$, extended
+by $o$ across the punctures.
+
+\begin{lemma}[Cutoff fields]\label{sl:lem:cutoff}
+Let $f$ be an admissible section of $\mathfrak X$. Then $f^R$ is a
+Lipschitz map $\bar Y'\to X$, constant near the punctures and equal to
+$\tilde f$ on $\{s\le R\}$. On the band $\{R\le s\le R+1\}$,
+$\Lip_qf^R\le\Lip_q\tilde f+d(\tilde f(q),o)$. Consequently
+\[
+ \epsilon_f(R):=\frac1{n'}\int_{\{R\le s\le R+1\}}(\Lip_q f^R)^2\,\dd A
+ \le 24e^{-R}\big(C_f^2(2+R)^{2m_f}+(a_f+C_f(2+R)^{m_f+1})^2\big)
+ \xrightarrow[R\to\infty]{}0 .
+\]
+\end{lemma}
+\begin{proof}
+In a CAT(0) space, for geodesics $\gamma_x,\gamma_{x'}$ from $x,x'$ to
+$o$, $d(\gamma_x(t),\gamma_{x'}(t))\le(1-t)d(x,x')$, and
+$d(\gamma_x(t),\gamma_x(t'))=|t-t'|d(x,o)$. With $|\nabla\chi_R|\le1$
+this gives the pointwise bound. On $\{s\le R+1\}$, which is compact in
+$Y'$, the hyperbolic and any smooth metric of $\bar Y'$ are comparable,
+and beyond it $f^R$ is constant. So $f^R$ is Lipschitz on $\bar Y'$. The
+integral bound follows from $(x+y)^2\le2x^2+2y^2$,
+Lemma~\ref{sl:lem:growth} and \eqref{sl:eq:area}; the band in $Y'$ has
+$n'$ times the area of the band in $Y$.
+\end{proof}
+
+\begin{remark}[The slope of the cutoff]\label{sl:rem:slope}
+The cutoff has bounded slope in the \emph{hyperbolic} metric, that is,
+width one in $s=\log y$. A cutoff of unit width in $y$ has hyperbolic
+gradient about $y$ on $\{R\le y\le R+1\}$, while that band has
+hyperbolic area about $3/R^2$. For a restricted homogeneous field the
+distance to $o$ is only known to be $O(\log y)$, and the band energy is
+then bounded only by a quantity of order $(\log R)^2$, which does not
+vanish. The logarithmic cutoff (CS) in
+Section~\ref{sec:readings} gives the required decay for fields of
+polynomial growth in the cusp distance, as in
+\cite[Section~C10, p.~87]{Adelic}.
+\end{remark}
+
+\begin{proposition}[Dirichlet bound]\label{sl:prop:L2}
+Let $B$ and $G$ be admissible sections of the same bundle
+$\mathfrak X$ over $Y$ with finite monodromy. By
+Lemma~\ref{sl:lem:homadm} and (SL\ref{sl:S:F12}) this covers the
+band-restricted, spectator-enlarged field $B=\rho_nF_X\otimes\varsigma_n$
+of a pair $X$ with Lipschitz orbit, and $G=G_n$. Put $u=d(B,G)$. Then:
+\begin{enumerate}
+\item $u$ is a well-defined function on $Y$. It is locally Lipschitz,
+and $|\nabla u|\le\Lip B+\Lip G$ almost everywhere.
+\item $u\in W^{1,2}(Y)$, and $u$ is a $W^{1,2}$ limit of Lipschitz
+functions with compact support. Hence $u$ lies in the form domain
+$H^1(Y)$ of the Laplacian.
+\item $E(u)\le2\big(J(B)+J(G)\big)$.
+\end{enumerate}
+Here $J(f)=\sup_R\frac1{n'}J_{\{s\le R\}}(\tilde f)$ is the integral of the
+local energy (SL\ref{sl:S:C10}). No constant enters (3): the constants
+$C_B,C_G,m_B,m_G,a_B,a_G,n'$ depend on $k$, $H$, the levels and the
+cover, but they appear only in $\epsilon_B(R),\epsilon_G(R)$, which
+vanish as $R\to\infty$.
+\end{proposition}
+
+\begin{proof}
+\emph{(1) Descent.} On $\HH$, $B(\gamma q)=\rho(\gamma)B(q)$ and
+$G(\gamma q)=\rho(\gamma)G(q)$ for $\gamma\in\Gamma(3)$, with the same
+isometry $\rho(\gamma)$ by (SB). Hence $u(\gamma q)=u(q)$. The triangle
+inequality gives $|u(q)-u(q')|\le d(B(q),B(q'))+d(G(q),G(q'))$. So $u$ is
+locally Lipschitz with $\Lip_qu\le\Lip_qB+\Lip_qG$, and Rademacher's
+theorem gives the gradient bound almost everywhere.
+
+\emph{(2) Membership.} By (1), $|\nabla u|\le C(1+s)^m$ with
+$C=C_B+C_G$, $m=\max\{m_B,m_G\}$. By Lemma~\ref{sl:lem:growth} on $Y'$,
+$u\le d(B,o)+d(o,G)\le a+C(1+s)^{m+1}$. By \eqref{sl:eq:area}, $u$ and
+$|\nabla u|$ are square integrable. Put $u_R=(1-\chi_R)u$, Lipschitz
+with compact support. Then $\|u-u_R\|_{L^2}^2\le\int_{\{s>R\}}u^2$ and
+$\|\nabla(u-u_R)\|_{L^2}^2\le2\int_{\{s>R\}}|\nabla u|^2+2\int_{\{R<s<R+1\}}u^2$.
+Both tend to zero by \eqref{sl:eq:area}. Mollifying the $u_R$ gives
+smooth functions with compact support. So $u$ lies in the closure of
+$C_c^\infty(Y)$ in $W^{1,2}$, the form domain used in the variational
+characterization of Lemma~\ref{ch:lem:poincare}.
+
+\emph{(3) Energy.} Fix $R\ge1$ and form $B^R,G^R$ on $\bar Y'$ as in
+Lemma~\ref{sl:lem:cutoff}. Give $\bar Y'$ a metric that is smooth and
+conformal and equals the hyperbolic metric on $\{s\le R+2\}$; both
+fields are constant where the two metrics differ. $B^R,G^R$ are
+Lipschitz with trivial monodromy on a closed surface. (C2) at
+$t=\frac12$, where $f_{1/2}=g_{1/2}$ is the pointwise midpoint $m^R$,
+gives
+\[
+ 2J(m^R)-J(B^R)-J(G^R)\le-\tfrac12\cE(d^R),\qquad d^R=d(B^R,G^R),
+\]
+so $\cE(d^R)\le2(J(B^R)+J(G^R))$, since $J(m^R)\ge0$
+(SL\ref{sl:S:C16}). On $\{s\le R\}$ we have $d^R=\tilde u$, the lift of
+$u$, and the covering is a local isometry with $n'$ sheets. So
+$\cE(d^R)\ge\cE_{\{s\le R\}}(\tilde u)=n'E_{\{s\le R\}}(u)$.
+
+Cut $\bar Y'$ regularly along the horocycles $s=R$ and $s=R+1$ into
+$P_1=\{s\le R\}$, $P_2=\{R\le s\le R+1\}$ and $P_3$, the union of the
+discs about the punctures. By (SL\ref{sl:S:C16}),
+$J(B^R)=\sum_iJ_{P_i}(B^R)$. On $P_3$ the field is constant, so
+$J_{P_3}=0$. On $P_2$, $J\le2\cE\le2\int(\Lip f^R)^2\,\dd A$, since the
+energy density of a map of a surface is at most twice the square of its
+local Lipschitz constant. On $P_1$, $J_{P_1}(B^R)=J_{P_1}(\tilde B)$. The
+same holds for $G$. Therefore
+\[
+ E_{\{s\le R\}}(u)\le\frac2{n'}\big(J_{P_1}(\tilde B)+J_{P_1}(\tilde G)\big)
+ +4\big(\epsilon_B(R)+\epsilon_G(R)\big).
+\]
+By additivity and nonnegativity $R\mapsto J_{\{s\le R\}}(\tilde f)$ is
+nondecreasing, and its supremum divided by $n'$ is $J(f)$. This
+supremum equals $\lim_R\frac1{n'}J(f^R)$ by the band estimate, so it
+does not depend on the choice of primitive on pieces or of $o$. This is
+the definition of the energy on the cusped curve in Section~C10, ``The
+energies converge as the bands recede''. For $G$ it agrees with the
+closed-surface energy divided by degree on the construction cover, by
+(SL\ref{sl:S:F12}). Let $R\to\infty$ and use monotone convergence on the
+left: $E(u)\le2(J(B)+J(G))$.
+\end{proof}
+
+\begin{remark}[The quantifier]\label{sl:rem:L2use}
+For an unrestricted homogeneous field $B$, $d(B,G)$ is not defined,
+since $G$ lives on the band with spectators, and the monodromy of $B$ is
+the integral action of $\Gamma(3)$ on labels, which is infinite; so
+(C2) does not apply. Proposition~\ref{sl:prop:L2} is therefore stated
+for $B$ band-restricted and spectator-enlarged in the same way as $G$.
+This is the field used in the proof of Theorem~\ref{ch:thm:motion},
+where $B$ is the restricted, enlarged field of the diagonal pair of
+Lemma~\ref{ch:lem:Bfield}. The bound $J(B)\le8\pi/r$ used there holds
+for the restricted field by $J(\rho_nF_X)\le J(F_X)$
+(Lemma~\ref{sl:lem:homadm}).
+\end{remark}
+
+\subsubsection{Chart covariance}
+
+Fix $\gamma\in\mathrm{SL}_2(\Z)$, $L=L_\gamma$, $\tau\in\HH$ and
+$\lambda=c\tau+d$. Recall the coordinates of \cite[p.~149]{Adelic}:
+labels $s$ in the band group $\big(\frac1{PM}\Z/\frac NP\Z\big)^2$, and
+$Ps+b=a+f$ with $a\in(\Z/N\Z)^2$, $f\in[0,1)^2$. For an admissible shift
+$b'$ as in (AS), write $\beta_0(b')\in(\frac13\Z/\Z)^2\setminus\{0\}$
+for its fractional part. Then $f$ runs over the mesh
+$\beta_0(b')+(\frac1M\Z/\Z)^2$.
+
+\begin{lemma}[Labels, grid, lattice]\label{sl:lem:labels}
+\begin{enumerate}
+\item $L$ is an automorphism of the band group. If $b'$ is admissible,
+so are $Lb'$ and $L^{-1}b'$. If $Ps+b'=a+f$, then
+$P(Ls)+Lb'=(La+t)+(Lf-t)$ with $t=\lfloor Lf\rfloor\in\Z^2$. The map
+$f\mapsto Lf-t$ is a bijection from the mesh of $b'$ onto the mesh of
+$Lb'$. The map $p\mapsto Lp$ is a bijection of $(\frac1N\Z/\Z)^2$.
+Uniform laws go to uniform laws.
+\item $(1,\gamma\tau)Lf=z_f/\lambda$, where $z_f=(1,\tau)f$. Also
+$\Lam_{\gamma\tau}=\lambda^{-1}\Lam_\tau$ and
+$\frac12\Lam_{\gamma\tau}=\lambda^{-1}\frac12\Lam_\tau$.
+\item For $\tau\in\cF$ and $(c,d)\ne0$, $|\lambda|\ge|(c,d)|/\sqrt2\ge1/\sqrt2$,
+and $|\lambda|\le|c||\tau|+|d|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $L\in\mathrm{SL}_2(\Z)$ preserves $\frac1{PM}\Z^2$ and
+$\frac NP\Z^2$. $Lb'=(N/3)Lv$, and $Lv\not\equiv0\pmod3$ because $L$ is
+invertible mod~$3$. The identity is linearity. $L$ preserves
+$\frac1M\Z^2$, and $L\beta_0(b')\equiv\beta_0(Lb')\pmod{\Z^2}$.
+(2) $(1,\gamma\tau)L=(1,\tau)/\lambda$ (SL\ref{sl:S:F9}), so
+$\Lam_{\gamma\tau}=(1,\gamma\tau)L\Z^2=\lambda^{-1}\Lam_\tau$.
+(3) is Lemma~\ref{ch:lem:lattice} with $(u,v)=(d,c)$.
+\end{proof}
+
+Let $\cL_\gamma$ denote the label action of $L$ on the output and
+enlarged registers: $a\mapsto La+t(f)$, the induced map on frequencies,
+the identity on the mask, the bit and the spectators, and the scalar
+phases of Lemma~\ref{ch:lem:covariance}. Through $Ps+b=a+f$ it is the
+action of $L$ on labels. It is a $W$-isometry (SL\ref{sl:S:E6}), so it
+maps $W$ disks to $W$ disks and $W$ centres to $W$ centres, and
+preserves distances. For an admissible $b'$ write $\psi^{b'}_D$ for the
+field of \cite[Sections~F10--F12]{Adelic} at bottom temperature $-D$
+built with shift $b'$, before the Lipschitz approximation and the deck
+barycentre, and $\psi^{b'}$ for its limit as $D\to\infty$.
+
+\begin{proposition}[Exact covariance]\label{sl:prop:L3}
+Let $b'$ be admissible and $q=\gamma\tau$ a point of the
+core.
+\begin{enumerate}
+\item (Gate.) $\cG_{\gamma\tau}(Lf,Lp)=D\,\cG_\tau(f,p)\,U$, with $D$ the
+output phases (a translation of $a$ and scalars) and $U$ a unitary on
+$(p,j)$ independent of $f$ (Lemma~\ref{ch:lem:covariance}). Block
+singular values agree, so the drift statistic satisfies
+$\Delta(\gamma\tau;\beta_0)=\Delta(\tau;L^{-1}\beta_0)$.
+\item (Field.) $\psi^{b'}_D(\gamma\tau)=\cL_\gamma\psi^{L^{-1}b'}_D(\tau)$
+for every $D$. In the common pointed ultralimit
+$\psi^{b'}(\gamma\tau)=\cL_\gamma\psi^{L^{-1}b'}(\tau)$.
+\item (Target.)
+$A(\gamma\tau)_{\rm band}\otimes\varsigma=\cL_\gamma\big(A(\tau)_{\rm band}\otimes\varsigma\big)$.
+\item (Collars.) If $\gamma$ fixes $\infty$, then $v_j(Lf,Lp)=v_j(f,p)$,
+the cusp rays $r_*$ correspond, and
+\[
+ d(\psi_*^{b'},O_*)(\gamma\tau)=d(\psi_*^{L^{-1}b'},O_*)(\tau).
+\]
+For
+$\gamma$ the chart of another cusp the same holds by definition of the
+cusp chart, using the shift $L^{-1}b'$ there as in (AS)
+and \cite[p.~151]{Adelic}.
+\end{enumerate}
+In particular
+$d\big(\psi^{b'}(\gamma\tau),A(\gamma\tau)_{\rm band}\otimes\varsigma\big)
+=d\big(\psi^{L^{-1}b'}(\tau),A(\tau)_{\rm band}\otimes\varsigma\big)$
+exactly. Equivalently, the construction at $\gamma\tau$ with shift
+$L_\gamma b$ is the $\cL_\gamma$-transport of the construction at $\tau$
+with shift $b$.
+\end{proposition}
+
+\begin{proof}
+(1) is Lemma~\ref{ch:lem:covariance}, proved from the generator
+formulas of \cite[pp.~150--151]{Adelic}; composition of generators gives
+every $\gamma$. The drift statistic is a mean over the mesh of $f$ and
+the grid of $p$ of functions of the block singular values, and the maps
+of Lemma~\ref{sl:lem:labels}(1) carry these laws to each other.
+
+(2) On the core the field is the gate applied to the input state $I$
+\cite[p.~153]{Adelic}. By (1),
+$\cG_{\gamma\tau}I^{b'}=\cL_\gamma\cG_\tau(UI^{L^{-1}b'})$, where $I^{b'}$
+is the flat input prescription on the mesh of $b'$ and the meshes are
+identified by Lemma~\ref{sl:lem:labels}(1). The prescription is
+invariant under permutations of $f$ and unitaries on $(p,j)$
+independent of $f$, and gives the same state in different cusp charts
+(SL\ref{sl:S:F10}). So $UI^{L^{-1}b'}=I^{L^{-1}b'}$. Tensoring with the
+constant mask commutes with $\cL_\gamma$, which is the identity on the
+mask. The motion toward the bottom end of $a-b'$ commutes with the
+relabeling $a\mapsto La+t(f)$, because the relabeled statistic
+$a'-t(f)-Lb'$ has the same end (SL\ref{sl:S:F12}); Lemma~F.20 applies
+to it with $\alpha=-t$ and $U=L$. Use the same ultrafilter in (D$\infty$) on
+both sheets. The finite isometries preserve the reference data
+under this relabelling and hence induce $\cL_\gamma$ in the
+pointed limit.
+
+(3) $A(\gamma\tau)=LA(\tau)$ (SL\ref{sl:S:F9}). For integral $L$,
+canonical restriction to the common band intertwines the actions exactly
+(SL\ref{sl:S:E6}). The spectators are constant and not acted on.
+
+(4) $\gamma=\pm T^n$, so
+$L=\pm\left(\begin{smallmatrix}1&-n\\0&1\end{smallmatrix}\right)$
+preserves second coordinates up to a common sign. $v_j$ depends on $f$
+and $w$ only through $D(f_2+\sigma w_2+j/2)$ and $D(f_2+\frac12)$
+\cite[p.~151]{Adelic}, and these are invariant; the minimum over
+$\sigma=\pm1$ absorbs the sign. The column index $j$ is not permuted,
+since the multiplier under $\tau\mapsto\tau+1$ is diagonal. $O_*$ is the
+same state in every chart (SL\ref{sl:S:F10}), and the ray is a function
+of the $v_j$ and of $y$. For other cusps \cite[p.~151]{Adelic} defines
+the orders in the cusp chart with $b$ transformed; under (AS) these are
+the same objects.
+
+The final identity follows from (2), (3) and the isometry $\cL_\gamma$.
+\end{proof}
+
+\begin{corollary}[Reduction of the core estimates]\label{sl:cor:reduction}
+Suppose that for every admissible $b'$ and every
+$\tau\in\cF_H$, $d(\psi^{b'}(\tau),c^{b'}(\tau))\le K$ and
+$d(c^{b'}(\tau),A(\tau)_{\rm band}\otimes\varsigma)\le K'$, where
+$c^{b'}(\tau)$ is the $W$ centre of the classical knots built at $\tau$
+with shift $b'$. Then for every point $q$ of the core $Y_H$,
+\[
+ d\big(\Psi_H(q),c(q)\big)\le K+1,\qquad
+ d\big(\Psi_H(q),A(q)_{\rm band}\otimes\varsigma\big)\le K+K'+1,
+\]
+with $c(q)=\cL_\gamma c^{L^{-1}b}(\tau)$ for a lift $\gamma\tau$ of $q$,
+$\tau\in\cF_H$. The constants are those of the reduced point.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{ch:lem:cusps}, $q$ has a lift $\gamma\tau$ with
+$\tau\in\cF_H$ and $\gamma\in\mathrm{SL}_2(\Z)$.
+Proposition~\ref{sl:prop:L3}(2), the isometry $\cL_\gamma$, and the
+hypothesis at $(\tau,L^{-1}b)$ give $d(\psi^b(\gamma\tau),c(q))\le K$.
+The field $\psi^b$ is equivariant under the deck group, since the gate
+intertwines monodromy (SL\ref{sl:S:F17}), $I$ is invariant, and the
+mask motion applies on every sheet (SL\ref{sl:S:F12}). Let $\hat\psi$ be
+the Lipschitz approximation with $d(\hat\psi,\psi^b)\le1$ everywhere
+(SL\ref{sl:S:F12}). Then $\Psi_H(q)$ is the barycentre of
+$h\cdot\hat\psi(h^{-1}q)$ over the deck group, and
+$d(h\hat\psi(h^{-1}q),\psi^b(q))=d(\hat\psi(h^{-1}q),\psi^b(h^{-1}q))\le1$.
+By Sturm's contraction \cite[Theorem~6.3]{Sturm} against the Dirac mass
+at $\psi^b(q)$, $d(\Psi_H(q),\psi^b(q))\le1$. The second bound uses
+Proposition~\ref{sl:prop:L3}(3) and the triangle inequality.
+\end{proof}
+
+Only one lift per point is used. The bound $d(\Psi_H,\psi^b)\le1$
+accounts for the $+1$ of Corollary~\ref{eq:cor:Q}. For
+Theorem~\ref{ch:thm:core}(1), Proposition~\ref{sl:prop:L3}(1),(4) reduce
+the collar distance to $\tau\in\cF$ with $H\le y\le H+3$, with no loss.
+For band-dependent test points (Proposition~\ref{ri:prop:CR}), reduce
+each point to $\cF_H$; the shifts $L^{-1}b$ lie in finitely many classes
+modulo~$3$, so a subsequence has constant class and the argument of
+\cite[pp.~158--159]{Adelic} runs at reduced points.
+
+\begin{remark}[Which constructions are covariant]\label{sl:rem:literal}
+Exactly covariant under $\cL_\gamma$ are: the band labels, the coarse
+label and the grid of $p$; the mesh of $f$ with its admissible shift
+($b'\mapsto Lb'$); the gate blocks up to $D$ and $U$, with equal
+singular values, hence the drift statistic; the inputs $I,I_*$ and the
+reference $O_*$; the cusp orders and rays; the mask motion and the
+limit $D\to\infty$; $A(\tau)$ and its band restriction; the hole centres
+with $\beta\mapsto L\beta$; and the knots and their $W$ centre given the
+holes. Not covariant are the Lipschitz approximation and deck barycentre
+(error at most $1$, counted once) and the auxiliary objects built
+literally at $\gamma\tau$ in the global coordinate. Pulled back to
+$\tau$ by Lemma~\ref{sl:lem:labels}, these differ as follows.
+\begin{enumerate}
+\item \emph{Holes.} The elliptic variable is $z'=z/\lambda$, so holes of
+radius $e^{-2k}$ in $z'$ have radius $|\lambda|e^{-2k}$ in $z$. The
+outer parallelogram is mapped by a similarity, which
+Lemma~\ref{ch:lem:exit} allows.
+\item \emph{Theta factors.} By the generator formulas (p.~151) and the
+cocycle property,
+$|\theta_{\gamma\tau}(z/\lambda)|=|\lambda|^{1/2}e^{-\pi\Im(cz^2/\lambda)}|\theta_\tau(z)|$
+\cite[20.7.26, 20.7.30, 23.18.5--7]{DLMF}. Since $|\lambda|\ge|c|y$,
+$|\Im(cz^2/\lambda)|\le|z|^2/y$. So $\theta(z)^2$ changes by a
+nonvanishing factor of log modulus at most $|\log|\lambda||+2\pi|z|^2/y$,
+and $U(z)=\theta(2z)$ by one of log modulus at most
+$\frac12|\log|\lambda||+4\pi|z|^2/y$.
+\item \emph{Test.} $(1,\tau)L^{-1}=\lambda(1,\gamma\tau)$ and
+$\{L^{-1}s'\}=L^{-1}\{s'\}+m(s')$ with $m(s')\in\Z^2$,
+$|m_i|\le\|L^{-1}\|_\infty+1$. So the transported test differs from the
+literal one by the scalar $\lambda$ in the frequencies and by the lattice
+vector $(1,\tau)m(s')$, which depends on the step reading.
+\item \emph{Frame.} $g_{\gamma\tau}=Lg_\tau R$ with $R$ a rotation, and
+$\|g_{\gamma\tau}\|^2\ge\Im(\gamma\tau)^{-1}=|\lambda|^2/y$.
+\end{enumerate}
+None of these enters. Corollary~\ref{sl:cor:reduction} uses only the
+transported objects at one reduced lift, and the identification with $A$
+is made at $\tau\in\cF_H$ and moved by the isometry $\cL_\gamma$. In
+particular Theorem~\ref{ch:thm:core}(2) holds at $\tau\in\cF_H$ for the
+row $(1,\tau)$, and at other lifts only for the transported test of
+item~3. It is used only to prove Theorem~\ref{ch:thm:core}(3), at
+reduced points. Items (1) and (3) of that theorem transfer exactly.
+\end{remark}

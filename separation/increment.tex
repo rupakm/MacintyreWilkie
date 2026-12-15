@@ -1,0 +1,118 @@
+% !TEX root = separation.tex
+\subsection{The coefficient in the mean order bound}\label{sec:increment}
+
+The lower bound for the active increment comes from the canonical
+marker and activation on a single square. We first estimate their
+shear displacement on full bands, then use it to bound the limiting
+coefficient $\eta_0$ and the finite-precision increment. We use the
+notation and metric constructions of \cite[Section~F]{Adelic}.
+
+\begin{lemma}\label{lem:increment}
+Let $m,R$ be the canonical real marker and activation on the
+interior temperature interval of width $T=1/2$. Write $d_k$ for
+the displacement on $m\otimes R$ of the shear with coefficient
+$0<t\le1$ in \cite[Lemma~9.2]{Mon}, in the units of
+\cite[Section~D2]{Adelic} before normalization by $T\sqrt{\log k}$.
+If $\log(1/t)\le k^{\beta_+}$ and $7/10<\beta_+<1$, then for
+any $\sigma>0$ one has
+\[
+              \frac{d_k^2}{T^2\log k}
+                         \ge \frac{1-\beta_+}{128}-\sigma
+\]
+on full bands past the threshold $\log k\ge M(1+\lceil1/\sigma\rceil)^2$,
+where $M$ is absolute in the sense of
+Remark~\ref{rd:rem:effective}. The bound is uniform in the
+admissible thermal data.
+In the use of \cite[Proposition~7.1]{Mon} above one may take
+$\eta_0=(1-\beta_+)/256$.
+\end{lemma}
+\begin{proof}
+We track losses in the proof of \cite[Proposition~F.15]{Adelic}.
+The uniform shear estimates needed below are (F15a)--(F15d)
+of Section~\ref{rd:sec:proofsteps}.
+Write $r=\log k$, take $J$ to be the largest power of two at
+most $k^{(1-\beta_+)/2}$, and set $L=\log J$.
+
+For an isometry $g$ write $d_g(x)=d(x,gx)$. We use
+$d_{gh}(x)\le d_g(x)+d_h(x)$ and
+$|d_g(x)-d_g(y)|\le 2d(x,y)$.
+In the notation of the phase test in
+\cite[Definition~F.7]{Adelic}, the query for $t$ times the
+fractional part of the source on the step has displacement at
+most $2d_k+C_1$ for the absolute $C_1$ of (F15a). Replacing the marker by the step
+costs bounded distance. Conjugate the query on the activation
+by the shear and cancel the original query. The two shear terms
+cost $2d_k$ in all. Construct the canonical activation directly
+with lower and upper temperatures $1/4,3/4$ by
+\cite[Propositions~F.11--F.12]{Adelic}. The unnormalized
+displacement in each of the two tests is then $O(1)$ for
+symmetric frequencies of modulus at most one. The integer part, carry
+and rounding corrections cost $O(1)$ in the full-band convention by
+\cite[Lemmas~F.2 and~F.5 and proof of Proposition~F.15]{Adelic}.
+The integer part is a reading of the step, the carries have bounded
+entropy and the rounding error vanishes at fixed $k$ as the band grows.
+
+Reflect the leading digit $j\in\{0,\ldots,J-1\}$ to $J-1-j$,
+keeping the rest fixed. This fixes the step. Subtracting the
+queries at half frequency leaves the query for $tj/J$ up to
+a constant. Its displacement is at most twice that of the
+first query plus the absolute $C_2$ of (F15b), hence at most
+$4d_k+2C_1+C_2$. Apply the
+subharmonic estimate of \cite[proof of Proposition~F.15]{Adelic}
+to the Laurent diagonal with entries $q^{jm'}$, where $m'$
+runs through the symmetric representatives used there. On
+$|q-1|\le t/(4J^2)$ this is precisely a bounded frequency
+test with frequencies $Jm'\log q/(kt)$ of modulus at most one.
+The preceding bound is uniform in those lists by (F15c). The
+harmonic majorant in that proof adds on the unit circle at most
+$C_h(J^2/k)\log(16J^2/t)$ for the absolute $C_h$ of (F15d), and
+\[
+           \frac{J^2}{k}\log\frac{16J^2}{t}
+             \le\log16+1+\frac1{\beta_+}\le\log16+3 .
+\]
+Indeed $J^2/k\le k^{-\beta_+}$, the logarithm is at most
+$\log16+\log k+k^{\beta_+}$, and $\beta_+\log k\le k^{\beta_+}$.
+Thus Fourier inversion at $q=\exp(2\pi\ii/J)$ gives displacement
+at most $4d_k+C_3$ for the quantum translation by $j$, where
+$C_3=2C_1+C_2+C_h(\log16+3)$.
+
+The passage to a classical hot anchor costs a factor at most
+two. Indeed in the crossing of \cite[Lemma~F.6 and proof of
+Theorem~F.8]{Adelic} the fresh cold register translates at zero
+cost. The simultaneous displacement cannot increase along the
+crossing, by convexity and boundedness on the forward ray.
+This uses (U) of
+Section~\ref{sec:readings}.
+At the joint cancel the quantum translation once. This gives
+classical displacement at most $8d_k+2C_3$. Write $A$
+for the fresh hot label. The entropy of the cold digit $j$
+is $-lL$ and that of $A$ is $-uL$, where $u-l=T$. The
+registers initially form a product, and $(j,A)$ and $(j+A,A)$
+differ by a bijection. Thus
+$h(j)+h(A)=h(j+A,A)\le h(j+A)+h(A)$. The entropy of a label
+of cardinality $J$ is $\sqrt L$-Lipschitz by the same theorem.
+Applying this to the anchor yields
+\[
+                   T\sqrt L\le 8d_k+C_4,\qquad
+                   C_4=2C_3=4C_1+2C_2+2C_h(\log16+3).
+\]
+The inequality also holds for $L=0$. For any $\sigma>0$, impose
+\[
+ \log 2/r\le32\sigma,\qquad C_4/(T\sqrt r)\le16\sigma .
+\]
+Since $L/r\ge (1-\beta_+)/2-\log 2/r$ and $\sqrt{L/r}\le1$,
+the inequality $(a-b)_+^2\ge a^2-2ab$ gives the asserted bound.
+The constants are absolute in the fixed temperature interval and
+all band limits are at fixed $k$. Thus
+$\log k\ge M(1+\lceil1/\sigma\rceil)^2$ suffices, for any
+integer $M\ge\max\{\log k_{\rm F15},\log2/32,(C_4/(16T))^2\}$,
+where $k_{\rm F15}$ is the absolute threshold in (F15).
+If the chain is
+run at a pair whose displacement exceeds $d_k$ by at most
+$2\delta$, the same holds with $C_4+16\delta$ in place of $C_4$.
+In a limiting grid, \cite[Lemma~9.2]{Mon} bounds the normalized
+squared displacement above by $2\eta_{\rm a}$, where
+$\eta_{\rm a}\le1$ is the active increment of that lemma (not the
+exponent $\eta$ of Section~\ref{sec:threshold}). Letting $\sigma$ decrease
+to zero gives the claimed $\eta_0$.
+\end{proof}

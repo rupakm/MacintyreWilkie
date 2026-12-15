@@ -1,0 +1,343 @@
+% !TEX root = separation.tex
+\section{The initial heat comparison}\label{sec:theta}
+
+We now estimate the two tests left in
+Corollary~\ref{cor:pathcost}. This section uses the theta
+construction on the fixed modular curve of
+\cite[Sections~F9--F14]{Adelic}. The truncation height in
+that construction needs to grow only linearly with the
+reciprocal of the desired accuracy. We give the dependence
+on this height explicitly, since qualitative compactness on
+each truncated curve would be insufficient. The proofs of
+the explicit forms are in Section~\ref{sec:rates-cusp}, with
+the quantitative forms of proofs of \cite{Adelic} in
+Section~\ref{sec:rates-sub} and the underlying estimates in
+Section~\ref{sec:readings}.
+
+Throughout the section $H\ge 4$ is an integer bounding cusp
+height. The constants named below are absolute in the sense
+of Remark~\ref{rd:rem:effective}: they exist, they do not
+depend on $H$, $k$ or any other parameter, and their values
+are not computed. The functions $K_0,K_1,K_Q,B_H,K_3$ of $H$
+are explicit polynomial expressions in $H$, $\log(1+H)$ and
+these constants. Use the unnormalized distances of
+\cite[Section~D2]{Adelic} until the heat calculation. As
+before $r_0=\log k$. Full band estimates at fixed $k$ mean
+upper limits over expanding bands, after the limits defining
+the individual states.
+
+\subsection{The phase test at finite precision}
+
+We first make explicit the uniqueness estimate in
+\cite[Theorem~F.8]{Adelic}. Use caps $[0,1]$ for the
+activations. Write $p$ for the ordinary step, $K$ for a
+power of two in $[k,2k)$, and $z=\{s\}_1+\tau\{s\}_2$ for the
+query on fractional parts in that theorem. Write $C_5$ for
+the constant of \cite[Lemma~F.5, p.~139]{Adelic} after the
+flow, for $l,u\in[0,1]$, $|z|\le1$ and frequencies of modulus
+at most $2\pi$. The lemma is non-asymptotic, so $C_5$ is an
+absolute constant.
+
+\begin{lemma}\label{lem:thetaunique}
+Let $\tau\in\C$ with $\Im\tau>0$ and
+$n_\tau=\lceil1+|\tau|\rceil$. Suppose two states $x,x'$ with
+lower cap zero are within $\sqrt{r_0}+B$ of $p$ and each has
+phase displacement at most $B\ge0$ for the two-wire test with
+query $z$ and the symmetric character list $2\pi\ii m/k$,
+$|m|\le K/2$, of the proof of \cite[Theorem~F.8]{Adelic}. Then
+\[
+ d(x,x')^2\le4B^2+8\big(3B+2n_\tau C_5\big)\sqrt{r_0}.
+\]
+\end{lemma}
+\begin{proof}
+It suffices to show
+\begin{equation}\label{eq:thetalower}
+ d(x_*,p)\ge\sqrt{\log K}-2(B+n_\tau C_5)
+\end{equation}
+for every state $x_*$ with lower cap $0$ and displacement at
+most $B$. Indeed the midpoint of $x,x'$ has lower cap $0$,
+since the cap condition defines a closed convex set, and
+displacement at most $B$, because the displacement of an
+isometry is convex \cite[II.6.2]{BH}. Put
+$\beta=B+n_\tau C_5$. Since $\log K\ge r_0$ and
+$L\mapsto L-4\beta\sqrt L$ increases for $\sqrt L\ge2\beta$,
+\eqref{eq:thetalower} gives $d(x_*,p)^2\ge r_0-4\beta\sqrt{r_0}$;
+this is trivial when the right side is negative. The CAT(0)
+midpoint inequality with
+$d(x,p)^2,d(x',p)^2\le r_0+2B\sqrt{r_0}+B^2$ gives
+\[
+ d(x,x')^2\le4(r_0+2B\sqrt{r_0}+B^2)-4(r_0-4\beta\sqrt{r_0})
+ =4B^2+8(3B+2n_\tau C_5)\sqrt{r_0}.
+\]
+
+To prove \eqref{eq:thetalower}, apply the crossing estimate (U)
+to the construction of \cite[Theorem~F.8, pp.~140--141]{Adelic}.
+We keep track of the cost of the query involving $\tau$.
+(a) Flow toward the reading $q$ of the complementary labels.
+Phase displacement does not increase, by the text after
+\cite[Lemma~F.5]{Adelic}, and the distance to the flowed step
+does not increase.
+(b) The remaining query $z-j/K=(\{s\}_1-j/K)+\tau\{s\}_2$ is
+determined by $q$, with $|z-j/K|\le1+|\tau|$. Write
+$\Phi_{z-j/K}=\Phi_{(z-j/K)/n}^n$ with $n=n_\tau$, by the group
+law of diagonal gates. Lemma~F.5 bounds each factor by $C_5$, and
+displacements add under composition of isometries. So the flowed
+state passes with $j/K$ with displacement at most
+$B+n_\tau C_5$.
+(c) Fourier transform on the ghost is isometric and fixes the
+quantum state.
+(d) The crossing of \cite[Lemma~F.6]{Adelic} is a ray along which
+the displacement does not increase. Cancelling the quantum
+translation costs a further $B+n_\tau C_5$.
+(e) The entropy $h(T_0)$ is $\sqrt L$-Lipschitz with $L=\log K$,
+so $h(J_0+T_0)\le h(T_0)+2(B+n_\tau C_5)\sqrt L$, and
+subadditivity gives $h(J_0)\le-uL+2(B+n_\tau C_5)\sqrt L$.
+(f) The Lipschitz bound against the flowed step gives
+$\sqrt L\,d(x_*,p)\ge TL-2(B+n_\tau C_5)\sqrt L$ with $T=1$.
+This is \eqref{eq:thetalower}.
+\end{proof}
+
+The bound is linear in $B$ and in $|\tau|$. For
+$|\tau|\le H+5$ it implies the cruder form
+$C(1+B+H)^C(1+\sqrt{r_0})$ with an absolute $C$. The form with
+several tests on disjoint blocks, and the residue form of
+\cite[Corollary~F.9]{Adelic}, are Theorem~\ref{fs:thm:F8}.
+
+At the identity the activation $a$ and the auxiliary
+state $v$ of \cite[Propositions~F.11 and F.12]{Adelic}
+satisfy the hypotheses of Lemma~\ref{lem:thetaunique} with
+$B=B_0$ and $n_{\ii}=2$, where $B_0$ is the absolute constant
+of (CH\ref{ch:P:F11}) in Section~\ref{sec:rates-cusp}. Therefore
+\[
+ d_{\rm u}(a,v)^2\le4B_0^2+8(3B_0+4C_5)\sqrt{r_0}
+\]
+for $k$ beyond the absolute threshold of $B_0$. The same
+estimate applies to a single real query by omitting the
+second variable. We will use the actual phase bound for $v$
+under a change of frame, keeping the distance to $a$ as a
+separate error.
+
+\subsection{Explicit constants on a truncated modular curve}
+
+Write $\cF_H=\{\tau:|\Re\tau|\le\frac12,\ |\tau|\ge1,\
+\Im\tau\le H\}$ for the reduced domain of height $H$, and
+\[
+ K_0(H)=k_{\rm abs}+16H+97,\qquad K_1(H)=C_E(29.4+3.41H)^2,
+\]
+where $k_{\rm abs}$ and $C_E$ are the absolute constants of
+Remark~\ref{ch:rem:constants}. Let $K_Q(H)$, $B_H$ and $K_3(H)$ be
+the explicit expressions \eqref{ch:eq:KQ}, \eqref{ch:eq:BH} and
+\eqref{ch:eq:K3}. Then $K_Q(H)=O((1+H)^3)$, $B_H=O((1+H)^2)$ and
+$K_3(H)\le C_*(1+H)^6$ with an absolute $C_*$.
+
+The theta field $\Psi_H$ uses the base shift $b=(N/3,0)$.
+For a shift $b'$ as in (AS), write $\psi^{b'}$ for the field
+before Lipschitz approximation and averaging over the deck group,
+and $c^{b'}$ for the classical knot center on that sheet.
+
+\begin{lemma}\label{lem:compacttheta}
+On the core of height
+$H$, for all $k\ge K_0(H)$, the construction of
+\cite[Sections~F9--F13]{Adelic} satisfies the following.
+\begin{enumerate}
+\item The field $\Psi_H$ on the enlarged register has
+energy at most $C_E/k+K_1(H)/k^2$ per covering degree.
+\item At each point of $\cF_H$, the distance from $\Psi_H$
+to the classical knot center for the base shift is at most $K_Q(H)$.
+For any admissible shift $b'$, the field $\psi^{b'}$ before
+approximation is within $K_Q(H)-1$ of its own center $c^{b'}$.
+Each center has lower cap zero, distance to the step at most
+$\sqrt{r_0}+B_H$ and displacement at most $B_H$ for the
+character list of Lemma~\ref{lem:thetaunique} with row
+$(1,\tau)$. At other core points the same holds after
+transport by $\mathrm{SL}_2(\Z)$.
+\item The squared distance from $\Psi_H$ to the corresponding
+restriction of the transform of $a$, with the constant
+spectators appended, is at most $K_3(H)(1+\sqrt{r_0})$
+in the full band convention.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+This is Theorem~\ref{ch:thm:core}. We indicate where each
+dependence on $H$ is controlled. One works at points of the
+reduced domain with any admissible shift; the reduction from
+the core is exact by Corollary~\ref{sl:cor:reduction} and
+Lemma~\ref{ch:lem:cusps}. On the reduced domain the theta
+functions are bounded above and below by
+Lemmas~\ref{ch:lem:siegel} and~\ref{ch:lem:Rbound}; for
+instance $|\theta(z)|\ge0.683\,e^{-\pi y/4}\min\{1,\dist(z,\Lam)\}$
+and $|\theta'(0)|\ge6.19\,e^{-\pi y/4}$. The cruder
+bounds $|\theta(z)|\ge e^{-6-3\pi y/4}\min\{1,\dist(z,\Lam)\}/3$
+and $|\theta'(0)|\ge2\pi e^{-6-\pi y/4}$, from the Jacobi product
+on $|f_2|\le\frac12$ with $\log(1-x)\ge-2x$, would also suffice.
+The log singular values of the blocks are at most
+$8.47+3.41y+3\lp(1/\dist(2f,\Z^2))+\lp(1/\dist(p,\Z^2))$
+(Proposition~\ref{ch:prop:logsv}). The grid counts give the
+fractions $64s^2$ and $9s^2$ and the drift statistic
+$\Delta(\tau)\le18.1+3.41y$ (Lemma~\ref{ch:lem:grid}). The
+collar distance in the proof of
+\cite[Proposition~F.18]{Adelic} is at most
+$(\kappa_u\Delta_c(H)+2a_*)/k$ with an absolute $a_*$ and the
+drift factor $\kappa_u$ of the normalization (P1), and the remaining steps of that
+proof do not involve $H$ (Theorem~\ref{eq:thm:E}); this gives
+(1). The interpolating functions, modification factors and hole
+perturbation are bounded in Lemmas~\ref{ch:lem:interp},
+\ref{ch:lem:mod} and~\ref{ch:lem:hole}; the exponential factor
+$e^{O(y)}$ enters only the threshold $k\ge2\log(1/\rho_P(y))$,
+linear in $H$. The exit estimate with covering radius $1+y$ is
+Lemma~\ref{ch:lem:exit}. The knot comparison of
+\cite[Lemma~F.19 and Section~F12]{Adelic} is
+Corollary~\ref{eq:cor:Q}, and the classical knots of
+\cite[Proposition~F.21]{Adelic} are Theorem~\ref{ri:thm:R}, with
+Lemma~\ref{ch:lem:knot} for the coefficients; together they give
+(2). For (3), the real frame $g_\tau$ has norm and inverse norm
+at most $\sqrt{H+1.443}$ (Lemma~\ref{ch:lem:frame}); the
+transformed auxiliary state is controlled by
+Theorem~\ref{ri:thm:I}, with displacement linear in
+$1+\|g_\tau\|+\|g_\tau^{-1}\|$, and the comparison on canonical
+restrictions by Proposition~\ref{ri:prop:CR}. Apply
+Lemma~\ref{lem:thetaunique} to the transformed state and the
+classical center, and to $a$ and $v$.
+\end{proof}
+
+\subsection{Heat on the distinguished pair}
+
+\begin{proposition}\label{prop:thetastart}
+Use the fixed stops with stop constant $C\ge7$ and the clamped
+distinguished pair $S$ of \cite[Section~G5]{Adelic}. In the normalized units of
+Section~\ref{sec:path}, for $H\ge4$ and
+$k\ge\max\{k_\Theta,K_0(H),K_1(H)\}$ the heat operation at time
+$t_0=k r_0^{3/5}$ satisfies
+\[
+ d(\mathcal R(S),S)^2\le\frac{4711}H+\frac{312\,K_3(H)}{\sqrt{r_0}}
+ +\frac{1440\,(9\log2+\Ct+1)}{r_0}+\frac{4621}{r_0^2}
+ +\frac{368(C_E+1)}{kr_0}+1.28\,(C_E+1)\,r_0^{-2/5},
+\]
+and the normalized density before the last clamp satisfies
+\[
+ h_{\rm pre}\le r_0^{-3/5}/\pi\qquad(k\ge k_\Theta).
+\]
+The motion estimate also holds before that clamp. Here $k_\Theta$
+is the absolute threshold of Lemma~\ref{er:lem:theta} and $\Ct$
+the absolute constant of Lemma~\ref{ce:lem:dilates}.
+\end{proposition}
+\begin{proof}
+First the clamp changes the activation pair by bounded
+unnormalized distance. By Theorem~\ref{ce:thm:K}, for
+$a\in\{A^-,A^+\}$ and $k\ge k_K$,
+$d_{\rm u}(a,\mathrm{cl}\,a)\le3\sqrt{9\log2+\Ct+e^{-4Ck}}$, so
+$d_{\rm u}(S,(A^-,A^+))\le C_K=3\sqrt{2(9\log2+\Ct+1)}$. The
+proof uses the exact defect rules on finite bands, the tail
+estimates of \cite[Sections~E1 and~E8, Lemma~E.9]{Adelic},
+Jensen's inequality for the stops, (E3) and the signed swap; it
+does not use (D7). Applying the clamp twice adds nothing more,
+since the clamp is nonexpansive:
+$d_{\rm u}(\mathrm{cl}\,\mathrm{cl}\,a,\mathrm{cl}\,a)\le
+d_{\rm u}(\mathrm{cl}\,a,a)$.
+
+The motion bound is Theorem~\ref{ch:thm:motion}. On the core the
+homogeneous field of $S$ is compared with two copies of the theta
+field of Lemma~\ref{lem:compacttheta}, using the Cayley basis
+calculation of \cite[Section~G5]{Adelic} and the clamp bound
+above. On the cusp tail the comparison field is the homogeneous
+field of the diagonal pair of the dilation barycenter of $S_0$,
+of energy at most $8\pi/r_0$ (Lemma~\ref{ch:lem:Bfield}); its
+distance to the theta field has Dirichlet energy bounded by
+Proposition~\ref{sl:prop:L2}, and Selberg's bound gives the
+Poincar\'e constant $16/3$ (Lemma~\ref{ch:lem:poincare}). The
+discarded area is $12/H$ (Lemma~\ref{ch:lem:cusps}). The
+variational inequality \cite[(C4)]{Adelic} in the form of
+Proposition~\ref{sl:prop:L1} then bounds the motion before the
+last clamp, and nonexpansiveness of the clamp gives the bound
+after it.
+
+For the density, $S'$ is the base value of the heated
+homogeneous field, so $J(F_{S,t_0})=\pi H(S')$
+(Lemma~\ref{er:lem:homog}). By ($\Theta2$) of
+Lemma~\ref{er:lem:theta}, $J(F_{S,t_0})\le r_0/t_0$ for
+$k\ge k_\Theta$. Hence
+$h_{\rm pre}=kH(S')/r_0\le k/(\pi t_0)=r_0^{-3/5}/\pi$. This
+energy bound needs the theta comparison only at one fixed
+precision; the output and column edges of the path are bounded
+in the same way in Lemmas~\ref{er:lem:evi}
+and~\ref{er:lem:output}.
+\end{proof}
+
+\begin{corollary}[Initial path with a rate]\label{cor:firstpath}
+Assume the hypotheses of Proposition~\ref{prop:thetastart}. For
+the fixed stops in Proposition~\ref{prop:thetastart}
+the conclusion of Proposition~\ref{prop:path} with all
+edge energies at most $h_*$ holds for all
+\[
+ k\ge\max\Big\{k_{\rm abs},\ \big\lceil\exp\rho_F\big\rceil,\
+ \varphi_M\big(\lceil4/(\delta_0\omega)\rceil\big)\Big\},
+\]
+\[
+ \rho_F=\max\Big\{\Big(\frac{128(B_2+1)^2}{z_*}\Big)^{5/3},\
+ \frac{64}{z_*},\ \frac{32\log2}{\omega},\
+ \Big(\frac{2C_2(1+4B_2)}{\omega}\Big)^2\Big\},
+\]
+where $B_0=B_1=3$, $Q_0,\omega,\delta_0$ are as in
+Proposition~\ref{prop:path}, $B_2=6\cdot2^{Q_0/2+1}B_1$,
+$z_*=3^{-Q_0}\min\{h_*,\omega/(8(1+C_2))\}$, $C_2$ is the absolute
+constant of Lemma~\ref{lem:sweeprate}, and $\varphi_M$ is the
+function of Theorem~\ref{ch:thm:claimC}. This threshold is
+elementary, hence primitive recursive, in $N$ and the ceilings
+of $1/v,1/\epsilon_0,1/h_*$; in particular
+$\varphi_M(j)\le\exp(C'j^{14})$.
+\end{corollary}
+\begin{proof}
+The bounds $B_0,B_1$ of Section~\ref{sec:path} are absolute.
+By Lemma~\ref{go:lem:B0}, $p_0(S_0,S_1)\le3$ for $k$ beyond an
+absolute threshold, so $B_0=3$. By ($\Theta3$) and ($\Theta4$) of
+Lemma~\ref{er:lem:theta}, which use (RC) and the transfer
+Lemma~\ref{rd:lem:transfer} at the fixed precisions $1$ and $3$,
+$\hd(S_0,S_1)\le3$, $\hd(\mathcal R(S),S)\le1$ and the motion
+before the last clamp is at most one, for $k\ge k_\Theta$. So
+$B_1=3$ in Lemma~\ref{lem:heatcost}. The density of the heated
+pair before the last clamp is $z_1\le r_0^{-3/5}/\pi$
+(Proposition~\ref{prop:thetastart}), and the final clamp adds
+$z_2\le16/r_0$ (proof of Corollary~\ref{cor:pathcost}).
+
+Choose the tolerances of Corollary~\ref{cor:pathcost}. For
+$r_0\ge\rho_F$ one has $z_1,z_2\le z_*/4$,
+$32(B_2+1)^2r_0^{-3/5}\le z_*/4$, $16\log2/r_0\le\omega/2$ and
+$C_2(1/r_0+4B_2/\sqrt{r_0})\le C_2(1+4B_2)/\sqrt{r_0}\le\omega/2$.
+The remaining requirement is the motion test
+$d(\mathcal R(S),S)^2\le\delta_0\omega/2$ in normalized units.
+With $j=\lceil4/(\delta_0\omega)\rceil$, the value of
+Proposition~\ref{go:prop:path}, it holds for
+$k\ge\max\{k_\Theta,\varphi_M(j)\}$ by
+Theorem~\ref{ch:thm:claimC}, which takes $H=9422j$ first and
+then $r_0$ large, as in the proof of
+Proposition~\ref{prop:thetastart}. Corollary~\ref{cor:pathcost}
+and Lemma~\ref{lem:heatcost} give the three hypotheses of
+Proposition~\ref{prop:path} with $z=z_*$, and the path edges have
+energy at most $3^{Q_0}z_*\le h_*$. The energy alone also follows
+from Theorem~\ref{er:thm:main}. All quantities in the threshold
+are compositions of polynomials, $\exp$, $\log$, ceilings and
+maxima of $N$, $\lceil1/v\rceil$, $\lceil1/\epsilon_0\rceil$,
+$\lceil1/h_*\rceil$ and absolute constants, and the absolute
+constants enter only as fixed numbers
+(Remark~\ref{rd:rem:effective}).
+
+The other thresholds of the cited results are absorbed as
+follows. Here $k_{\rm abs}$ is taken at least
+$\max\{k_\Theta,k_1,k_2\}$ (Lemmas~\ref{er:lem:theta}
+and~\ref{go:lem:B0}, Theorem~\ref{go:thm:sweep}) and the
+thresholds of Remark~\ref{ch:rem:constants}. The thresholds
+$K_0(H)$ and $K_1(H)$ of Proposition~\ref{prop:thetastart} at
+$H=9422j$ are terms of $\varphi_M(j)$. The condition
+$k\ge k_2$ of Lemma~\ref{lem:sweeprate} is in $k_{\rm abs}$.
+Its condition that unnormalized edge distances are at most
+$\sqrt k/2$ follows from $r_0\ge\rho_F$: path edges have
+$\hd\le2B_2$, so it suffices that $k\ge16B_2^2r_0$; since
+$C_2\ge1\ge\omega$, $r_0\ge\rho_F\ge16B_2^2$, and
+$k=e^{r_0}\ge r_0^2\ge16B_2^2r_0$.
+\end{proof}
+
+This conclusion gives control at positive shift on the
+initial path. To use the full flag calculus one still
+needs control of the unshifted defects on the interior
+slice, propagation across the grid, and the band and
+specialization estimates.

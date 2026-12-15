@@ -1,0 +1,1132 @@
+% !TEX root = separation.tex
+\section{Estimates for the uniform row comparison}\label{sec:readings}
+
+Two limits enter the comparison of rows. At each fixed $k$ we
+realize a finite diagram to arbitrary accuracy as the replica
+count grows. The required count may depend on the entire diagram.
+To bound the outer threshold in Proposition~\ref{prop:joint},
+we also need estimates uniform in $k$. For instance, an error
+$C_k e^{-c_k i}$ at depth $i$ tends to zero for each $k$ if
+$c_k>0$, but the depth required for a given accuracy can grow
+arbitrarily fast if $c_k$ tends to zero.
+
+We separate three calculations. Section~\ref{rd:sec:scale}
+bounds the tails, including the cost of a transmission whose
+length grows with $k$. Section~\ref{rd:sec:fields} treats phase
+tests and theta fields. Section~\ref{rd:sec:proofsteps} collects
+the disk and arithmetic comparisons. The labels in parentheses
+identify the estimates used in the proof of
+Proposition~\ref{prop:joint} and in the rate calculations below.
+
+Page references are to the December~11, 2026 versions of
+\cite{Adelic} and \Mon. The label \emph{Text} refers to a
+statement in the running text of \cite{Adelic}.
+Throughout Sections~\ref{sec:readings}--\ref{sec:rates-sub},
+$k\ge3$ is the scale, $r=\log k$ (written $r_0$ in
+Sections~\ref{sec:path}--\ref{sec:grid}), and distances,
+defects, lengths and energies are in the units of
+\cite[Section~D2]{Adelic} unless they carry a hat. Thus
+$\hd=d/\sqrt r$, $\hD=D/r$ and $\hl=\ell/r$.
+
+\subsection{Transfer}
+
+The asymptotic assertions of \cite[Sections~E--G]{Adelic}
+are made as $k\to\infty$ or along a nonprincipal
+ultrafilter on the scales. For the fixed accuracies used in (RC) below,
+they give thresholds and constants by the following two
+elementary lemmas.
+
+\begin{lemma}[Transfer]\label{rd:lem:transfer}
+Let $K\subseteq\N$ be infinite and $f\colon K\to[0,\infty]$.
+If $\lim_{\U}f=0$ for every nonprincipal ultrafilter $\U$
+on $K$, then $f(k)\to0$ as $k\to\infty$ in $K$. In
+particular for each $\epsilon>0$ there is $k(\epsilon)$
+with $f(k)\le\epsilon$ for all $k\ge k(\epsilon)$ in $K$.
+The same holds with $\lim_{\U}f\le c$ in place of
+$\lim_{\U}f=0$, with conclusion $\limsup f\le c$.
+\end{lemma}
+\begin{proof}
+Otherwise there are $\epsilon>0$ and an infinite
+$K'\subseteq K$ with $f\ge\epsilon$ on $K'$ (respectively
+$f\ge c+\epsilon$). A nonprincipal ultrafilter containing
+$K'$ gives $\lim_{\U}f\ge\epsilon$ (respectively
+$\ge c+\epsilon$), a contradiction.
+\end{proof}
+
+\begin{lemma}[Bounded transfer]\label{rd:lem:btransfer}
+Let $K\subseteq\N$ be infinite and $f\colon K\to[0,\infty]$.
+If $\lim_{\U}f<\infty$ for every nonprincipal ultrafilter
+$\U$ on $K$, then there are $C<\infty$ and $k_1$ with
+$f(k)\le C$ for all $k\ge k_1$ in $K$.
+\end{lemma}
+\begin{proof}
+Otherwise there is an infinite $K'\subseteq K$ on which
+$f(k)\ge n$ for the $n$-th element of $K'$ in increasing
+order. A nonprincipal ultrafilter containing $K'$ gives
+$\lim_{\U}f=\infty$.
+\end{proof}
+
+\begin{remark}[Absolute but not computed]\label{rd:rem:effective}
+Lemmas~\ref{rd:lem:transfer} and~\ref{rd:lem:btransfer}
+prove the existence of thresholds and constants by
+contradiction. They give no bound for them. In
+Sections~\ref{sec:rates-grid}--\ref{sec:rates-sub} they are
+applied only to finitely many functions of $k$ alone, each
+built from objects of \cite{Adelic} that do not depend on
+any parameter of this paper ($N$, $m$, $H$, the format or
+the requested precision), and only at fixed precisions
+such as $1$ and $3$. Every constant obtained in this way is
+therefore one absolute number: it exists, it is
+independent of all parameters, and its value is not
+computed. We call such constants \emph{absolute}. The
+thresholds of this paper have the form
+$\max\{k_{\rm abs},f(\ldots)\}$ with $f$ explicit, where
+$k_{\rm abs}$ is absolute in this sense. A function of
+this form is primitive recursive whenever $f$ is, which is
+how Theorem~\ref{th:uniformrow} uses it. Some absolute constants,
+such as $C_5$, $C_m$ and the constants $A$ of
+Section~\ref{sec:diskcost}, enter inside $f$ rather than through
+$k_{\rm abs}$. A function primitive recursive in its arguments and
+in finitely many absolute constants is, for the actual values of
+those constants, a primitive-recursive function of its arguments,
+since constant functions are primitive recursive and the class is
+closed under composition. Its definition is not computed, since
+the constants are not. For real constants we use integer upper bounds
+in the monotone majorants.
+
+There are two distinct uses of \cite[Lemmas~F.2--F.5,
+pp.~134--139]{Adelic}. The drift estimate, the thermal bit
+estimate, the entropy estimates at a reading and the shift
+of a reading are applied at fixed $k$. In contrast, the
+small-phase estimate (F2) of Lemma~F.4(1) is stated for
+large $k$. We justify the uniform threshold needed for it below.
+\end{remark}
+
+\subsection{Scale and tail estimates}\label{rd:sec:scale}
+
+\paragraph{(RC) Limits at fixed precision.}\label{rd:RC}
+Use the marker $m$, its square $m_2=m\otimes m$, the activations
+$R,A^\pm$, the auxiliary state $v$ and the clamped pair $S$ of
+\cite[Sections~E7--E8, F5--F8 and G5]{Adelic}. Choose these objects
+at each $k$ before taking a limit in $k$. Put $t_0=kr^{3/5}$, let
+$S'$ be the heated value before clamping and let $\cR(S)$ be its
+clamp. Fix the constant in the stops once and for all, for
+example $C=7$ as in Remark~\ref{ce:rem:stopconst}. No uniform
+localization in a growing stop constant is needed. The following bounds hold along every nonprincipal ultrafilter
+on the scales, uniformly over admissible thermal data in the sense
+of \cite[Sections~B10 and H1c]{Adelic} and \cite[p.~26]{Mon}.
+\begin{enumerate}
+\item The three quantities
+\[
+ \frac{d(S',S)}{\sqrt r},\qquad \frac{t_0J(F_{S,t_0})}{r},
+ \qquad \frac{d(\cR(S),S)}{\sqrt r}
+\]
+tend to zero. On $[0,1]$ the ratios $d(A^\pm,m_2)^2/r$,
+$D(A^-,A^+)/r$ and $D(A^+,A^-)/r$ tend to one.
+\item The marker distance and absolute length difference from
+the step, and the phase displacements and positive excesses in
+(K1)--(K3) of Section~\ref{fs:sec:abs} and
+(CH\ref{ch:P:F11}) of Section~\ref{ch:sec:setting}, have finite
+upper limits. Use the supremum over the indicated frequency lists
+in the full-band convention.
+\item For the fixed stops and cap intervals in
+Definition~\ref{go:def:adm} the constants in (BK1)--(BK3) of
+Section~\ref{go:sec:sweep} can be chosen independently of $k$.
+The leaves $\mathcal K_0(6k)$ of Lemma~\ref{go:lem:layerloc}
+admit common envelope parameters with threshold $O(k)$.
+\end{enumerate}
+
+\begin{proof}[Proof of (RC), items 1 and 2]
+Take any sequence of admissible data, one choice for each $k$.
+The convention of \cite[Sections~F5 and G1]{Adelic} applies to
+such a sequence, as used also in \cite[proof of Lemma~9.2]{Mon}.
+By \cite[Section~G5, pp.~167--169]{Adelic}, the clamped initial
+field is Lipschitz and at distance $o(\sqrt r)$ from the two-copy
+activation at the base point after the unitary change of coordinates.
+Since $t_0/(kr)=r^{-2/5}$, Theorem~F.16 there gives the first two
+limits. The clamp is nonexpansive and fixes the starting pair up
+to $o(\sqrt r)$ by Section~G5, which gives the third.
+The squared distances follow from Theorem~F.14 at width one.
+Its meet identity gives the two defects by (E2), since both
+activations have length gain one over the meet in units of $r$.
+
+For item 2 use the marker estimate on p.~128, Proposition~F.11,
+the two bounds immediately before Section~F7, and
+Proposition~F.12 of \cite{Adelic}. The constants for the
+auxiliary state in Proposition~F.11 include its phase bound
+before averaging. The frequencies have fixed modulus bound and
+the number of real wires is at most two.
+
+To see the uniform quantifier, if the supremum of one error
+failed to tend to zero, select data on an infinite subsequence
+keeping the error above a fixed positive number. For a failure of
+boundedness select data making the quantity exceed the subsequence
+index. Choose the frequency lists as well when appropriate.
+Complete the sequence arbitrarily elsewhere and use an ultrafilter
+containing the subsequence. The preceding results contradict the
+selected estimates. This is the selection argument of
+\cite[p.~148]{Adelic} and \cite[proof of Lemma~9.2]{Mon}.
+Only fixed accuracies are used in this argument.
+\end{proof}
+
+\begin{lemma}[Uniform phase bound in (RC)]\label{rd:lem:phase}
+Suppose the GHZ labels have a common tap at $l$ and the ghost
+has quantum temperature $u$, with $l,u\in[0,1]$. There are
+absolute $C_{F2},k_{F2}$ such that for every $k\ge k_{F2}$,
+every choice of admissible thermal data, every symmetric list
+of frequencies of modulus at most $2\pi$ and every phase
+parameter satisfying $|z|\le e^{-2k}$, we have
+$\disp(\Phi_z)\le C_{F2}$.
+\end{lemma}
+\begin{proof}
+Let $E(k)$ be the supremum of these displacements at $k$.
+First take any sequence of choices, allowing even the list
+size and the thermal data to vary with $k$. We check the
+dependence on these choices in the proof of
+\cite[Lemma~F.4(1), p.~138]{Adelic}.
+
+Pair $w$ with $-w$, duplicating the list if necessary as in
+that proof. The determinant-one blocks admit a common local
+factorization into a fixed number of elementary matrices in
+fixed unitary bases. Indeed the product map in dimension two
+has a holomorphic local inverse when the conjugated matrix
+units are chosen to form a basis of the trace-zero matrices.
+The blocks are holomorphic in $kz$ and equal the identity at
+zero. Compactness of the frequency disk gives a common
+neighbourhood of zero. For each elementary
+factor Cauchy's estimates give an off-diagonal entry
+\[
+  \sum_{j\ge1} b_j(w)(kz)^j,\qquad |b_j(w)|\le C_1^j ,
+\]
+in its chosen basis. Write $b_j(w)/C_1^j$ as the sum of two unit complex numbers.
+Diagonal unitary conjugations depending on the pair index
+implement these two phases simultaneously on all pairs.
+Thus each degree costs two applications of the thermal bit
+estimate, independently of the alphabet size. The common
+tap supplies the control required in
+\cite[Lemma~F.3, (F1), pp.~134--135]{Adelic}. Its constants
+$C,c$ depend only on the temperature bound $1$.
+For all sufficiently large $k$,
+$(C_1 k e^{-2k})^j\le e^{-jk}$. The costs for a single factor
+are therefore bounded by $2C\sum_{j\ge1}e^{-cj}$.
+At each fixed $k$ and list size the continuity proved at the
+start of the proof of Lemma~F.4 passes this bound from partial
+products to the full series. No uniform modulus of that
+continuity is required.
+
+In particular the displacements along every such sequence
+have finite limit along each nonprincipal scale ultrafilter
+$\U$. If $\lim_{\U} E(k)=\infty$, choose at each $k$ with
+$E(k)>0$ a displacement exceeding $\min\{k,E(k)/2\}$,
+using $k$ when the supremum is infinite. This sequence has
+infinite limit along $\U$, a contradiction.
+Lemma~\ref{rd:lem:btransfer} applied to $E$ gives the claimed
+constants. For the separate limit $a\to\infty$ at fixed $k$
+we use the fixed-$k$ assertion of Lemma~F.4(1) directly.
+\end{proof}
+
+\paragraph{(T) Uniform exponential tails.}\label{rd:T}
+Write $\delta_i^+(x;j)$ for the upper limit over band radii of
+the distance from $x$ to states that split off the hot anchor
+at positions $\ge j+i$, with the remaining state capped. Define
+$\delta_i^-(x;j)$ using the cold anchor at positions $<j-i$.
+These are the splitting errors of Definition~\ref{go:def:env}.
+Put $R_k=\lceil4k\rceil$ and $j_t=\lfloor t/\log 2\rfloor$.
+There are constants $C,c>0$ and an integer $i_0$ such that for
+every $k\ge3$, $t\in\R$, $i\ge i_0$ and each of the real and
+complex activations $a$ used here,
+\[
+ \max\{\delta_i^+(a;0),\,\delta_i^-(a;-2R_k),\,
+       \delta_i^+(g_tm;j_t),\,\delta_i^-(g_tm;j_t)\}
+       \le C e^{-ci}.
+\]
+The constants are common to all admissible thermal data.
+The positions $-2R_k$ and $j_t$ may move.
+
+With fixed cap interval and wire count, comparisons and slices
+preserve exponential tails as in \cite[Proposition~E.8 and
+Lemma~E.9]{Adelic}, with constants depending only on the input
+tail bounds. For a threshold $j$, high tails imply
+$\ell(x)\ge\ell(p_j)-M$, low tails imply $\ell(x)\le\ell(p_j)+M$,
+and both imply $d(x,p_j)\le M$. Here $p_j$ is the step and $M$
+depends only on the cap width, wire count and tail bounds.
+
+\begin{proof}[Proof of (T)]
+We track the dependence on the depth $R$ in the construction of
+\cite[Theorem~E.13, pp.~126--128]{Adelic}. The marker uses $R=0$
+and the activation uses $R=R_k$ by Proposition~F.11 there.
+First let the band radius tend to infinity at fixed $k$, replica
+count $n$ and offset $i$. All entropy costs below are divided by
+$n$. There are at most two real coordinates per copy. The
+exceptional sets of the piecewise affine model, in either direction,
+have vanishing entropy cost in this limit. Indeed one can send the
+full labels on these sets, at cost linear in the band radius for
+fixed $n$, against an exponentially small probability. No uniform
+starting radius is needed.
+
+For an integer correction $Z$ with second moment at most $A$ and
+$\Pr(Z\ne0)=q$, conditioning on $Z\ne0$ and comparing to the law
+proportional to $(1+j^2)^{-1}$ on nonzero integers gives
+\[
+ H(Z)\le H_{\rm bin}(q)+q\big(C_0+\log(1+A/q)\big).
+\]
+At $q=0$ use the continuous extension. This estimate may be
+applied to a uniformly sampled coordinate, since entropy is
+subadditive and concave. For the high digits, orthogonality gives
+a bounded mean squared prediction error per coordinate when the
+old unit cube and pool are known. The correction to the predicted
+block index at width $2^i$ has bounded second moment. Its probability
+of being nonzero is $O(2^{-i/2})$, by separating displacements
+larger than $2^{i/2}$ from endpoints within $2^{i/2}$ of a block
+boundary, using uniformity of the new label. The conditional
+entropy per copy is therefore $O((1+i)2^{-i/2})$.
+
+For the low digits swap the output below $-2R-i$ with a fresh
+cold tail. The inverse rotation gives mean squared change
+$O(2^{-4R-2i})$ per input coordinate. The old statistic reads the
+integer parts and a function of at most $R$ further bits per
+coordinate. A block of width $2^{-R}$ can change only if the
+displacement exceeds $2^{-R-(R+i)/2}$ or the old label lies
+within that distance of a boundary. Markov's inequality and the
+uniform marginal law give an affected fraction
+$q_R=O(2^{-(R+i)/2})$ of copies. The integer-part corrections
+have bounded second moment and occur only on affected copies.
+Encode them by the preceding entropy bound, then send the
+indicators and at most $2R$ bits on each affected copy.
+In either direction the cost per copy is at most
+\[
+ C_1(1+R+i)2^{-(R+i)/2}\le C_2(1+i)2^{-i/2}.
+\]
+The last inequality is the uniformity in the outer scale.
+
+By (D1) of \cite[Lemma~D.2]{Adelic} these costs give
+displacements $O(\sqrt{1+i}\,2^{-i/4})$ for the cold swap and
+the hot addition test. For the latter, refine the reading by
+the actual high block, perform the free addition,
+and undo the refinement. The passage from generating readings
+through convex and $W$ averages, Reynolds projection and then
+rotation averaging is the last part of the proof of Theorem~E.13.
+Displacement is convex and $W$-submean. Distance to each capped
+product set is convex, and the swap and capping tests of
+Section~E1 cost absolute factors. Thus all bounds survive
+refolding and the increasing-prefix limit. Decreasing the
+exponential rate absorbs $\sqrt{1+i}$.
+
+For the marker this gives uniform localization at scale one
+by \cite[Section~E1, p.~116]{Adelic}. Write $t=j_t\log2+u$,
+$0\le u<\log2$. Theorem~E.6 preserves uniform localization
+for $g_u$ on this compact interval. Section~E1 converts it to
+both tails at bounded thresholds. An absolute increase of the
+starting offset moves those thresholds to zero. Multiplication
+by $2^{j_t}$ translates the digits by $j_t$, with no change of
+error. This proves the assertion for all $t$.
+
+Finally the proof of \cite[Lemma~E.9]{Adelic} uses only the
+two input errors, the width and the wire count, with geometric
+buffer errors as detailed in (TE) below. Slicing uses comparison
+with constant anchors. The one-sided length estimates follow
+by summing the one-digit length errors, bounded by a constant
+times $\min\{1,Ce^{-ci}\}$ beyond the initial offset. For two
+tails split off both ends and use the cap bound on the remaining
+bounded number of digits \cite[Section~E1, pp.~115--116]{Adelic}.
+None of these operations depends on the position of the cut.
+\end{proof}
+
+\begin{proof}[Proof of (RC), item 3]
+With the stop parameter fixed, (T) gives both stops uniform
+localization at scale $k$, by averaging marker dilates over
+intervals with endpoints $O(k)$. The first comparison in a
+clamp supplies a high tail, the second keeps it and supplies
+a low tail, independently of the previous state
+\cite[Sections~E5 and G5]{Adelic}. This covers $S_0,S_1$ too.
+Theorem~E.6 there preserves localization at this scale for
+$|\log\|g\||,|\log\|g^{-1}\||=O(k)$, in particular for
+$g_\tau$ with $|\tau|\le6k$. Section~E1 preserves it under
+bounded-support barycentres, and Proposition~E.8 and Lemma~E.9
+under slicing and comparison. A central shift translates both
+the cap interval and the reference anchors on each band, so it
+preserves the approximation errors on the translated interval.
+Only a fixed number of operations is used in (BK1).
+The exponential bounds for restrictions and lengths follow
+from Section~E1, absorbing the factor $O(\sqrt n)$ in the
+length error by decreasing the rate. The marker profile (BK2)
+is (T). For (BK3) restrict at radius $\lceil Dk\rceil$ with
+$D$ sufficiently large, use the cap bound $O(\sqrt k)$ there
+and add the exponentially small restriction error.
+The equivalence on p.~116 of \cite{Adelic} now gives the
+claimed leaf envelopes. The growing number of grid layers is
+treated separately in Lemma~\ref{go:lem:layerloc}.
+\end{proof}
+
+\paragraph{(TE) Tail transport through comparators.}\label{rd:TE}
+For one comparison of capped states as in
+\cite[Section~E1 and Lemmas~E.3 and E.9]{Adelic}, let $m$ be the
+number of real wires and $T$ the cap width. Write $\hbin$ for
+binary entropy in nats, extended by $\log 2$ above $1/2$.
+The following estimates hold at each offset $i\ge0$.
+\begin{enumerate}
+\item[(a)] a test displacement $\delta$ for adding a tail into a fresh
+anchor gives a signed swap of displacement at most $2\delta$,
+since the reverse shear is free. A swap test of displacement
+$\delta'$ gives splitting error at most $\delta'$ (Lemma~D.1)
+and capped splitting error at most $2\delta'$;
+\item[(b)] the predicted borrow of Lemma~E.9 uses a buffer of
+$\lfloor i/2\rfloor$ digits, with misprediction probability at most
+$2^{-\lfloor i/2\rfloor}$ per wire, and the boundary events of the
+low-tail argument have probability at most
+$4\cdot2^{-\lfloor i/2\rfloor}$ per wire;
+\item[(c)] the single word of bounded length of Lemma~E.3 is a word of
+six letters, four toggles of a fresh hot bit and two conjugated
+transpositions;
+\item[(e)] in the two cases of Lemma~E.9 in which only one input has
+tails, only the errors of that input enter. High tails
+pass to the higher output with errors at most $8\delta_i$, and low tails
+pass to the lower output with errors
+$2m\sum_{i'\ge i}\bigl(2\delta_{\lfloor i'/2\rfloor}
++12T\sqrt{\hbin(4m2^{-\lfloor i'/2\rfloor})}\bigr)$, the factor $2m$
+being the capping factor $2$ for each of the $m$ wires, one digit
+per wire at each depth. Here
+$\delta_i$ are the nonincreasing capped splitting errors of the
+tailed input.
+\end{enumerate}
+\begin{proof}[Proof of (TE)]
+Use the finite label coordinates in the proof of
+\cite[Lemma~E.9, pp.~123--124]{Adelic}. On two equal cyclic
+blocks, writing $A(x,y)=(x,y+x)$ and $B(x,y)=(x-y,y)$,
+$ABA(x,y)=(-y,x)$. The upper cap makes $B$ free in the high
+test. The swap test and capped remainder estimate on pp.~115--116
+give (a). The sign on the exchanged factor preserves the
+anchor, as required by Lemma~D.1. In subtraction, the incoming borrow can affect a
+predicted borrow across $b=\lfloor i/2\rfloor$ bits only when
+the two buffer words agree. Their uniform independent labels
+give probability $2^{-b}$. For a low digit at $j-i-1$, the
+signed unit step can leave the block cut at $j-b$ only within
+one unit of either boundary. The fraction per label is at most
+$2\cdot2^{-(i+1-b)}$. Take the union over the two labels if
+both move. At a register edge the omitted carry or borrow costs
+nothing. This proves (b).
+
+For (c), in the matching of \cite[proof of Lemma~E.3]{Adelic}
+let $T_a,T_{a+d}$ toggle the fresh bit at the two endpoints and
+let $P$ exchange $(a,0)$ with $(a+d,1)$. Conjugating $T_a$ by
+the free controlled addition gives $P$. The product
+$(T_{a+d}PT_{a+d})(T_aPT_a)$ swaps the endpoints at each bit
+value, simultaneously on the disjoint pairs. A toggle on a set of mass $p$ fixes the product with the bit
+cold by the lower cap. Heat the original and toggled readings
+from this common start. Each conditional entropy is at most
+$\hbin(p)$, so (D1) gives cost at most $2T\sqrt{\hbin(p)}$.
+The conjugating addition is free by the upper cap. Thus all
+six letters together cost at most $12T\sqrt{\hbin(p)}$.
+
+For (e) take the tailed label as kernel coordinate in the high
+test. Addition is free on its split approximant and thus costs
+at most $2\delta_i$ on the original state. Apply (a).
+For the low test take the other input as kernel coordinate.
+Toggling the output digit at depth $i'$ with a fresh cold bit
+moves only the tailed label by a signed unit. Away from the
+boundary pairs it permutes the split cold block, freely on the
+approximant. This costs $2\delta_{\lfloor i'/2\rfloor}$.
+The boundary pairs form a matching of fixed difference after
+orientation, so (b) and (c) give the other summand. Toggling
+the fresh bit from the digit is free by the lower cap, hence
+conjugation by that toggle gives the swap at the same cost.
+Sum over the digits and wires and double for the capped
+remainder. These estimates pass to the output by nonexpansive
+grading in section coordinates and to the pad by restriction,
+as in Lemma~E.9. For two tailed inputs the same calculation
+with both approximation errors is given in
+Lemma~\ref{go:lem:transport}.
+\end{proof}
+
+The indexing agrees with (TM) and (E9e) in
+Appendix~\ref{sec:constants}. The thresholds of the two tails
+are preserved by \cite[Lemma~E.9]{Adelic}. The factors in
+(a)--(c) and (e) enter the recurrence for splitting errors in
+Lemma~\ref{go:lem:transport}. In particular, the factor $8$ in
+(e) controls the cost of propagating a single high tail through
+one layer of a grid.
+
+\subsection{Phase tests and theta fields}\label{rd:sec:fields}
+
+The objects in this subsection are those of
+\cite[Sections~D1--D2 and F1--F14]{Adelic}. Limits over bands
+and bottom temperatures are at fixed $k$ and fixed levels.
+
+\paragraph{(GC) Ghost convention.}\label{rd:GC}
+\emph{The quantum ghost of the phase test is adjoined as
+in Section~D1, as an extra register of the list, with
+base point a ghost state $Q(ku_*)$ at a fixed temperature
+$u_*$. It does not take part in the limit $M\to\infty$ of
+Section~D2. The ghost at temperature $t$ is $Q(kt)$, and the
+pointed limit preserves distances between ghost states, so that
+$d(g_s,g_t)=\frac{\sqrt2}k\,d(Q(ks),Q(kt))$ with the distance of
+Section~B on the right.}
+
+This choice of base point keeps all the ghost states at finite
+distance in the pointed limit. See \cite[Sections~D1 and F1]{Adelic}
+and Remark~\ref{gg:rem:forced}. The metric identity is used in
+the proof of Theorem~\ref{gg:thm:main}.
+
+\paragraph{(FT) Finite transforms.}\label{rd:FT}
+\emph{For the state $v$ of \cite[Proposition~F.11 and Section~E2,
+pp.~116--117]{Adelic},
+$v_N$ lies in the closed convex $W$ hull of the generating
+readings on the band of radius $N$, and these hulls are
+compatible under extension. For $|\det G|=1$, ``$Gv$''
+denotes the family $(\pi_Nv_N)_N$, where $\pi_N$ is an
+implementation of $G$ on the band of radius $N$ in the
+sense of Section~E3. $Gv$ has a lower cap if every $\pi_Nv_N$
+has it. Distances and displacements involving $Gv$ are upper
+limits as $N\to\infty$ at fixed $k$, and so is $d(v,a)$, the
+upper limit of $d(v_N,\rho_Na)$.}
+
+This finite-band formulation is needed because the auxiliary
+state $v$ is only bounded below. The estimates in
+Theorem~\ref{ri:thm:I} must hold for every choice of the
+permutations $\pi_N$ in \cite[Section~E3 and Corollary~F.13]{Adelic}.
+
+\paragraph{(D$\infty$) The limit $D\to\infty$.}\label{rd:Dinf}
+Use the pointed metric ultralimit of \cite[Sections~D1--D2 and
+F12, p.~157]{Adelic} throughout. At fixed levels, cusp parameter,
+truncation and boundary data, let $c(\tau)$ be the point represented
+by the finite-bottom classical centres $c_D(\tau)$. We explain why
+this is also the centre of the limiting knots.
+
+The base states in Section~F12 put the classical labels at
+$[-D,0]$ with the prescribed constant spectators. Each classical
+knot changes just a finite reading, hence is at bounded distance
+independently of $D$, by (D1). The same holds for its centre by
+distance comparison. There are finitely many boundary values at
+the fixed truncation. Approximate the corresponding measurable
+partition of the circle off a set of measure $\epsilon$ by
+finitely many arcs, interpolating across the gaps by geodesics,
+as in \cite[Section~F6, p.~143]{Adelic}. One can use the same
+arcs for every $D$. The error at the centre is at most the
+boundary mean distance, hence $O(\epsilon)$ uniformly in $D$.
+Geodesic interpolation and $W$ disks for these continuous data
+pass to the pointed limit by \cite[Sections~C6 and D1]{Adelic}.
+Letting $\epsilon$ decrease to zero proves the assertion. This
+uses no compactness of balls in the target. Cap identities pass
+by the defining tests, and distance and displacement inequalities
+pass by taking the ultralimit of the corresponding distances.
+
+\paragraph{(QS) Regularity and approximation of the theta fields.}\label{rd:QS}
+Use the fields and gauges of
+\cite[Proposition~F.18, Lemma~F.19 and Section~F12, pp.~152--157]{Adelic}
+with the truncations in Section~\ref{eq:sec:main}. We record the properties used at fixed levels and cusp height.
+\begin{enumerate}
+\item[(QS1)] The gauge $\cG$ sends local solutions to $W$ maps.
+For the two pairs of truncated inputs of steps (E6) and (E7)
+in Section~\ref{eq:sec:main}, the gauge and its action satisfy
+hypotheses (1) and (2) of \cite[Proposition~C.20]{Adelic}.
+\item[(QS2)] The reference field $\psi_*$ is Lipschitz on the
+compactified cover and $W$ on the open tails including their
+centres. The input fields are Lipschitz and $\psi$ is H\"older.
+\item[(QS3)] The reference state $O_*$ is constant in the
+trivialization on the cover and agrees on overlaps of cusp charts.
+\item[(QS4)] If the rate of a ray is independent of a digit,
+changing just the temperature of that digit leaves the associated
+Busemann function unchanged, as in step (E8).
+\item[(QS5)] For the modified gate of Section~\ref{eq:sec:Q},
+$\tilde G(z,p)$ and its inverse are entire in $z$.
+The kernel lines at the lattice translates depend only on the
+classes modulo $\Lambda$. The map $\zeta\mapsto\tilde G(\zeta)I$
+on each comparison disk is $W$.
+\item[(QS6)] Diagonal unitary conjugations implementing the phases
+of Lemma~\ref{eq:lem:mod} fix $I$. Transferring the single bit to
+the tap at zero puts the state in the fixed set of the unitary
+factors and imaginary powers in \cite[Lemma~F.2]{Adelic}.
+The products of elementary gates in the Taylor expansion of
+Lemma~\ref{eq:lem:holeconst} converge on $I$ to the factored
+gate applied to $I$.
+\item[(QS7)] At fixed $k,N,M,\tau$, the pointwise distance on
+the failure event of step (Q6) is at most $P(R)$ for a polynomial
+in the truncation radius $R$ independent of the bottom
+temperature $-D$.
+\item[(QS8)] Tensoring with the constant mask preserves distances
+and energy. The fields after motion toward the bottom end have
+a limit on the compactified cover as $D\to\infty$, with energy
+at most the lower limit of the energies. The comparison with
+the classical centre passes to this limit on each sheet in its
+local frame. If $f$ is the limiting field, there is a Lipschitz
+field $\tilde f$ on that cover with
+\[
+       \sup_z d(f(z),\tilde f(z))\le1,\qquad
+       J(\tilde f)\le J(f)+1/k
+\]
+in the energy convention per covering degree.
+\end{enumerate}
+\begin{proof}[Justification of (QS1)--(QS8)]
+For (QS1)--(QS3) use the regularity argument of
+\cite[proof of Proposition~F.18, pp.~152--153]{Adelic}.
+On each compact support the two truncated inputs belong to
+the convex $W$ hull of the translates of $I,I_*$ by a compact
+family of conditional matrices. The solution on a hole stays
+in that hull. Sections~F1 and F3 there give strong continuity
+and the $W$ property of the gauged solutions. The translations
+in question use only finite cusp segments and the inverse gauge
+on the compact core and collars. Thus Proposition~C.20 applies
+on the support in each case. The reference ray admits the
+holomorphic extension at a cusp from Lemma~F.17, and the two
+flat prescriptions are invariant under the input monodromy
+on the common finite cover (Section~F10). For (QS4) the squared
+distance to the ray splits into the term on the unchanged factors
+and a constant from the omitted digit. Dividing by twice the ray
+parameter and taking the limit kills the constant.
+
+For (QS5) use the lattice translation formula and the removal
+of the column zeros in \cite[proof of Lemma~F.19, pp.~154--155]{Adelic}.
+On the truncated disks the resulting matrices and inverses
+range over a compact set, so the last paragraph of that proof
+applies. The phase conjugations and the move to temperature
+zero in (QS6) are the elementary-factor calculation on p.~155.
+In the infinite product used here, first multiply the Taylor
+terms in each elementary subgroup up to a finite order. Their
+coefficients add, and the partial sums converge uniformly on
+the smaller disk of Lemma~\ref{eq:lem:holeconst}. At fixed levels
+there are finitely many blocks. Strong continuity on $I$
+(Sections~F1 and F3) therefore passes the finite-product
+inequalities to the factored gate.
+
+For (QS7) take the outer sides a fixed positive distance from
+the half-lattice and hole centres, as on p.~155. At fixed levels
+the theta and determinant formulas there bound the log singular
+values polynomially in the truncation radius. Comparison through
+$I_*$ costs twice $d(I,I_*)= \sqrt{2\log M}$ in addition to the
+matched drift, independently of $D$. For (QS8) use the construction
+on p.~157. The constant mask is an isometric tensor factor and
+adds zero energy. Motion toward the end is the limit of geodesic
+interpolations toward constant fields. Convexity and lower
+semicontinuity give the energy inequality. The distance estimate
+on the core and the uniform H\"older bound give a field in the
+pointed limit, with the centre comparison by (D$\infty$).
+Sections~C7 and C9 of \cite{Adelic} give lower semicontinuity
+and the displayed Lipschitz approximation on the compactification,
+before deck averaging.
+\end{proof}
+
+The polynomial in (QS7) enters only before passage to the limit
+in $R$. The two errors in (QS8) survive this limit and enter
+Corollary~\ref{eq:cor:Q} and Theorem~\ref{eq:thm:E}, respectively.
+
+\paragraph{(P1) Drift factor.}\label{rd:P1}
+\emph{In the units of Section~D2 the drift of a gate is
+$\kappa_u/k$ times its drift in raw units, where
+$\kappa_u>0$ is one absolute constant. At cloud index $B$ and level one the raw drift is the root
+mean square of $B^{-1/2}\log\sigma_i$, where $\sigma_i$ are
+the singular values after the scalar normalization of
+\cite[Section~F1]{Adelic}. For a $B$-fold tensor power it is
+the standard deviation of the one-copy log singular values,
+since those logarithms add independently. At replica level $n$
+we include the additional factor $n^{-1/2}$.}
+
+We keep $\kappa_u$ in the height-dependent estimates.
+The normalization of \cite[Sections~D2 and F1]{Adelic} gives
+$\kappa_u=\sqrt2$ when squared distances are multiplied by
+$2/k^2$. For the constant $\Cdr$ in Sections~\ref{sec:rates-square}
+and~\ref{sec:rates-ghost} we use the drift bound
+$\sqrt2\|wz\|_2$ of \cite[Section~F3]{Adelic} directly.
+
+\paragraph{(SB) Same bundle.}\label{rd:SB}
+\emph{For each band $n$ there is a flat bundle $\mathfrak X_n$
+over $Y=\Gamma(3)\backslash\HH$ with complete CAT(0) fibre
+and finite monodromy acting by $W$-isometries, such that
+the band-restricted, spectator-enlarged field of the
+clamped pair, the field $\Psi_H^{\otimes2}$ with its
+spectators, and $\rho_nF_X\otimes\varsigma_n$ for every pair
+$X$ with Lipschitz orbit are sections of $\mathfrak X_n$.}
+
+Indeed, on the common symmetric band the integral monodromy
+acts by its reduction on the finite label group, by
+\cite[Theorem~E.6]{Adelic}. Enlarge the two fields by the
+constant factors in \cite[Sections~F12--F14, pp.~157--159]{Adelic}.
+The equivariance of the theta field uses this same action on the
+output labels by Lemma~F.17 there. The mask and spectator factors
+are invariant under the indicated relabellings. Taking the quotient
+of the trivial bundle on $\HH$ by this action gives $\mathfrak X_n$.
+The common action allows the integrated distances in
+Propositions~\ref{sl:prop:L1} and~\ref{sl:prop:L2} to be formed
+before taking a band limit. See
+\cite[Section~F12 and proof of Theorem~F.16]{Adelic}.
+
+\paragraph{(BL) Band limit.}\label{rd:BL}
+Let $F=F_S$ be the homogeneous field of the clamped pair
+and let $F_t$ be its $J$-heat flow on $Y$.
+\emph{At fixed $k$ and $t>0$, the flow at time $t$ of
+$\rho_nF\otimes\varsigma_n$ is $F^{(n)}_t\otimes\varsigma_n$,
+where $F^{(n)}_t$ is the flow of $\rho_nF$, and
+$F^{(n)}_t\to F_t$ locally uniformly on $\HH$ in the
+ambient pad as the symmetric band grows.}
+
+This is the last paragraph of the proof of
+\cite[Theorem~F.16, p.~159]{Adelic}. Constant tensor factors
+commute with every disk replacement. The restrictions have a
+common Lipschitz bound at fixed $k$ and stay capped under disk
+replacement. For a fixed number of iterations the construction
+therefore passes to the ambient limit by disk comparison.
+The heat approximation of Section~C10 there is uniform for
+these initial bounds on compact subsets. Taking the iteration
+count large first and then the band large proves the assertion.
+For their initial values, local uniform convergence of $\rho_nF$
+follows from nonexpansiveness of restriction and pointwise
+convergence on the compact image of each compact set. See
+\cite[Section~E1 and proof of Theorem~F.16, p.~159]{Adelic}.
+
+\paragraph{(AS) Admissible shifts.}\label{rd:AS}
+\emph{Call a shift $b'$ admissible if
+$b'\equiv(N/3)v\pmod{N\Z^2}$ for some $v\in\Z^2$ with
+$v\not\equiv0\pmod 3$. For every such $b'$, use
+the mesh $Ps+b'=a+f$ in the theta construction. In the coordinates of a reduced
+point $\tau$, keep the hole centres at $1/3+\Z+\tau\Z$.
+For each mesh point $f$ use the exit law of
+Lemma~\ref{ch:lem:exit} starting at $f_1+\tau f_2$. If the
+start lies in a closed hole, take the constant disk and stop
+immediately. On exit at the hole indexed by $n(f)\in\Z^2$ the
+classical knot reads
+$a+n(f)$ modulo $N$ at temperature $1$ and the remaining labels
+at $0$. On failure take $n(f)=0$. The auxiliary disks and knots
+may be chosen separately at each point.}
+
+To apply the local comparisons of \cite[Sections~F9--F13]{Adelic}
+to all these shifts, observe that at least one component of the
+offset has denominator three. Since $M,N$ are powers of two,
+the mesh misses the half-lattice and has one point in each
+mesh cell. The digit counts and the bounds for the singular
+values are uniform by Lemma~\ref{ch:lem:grid}. In (QS5)--(QS7)
+the hole offset and the gate formulas are unchanged. The exit
+and finite-range arguments, including (D$\infty$), apply to
+each of the eight possible shifts. One can take a common inner
+cutoff by taking their maximum. Only the original field is
+needed in the global energy estimate.
+In particular a change of cusp chart by a label matrix $L$
+compares the field for $b'$ with that for $Lb'$. The shifts
+form a finite set modulo $N\Z^2$. Lemma~\ref{sl:lem:labels}
+and Proposition~\ref{sl:prop:L3} give the change of frame used
+in Corollary~\ref{sl:cor:reduction}.
+
+\paragraph{(CS) Cusp cutoffs.}\label{rd:CS}
+For a cutoff beginning at height $Y$ take
+$\chi_Y(y)=\min\{1,\max\{0,\log(y/Y)\}\}$. Its hyperbolic slope
+is $y|\chi_Y'(y)|\le1$ almost everywhere. This choice implements
+the cutoff in \cite[Section~C10]{Adelic} for the polynomial
+growth allowed in Lemma~\ref{sl:lem:cutoff}.
+
+\paragraph{(U) Crossing from a quantum to a classical register.}\label{rd:U}
+Use the forward ray of \cite[Lemma~F.6 and proof of
+Theorem~F.8, pp.~140--141]{Adelic}. At the flowed state, suppose
+the translation by the retained digits on the quantum register
+has displacement at most $\Delta$. Adjoin a fresh classical
+register at the lower cap, where translation by those digits
+is free. Then along the ray the simultaneous translation
+has displacement at most $\Delta$, and at the upper cap
+the inverse quantum translation alone has displacement at most
+$\Delta$. In particular the classical translation alone then
+has displacement at most $2\Delta$ by the triangle inequality.
+
+\begin{proof}
+Use the first geodesic of \cite[Lemma~F.6]{Adelic} with fresh
+label $X$, quantum label $Y$, $a$ the bottom temperature
+tending to $-\infty$, and $b=c=u$. Start the top temperature
+of $X$ at $h=l$. The simultaneous displacement there
+is at most $\Delta$. At and beyond $u$ the coordinates are
+$X,Y-X$. The simultaneous translation fixes the varying factor
+$Y-X$, so its displacement is constant on that part of the ray.
+A convex function bounded above on a forward ray is
+nonincreasing. At the joint, in the original product coordinates,
+the inverse translation on $Y$ has the original displacement
+because $X$ is a passive factor. Compose the two translations.
+These statements remain true in the pointed limit, as the
+joint and the lengths of finite segments are preserved
+\cite[proof of Theorem~F.8, p.~141]{Adelic}.
+\end{proof}
+
+The same proof works for the one-wire test, for the joint
+test on disjoint factors of Theorem~\ref{fs:thm:F8}, and for
+the query $\{s\}_1+\tau\{s\}_2$ for every $\Im\tau>0$ after
+removing the part determined by the complementary labels.
+The factor $2$ is uniform in $\tau$. The dependence on $\tau$
+in Lemma~\ref{lem:thetaunique} comes from decomposing the
+removed part into $\lceil1+|\tau|\rceil$ bounded queries.
+The crossing also enters the slope in Lemma~\ref{lem:increment}.
+
+\subsection{Estimates for finite diagrams}\label{rd:sec:proofsteps}
+
+We state the bounds for one scale. Absolute constants in them
+are independent of $k$, the format and the requested accuracy
+as in Remark~\ref{rd:rem:effective}. The allowed dependencies
+of the inner approximation thresholds are specified separately.
+
+\paragraph{(F15) The shear test.}\label{rd:F15}
+\emph{Fix $7/10<\beta_+<1$. Let $0<t\le1$ with
+$\log(1/t)\le k^{\beta_+}$, let $J$ be
+a power of two with $J^2\le k^{1-\beta_+}$, and use the canonical
+activation of Propositions~F.11--F.12 with temperatures $1/4,3/4$.
+Let $d_k$ be the shear displacement of Lemma~\ref{lem:increment}.
+Use the digit $j$ and the symmetric frequency index $m'$ of
+\cite[Proposition~F.15, pp.~147--148]{Adelic}. The following bounds hold for all $k$
+above an absolute threshold.}
+\begin{enumerate}
+\item[(F15a)] \emph{the integer part, carry and rounding
+corrections, and the replacement of the marker by the step, cost
+at most an absolute constant $C_1$ in the full band convention,
+and the activation has displacement at most an absolute constant
+for every symmetric list of frequencies of modulus at most one;}
+\item[(F15b)] \emph{subtracting the two queries at half
+frequency costs at most the sum of their displacements plus
+an absolute constant $C_2$ for removal of the constant
+term by Lemma~F.2;}
+\item[(F15c)] \emph{on $|q-1|\le t/(4J^2)$ the displacement
+$D(q)$ of the Laurent diagonal with entries $q^{jm'}$ satisfies
+$D(q)\le4d_k+2C_1+C_2$, uniformly over the frequency lists;}
+\item[(F15d)] \emph{the harmonic majorant adds on the unit
+circle at most $C_h(J^2/k)\log(16J^2/t)$, with $C_h$ absolute.}
+\end{enumerate}
+\emph{These bounds hold uniformly in $t$ and in the admissible
+thermal data.}
+
+\begin{proof}
+Use the rounded shear of \cite[proof of Proposition~F.15]{Adelic}.
+At fixed $k$ the rounding contribution vanishes in the band limit
+by (F2) there. Changing the marker to the step changes the shear
+displacement by at most twice the marker distance in (T).
+For a source with integer part $a$ and fractional part $y$,
+the new fractional argument is the old one plus
+$\{ta\}+ty$ modulo one, up to rounding. The phase for $\{ta\}$
+costs bounded drift by Lemma~F.2 since $a$ is read hot. The
+carry takes a bounded number of values because $0<t\le1$, so
+Lemma~F.5 gives a bounded cost. The activation phase and its
+inverse cost $O(1)$ by Proposition~F.12 with frequency bound
+one. Conjugation by the shear and cancellation thus leave
+the $ty$ phase at cost at most $2d_k+C_1$, enlarging $C_1$
+to contain all these constants. The bounds are independent of
+the frequency list and of the admissible choices by the
+selection argument for (RC).
+
+Write $y=j/J+y'$ with $0\le y'<1/J$. The permutation
+$j\mapsto J-1-j$ fixes the step. Half the difference of
+the two arguments is $tj/J-t(J-1)/(2J)$. Removing the
+constant costs bounded drift by Lemma~F.2. This proves (b)
+with the two phase costs charged separately, giving
+$4d_k+2C_1+C_2$. For $J\ge2$ and $|q-1|\le t/(4J^2)$,
+$|Jm'\log q/(kt)|\le1$ since $|m'|\le J/2$ and
+$|\log q|\le2|q-1|$. Substituting these frequencies gives
+$q^{jm'}$ and proves (c). For $J=1$ the digit is zero.
+
+For (d), the comparison with the hot digit on p.~148 gives
+$D(q)\le 2T\sqrt{\log J}+C(J^2/k)|\log|q||$ with $C$ absolute
+by the drift formula and $|jm'|\le J^2$. Put $a=t/(4J^2)$.
+Outside $|q-1|<a$ add to the disk supremum the harmonic function
+\[
+ (C+1)\frac{J^2}{k}
+       \left(2\log\frac{2|q-1|}{a}-\log|q|\right).
+\]
+It is positive on the small boundary and dominates the growth
+at both zero and infinity. Apply the subharmonic maximum principle
+on an annulus with the disk removed, then exhaust at fixed
+$k,J,t$. On the unit circle the addition is at most
+$2(C+1)(J^2/k)\log(16J^2/t)$. This gives (d).
+\end{proof}
+
+The disk estimate in (F15c) and the majorant in (F15d) retain
+the additive errors as the shear coefficient varies. This gives
+the specified slope $(1-\beta_+)/256$ in Lemma~\ref{lem:increment}.
+The qualitative argument in Proposition~\ref{prop:jets} uses only
+the positive slope of \cite[Lemma~9.2]{Mon}.
+
+\paragraph{(PS) Relative laws and anchor comparisons.}\label{rd:PS}
+We record four details of the cloud calculations in
+Sections~\ref{sec:calibration} and~\ref{sec:diskcost}.
+\begin{enumerate}
+\item[(PS1)] For any three cloud points $u,v,w$, with $Q_{xy}$
+the increasing quantile function of $X_{xy}$ and $U$ uniform on
+$[0,1]$, one has
+\[
+             X_{uw}\le_{\rm cx} Q_{uv}(U)+Q_{vw}(U).
+\]
+Here $\le_{\rm cx}$ denotes domination of expectations of convex
+functions whenever the expectations exist. This is the convex
+order bound of \cite[proof of Lemma~B.5, p.~32]{Adelic} used
+in \eqref{eq:excess}. Indeed, the call at threshold $s+t$ is
+bounded by the sum of the two calls at $s,t$. The infimum
+over splittings of a fixed threshold is the call of the
+quantile sum. Split at a rank where that sum crosses the
+threshold, using the intervals between one-sided quantiles
+at a jump. The two excesses then have like signs almost
+everywhere. Equality of means follows from additivity of
+volume differences. Calls and the mean determine convex order.
+\item[(PS2)] In the two-wire construction of
+\cite[Lemma~H.3, pp.~186--187]{Adelic} take $0<a<b$ with
+$b=2a$, $(t_1,t_2)=(a,b)$ and $(b_1,b_2)=(0,b+a)$.
+The two-wire point is the midpoint of two products of wires of
+temperatures at most $2b$, up to permutations of the hub labels.
+Indeed the two endpoints in the common apartment are
+$((0,2b),(0,2b))$ and $((2a,0),(0,2a))$. Their top and
+bottom lists match up to permutation and the coordinate
+averages give the displayed lists. The Walsh transform
+interchanges the two temperatures $b,b+a$ on the spectator,
+so the second midpoint replaces it by $Q(b+a/2)$. Lemma~\ref{lem:capclip} uses $a=kU_*$.
+\item[(PS3)] For the annulus of Proposition~\ref{prop:recover},
+let $h$ be the inner exit probability. If the outer relative law
+is supported in $[-b,b]$, the truncation in
+\cite[Lemma~H.14, (H12)--(H13)]{Adelic} can be taken at $b$.
+Removing it changes $\|X_c\|_2$ by at most $(1-h)b$. At
+$b=A\mu/k$ the resulting loss after division by $h$ is at most
+$A\mu/(kh)$. Indeed the outer calls vanish at $b$ in both
+directions. Add (H12) in the two directions and integrate
+over $s\ge0$, changing variables $u=hs$ on the left. This gives
+\[
+ \|(|X_c|-(1-h)b)_+\|_2^2\le h^2\mathbb E_{\rm in}|X|^2 .
+\]
+The removed part is pointwise at most $(1-h)b$.
+\item[(PS4)] For the generating vectors and covectors of
+Lemma~\ref{lem:calibratesize}, the loops obtained by transporting
+an auxiliary shear out and back have the full-rank blocks of
+Lemma~\ref{lem:shortloop}(1). For the cold baseline the shear
+adds the transported vector times an external coordinate to
+the main block. For the hot baseline it adds the transported
+linear form to the external coordinate. Each uses one outward
+path and its reverse, as in
+\cite[proof of Proposition~H.10, pp.~197--198]{Adelic}.
+Indeed conjugating by $\operatorname{diag}(M,1)$ changes the
+two off-diagonal blocks $u,\ell$ to $Mu,\ell M^{-1}$
+respectively. Assign a distinct external coordinate to
+each generator. The product of shears of one orientation
+assembles the columns or rows, since all cross terms vanish.
+Their rank is the dimension of the span of the generators.
+\end{enumerate}
+
+\paragraph{(MP) Disks, specialization and transport.}\label{rd:MP}
+Use the units of Section~\ref{sec:rules} unless a different
+normalization is specified. We give the estimates in the order
+in which the geometric data are transferred to the arithmetic
+tests.
+\begin{enumerate}
+\item[(MP1)] For an $M$-Lipschitz map $f$ from the closed unit
+disk into the pad, its $W$ interpolation $g$ and $0<\rho<1/4$,
+one has
+\[
+  \sup_{|z|\le1/2}d(f(z),g(z))\le 33M\rho
+            +\sqrt{\log(2/\rho)J(f)/\pi}.
+\]
+For $|z|,|z'|\le3/4$, the automorphisms
+$\phi_z(w)=(w+z)/(1+\bar zw)$ differ on the circle by at most
+$2|z-z'|/(1-3/4)^2$, by subtraction of the fractions.
+Disk comparison at zero thus gives Lipschitz bound $32M$
+for $g$ there. Put $d_f=d(f,g)$ and use the cutoff $u$
+of \cite[proof of Lemma~9.4, pp.~73--74]{Mon}, equal to one
+through radius $1-2\delta$ and zero beyond $1-\delta$.
+The symmetric exchange inequality and local minimality there
+give, for $v=u d_f$ extended by zero and
+$E(v)=\frac12\int|\nabla v|^2$,
+\[
+ E(v)\le J(f)+O(M^2\delta\log^2(1/\delta)).
+\]
+For a centre in the half disk the circular mean at radius
+$\rho$ differs from $d_f$ at the centre by at most $33M\rho$
+for small $\delta$, and the mean at radius two vanishes. The
+radial estimate is
+\[
+ \left(\int_\rho^2\!\int_0^{2\pi}|\partial_t v|\,d\theta\,dt\right)^2
+ \le 2E(v)\cdot 2\pi\log(2/\rho).
+\]
+Divide by $(2\pi)^2$ and let $\delta$ decrease to zero
+at fixed $\rho$ to obtain the stated inequality. Simultaneous
+rescaling of distances by a factor $a$ and energies by $a^2$
+preserves the inequality.
+\item[(MP2)] For the pad map of Lemma~\ref{lem:disktime}, a
+lowering entry $a\,dz$ has density
+$|a|^2H(W_{i-1,1-i},W_{i,-i})$ in the units of
+\cite[Section~D2]{Adelic}. In rank $n$, for frame and derivative
+bounds $B_0,B_1$, the normalized energy satisfies
+\[
+ J(x)\le \pi n^6B_0^2B_1^2T^{-2}
+             \max_i h(W_{i-1,1-i},W_{i,-i})/k .
+\]
+Indeed the square root of the density is subadditive and
+there are at most $n^2$ entries of modulus at most $nB_0B_1$
+on unit tangent vectors. The coefficients here are the
+entries of $g^{-1}dg$ in a signed orthonormal frame. Its
+diagonal blocks act trivially and the raising entries are
+the adjoints paired with the lowering entries in the density
+of \cite[Section~9.4b]{Mon}. Integrate over the unit disk,
+divide by $rT^2$ and use $h=kH/r$.
+\item[(MP3)] In the same disk comparison, interpolation commutes
+with precomposition by $w\mapsto(w+z)/(1+\bar zw)$ for
+$|z|\le1/2$. Thus the estimate at the centre applies at $z$
+with the same error, as in \cite[Claim~9.5]{Mon}. This follows
+by conformal invariance and uniqueness of $W$ interpolation.
+Only the boundary comparison is transported by the automorphism.
+\item[(MP4)] For the change of law in \cite[Lemma~10.3, p.~85]{Mon},
+identify an extension with the product of its kernel and
+quotient using lifts $u_j$ of generators of the $m$ cyclic
+quotient factors of orders $n_j$, with digits in $[0,n_j-1]$.
+Let the state have caps $[-J,U_*-J]$ for both laws.
+For every $\epsilon>0$ one can choose the stabilization at
+fixed $k$ so that after the cloud limit the distance between
+the two recentered states is at most
+$\epsilon+2U_*\sqrt{m\log 2/r}$. Subsequent common contractive
+flows preserve this bound. Indeed the two subtraction readings
+differ in the kernel by the sum, with fixed sign, of $n_j u_j$
+over the positions with a borrow. Both conditional entropies
+are at most $m\log 2$ per replica. At bottom zero the
+commutator with addition into a fresh lower anchor makes the
+starting discrepancy arbitrarily small by the lower cap,
+as in the proof of the cited lemma. Use contraction for this
+discrepancy and \cite[Lemma~D.2, (D1)]{Adelic} for heating
+from a common start for time $U_*$.
+\item[(MP5)] Recentering commutes with $W$ interpolation of
+the disks of Section~\ref{sec:assembly} at each fixed $k$.
+Equivalently, recentering the interpolant gives the interpolant
+of the recentered boundary data. By \cite[Section~10.2f]{Mon}
+translation, adjoining the template and changing register
+coordinates preserve interpolation. For the remaining flow
+the original disk has scaled Busemann value zero. Flowing
+the boundary for time $u$ and interpolating moves each point
+by at most $u\sqrt{L_X}$ by comparison and decreases that
+value by at least $uL_X$ by subharmonicity. Equality in the
+$\sqrt{L_X}$-Lipschitz bound identifies the directed ray.
+At speed zero comparison alone suffices.
+\item[(MP6)] For every finite diagram of the kind in
+\cite[Section~11.4, pp.~95--97]{Mon}, chosen before constructing
+the Cauchy gates, and every $\epsilon>0$, there exists
+$n_1$ such that for each dyadic replica count $n_0\ge n_1$
+there is a simultaneous cloud realization preserving the specified
+distances and transport energies to within $\epsilon$. Repeated
+occurrences of a register use the same representative. Include
+the signed exchanges with fresh anchors among the permutations
+being tested. In the notation of Section~\ref{sec:calibration},
+$\sigma_b^2$ is geodesically convex in either entry, as is
+the fourth moment, and clipping between shifts $\pm LR_0$
+has distance error $\sigma_{\sqrt2 L}$ from the unclipped state
+relative to the baseline. For the realization assertion use
+the simultaneous approximation of that section, keeping its
+spectator identifications across all product decompositions.
+First approximate on a common finite set of spectator
+blocks at one dyadic level in the completed centred spaces.
+Here doubling multiplies squared distances and energies by
+two and preserves their values per replica. Only after
+doubling to the chosen count do we approximate at a common
+finite bottom, choosing fresh representatives of the shared
+factors. This order prevents amplification of a centring
+error. The Cauchy gates are made at the actual replica count.
+For convexity integrate the sum of the two directed calls against
+$2\id_{[b,\infty)}(u)\,du$ or $12u^2\,du$ on the positive
+half-line, respectively. The calls are convex by the disk
+comparison there. The two-chain formula clamps each raw
+relative coordinate to $[-LR_0,LR_0]$, giving the stated
+cutoff in distance units.
+\item[(MP7)] Take a disk $G$ as in \eqref{eq:realize} and the
+windows of Proposition~\ref{prop:volumetest}. At fixed $k,n_0$,
+let $d_{\rm win}$ be the root mean square distance from the
+innovations of its samples to repetitions of $G(0)$ after the
+cloud limit. For $P=N/m$ as in that proposition one has
+\[
+ d_{\rm win}\le
+ \sup_{|s|\le\exp(-C_1k)}\operatorname{dist}(G(s),G(0))
+ +\sqrt2\left(2b_0+\sqrt{(4L+b_0)(b_0+8Lf_0)}\right),
+\]
+Here $b_0,f_0$ are the errors of
+\cite[proof of Proposition~12.3, pp.~110--111]{Mon}. Explicitly,
+with $u_1=S_0/5-\log 2$ and $u_2=C_1 k-4S_0/5-\log 2$, take
+the cloud limits of
+\[
+ b_0=\max_a\frac{\lambda_0(m-1)u_a}{R_0},\qquad
+ f_0=\min\left\{1,\frac{4LR_0}{\lambda_0 N\min_a u_a}+\frac1P\right\}.
+\]
+The disk class and the two order bounds in \eqref{eq:realize}
+are exactly those used for the diagonal changes of that proof.
+In its metric $d_0=\operatorname{dist}/\sqrt2$ each change moves
+the repeated centre by at most $b_0$. Between the changed
+arrays the absolute relative variable is at most $4L+b_0$.
+Its mean over windows is at most $b_0+8Lf_0$ by valuation.
+Indeed the mean individual volumes increase by at most
+$b_0R_0/2$ each, and the meet loses at most $4LR_0$ on the
+exceptional fraction $f_0$ of windows. Here the approximation
+errors go to zero at fixed $k,n_0$ by \cite[Lemmas~12.1--12.2]{Mon}.
+Bound the second moment by the product of these two bounds
+and apply the triangle inequality. Returning to our metric
+gives the displayed factor $\sqrt2$. The choices of $N,m$
+in Proposition~\ref{prop:volumetest} give $b_0\le2C_1\theta$
+and $f_0\le40L/H_0+1/P$.
+\item[(MP8)] For Lemma~\ref{lem:test} we specialize the bridge inequality
+\cite[Proposition~A.12]{Adelic} as in
+\cite[Section~13.4, pp.~118--120]{Mon}. Write $g=\sqrt{r_0}$,
+take a nonzero coefficient $C_p$ at fixed $k,n_0,B$, and
+designate two groups of legs of dimension $d_0^p$ each.
+If $\mu$ is the bridge margin for separation by $g$ on each
+side, the bridge contributes at least
+\[
+ \frac{\lambda_0}2\log d_0-\frac{2\mu}p
+       -\frac{\lambda_0^2\log d_0}{g}
+\]
+per copy to the sum of the expected local gains at infinity
+and above two, plus the scaled log norm terms at the other
+finite places, all with full field weights. Indeed the last
+loss before division by $p$ is
+$g\log_2(d_0^p)\log\cosh(\lambda_0\log(2)/g)$, so use
+$\log\cosh u\le u^2/2$. The local gain is
+$P_v(C_p)-H_h(C_p)$, with $P_v$ the sampled local functional.
+The coefficient extraction \cite[(13.8)]{Mon} holds separately
+for each functional in the support. Consequently one must
+average the nonnegative shortfalls over these functionals
+as well as over places. The proof of Lemma~\ref{lem:test}
+performs the extraction and this averaging before taking the
+cloud limit.
+\item[(MP9)] At a finite place the loss in log radius on the
+split sheet of Proposition~\ref{prop:levelheight} is at most
+$\log_2|\Gamma_2|\log |4|_v^{-1}$ in the coordinate of that
+sheet. Indeed the kernel $\Gamma_2$ of reduction to level two
+is a $2$-group. After root extraction the simple-root chart
+identifies the torsor with its inertia model on a smaller
+punctured disk. Over the completed algebraic closure
+\cite[Lemma~H.13]{Adelic} extends this marking up to the
+original radius multiplied by $|4|_v^{\log_2|\Gamma_2|}$.
+Take logarithms. The conversion to the base coordinate costs
+the initial exponent $e_0$, as in
+\cite[proof of Proposition~11.2]{Mon}.
+\item[(MP10)] For the assignments $p(F),n(F)$ of
+Section~\ref{sec:flagcost}, write defects in units $Tr_0$.
+For a constant block of real dimension $m$ the defect in
+either direction of a change $g$ is at most
+\[
+ \frac{m}{r_0}\log(2+\|g\|+\|g^{-1}\|).
+\]
+Indeed the two unitary factors fix the product. For each
+singular value $s$ the contribution per real coordinate is
+$\log(1+s^{\pm2})/(2r_0)$ by \cite[(E3)]{Adelic}.
+For an elementary shear from a lower index to a higher one,
+use the inverse transpose on labels. Its off-diagonal arrow
+runs from higher to lower. Factor it through the identity
+arrow in that direction and multiplication by the coefficient
+$z$ up to sign. The additional defect is bounded by
+$\log(1+|z|^2)/(2r_0)$ per real coordinate by (E3), with zero
+cost at $z=0$. Add the diagonal identity defects and the
+off-diagonal bound by the row and column rules of
+\cite[Lemma~D.4 and Proposition~E.10]{Adelic}. The inverse
+shear has the same estimate. Use the truncated order filtration $F'$ on the source
+quotient and the line of weight $-2d$ with indices $0,2d$ on
+the target, as in \cite[Lemma~9.3 and Proposition~7.1]{Mon}.
+The passage to general adapted frames and the resulting size
+inequalities are given in Lemma~\ref{lem:framecost} and
+Corollary~\ref{cor:sizeerrors}.
+\end{enumerate}
+
+\subsection{Dependence on the parameters}
+
+The role of the scale estimates is to control the errors that
+remain after the inner limits. In particular, (RC) gives the
+fixed-precision threshold for the energy estimate of
+Theorem~\ref{er:thm:main}. Estimates (T) and (TE) control the
+growth of the tail constants through the recursive grid in
+Theorem~\ref{go:thm:gridsweep}. The phase and field estimates
+enter the first square in Corollary~\ref{fs:cor:claimD} and
+the motion bound in Theorem~\ref{ch:thm:claimC}. The estimates
+for finite diagrams are used with these rates in
+Proposition~\ref{prop:joint}.
+
+The count $n_1$ in (MP6) can depend on the chosen embeddings, thermal data and diagram.
+The common successful counts in
+Proposition~\ref{prop:volumetest} are cofinal, so only finiteness
+of $n_1$ is needed. The additional numerical assumptions in
+Appendix~\ref{sec:constants} concern the explicit values of the
+bounds and play no role in Theorem~\ref{th:uniformrow}.

@@ -1,0 +1,263 @@
+% !TEX root = separation.tex
+\subsection{Finite choices in the approximation argument}\label{sec:finite}
+
+We record finite bounds for the choice of a sheet. In particular
+one can choose the number of jet conditions after fixing a gap
+exponent but before prescribing how small the degree of the root
+cover must be. This order matters when the dimension varies.
+
+For a tuple $X$ of at most $M$ coordinates of modulus at most
+$8$, let $G(A,\kappa)$ on a subtuple $A$ denote the condition
+\begin{equation}\label{eq:basegap}
+ |P(A)|>\exp(-K^{1-\kappa})
+ \quad(0\ne P\in\Z[A],\ \deg P+\log\|P\|_\infty\le K^\kappa)
+\end{equation}
+at the current power of two $K$. Write $\mathrm{size}(P)$
+for degree plus logarithmic maximum coefficient norm over $\Z$.
+Assume $0<\kappa\le 1/10$ with integral reciprocal.
+
+\begin{lemma}[Finite polydisk estimate]\label{lem:polyfinite}
+Suppose $G(A,\kappa)$ holds. Put $\xi=\kappa/16^{M+1}$.
+There is a primitive-recursive function $P_0(M)\ge2$ such that
+for $K^\xi\ge P_0(M)$ there is no nonzero integer polynomial $P$ of degree at most $D$,
+for any integer $D\ge1$, with
+\[
+  \log\|P\|_\infty\le D K^\xi,\qquad
+  \log\sup_{\|w-A\|_\infty\le e^{-2K}}|P(w)|
+                               \le -D K^{1-\xi}.
+\]
+\end{lemma}
+\begin{proof}
+We quantify the induction of \cite[Lemma~2.4]{Mon}.
+At a given step write $u$ for the current exponent, initially
+$\xi$. It suffices to pass from $r$ variables to $r-1$ with
+exponent $16u$. Thus throughout a positive-dimensional step
+$u\le \kappa/16$. The zero-variable case is impossible.
+
+Factor $P$ over the integers. With the degree of each
+nonconstant irreducible factor divided by $D$ as its weight,
+the weighted sum of its log coefficient norms per degree is at
+most $K^u+C_M$. The weighted sum of the positive parts of the
+negative log suprema per degree is at least $K^{1-u}-C_M$.
+These follow from the product inequalities of
+\cite[Section~2.1]{Mon}, also after translation and rescaling
+for the supremum. The latter summands before weighting are at
+most $2K+C_M$ by Cauchy's estimate and translation back to the
+origin. Here and below $C_M$ can be enlarged by a fixed
+primitive-recursive function of $M$, since the estimates use
+at most $M$ applications of the one-variable coefficient bound
+$2^{\deg P}$ and the binomial theorem on $|A_i|\le8$.
+
+Factors with negative log supremum per degree at least
+$L=K^{1-u}/2$ therefore have total weight at least $K^{-u}/10$.
+Choosing one of least log coefficient norm per degree gives
+a primitive irreducible $F$ of degree $d$ with
+\[
+           \log\|F\|_\infty\le dK^{3u},\qquad
+           \log\sup|F|\le-dL .
+\]
+If $d\le K^{\kappa/2}$, its size is at most $K^\kappa$,
+contradicting $G(A,\kappa)$. Otherwise take a variable of
+degree $b\ge d/r$ and form the resultant with its derivative.
+The resultant is nonzero, of degree at most $2d^2$ and log
+coefficient norm at most $d^2 K^{4u}$ by determinant expansion.
+This last estimate uses $\log(d+1)\le d$ and holds for all $d$.
+
+Translate that variable to its center. In the first
+$q=\lfloor dL/(16rK)\rfloor$ rows of the Sylvester matrix
+ordered by increasing monomial degree, the entries on the
+projected disk have modulus at most
+$d\exp(-dL+2Kq)\le\exp(-dL/2)$ by Cauchy's estimate.
+Here $q\ge dL/(32rK)$ by the lower bound on $d$.
+The remaining entries have log modulus at most
+$d(K^{3u}+C_M)$. The determinant therefore has log supremum
+at most
+\[
+            -d^2 K^{1-2u}/(256r)+C_Md^2 K^{3u}
+                  \le -2d^2 K^{1-16u}.
+\]
+This gives the next step with degree budget $2d^2$. All size
+requirements follow by taking $K^\xi$ larger than a fixed
+primitive-recursive function $P_0(M)$ of $M$.
+\end{proof}
+
+\begin{proposition}[Finite choice of scales]\label{prop:scales}
+Let $\eta=\kappa/(2\cdot16^{M+1})$ and let $A$ be a nonempty
+subtuple satisfying $G(A,\kappa)$. For every omitted coordinate
+$x$ suppose $G((A,x),1/b)$ fails. There is a primitive-recursive
+$C(M)\ge 10$ for which the following holds for
+$b\ge C(M)/\eta$ and $K\ge 2^{C(M)b^2}$. There is a simultaneous
+root cover as in Lemma~\ref{lem:sheets} over the polydisk of
+radius $e^{-K}$ with
+\begin{enumerate}
+\item distance of its chosen sheet from $X$ at most
+$\exp(-K^{1-5/b})$ and total degree at most $K^{C(M)/b}$,
+\item each nonzero value on that sheet of an integer polynomial
+of size at most $K^{1/b}$ bounded below in modulus by
+$\exp(-K^{1-\kappa/2})$,
+\item for any additional connected finite \'etale cover of
+degree $D$ over the chosen component, packet returns as in
+Lemma~\ref{lem:sheets} with
+\[
+           (1+h_X+\log K)/\delta'\le D K^{1-\eta/2}.
+\]
+\end{enumerate}
+Here $h_X$ is the absolute logarithmic height of the coordinate
+tuple on the original root cover. No bound on the degree of
+the closed point supplying the returns is asserted.
+\end{proposition}
+
+\begin{proof}
+Take $C(M)^3\ge\log P_0(M)$. Then the range of $K$ is inside the
+range of Lemma~\ref{lem:polyfinite}: with $\xi=2\eta$,
+\[
+ \log K\ge C(M)b^2\log2\ge\frac{C(M)^3\log2}{\eta^2}
+   \ge\frac{\log P_0(M)}{2\eta}=\frac{\log P_0(M)}{\xi},
+\]
+since $\eta\le1$ and $2\log2>1$.
+For each omitted coordinate take a witnessing integer polynomial
+of size at most $K^{1/b}$. By the product estimate just used,
+a primitive irreducible factor has size at most $K^{2/b}$ and
+value at most $\exp(-K^{1-2/b})$. Indeed there are at most
+$K^{1/b}$ factors and the content has modulus at least one.
+It must involve the omitted coordinate by $G(A,\kappa)$.
+The leading coefficients and resultants with the last
+derivatives have size at most $K^{C_1(M)/b}$ by the Sylvester
+formula, with $C_1$ primitive recursive. Take $C(M)$ large
+enough that $C_1(M)/b\le\eta/8$. Thus all have modulus at
+least $\exp(-K^{1-\kappa})$ at $A$. On the disk of radius
+$\exp(-K^{1-\kappa/2})$ this persists with a factor $1/2$,
+by bounding the derivatives there by
+$\exp(K^{2C_1(M)/b})$. At the center factorization in the
+omitted variable gives a root at distance at most
+$\exp(-K^{1-4/b}/2)$. These roots extend across the larger
+disk since it is simply connected. The univariate root bound
+gives log modulus at most $3K^{1-\kappa}$ there. Cauchy's
+estimate on half that disk bounds their variation on the
+disk of radius $e^{-K}$ by $e^{-K/2}$. This proves the
+distance estimate. Multiplying degrees bounds both the degree
+of the simultaneous cover and the degree of a field of
+definition of its geometric component by $K^{2M/b}$.
+
+To check the gap for a polynomial $P$, eliminate the omitted
+coordinates from $T-P$ by successive resultants with their
+individual equations. Over the function field the result is
+a nonzero scalar times the product over all choices of roots.
+Remove the largest common power of $T$. The remaining nonzero
+constant coefficient, as well as the entire polynomial, has
+size at most $K^{C_2(M)/b}$. Indeed each resultant replaces
+a size bound $H\ge 2$ for the input polynomials by at most
+$(2+M+H)^{10}$, by determinant expansion, and there are at
+most $M$ eliminations. Again take $C_2(M)/b\le\eta/8$.
+The bound at $A$ on this constant coefficient persists with
+a factor $1/2$ on the disk just as above. Applying the root
+bound to the reciprocal polynomial proves item~2, including
+at points where other root choices give zero.
+
+For the last assertion work at the individual scale $K$.
+In the notation of \cite[Section~2.6]{Mon}, let $u$ be a smooth
+conjugation-invariant cutoff, supported in the base polydisk
+and its conjugate and equal to one on the polydisk of radius
+$e^{-2K}$ at the retained tuple. Apply the numerical criterion
+in the proof of Lemma~2.6 there to $H+[2-K^{1-\eta}u]$.
+Indeed, pseudo-effectivity would give a nonzero integral section
+of $j(2H+[4-K^{1-\eta}u])$ of sup norm at most one for some
+$j\ge1$. The dehomogenized polynomial has degree at most $2j$.
+Cauchy's inequality on the unit polydisk bounds its log coefficient
+norm by $j(\log(1+M)+4)$. On the small polydisk its log supremum
+is at most $j(\log(1+81M)+4-K^{1-\eta})$, since the retained
+coordinates have modulus at most eight. These bounds satisfy the
+two forbidden inequalities of Lemma~\ref{lem:polyfinite}, with
+$\xi=2\eta$ and degree budget $2j$. For example it suffices that
+$K^\xi$ dominate both fixed logarithmic constants,
+$K^{1-\eta}\ge2(\log(1+81M)+4)$ and $K^\eta\ge4$.
+The criterion therefore gives the model $Y$, polarization and
+probability measure $\nu$ of that proof, with normalized height
+intersection $M_0$ and $\rho=\int u\,d\nu>0$ satisfying
+$M_0+2<K^{1-\eta}\rho$. This step uses just the base polydisk.
+
+Now fix any of the extra covers in item~3 at this scale. Over the
+field $E$ of the chosen geometric root component, enlarged to
+contain $\ii$, its composite over the base has degree $e$ at
+most $D K^{2M/b}$. This degree includes any additional constant
+extension, as in \cite[Remark~2.7]{Mon}. On the model of the
+cover use the pulled-back polarization. The normalized intersection
+for the base height remains $M_0$ by the projection formula.
+On a dense open where the model agrees with the cover, choose a
+compactly supported cutoff $\psi$ on the base sheet of integral
+greater than $\rho/3$. The omitted closed locus has measure zero
+and the mass on the base polydisk is at least $\rho/2$.
+For each specified lift, use the test supported on that lift and
+its conjugate, with amplitude $[E:\Q]/2$ as in Section~2.7 of
+the reference. Their normalized intersections are greater than
+$\rho/(3e)$. Approximate the height intersection and this finite
+list of tests by one closed point, with tolerance smaller than
+$\min(1,\rho/(12e))$. Then $1+h_A\le K^{1-\eta}\rho$ and the
+fraction over the specified embedding of $E$ in each packet
+exceeds $\rho/(4e)$. Dividing by $[E:\Q]$ converts to absolute
+mass, at least $\rho/(4D K^{4M/b+1/b})$ after absorbing the fixed
+enlargement by $\ii$. In particular the degree of the returned
+point and the tolerance for finding it may depend on the extra
+cover. Neither enters the base threshold on $K$.
+
+The root height bound gives
+$1+h_X\le K^{C_3(M)/b}(1+h_A)$ by summing coefficient heights
+of the defining polynomials evaluated at the base point.
+Here $C_3$ is primitive recursive by the degree and coefficient
+bounds above. Since $1+h_A\ge1$, we can bound the numerator
+including $\log K$ by $(1+\log K)K^{C_3(M)/b}(1+h_A)$.
+Take $C(M)$ large enough that $4(1+\log K)\le K^{3/b}$ for
+$K\ge 2^{C(M)b^2}$, and $(4M+C_3(M)+4)/b\le\eta/2$.
+Cancellation of $\rho$ proves item~3 uniformly in the degree
+$D$ at the prescribed scale.
+\end{proof}
+
+\begin{corollary}[Tests of larger size]\label{cor:scalesrange}
+The function $C(M)$ in Proposition~\ref{prop:scales} can be
+chosen so that item~2 extends as follows. Let $A'\ge1$ be an
+integer and suppose in addition $b\ge A'C(M)/\eta$. Then each
+nonzero value on the chosen sheet of an integer polynomial of
+size at most $K^{A'/b}$ is bounded below in modulus by
+$\exp(-K^{1-\kappa/2})$.
+The same bound holds on a lifted sheet presented over the
+original retained tuple $A$ by at most $M$ individual
+univariate equations of size at most $K^{2A'/b}$ with
+nonvanishing leading coefficients on the disk. Each equation
+uses only $A$ and its own root variable.
+\end{corollary}
+\begin{proof}
+Repeat the proof of item~2 with the size bound $H=K^{2A'/b}$,
+which covers the polynomial and the root equations. Take
+$C(M)\ge M+2$, so that $H\ge 2+M$ and $K^{1/b}\ge 4$. Each
+resultant then replaces $H$ by at most $(2H)^{10}$. After at
+most $M$ eliminations the size is at most
+\[
+     (4H)^{10^M}\le K^{3A'10^M/b}.
+\]
+Take also $C(M)\ge 24\cdot 10^M$. Then this exponent is at
+most $\eta/8$. The resultant gives an equation for the
+test value on every choice of roots, including the lifted
+sheet. After removing its largest common power of the
+value variable, its constant coefficient is a nonzero
+polynomial in the original $A$ of the same size bound.
+The gap at $A$ and the reciprocal root bound now apply
+as in item~2.
+\end{proof}
+
+\paragraph{Choice of the subtuple.}
+The proposition allows a further lower bound on $b$ depending
+on $M$ and $1/\kappa$, for instance to accommodate the dimension
+of a representation. Write $b(r)\ge 2C(M)16^{M+1}r$ for the
+resulting choice when $\kappa=1/r$. Starting with $r_0=10$,
+form $r_{i+1}=b(r_i)$ for $0\le i\le M$. Start the tuple with
+an auxiliary coordinate satisfying $G(A,1/10)$. At a single
+scale one can choose it in $(0,1)$ by the length estimate in
+Section~\ref{sec:scale}, whose single-scale bound is less than
+one for $K$ larger than an absolute constant. If some additional
+coordinate can be retained at exponent $1/r_{i+1}$, retain it
+and continue. Otherwise use the proposition at $r=r_i$,
+$b=r_{i+1}$. The process stops after at most $M$ tests of
+whether the tuple can be enlarged. This uses only primitive
+recursion when the additional lower bound on $b$ does.
+
+\subsection{Approximation along a sequence}

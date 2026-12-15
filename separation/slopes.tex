@@ -1,0 +1,485 @@
+% !TEX root = separation.tex
+\section{The coefficient slope and the auxiliary level cover}
+\label{sec:slopes}
+
+In the height argument of \cite[Proposition~11.2]{Mon} the
+cover of level two is fixed before $k$ varies. For growing
+rank we need a uniform bound for its local splitting radii.
+The following argument avoids estimating the complexity
+of algorithms to compute \'etale cohomology. It uses
+algebraicity and a degree bound for that cover.
+
+\subsection{A height estimate for covers of a line}
+
+Let $b$ be a tuple in a number field $E$ and $h_b$ the
+sum of the logarithmic heights of its coordinates.
+We work over $\overline{E(u)}$ with $u$ transcendental.
+For each finite place $v$ give $u$ the Gauss valuation
+of radius one, and choose an extension to the algebraic
+closure. The weights $n_v$ are those of $E$. In the
+following lemma the format consists of integer upper
+bounds for the numbers of parameters, degrees, coefficient
+bit sizes and the degree $d$ of a finite cover.
+
+\begin{lemma}[Local splitting on a line]\label{lem:splitline}
+Let $P(b,u,Z)$ be a nonzero polynomial in $Z$ after
+evaluation, with the indicated integer data. Let a
+smooth projective curve, possibly disconnected, map
+finitely to the projective $Z$-line over $\overline{E(u)}$
+with degree at most $d$. Suppose all branch points are
+zeros of $P$ or infinity and the map is unramified
+over zero. There are $a_v\ge0$, depending only on the
+base data and format, with
+\[
+           \sum_{v\nmid\infty} n_v a_v\le C(1+h_b)
+\]
+for a primitive-recursively bounded $C$, such that the
+cover splits over $|Z|_v<\exp(-a_v)$ after completion
+over an algebraically closed extension. Every choice
+of a point over zero extends to a section on that disk.
+\end{lemma}
+\begin{proof}
+First observe that if a finite set of scalars is
+described by a formula of bounded format over $b,u$
+in algebraically closed fields, all of its elements
+have a common bound for $\log^+|\cdot|_v$ of this type.
+Eliminate quantifiers and take the nonzero univariate
+polynomials of positive degree in the resulting Boolean
+combination. Each element must be a root of one of
+them, since outside their zeros the truth value is
+constant. For a nonzero coefficient polynomial in
+$u$ its Gauss norm is the maximum of the norms of its
+coefficients. The positive log of that norm and of
+its reciprocal are bounded in weighted sum by the
+sum of the heights of the nonzero coefficients.
+These heights are at most a bounded multiple of
+$1+h_b$ by evaluation. Apply the nonarchimedean root
+bound and sum over the finitely many polynomials.
+For an explicit primitive-recursive format bound, write a Boolean
+condition as a disjunction of sign conditions. In one such condition
+let $f_i$ be the equations, let $g$ be the product of the
+inequations (the empty product is one), and bound the degrees of the
+$f_i$ by $D$. Over an algebraically closed field there is a common
+zero of the $f_i$ at which $g$ does not vanish if and only if
+$g^{D+1}\notin(f_i)$. Indeed, if some $f_i$ is nonzero, a generator
+of the ideal has degree at most $D$, and the criterion follows by
+factoring it into linear factors with multiplicities. If all $f_i$
+vanish identically, the criterion says exactly that $g$ is nonzero.
+Membership is a finite linear system in the coefficients of the
+multipliers. To see the degree bound, fix a nonzero $f_i$ and reduce
+every other multiplier modulo $f_i$; the discarded multiples can
+be absorbed into the multiplier of $f_i$, whose degree is then at
+most $\max\{\deg(g^{D+1}),2D\}$. This bound also suffices when
+all equations vanish. The minors of this system and its augmentation
+express solvability over every specialization. Their sizes and
+integer coefficient lengths have primitive-recursive bounds under
+one elimination step. Iterating this step and taking complements
+gives the asserted bound for arbitrary quantifier alternations.
+
+Here is a bounded presentation for the covers. Fix
+the actual degree $d'\le d$. The direct image of the
+structure sheaf is a locally free algebra on the
+line and splits as a bundle
+$\bigoplus_{j=1}^{d'}\mathcal O(-a_j)$ by
+Grothendieck's splitting theorem \cite{SW}.
+All $a_j\ge0$, since after twisting by $-1$ there are
+no global sections by pullback to each component.
+The determinant of the trace form has degree
+$2\sum a_j$. At a point of ramification index $e$
+the contribution is $e-1$ since in completed local
+coordinates the map is $t\mapsto t^e$ in characteristic
+zero. This also follows by taking the discriminant of
+$X^e-Z$. Consequently
+\[
+               2\sum a_j\le d(1+\deg_Z P).
+\]
+For each splitting type use multiplication entries
+of degrees $a_i+a_j-a_l$ for the component into
+summand $l$, with negative degrees meaning zero.
+Include the unit. The algebra identities are polynomial
+identities in these coefficients. Smoothness is the
+Jacobian test on the two affine charts for the relative
+spectrum, given by the unit and multiplication table
+on the basis generators. Require an invertible trace
+form where $P\ne0$ on the affine line and also at zero.
+These are bounded first-order conditions. Two such
+algebras are isomorphic precisely when there is a
+bundle change and inverse respecting multiplication
+and unit. These too are matrices of homogeneous
+forms of the specified degree differences. Thus the
+equivalence relation has bounded format.
+
+There are only finitely many equivalence classes. Embed the
+coefficient field in $\C$ and remove infinity and the $s$ distinct
+finite roots of $P$. The restriction of each cover is a topological
+cover of degree $d'$. To bound the number of such covers, cover the
+complement of each root by the four open half-planes to its left,
+right, above and below. Intersect one choice per root. The resulting
+at most $4^s$ open sets cover the punctured line, and every nonempty
+set and pairwise intersection is convex. Label the sheets over each
+nonempty set. On an overlap the transition permutation is constant
+by connectedness. These permutations determine the glued cover up
+to isomorphism, so there are at most $(d'!)^{(4^s)^2}$ topological
+types. This argument also allows disconnected covers.
+By the Riemann existence theorem \cite[Theorem~3.4]{Milne}, an
+isomorphism over the punctured line induces an algebraic isomorphism
+there. Uniqueness of normalization extends it across the missing
+points. The polynomial isomorphism test above then gives descent
+to the algebraically closed coefficient field.
+
+We need a finite set of presentations meeting every
+class, with bounded defining formula. For each class
+project to the first scalar coordinate. If the projection
+is finite retain every value. Otherwise it is cofinite
+and the size of its complement is bounded by the sum
+of the degrees in a univariate quantifier elimination
+for this projection, with the class representative
+as parameter. Retain all permissible integers from
+zero through this bound. Both tests are definable,
+since the generic truth value of a univariate Boolean condition
+is obtained by setting each atom to the assertion that all its
+coefficients vanish. This value is false precisely for finite
+projections. Repeat on each retained fiber with the next
+coordinate. The rule depends only on the class,
+so existentially quantifying the original representative
+gives a finite set of tuples of bounded defining format.
+This procedure uses only primitive recursion on the
+number of coordinates and the elimination bounds.
+
+At zero choose a linear combination of the algebra
+basis separating the $d'$ points of the fiber. Its
+coefficients can be integers between zero and $d^2$,
+by avoiding at most $\binom{d'}2$ hyperplanes on
+this grid. The characteristic polynomial of its
+multiplication matrix has $d'$ distinct roots at zero.
+For each retained table and each grid vector, take its monic
+characteristic polynomial $Q(Z,Y)$. Also take
+$Y(Y-D(Z))$, where $D$ is the determinant of the matrix
+whose columns are the powers of the chosen element in the table
+basis, starting with the unit. This is a finite definable family
+of polynomials of bounded format. For the separating vector,
+$D(0)\ne0$ by the Vandermonde determinant at the split fiber.
+
+Keep all raw coefficients of the family in one finite definable set.
+For each member $F$ with simple fiber at zero put $f(Y)=F(0,Y)$.
+The inverse of $\operatorname{Res}(f,f')$ is definable from the
+coefficients of $f$ by the Sylvester determinant and one equation
+for its reciprocal. The resultant is nonzero, including when
+$f$ has degree one. Adjoining these values, the roots $s$ of $f$,
+the inverses of $f'(s)$, and the inverses of the differences of
+distinct roots preserves finiteness and bounded format. The same
+holds for the coefficients of $F(Z,s+W)/f'(s)$. Apply the scalar
+estimate to this enlarged set to obtain $M_v\ge1$ bounding all
+its absolute values, with
+$\sum n_v\log M_v\le C(1+h_b)$.
+
+On a closed disk of radius $r<M_v^{-2}$ solve the normalized
+equation for $W$ by iteration from zero. Isolating its linear
+term $W$ gives a map of the ball $\|W\|\le M_v r$ into itself:
+the terms independent of $W$ are divisible by $Z$, and the
+coefficient of $W$ in the remainder is also divisible by $Z$.
+The terms of degree at least two in $W$ give Lipschitz constant
+at most $M_v^2r<1$, which also bounds the mixed linear term.
+The iterates are polynomials in $Z$ and converge uniformly on
+each such disk. Their limits for different roots are distinct,
+since their displacements have norm at most $M_vr<M_v^{-1}$.
+Monicity and the number of roots give the factorization in every
+fiber. Applied to $Y(Y-D(Z))$, this proves $D(Z)\ne0$ on the
+same open disk. The adjugate formula therefore expresses each
+original basis coordinate as a polynomial in the selected root
+with regular analytic coefficients there. This gives a section
+through every point over zero. Isomorphism of the two-chart
+presentations transports the sections to the given cover.
+Take $a_v=2\log M_v$.
+\end{proof}
+
+\subsection{Application to the frame torsors}
+
+Use the algebraic charts, arcs, line coordinates, and
+chosen vertices of \cite[Section~11.1]{Mon}. Suppose
+their algebraic descriptions and the ranks have bounded
+format, including the heights of the fixed coefficients.
+At parameter $b$ the charts are \'etale at the required
+points. Use $h_b$ for the total variable height, allowing
+a bounded multiple and additive constant in the stated
+estimates. All level covers here are finite \'etale
+off the deleted sections as in that reference. Assume
+the bounds for the complex charts at the selected
+packets, including reciprocal radii, also have bounded
+format.
+
+\begin{proposition}\label{prop:levelheight}
+For a bounded number of arithmetic operations in the
+gates and the presentations of Section~\ref{sec:transport},
+use the regular frames of \cite[Section~11.1]{Mon} on the
+full frame torsors and the determinant-one doubled transport
+for each endpoint. The coefficient estimate
+\eqref{eq:tensorslope} holds for the resulting restored row
+tables with a primitive-recursively bounded $J$. The pole
+orders and the heights of the high-level frames enter the
+offsets. At fixed $k$ there is one field for the tables of a
+finite menu, independent of the replica count and cloud index.
+The series represent the marked continuations on both tori at
+the good packet places of Lemma~\ref{lem:test}.
+\end{proposition}
+\begin{proof}
+At finite places use the slice $s=uz$ of
+\cite[(11.5)]{Mon}, with $z$ the local line variable.
+In a Puiseux series on the root chart the coefficient
+of each total exponent on this slice has norm equal
+to the maximum of the norms of its separate terms.
+Indeed the residue of $u$ is transcendental over the
+residue field of the algebraic coefficients. There
+are only finitely many terms at each total exponent.
+
+Over $\overline{E(u)}$ the slice of the base chart
+through the chosen branch is algebraic finite over an
+open of the $z$-line, of bounded degree with excluded
+points given by polynomials of bounded format in
+$b,u,z$. To see this, write the simple-root presentations
+of the \'etale charts, removing leading coefficients,
+discriminants and norms of the open conditions. For
+a chart specified by a system, project the quasi-finite
+locus onto the line, using a separating linear form
+on the generic finite fiber. One can take its coefficients
+on a grid bounded by the square of the B\'ezout bound
+as in Lemma~\ref{lem:splitline}. Eliminate to get the
+square-free polynomial on its image and the rational
+coordinate functions there: for example replace the
+form by the form plus a variable times a coordinate
+and differentiate its monic polynomial at zero in
+that variable, dividing by the negative derivative
+in the root. The operations are on the generic
+separable fiber. Branch on vanishing coefficients
+before taking degrees. This also supplies a common
+open for other branches if some are ramified over
+zero. Include zero in the exclusions when necessary.
+
+Above this open the level-two torsor has degree at
+most $2^{m^2}$ for rank $m$. Compactify and normalize
+the resulting curve over the line. All its branch
+points belong to the same excluded set and infinity.
+For a common degree bound $D_2$ for the composite
+take $e_0=D_2!$. After $z=\zeta^{e_0}$ the normalized
+cover is unramified over zero by the local power
+description in the lemma. Its degree over the
+$\zeta$-line is still at most $D_2$ and the new
+excluded polynomial is obtained by substitution.
+Lemma~\ref{lem:splitline} bounds the splitting loss
+in $\zeta$ uniformly. Also use the elementary
+simple-root chart bound on the chosen base germ
+and avoid the nonzero excluded points by the
+univariate root estimate applied to the reversed
+polynomial. These losses have weighted sum at most
+$C(1+h_b)$. In particular this argument does not
+require an algorithm for finding the level-two
+torsor of the varying cohomology.
+
+Over a split sheet the kernel of reduction to level
+two is a $2$-group of log order at most a bounded
+multiple of $1+\log k$ since the number of digits
+per wire is a bounded multiple of $r_0$. Apply
+\cite[Lemma~H.13]{Adelic} to the marked torsor on
+the punctured disk as in the proof of
+\cite[Proposition~11.2]{Mon} (see (MP9) of
+Section~\ref{rd:sec:proofsteps}). The additional loss in
+log radius is at most $\log_2|\Gamma_2|\log|4|_v^{-1}$,
+where $\Gamma_2$ is this kernel. Conversion to $z$
+multiplies the loss by $e_0$ only. At infinity use
+the ordinary polydisk and the simple-root contraction
+of that proof. The archimedean constants can be
+bounded by first replacing coefficient maxima by
+coefficient sums and including first derivatives,
+then taking radii $(10M_v)^{-4}$ for the enlarged
+bound $M_v\ge2$ in normalized coordinates. Heights
+of the coordinates above the base are bounded by
+$C(1+h_b)$ by the fixed-degree root bound. Thus
+the weighted sum of logarithmic radius losses at
+all places is at most $C(1+h_b+\log k)$ with bounded
+$C$. For common Puiseux denominator $e$ take $e_0$
+times the order of $\mathrm{GL}_m(\Z/2^j)$, with $m$
+the largest rank and $2^j$ the largest level used.
+By Lagrange's theorem, with the block embedding of
+$\mathrm{GL}_{m'}$ in $\mathrm{GL}_m$ for $m'\le m$ and
+the reduction maps between levels, this is a multiple
+of the order of every level group. Then $\log e\le C(1+\log k)$.
+
+\paragraph{Frame coefficients and their offsets.}
+On the affine punctured-line chart write the base ring as a
+localization of its affine coordinate ring, inverting the defining
+units for the chart and the deleted sections. Let $B_0$ be the
+finite \'etale algebra of level frames over this ring $A_0$.
+The diagonal idempotent of $B_0\otimes_{A_0}B_0$ gives the regular
+row $F$ and column $F'$ of \cite[Section~11.1]{Mon}. Each scalar
+coefficient of their group-algebra entries is in $B_0$ and hence
+integral over $A_0$. At fixed $k$ there are finitely many such
+coefficients. Choose a monic equation
+\[
+                 f^d+a_1 f^{d-1}+\cdots+a_d=0,
+                      \qquad a_j\in A_0,
+\]
+for each of them. Its degree and coefficient heights may depend on
+$k$. Its denominators use only the defining units of the same chart.
+This step requires no bound on the presentation of the high-level
+torsor or on the number of frame entries in terms of the input
+height. It is used only for the offsets.
+
+At a finite place use the marked punctured disk in the Gauss slice
+constructed above. On the slice over $E(u)$, the chart of the base is
+finite over the $z$-line after deleting zero and the nonzero roots of
+the common exclusion polynomial $P_0(z)$, with $P_0(0)\ne0$.
+Indeed the normalization in the function fields of the fixed base
+chart is finite. Remove the images of its bad fibers and the omitted
+chart loci by the leading coefficients, discriminants and norms of
+the fixed-degree presentations already used in the radius bound.
+On the remaining open the frame torsor is finite over this chart.
+Transitivity of integrality gives a monic equation for $f$ over
+$E(u)[z,1/(zP_0(z))]$. There are only finitely many such equations
+at fixed $k$. The radius is at most the minimum modulus of the
+nonzero roots of $P_0$, so $|P_0(z)|_v=|P_0(0)|_v$ on the open
+disk. Increase one integer $m$ at fixed $k$ so that $z^{mj}a_j$
+is bounded on that disk for every coefficient $a_j$ in the
+new monic equations. The equation for $z^m f$ and the
+nonarchimedean root bound give a
+finite bound $M_{f,v}\ge1$ there, independent of the branch. On the
+root disk the pole-cleared function extends across zero. Cauchy's
+coefficient inequality on radii increasing to the chosen radius
+then bounds the coefficient of total exponent $i+j+m$ by
+$M_{f,v}\exp(a_v(i+j+m))$. The Gauss rule \cite[(11.5)]{Mon}
+gives this same bound for
+each separate coefficient. At all but finitely many finite places
+at fixed $k$, the monic numerators have integral Gauss norm and
+the denominators in $E(u)$ and $P_0(0)$ have unit Gauss norm.
+The original marked disk then has radius one and $M_{f,v}=1$.
+Hence the maximum of $\log M_{f,v}$ over the
+finite frame entries is summable. The norm bound concerns scalar
+frame coefficients before passing to any replica representation.
+
+At infinity use the unramified root charts on a closed polydisk
+strictly inside the chosen chart polydisk. One can halve the radii
+in the base coordinates and test only the finitely many archimedean
+places of the data field. The branch functions have only the cusp
+pole on these disks. The original monic equations over $A_0$ bound each pole-cleared
+entry there. The inverse chart units are bounded by compactness on
+these closed polydisks. The corresponding maxima over the entries
+and branches are finite for fixed $k$ and give the archimedean offsets.
+The Cauchy slope is at most the original logarithmic radius loss plus
+an absolute constant in the base coordinates, independent of $e$.
+In fact a circle of base-coordinate radius $r$ gives radius $r^{1/e}$
+in the unramified coordinate and the coefficient there has degree
+$ej$ for the exponent $j$. Use the same $m$ enlarged to clear all
+poles. It follows at all places that the frame estimates have the
+form $b_v+a_v(i+j+m)$, with $b_v$ independent of the mode count.
+
+\paragraph{Endpoints and the common field.}
+At fixed $k$ choose lifts in the normalized root charts above
+the finitely many vertices at the center. Enlarge the field to
+contain these algebraic points, the roots of unity of order $e$,
+the level marking and the finite label data in the menu. A
+simple-root presentation at each lift determines its formal
+series over this field. Vertices off the cusp are fixed or are
+auxiliary sections depending on $s$. At the cusp the moving
+endpoint evaluates the line coordinate at $w$. Neither Taylor
+differentiation at those vertices nor translation of the jets
+requires a field extension.
+
+At an archimedean embedding the expansion from formal lifting
+converges to the corresponding holomorphic branch near the
+center. On the product of the base disk with the punctured line
+disk the monodromy is generated by inertia of the line. After
+the root substitution the branch given by the series continues
+throughout the root disk. Use the same lift for adjacent matrices
+at each vertex. A change of lift acts on the flat coordinates by
+a permutation and gives inverse changes on the two sides of a
+composition. Thus a turn about the cusp conjugates the transport
+on the main labels. When the series is sampled and conjugated by
+the Fourier change of basis, the monomial $s^i w^j$ acts on the
+mode and branch indices by the cyclic shift by $i$ and by the
+diagonal with entries $b^{ej}$ for $b\in\mu_e$, respectively.
+The coefficients use no root of unity of the sample order. At a
+good packet place the chart loss is at most $a_v<S_0/2$, so the
+two tori of Lemma~\ref{lem:test} lie strictly inside the
+base-coordinate radii, since $C_0k\ge S_0$.
+
+\paragraph{Transport and row reduction.}
+The vertex differences are raised to powers at most a bounded
+multiple of $D$. Their coefficients have bounds
+$a_v(1+i+j)$ in positive log norm with the weighted
+loss just proved, by the base chart estimates.
+Taylor coefficients at the moving endpoint introduce
+$\binom{j}{l}$ for $l\le qD$ with bounded $q$.
+The extra positive log norm is at most
+$C(|j|+l+1)$ at infinity and at most
+$2l\log|e|_v^{-1}$ at the finite places dividing
+$e$, with no loss at the others.
+For the finite-place estimate write $j=a/e$ and use
+$\binom{j}{l}=\prod_{h<l}(a-he)/(e^l l!)$. If the rational
+prime below $v$ divides $e$, its valuation on $l!$ is at most
+$l$ times its valuation on $e$, by the factorial formula.
+At the other primes $j\in\Z_p$ and the binomial polynomial is
+integral on $\Z_p$ by continuity from nonnegative integers.
+
+The pole bound is therefore at most $C D+O_k(1)$.
+Increase it by $D$ to absorb the constant slope cost
+per mode in the factor $i+j+m_0$. For a product of
+a bounded number of factors, use the sum of their
+pole bounds. At a finite place sums cost nothing
+in the maximum norm. At infinity the counts of weak
+compositions in powers of the ordinary vertex series
+cost at most $C(i+j+D)$ in logarithmic units.
+For $c$ fractional series with common denominator $e$, write
+$j'=j+m_0\ge0$ for the output exponent after shifting the poles.
+There are at most $(1+i)^c(1+ej')^c$ choices of input exponents.
+For bounded $c$ the log of this count is at most a bounded
+multiple of $i+j'$ plus an offset $O_k(1)$. Mode sums cost at most
+$C\log(1+D)$. The group-algebra frame acts by sums
+of permutations, so its coefficient cost does not
+involve the label dimension. The Fourier conjugation
+of a monomial is a permutation on the samples, and
+the future and present projections have norm at
+most one. For row reduction, first remove the endpoint matrices
+and their scores from the block columns. The internal equations
+for joins and meets are scalar equations tensored with an identity
+block. On their kernel the unprojected terminal output is
+surjective. For a join set one output to zero, and for a meet
+lift the same output in both inputs. This proves surjectivity
+by induction. Choose independent equations and a scalar pivot
+minor in each summand. If output rows are present, choose their
+additional pivots in the unprojected summand of \cite[(13.1)]{Mon}.
+In this block order the minor is triangular and the mode
+projections enter off its diagonal. Write the full minor as
+$D(I+N)$, where $D$ consists of the scalar diagonal minors
+tensored with the identity and $N$ is strictly lower block
+triangular. If there are $q_0$ row blocks multiply the full row
+system by $(\sum_{j=0}^{q_0-1}(-N)^j)D^{-1}$. This clears the
+off-diagonal blocks as well and uses boundedly many operations.
+The determinant correction is the one from $D^{-1}$, since the
+inverse of $I+N$ is block unipotent.
+Restore the unscored endpoint matrix in each column, and multiply
+each pivot row by the inverse of its pivot endpoint to restore its
+identity. These inverses use only the elementary blocks of
+\cite[(11.2)]{Mon} and permutations. This gives the same norm
+and pole bounds as for the original gates. The scores remain
+outside the arithmetic coefficients.
+
+To pass from one-copy estimates to tensor powers, at a
+finite place multiply the bounds on each term of a coefficient.
+With $j'=j+pm_0$ this gives $p b_v+a_v(i+j')$ for its log norm,
+and the ultrametric inequality gives the same bound on the sum.
+At an infinite place weight the one-copy coefficients by
+$\exp(-(a_v+1)(i+j'))$, with $j'=j+m_0$ at this stage. The total
+weighted norm is at most
+\[
+ \exp(b_v)(1-\exp(-1))^{-1}(1-\exp(-1/e))^{-1}.
+\]
+Convolution multiplies these bounds, and restricting to one
+sector keeps a subset of the terms. Undoing the weight at the
+output exponent gives slope $a_v+1$ and an extra offset of at
+most $O(1+\log e)$ per copy. This gives \eqref{eq:tensorslope}
+for the restored tables with summable offsets independent of the
+cloud index.
+The pole condition of Lemma~\ref{lem:test} follows
+from $\lambda_0D\le2\sqrt{r_0}$ after the limit in
+$B$. In particular an arbitrarily large constant
+pole contribution at fixed $k$ costs no outer scale.
+\end{proof}

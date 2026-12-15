@@ -1,0 +1,579 @@
+% !TEX root = separation.tex
+\section{Finite tests for arithmetic transport}\label{sec:transport}
+
+We quantify the last part of the specialization argument
+\cite[Sections~12--14]{Mon}. There are two issues of uniformity.
+We must choose the tests before the embeddings, whereas the
+geometric disks and the target distances with which the test
+readings are compared may depend on the embeddings. The
+arithmetic expressions that are tested, and hence their
+presentations, do not. Also the desired window occupies a decreasing fraction
+of the array. We give bounds for a finite set of prescriptions
+in terms of their sizes and of the accuracy of the disk
+approximations. The hypotheses on these approximations are
+important. Obtaining them uniformly from the geometric data
+is a separate problem.
+
+\subsection{A finite choice of exponents}
+
+Here is a version of the choice in \cite[Section~9.1b]{Mon}
+before passing to a limit. Use full localized Maxwell states
+on complex wires with lengths and defects divided by $T\log k$.
+As in that reference scalar multiplication on wires acts by
+inverse transpose on labels.
+
+\begin{lemma}\label{lem:selectexp}
+Let $g$ pairs $(A_i,B_i)$ on single complex wires satisfy
+$D(B_i,A_i)\le L$. Fix $J\ge2$ and $0<v\le1$. Put
+$N_0=\lceil 4g(L+1)/v\rceil$. Prescribe the midpoints
+of $N_0$ equal subintervals of $(\beta_-,\beta_+)$.
+If
+\[
+   \log k\ \ge\
+   \max\left\{8/v,\ \frac{4N_0\log J}{\beta_+-\beta_-}\right\},
+\]
+then at one prescribed exponent $\beta$, with $t=\exp(-k^\beta)$,
+every function $c\mapsto D(t^c B_i,A_i)$ has oscillation
+at most $v$ on $[1/J,J]$.
+\end{lemma}
+\begin{proof}
+Put $f_i(b)=D(\exp(-k^b)B_i,A_i)$. For $b'\ge b$ the defect
+triangle inequality and the Maxwell formula
+\cite[Proposition~E.10 and (E3)]{Adelic} give
+$f_i(b')\le f_i(b)+\log 2/\log k$. Indeed
+$\exp(-k^{b'})=u\exp(-k^b)$ with $0<u\le1$, the extra scalar
+$u$ is a contraction, and with the inverse-transpose convention
+just stated (E3) gives $D(u\cdot x,x)\le\log2/\log k$ for every
+state $x$; this is the direction of (E3) used, as in
+Section~\ref{sec:flagcost}. The same argument bounds $f_i$ by
+$L+\log 2/\log k$. Defects are nonnegative, so
+$0\le f_i\le L+1$. Its nonincreasing majorant
+$\sup_{b'\ge b} f_i(b')$ is within $v/8$. The intervals of
+radius $\log J/\log k$ about the midpoints are disjoint.
+The sum of the drops of all majorants on all these intervals
+is at most $g(L+1)$. Choose an interval on which the sum is
+at most $v/4$ and use $t^c=\exp(-k^{\beta+\log c/\log k})$.
+\end{proof}
+
+By the comparator identity this controls the variation of the
+length gained by adjoining the dilated upper endpoint. It does
+not by itself give the splitting of the whole interval.
+
+\subsection{Concentration with an explicit size parameter}
+
+For the rest of the section put $r_0=\log k\ge1$,
+$R_0=k\sqrt{r_0}$, $S_0=k^\beta$, $\lambda_0=(n_0 B)^{-1/2}$,
+where $n_0$ is the dyadic replica count and $B$ the cloud
+index. Thus $R_0$ is the raw distance scale, unrelated to
+the band endpoint $R$ in Section~\ref{sec:error}. Take
+$\beta\in[\beta_-,\beta_+]$, $0<\beta_-<\beta_+<1$.
+We use the pivot tensors, score convention and cover of
+\cite[Section~13.3]{Mon}. In particular a pivot block of the
+unscored tensor is the identity wire, and branch permutations
+act by local permutations. A test is a single normalized log
+volume for such a scored tensor. Use the circles of radii
+$\exp(-S_0)$ and $\exp(-C_0 k)$.
+
+Let $J\ge2$ bound $C_0\ge1$, the number of row blocks $q_0$,
+the sum of the logarithmic dimensions of the flags plus
+$\log q_0$, the absolute scores divided by $R_0$, and the
+absolute vertical positions divided by $\lambda_0 k$. For
+baseline dimension $d_0$ require
+$\lambda_0^2\log d_0\le Jr_0$. Let $m_0$ bound the pole in
+the second variable, with $\lambda_0 m_0\le J\sqrt{r_0}$.
+For unscored coefficients of tensor powers in each sector
+assume the estimate \cite[(13.4)]{Mon}
+\begin{equation}\label{eq:tensorslope}
+ \log^+\|C_{p,i,j,\nu}\|_v
+           \le p b_v+a_v(i+j+pm_0),\qquad
+ \sum_v n_v a_v\le J a_k,\quad a_k=1+h_b+\log k .
+\end{equation}
+Here $p$ is the tensor power, $i\ge0$, $j\ge-pm_0$,
+$n_v$ are normalized place weights, and $\nu$ records the
+counts of the column flags. Take the slopes $a_v$ and offsets
+$b_v$ nonnegative. The offsets
+have finite weighted sum bounded independently of $B$ at
+fixed $k,n_0$. A pole or offset fixed before taking the
+cloud limit may be absorbed by enlarging the corresponding
+bound. The size assumptions need only hold eventually in $B$
+for each $n_0$. Require that the series give the prescribed
+continuations at the packet places where $a_v<S_0/2$.
+
+\begin{lemma}[One volume test]\label{lem:test}
+Assume the preceding bounds. Let each packet have mass at least
+$\delta>0$ after allocating places. For the common deterministic
+target of \cite[Proposition~13.1]{Mon}, let $Z$ be the absolute
+error divided by $R_0$ and let $\mathcal G=\{a_v<S_0/2\}$.
+With packet probabilities and expectations, uniformly in $n_0$,
+\[
+ \limsup_{B\to\infty}
+   \big(\Pr(\mathcal G^c)+\mathbb E[Z\id_{\mathcal G}]\big)
+          \le 10^6J^6\,\frac{a_k}{\delta S_0}.
+\]
+\end{lemma}
+\begin{proof}
+We track the constants in \cite[proof of Proposition~13.1]{Mon},
+using its coefficient extraction, bridge inequality and Poisson
+comparison. We keep track of which costs survive the cloud
+limit. Write $d_*=q_0d_0$ and $h\ge2R_0$
+for the hub abscissa. Let $E_{h,p}$ be the maximum over nonzero
+coefficients of
+\[
+  \frac{H_h(C_{p,i,j,\nu})+s_\nu-\lambda_0(S_0i+C_0kj)}p
+                          -h\log d_* ,
+\]
+where $H_h$ is the geometric functional and $s_\nu$ the sector
+score. Put $E_h=\limsup_p E_{h,p}$. The target is
+$E_\infty=\lim_{h\to\infty}E_h$. Its existence follows from
+hub monotonicity and the pivot lower bound
+$\liminf_p E_{h,p}\ge-JR_0$. For the latter, partition the
+$q_0^p$ pivot words at $(0,0)$ by their column counts.
+There are at most $(p+1)^{q_0}$ sectors, so one contains
+at least $q_0^p/(p+1)^{q_0}$ words. For this sector the
+direct-sum rule used in the cited proof recovers the block
+contribution $h\log q_0$ up to
+$hq_0\log(p+1)/p$ per copy. The latter tends to zero
+with $h$ fixed. The score loss per copy is at most $JR_0$.
+
+Moving the cloud legs to $(R_0,0)$ costs at most
+\[
+   \left(R_0+\frac{J^2\lambda_0^2 k^2}{2R_0}\right)
+                (\log d_0+J)
+\]
+per copy. The two-point term is at most $(h-R_0)\log d_*$.
+The moving cost is not bounded in $B$ by itself, since
+$\log d_0$ may be as large as $Jr_0/\lambda_0^2$; its term
+$R_0\log d_0$ cancels against the two-point term. In detail,
+$d_*=q_0d_0$ gives, for large $B$,
+\[
+ \frac{H_h}p-h\log d_*\le R_0(\log d_0-\log d_*)+R_0J
+   +\frac{J^2\lambda_0^2k^2}{2R_0}(\log d_0+J).
+\]
+The first term is $-R_0\log q_0\le0$. Since $R_0^2=k^2r_0$,
+$\lambda_0^2\log d_0\le Jr_0$ and $\lambda_0^2\le1\le r_0$, the
+last term is at most $J^3R_0/2+J^3R_0/2$. Consequently
+$H_h/p-h\log d_*\le(J^3+J)R_0\le 2J^3R_0$ for large $B$.
+With the score bound $JR_0$ and the pole charge $J^2R_0$
+this gives $-JR_0\le E_\infty\le(2J^3+J^2+J)R_0$ at every
+cloud index, so the targets divided by $R_0$ are bounded
+in terms of $J$ alone, uniformly in $B$.
+Put $D_0=32J^4$. At maximizing indices for large $p$,
+\[
+              \lambda_0(i+|j|)/p\le D_0R_0/S_0.
+\]
+To see this, write $x=\lambda_0 i/p$, $y=\lambda_0 j/p$,
+$m=\lambda_0 m_0$ and $W=C_0 k$. Then $x\ge0$,
+$y\ge-m$, $W\ge S_0\ge1$ and $Wm\le J^2R_0$.
+The signed radial term satisfies
+\[
+ S_0(x+|y|)\le S_0x+Wy+2Wm.
+\]
+Combine this inequality with the upper bound $2J^3R_0$
+on the hub term, the score bound $JR_0$, and the pivot
+lower bound $-(J+1)R_0$ for large $p$ at each fixed $h$.
+
+The same cutoff works for the local functional $V_h$
+after subtraction of $(h+\lambda_0/2)\log d_*$ on
+the two tori of \cite[(13.5)]{Mon}. Let $\rho=0,1$
+denote the unit change in both negative log radii.
+Inside the cutoff the additional charge
+$a_v(x+y+m)-\rho(x+y)$ is at most
+$2D_0(1+a_v)R_0/S_0$, by $m\le J^2R_0/S_0$
+and $-\rho(x+y)\le m$.
+Outside the cutoff, on $\mathcal G$, the radial loss after
+the slope charge satisfies
+\[
+ S_0x+Wy-a_v(x+y+m)+\rho(x+y)
+       \ \ge\ \tfrac12 S_0(x+|y|)-3Wm .
+\]
+For $y\ge0$, use $a_v\le S_0/2$ and $a_vm\le Wm$.
+For $y<0$, use $|y|\le m$ and
+$W+\rho+S_0/2+a_v\le3W$.
+The hub, score, pole and pivot allowances total at most
+$(2J^3+3J^2+2J+1)R_0\le8J^4R_0$. Thus the remaining
+decay below $E_{h,p}$ is at least $S_0(x+|y|)/4$,
+apart from the offset $\lambda_0 b_v$.
+Summing the coefficient bounds costs zero after division
+by $p$ and passage to the limit at fixed $h,B,n_0,k$,
+as in \cite[Section~13.4]{Mon}. This gives, on $\mathcal G$,
+\[
+ V_h\le L_{h,v}:=E_h+\lambda_0 b_v+
+              2D_0(1+a_v)R_0/S_0 .
+\]
+
+For clarity set $A_1=\sum n_v a_v$, $B_1=\sum n_v b_v$ and
+\[
+       Z_0=10J\sqrt{r_0}+\lambda_0 B_1+
+                          4D_0(1+A_1)R_0/S_0 .
+\]
+Choose powers and maximizing coefficients at $h+2\sqrt{r_0}$
+as in \cite[(13.6)]{Mon}. Write $g=\sqrt{r_0}$ and $C_p$ for
+the selected coefficient, with indices $i,j,\nu$.
+Designate the cloud wires, including the array leg, and
+the corresponding factor of the hub, of dimension $d_0^p$
+on either side. Separate the two groups by moving each
+a distance $g$ and translate the result by $g$ towards the
+hub. This differs from the configuration at $h+2g$ only
+on the flags and the hub block index. They move by at most
+$g$ and have total log dimension at most $pJ$. By translation
+invariance and the transport inequality the bridge margin
+therefore satisfies
+\[
+ 0\le\mu/p\le E_{h,p}-E_{h+2g,p}+Jg
+               \le E_h-E_{h+2g}+Jg+o_p(1).
+\]
+Here the designated log dimension is at most $p\log d_*$,
+and the score and radii cancel in the difference.
+
+For each infinite place and each sampled local functional $P_v$
+define the shortfall per copy
+\[
+ \Delta_{p,v}(P_v)=
+ \frac{H_h(C_p)-P_v(C_p)}p+\frac{\lambda_0}2\log d_*
+   +\lambda_0 b_v+\lambda_0 a_v(i+j+pm_0)/p .
+\]
+It is nonnegative by the local upper bound used for $V_h$.
+Apply the bridge inequality (MP8) of
+Section~\ref{rd:sec:proofsteps}. Above two bound
+$P_v(C_p)-H_h(C_p)$ by $\lambda_0\log\|C_p\|_v$, and use
+\eqref{eq:tensorslope} at every finite place. With full field
+weights this gives
+\[
+\begin{split}
+ \sum_{v\mid\infty} n_v\,\mathbb E_{P_v}\Delta_{p,v}
+ &\le 2\mu/p+\lambda_0^2\log d_0/g
+       +(\lambda_0/2)\log q_0+\lambda_0 B_1\\
+ &\qquad +(D_0+J^2)A_1R_0/S_0\\
+ &\le 2(E_h-E_{h+2g})+Z_0+o_p(1).
+\end{split}
+\]
+Indeed $d_*/d_0=q_0$, the bridge remainder is at most $Jg$,
+and the slope contribution follows from the index cutoff and
+$\lambda_0m_0\le J^2R_0/S_0$.
+
+Write $\mathcal T_\rho$ for the torus with the two log radii
+increased by $\rho$. At fixed $h,B,n_0,k$, apply the Fourier
+extraction of \cite[(13.8)]{Mon} along the chosen powers. On
+the root cover use $p^2$ angles in each variable. The chosen
+indices and the pole bound are $O(p)$ at these fixed data, so a
+negative congruent shift misses the support. A positive shift
+in at least one exponent contributes decay exponential in
+$p^2/e$, where $e$ is the fixed Puiseux denominator. The sum
+of these tails is negligible by the radial bound above. The
+$p^4$ terms of the Fourier average cost $O(\log p)/p$ in the
+per-copy comparison. Subtract the unwanted terms using the
+same sum inequality, with the pivot giving a finite lower
+bound for the full value at fixed data. Thus for each $P_v$
+in the support,
+\[
+ \frac{P_v(C_p)+s_\nu-\lambda_0((S_0+1)i+(W+1)j)}p
+ -(h+\lambda_0/2)\log d_*
+ \le \sup_{\mathcal T_1} V_h+o_p(1).
+\]
+The two radial changes cost at most $D_0R_0/S_0$. Moving
+the hub back as in \cite[(13.6)]{Mon} and discarding the
+nonnegative slope and offset in the resulting lower bound gives
+\[
+ 0\le L_{h,v}-\sup_{\mathcal T_1}V_h
+ \le E_h-E_{h+2g}+\liminf_p\Delta_{p,v}(P_v)
+             +L_{h,v}-E_h+D_0R_0/S_0 .
+\]
+The integrated upper allowance is at most
+$\lambda_0B_1+2D_0(1+A_1)R_0/S_0$, so together with the
+radial change it is at most $Z_0$.
+Apply Fatou's lemma to the nonnegative $\Delta_{p,v}$ on the
+space of pairs $(v,P_v)$, with measure $n_v$ times the law of
+$P_v$. By the preceding mean bound the full-weight integral of
+the shortfall on the left over good packet places is at most
+$3(E_h-E_{h+2\sqrt{r_0}})+2Z_0$.
+
+The simultaneous branch permutations leave $V_h$ invariant,
+so apply Poisson on the base. The functions used are $V_h$ in
+$s$ and $V_h+\lambda_0 m_0\log|w|$ in $w$, where the extra term
+clears the pole on the cover and the corrected function extends
+subharmonically over zero on the base. At an inner point each
+normalized Poisson kernel is at least $\gamma=(\e-1)/(\e+1)$
+on its corresponding outer circle. The outer shortfall is
+nonnegative. Applying the two kernels and taking the supremum
+over inner points gives
+\[
+ \gamma^2\,\mathbb E_{\mathcal T_0}(L_{h,v}-V_h)
+     \le L_{h,v}-\sup_{\mathcal T_1}V_h+\lambda_0m_0 .
+\]
+The good packet places carry full field weight at most one, so
+the integrated pole contribution is at most $J\sqrt{r_0}\le Z_0$.
+Using $\gamma^{-2}<5$, the full-weight integral of the boundary
+shortfall is therefore at most
+$15(E_h-E_{h+2\sqrt{r_0}})+15Z_0$.
+As $h\to\infty$, the hub difference tends to zero, while
+$V_h$ decreases to the normalized log volume by
+\cite[Definition~B.1 and Section~B1]{Adelic}. Fatou's lemma
+on the product with the phase measure bounds the integral of
+the limiting nonnegative shortfall by $15Z_0$. The integrated upper allowance
+$L_{\infty,v}-E_\infty$ is at most $Z_0$.
+The full-weight integral of the absolute error on good
+packet places is thus at most $16Z_0$.
+The bad mass is at most $2A_1/S_0$. Divide the error by
+$R_0$, condition on the packet and let $B$ tend to infinity.
+The term $\lambda_0 B_1$ disappears. Using $S_0\le k$ and
+$A_1\le Ja_k$ gives the assertion, since the resulting
+coefficient of $a_k/(\delta S_0)$ is at most
+$2J+160J+64D_0(1+J)\le10^6J^6$.
+\end{proof}
+
+\subsection{From finitely many volumes to a distance}
+
+Fix a rational accuracy $0<\xi\le1$ and bounds $C_1,L,M,J\ge2$.
+For each distance to be compared we allow a finite menu of
+prescriptions. Each specifies an exponent $\beta$, two lattice
+expressions $A(s,w),D_1$ as in \cite[Section~13.1]{Mon} with
+$D_1$ constant, and a choice of mode count. They lie between
+shifts of a common baseline by $\pm M R_0$. Include all sheets
+of the root cover. Use the arithmetic tests of
+\cite[Section~13.3]{Mon} for these expressions. Assume the
+hypotheses of Lemma~\ref{lem:test} with the same $J$ for each
+test, and the following two phase hypotheses.
+\begin{enumerate}
+\item[(PH1)] Fix $k$, $n_0$, the prescription, an embedding in each
+packet and an admissible family of thermal data. The hypothesis is
+required for all such choices. After the cloud
+limit the padded row masses of the presentations in
+\cite[(13.1)]{Mon} depend continuously on the phases in the
+compact phase square. Moreover, if phases $\phi_B$ chosen at the
+cloud indices $B$ converge along the cloud ultrafilter to $\phi$,
+then the padded row masses at $\phi_B$ converge along that
+ultrafilter to the padded row masses at $\phi$. This is the
+continuity after the cloud limit and the sequential continuity of
+\cite[Lemma~11.3, p.~94]{Mon}, transferred to the padded arrays
+and windows of (13.1) in \cite[Section~13.2, p.~113]{Mon}. It
+concerns the padded geometric arrays and not the test readings at
+finite $B$: tests at different $B$ use different charts and
+temperatures. No modulus uniform in $B$ is assumed.
+\item[(PH2)] The presentations and their row reductions to identity
+pivots exist for all $B$ beyond a cutoff that is the same for all
+phases in the compact phase square, and the logarithm of the
+determinant correction per output is bounded uniformly in the
+phase. By \cite[Section~13.3]{Mon} the row reduction uses fixed
+rational scalar matrices and coordinate projections, and its
+determinant correction is common to all realizations. The cutoff
+may depend on the embeddings and thermal data, but not on the phase.
+\end{enumerate}
+Sequential continuity of the test readings in the phases follows:
+along phases $\phi_B$ converging along the cloud ultrafilter to
+$\phi$, the limits of the test readings are the readings at
+$\phi$. Indeed each
+reading is the padded row mass less a gate correction and an
+origin term, divided by the number $q\ge1$ of blocks. Since the
+temperature tends to zero and the determinant correction per
+output is bounded, the gate corrections tend to zero uniformly in
+the phase. This sequential form is the only one used, in the
+recovery of the distance in the proof of
+Proposition~\ref{prop:volumetest}. Without the uniform cutoff in (PH2) a sequence of
+phases without charts could converge along the ultrafilter, and
+the row identities would say nothing about the readings along it.
+Data fields at fixed $k$
+must be common to all replica numbers and cloud indices.
+
+The following are the numerical choices. Take
+\[
+ \begin{split}
+ H_0&=\left\lceil 2^{18}L^3/\xi^2\right\rceil,\qquad
+ \theta=\text{largest power of two at most }1/(C_1H_0),\\
+ \tau&=\xi^2/(2^{12}MJ),\qquad S_0\ge 8 .
+ \end{split}
+\]
+Use a rational mesh on $[-2M,2M]$ containing the endpoints,
+of spacing at most $\tau$, with at most $2+4M/\tau$ points.
+At each mesh point take the two presentations in
+\cite[(13.1)]{Mon}. Each uses at most two nonempty row systems,
+so there are at most $4(2+4M/\tau)$ volume tests per
+prescription. An empty row system carries no test, so we require
+that every instruction of the menu is read by a nonempty row
+system of some test. Since a draw does not choose the candidate
+in advance, (PH1) and (PH2) are required for the prescriptions of
+all candidates of the menu, not only for those of one plan. In the definition of $J$ include the row to
+output dimension ratios for these systems.
+
+Say that a prescription realizes a sought distance $d_*$ in a
+packet if for every sufficiently large dyadic replica count
+there is a disk $G$ of the class in \cite[Proposition~12.3]{Mon}
+on $|s|\le \exp(-4S_0/5)$, between shifts $\pm LR_0$ of a
+single point, with
+\begin{equation}\label{eq:realize}
+\begin{split}
+  \big(\mathbb E_{s,w}\operatorname{dist}(A(s,w),G(s))^2
+                                      \big)^{1/2}&\le \xi,\\
+  \sup_{|s|\le\exp(-C_1k)}
+                    \operatorname{dist}(G(s),G(0))&\le \xi,\\
+  |\operatorname{dist}(G(0),D_1)-d_*|&\le \xi .
+\end{split}
+\end{equation}
+Here the distance is $\sqrt2/R_0$ times raw distance and the
+expectation uses the sampling circles, with all branches.
+The common passive factors of \cite[Lemma~11.1]{Mon} are
+allowed. In particular \eqref{eq:realize} includes any errors
+from replacing geodesic expressions by lattice expressions.
+In \eqref{eq:realize}, $A(s,w)$ is the value of the menu expression
+$A$ at the selected embedding, thermal data and count, after the
+cloud limit. The padded arrays and windows in (PH1) and in the proof
+below are the presentations of \cite[(13.1)]{Mon} of this value, so
+the tests of the menu, fixed before the embeddings, are the tests of
+these arrays by the row reductions of (PH2). Only $G$ and $d_*$
+depend on the selection.
+
+\begin{proposition}[Simultaneous finite transport]\label{prop:volumetest}
+Let $N_1$ count the tests over all prescriptions and packets,
+including all choices in the menus. Require the bound of
+Lemma~\ref{lem:test} for each prescribed scored table, with its
+common target and the phase hypotheses (PH1)--(PH2).
+Suppose $a_k/\delta\le k^\alpha$ and $2\beta_->1+\alpha$. If
+\begin{equation}\label{eq:transportscale}
+          k^{2\beta_--1-\alpha}
+           \ \ge\ 10^7 N_1 J^6 H_0/(\theta\tau^2),
+\end{equation}
+then at this fixed $k$ one can choose one embedding per packet
+and one family of admissible thermal data, with cofinally many
+common successful dyadic counts for the whole menu. After this
+choice, any two distances realized by the same prescription
+agree within $16\xi$. A finite list of eventual realizations
+can use one common successful count above all its cutoffs.
+The replica thresholds in \eqref{eq:realize} may depend on the
+selected data.
+\end{proposition}
+\begin{proof}
+\emph{Windows.}
+Take the least powers of two $N,m$ at least
+$H_0R_0/(\lambda_0 S_0)$ and
+$\theta R_0/(\lambda_0 k)$ respectively. At large $B$ their
+ratio $P=N/m$ is even and satisfies
+\[
+   \frac{H_0 k}{2\theta S_0}\le P\le
+                       \frac{2H_0 k}{\theta S_0}.
+\]
+At fixed $k,n_0$ and prescription, $P$ ranges over a finite set
+of powers of two as $B$ increases. Hence it is constant on a set
+in the cloud ultrafilter, for all the prescriptions at that count
+by finite intersection. We use these ratios in the array limits.
+For a disk in \eqref{eq:realize}, the root mean square
+distance of the innovations of its samples from repetitions
+of its center is at most $2\xi$. To see this, apply (MP7) of
+Section~\ref{rd:sec:proofsteps} to the windows of
+\cite[Proposition~12.3]{Mon}.
+In our distance units the added error beyond the oscillation
+on the inner circle is at most
+\[
+             \sqrt2\left(2b_0+
+             \sqrt{(4L+b_0)(b_0+8Lf_0)}\right).
+\]
+In that proof the two log radii in unit coordinates are
+$S_0/5-\log 2$ and $C_1 k-4S_0/5-\log 2$. They lie between
+$S_0/10$ and $C_1k$. Thus
+$b_0\le 2C_1\theta\le 2/H_0$ and
+$f_0\le40L/H_0+1/P\le42L/H_0$ by the formulas there.
+Substitution gives added error at most $\xi$.
+The approximation limit in that proof is internal at fixed
+$k,n_0$. In particular no rate of approximation by holomorphic
+outputs is required.
+
+\emph{Simultaneous choice.}
+At finite $B$ use the same random embeddings and local
+functionals for every dyadic $n_0$ as in
+\cite[Section~14.2]{Mon}. Put $S_{\min}=k^{\beta_-}$ and
+$P_{\max}=2H_0k/(\theta S_{\min})$. Call a replica count
+successful if all tests are within $\tau R_0/P_{\max}$ of
+their targets at good places on a common set of phases of
+measure at least $1-\tau$. The angles are shared even when
+the radii differ. Since $P\le P_{\max}$, a successful phase
+meets the tolerance $\tau R_0/P$ for the windows of each
+prescription. At one test a phase fails either at a bad place
+or on the good set when $Z>\tau/P_{\max}$. Since
+$P_{\max}/\tau\ge1$, the failure probability is at most
+$P_{\max}/\tau$ times the sum of the bad mass and the truncated
+mean error. Lemma~\ref{lem:test} bounds this sum using the
+test's own $S_0\ge S_{\min}$. Thus the limiting expected fraction
+of failing phases for one test is at most
+\[
+      \frac{2H_0 k}{\theta S_{\min}\tau}\,
+                     10^6J^6\,\frac{a_k}{\delta S_{\min}}.
+\]
+Take a union bound, then apply Markov's inequality at
+threshold $\tau$ to the failing fraction. By
+\eqref{eq:transportscale} the limiting failure probability
+is at most $1/2$ for each $n_0$.
+
+At fixed $k$ take the cloud ultralimit of the probabilities of
+the binary cylinder events for the sequence of success indicators.
+These probabilities are consistent on the finite-coordinate sets
+and define a probability measure on $\{0,1\}^{\N}$. Each coordinate
+has success probability at least $1/2$ by the bound for that
+fixed count. The union of success events over each tail has
+probability at least $1/2$. By continuity of the probability
+measure for the decreasing tail unions, infinitely many successes
+occur with probability at least $1/2$. Choose a point of the
+support with this property.
+Every finite prefix has positive limiting probability,
+compatible with the first finitely many thermal admissibility
+conditions whose probabilities tend to one. At each $B$
+impose the longest feasible common prefix of these two lists
+of length at most $B$. Its length tends to infinity along
+the ultrafilter. Each embedding is constant on a set in the
+ultrafilter by finiteness at fixed $k$.
+
+\emph{Recovery of the distance.}
+For two realizations choose a successful $n_0$ past both
+thresholds. For either packet the root mean square error
+over the $s$ circle and the branches exceeds $2\xi$ on at
+most $1/4$ of the $w$ phases by \eqref{eq:realize}. Since
+$\tau<1/2$, the projection of the joint good set onto the
+$w$ phases, of measure at least $1-\tau$, meets the set
+satisfying both bounds. Choose a good $s$ phase above such a
+$w$ phase and pass to their cloud limit. The bounds persist by
+the sequential continuity in (PH1), as in
+\cite[Section~14.3]{Mon}. Equidistribution
+of the sample angles at fixed $k,n_0$ and the array formula
+\cite[Lemma~12.1]{Mon} give the same bound for the array
+distance. By contraction of innovations, the root mean
+square error of the innovations of $A$ relative to the
+repeated center is at most $4\xi$. At the middle window
+each of the two directional contributions to the squared
+distance is at most twice its mean by monotonicity
+\cite[Lemma~12.2]{Mon}. Hence the test distance from this
+innovation to the repeated $D_1$ differs from $d_*$ by
+at most $(4\sqrt2+1)\xi$.
+
+Finally the test distance squared equals twice the second
+moment of a law on $[-2M,2M]$ by \cite[Section~13.2]{Mon}.
+For a random variable $Z$ of this law the mesh tests read
+$C_Z(t)=\mathbb E(Z-t)_+$ by multiplying the volume
+difference by $P/R_0$ and using shift $-tR_0$. The
+determinant corrections are common. There are at most
+four row systems, each with dimension ratio at most $J$,
+so the two packets' values differ by at most $8J\tau$ at
+each mesh point and by at most $10J\tau$ everywhere by
+the Lipschitz bound. For $D=2M$ we have
+\[
+      \mathbb E Z^2=D^2-2D C_Z(-D)+2\int_{-D}^D C_Z(t)\,dt .
+\]
+The two squared test distances therefore differ by at
+most $240MJ\tau\le\xi^2$. The distances agree within
+$\xi$. Adding both errors $(4\sqrt2+1)\xi$ gives
+$(8\sqrt2+3)\xi<14.4\,\xi\le16\xi$ and proves the claim.
+\end{proof}
+
+For example, to allow error $e$ in a residue size in
+\eqref{eq:readfinite}, it suffices to take
+\[
+ z\le eT/16,\qquad
+ u\ge \max\{1,4B_0^2/(eT)\},\qquad
+ \xi\le\frac{eT}{64(1+\sqrt W+B_0/u)}.
+\]
+One may take $e=\eta_*d/(2b)$ for the transfer term in
+\eqref{eq:errorbudget} if the prescribed residues are the
+actual row measurements. When there are further errors in
+identifying the measurements, one must deduct them from
+this allowance first. All numerical choices above admit
+primitive-recursive upper bounds from the rational data
+and the menu sizes. To apply the proposition one must still
+construct the menus uniformly and verify \eqref{eq:tensorslope}
+and \eqref{eq:realize} for the specializing disks, as well as
+the two independent size estimates of Proposition~\ref{prop:budget}.

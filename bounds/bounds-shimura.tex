@@ -1,0 +1,883 @@
+% !TEX root = bounds.tex
+\section{Mixed Shimura bounds for relation certificates and adaptive algorithms}\label{sec:arbitrary}
+
+\cutcandidate{This appendix gives a separate bound for the relation search and the algorithms that use it. It can be omitted in full.}
+
+\revision{The decision procedure of Theorem~\ref{th:bounded-lambda} for
+$\mathsf Z$ uses a separation budget. Here we bound a different procedure
+which searches directly for enough integer relations to certify equality.
+The quantitative input is the mixed Shimura height estimate announced by
+Alp\"oge and a collaborator \cite{AlpogeDecember}. We derive its torus
+consequence and also give the computable cap furnished by effective
+Zilber--Pink. Finally we use the point bound to analyze algorithms that
+choose their own precision.}
+
+Write $A_0(t)=t+1$ and $A_{j+1}(t)=A_j^{\circ(t+1)}(1)$ for the
+Ackermann rows, with $\circ b$ denoting $b$-fold iteration. Each
+fixed row is primitive recursive. We use elementary bounds in the sense specified in the introduction.
+
+\begin{theorem}[Uniform bit bound]\label{general}
+Assume the complex Schanuel inequality \eqref{sc} and the assertion
+\texttt{MixedShimuraBounds.\allowbreak Models.\allowbreak Heights}
+in \texttt{ZilberPinkHeights.lean} of \cite{AlpogeDecember}. There is an
+absolute integer $c$ such that the certified equality problem with
+arbitrary $0\le k\le n$ and no relation data is decidable in
+deterministic bit time
+\begin{equation}\label{time}
+             A_{26}^{\circ\max(1,k-1)}((L+c)^c)
+             \ \le\ A_{27}(c'(L+1))
+\end{equation}
+for an absolute $c'$. In particular the running time is primitive
+recursive. The result holds also for a conjunction of zero queries.
+It concerns the certified point problem. It does not bound the cost
+of finding regular witnesses or deciding arbitrary first-order
+sentences. The bound also holds if the mixed Shimura assertion is replaced by
+the torus height estimate stated in the proof.
+\end{theorem}
+
+\subsection{The torus input}
+
+For an irreducible closed $W\subseteq (\C^\times)^m$, set
+\[
+  \delta(W)=m-\dim M(W)-\dim W,
+\]
+using all $m$ coordinates in $M(W)$. The first two terms give the
+dimension of the smallest torsion coset containing $W$. Indeed,
+the saturated lattice of characters constant at roots of unity
+can be extended from a lattice basis to a unimodular coordinate
+system, and in these coordinates the coset fixes exactly the
+corresponding coordinates. Call $W$ optimal in a closed set $V$ if
+$W\subseteq V$ and every strictly larger irreducible closed subset
+of $V$ containing $W$ has strictly greater defect.
+We use this definition also for reducible $V$.
+
+\begin{lemma}[Arithmetic input in torus coordinates]\label{torusin}
+Assume the mixed height assertion in Theorem~\ref{general}.
+For an integer Laurent system of description length $s$ in a torus
+of dimension at most $s$, with unary exponents, every optimal $W$
+in its zero set has a basis of $M(W)$ on which the monomials equal
+one, of row one-norm at most
+\begin{equation}\label{torusbound}
+                  A_{26}^{\circ 2}(s+c_0)
+\end{equation}
+for an absolute constant $c_0$.
+\end{lemma}
+
+\revision{For the iteration count we use the following refinement. Write $U_m(s)$
+for a bound on the row one-norms needed for all such systems of length
+at most $s$ in dimension $m$. The arithmetic input is that for some fixed
+increasing elementary function $E$ and absolute constant $c_2$ one can take
+\begin{equation}\label{twostage}
+ U_m(s)\le E\big(A_{26}(E(s+A_{26}(m+c_2)))\big).
+\end{equation}
+This keeps the contribution of the ambient dimension separate from that
+of the coefficient lengths. Only the latter will grow from one step to
+the next.}
+
+We first prove the reduction from this particular bound. The
+verification of Lemma~\ref{torusin} in the coordinates of the
+announcement is in the proof in Section~\ref{app:height}. Mere finiteness of optimal subvarieties,
+as in the qualitative torus result of Ge \cite{Ge}, would not
+give the size estimate used here.
+
+\subsection{A dimension increase in the space of known relations}
+
+\revision{Suppose the current list of true relations leaves too few dimensions for
+a certificate. We turn that deficit into new relations. In the auxiliary
+torus each constant monomial with value one supplies a possible additive
+relation, up to an integral multiple of $2\pi i$. Optimality supplies enough
+such monomials, and a bound on their exponents controls the next search.
+The degree of the auxiliary equations must stay small even when the rows
+already found have large entries.}
+
+\begin{lemma}\label{step}
+Assume \eqref{sc}. Suppose $P_0\in V_D$, $D$ has $j$ independent
+rows of one-norm at most $B$, and $\dim_{P_0} V_D<k-j$.
+There is an integer system in a torus, of degree at most two and
+length polynomial in $L+\log(2+B)$, and an optimal $W$ in its zero
+set with the following property. If a basis as in
+Lemma~\ref{torusin} for $W$ has row one-norm at most $U$, there are at least
+$k-j-\dim_{P_0}V_D$ true additive relations of norm at most
+$4RU^2$ independent modulo the rows of $D$. The ambient dimension and number of equations are
+polynomial in $L$ alone.
+\end{lemma}
+\begin{proof}
+Let $C$ be the algebraic locus of $P_0$ over $\Qa$. It has dimension
+$r$ by the argument of Theorem~\ref{onehidden} and lies in $V_D$.
+For the arithmetic
+estimate impose only
+\[
+                        p=h=0,\qquad D x_*=0 .
+\]
+The binomials $Y^{D_i}=1$ will be imposed at the end of the argument.
+In particular the entries of $D$ occur only as coefficients.
+
+Introduce a torus coordinate $I$ for the imaginary unit, with
+$I^2+1=0$. After clearing Laurent denominators use ordinary
+addition and multiplication gates with variables for intermediate
+values. Let $u_1,\ldots,u_m$ be the list of ordinary coordinates,
+including $x$ and all gate variables. To prevent accidental
+multiplicative relations, replace each of them by
+\[
+                u_i=Z_i-T_i-T'_i
+\]
+with three fresh torus coordinates. Clear rational denominators.
+The resulting zero set $V$ has the asserted format, since each
+quadratic gate expands into a bounded number of terms. Over $I=i$
+this is an open subset of the original set with $2m$ independent
+torus parameters. The inverse image $C'$ of $C$ on that branch
+is irreducible of dimension $r+2m$. In its function field the
+linear factors $T_i,T'_i,T_i+T'_i+u_i$ are pairwise nonassociate,
+even if $u_i$ is zero. Orders at those factors force every
+constant character on $C'$ to have zero exponents on the new
+triples. Thus $\dim M(C')=\nu+e+1$, with the extra one for $I$.
+
+Among the irreducible closed subsets of $V$ containing $C'$ take
+one of minimum defect, breaking ties by largest dimension. Call it
+$W$. It is optimal. Let $P$ denote the projection of $M(W)$ to
+the $Y$ coordinates, $t=\dim P$ and
+$f=\dim(P\cap\operatorname{row}_{\Q}D)$. Since $I=i$ throughout
+$W$, we have $\dim M(W)=t+1$. Comparing defects gives
+\[
+                 \dim W\ \ge\ k+2m+e-t.
+\]
+At a lift of $P_0$ in $C'$ the equations $Y^{D_i}=1$ now cost
+at most $j-f$ dimensions on $W$. Indeed choose a rational basis of
+the row space adapted to its intersection with $P$ and clear
+denominators. The first $f$ characters are constant on $W$ and
+equal one at the lift. The remaining $j-f$ equations suffice
+locally, since passing to powers of characters equal to one at
+the point preserves the germ. The local dimension inequality for
+successive hypersurface cuts gives
+\[
+            k+2m+e-t-(j-f)
+          \ \le\ 2m+\dim_{P_0} V_D\ <\ 2m+k-j .
+\]
+Consequently $t-f>e$.
+
+For a basis row on $W$ with entries $(v,l)$ on $(Y,I)$ we have
+$4v a_*=2\pi i b$ with $b\in\Z$ and $|b|\le2RU$.
+Use the integers $b$ on the projected rows $v$ as in
+\eqref{period}. The resulting additive relations of norm at most
+$4RU^2$ span a space of dimension at least $t-e>f$ inside $P$.
+Modulo the row space of $D$ this gives at least
+$t-e-f\ge k-j-\dim_{P_0}V_D$ independent relations.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{general} from Lemma~\ref{torusin}]
+Consider a true equality. Start with the empty matrix. For any
+current matrix of true relations the local dimension is at most
+$k-j$ by the logarithmic coordinates in Lemma~\ref{dimtest}.
+If equality holds the matrix is sufficient. If the dimension is
+$r$, the locus $C$ is an irreducible component of $V_D$. Apply
+Lemma~\ref{smallchars} to the expanded equations of $V_D$ and
+remove the period by \eqref{period}. This supplies the full basis
+at elementary cost in $L$ and the largest row norm so far.
+
+In every other case write $d=\dim_{P_0}V_D$ and append $k-j-d$
+independent rows from Lemma~\ref{step}. The new target dimension
+is $d$. Thus every further failed dimension test occurs at a
+strictly smaller local dimension. The arithmetic bound on optimal
+subvarieties is used only for dimensions strictly between $r$ and
+$k$. If $r=0$ the identity matrix suffices directly. Otherwise at
+most $\max(0,k-2)$ applications of Lemma~\ref{step} are needed.
+This is an existence argument. No decision of the local dimension
+at the unknown root is required.
+
+For precision about the dependence on the arithmetic estimate,
+suppose $U(s)$ is any increasing upper bound in Lemma~\ref{torusin}.
+With $B_0=L+2$ one may take
+\begin{equation}\label{rec}
+   B_{j+1}=B_j+4R\, U\big((L+\lceil\log_2(2+B_j)\rceil+c_1)^{c_1}\big)^2
+\end{equation}
+for a fixed large enough $c_1$, indexing by enlargement rounds.
+Writing $q_*=\max(0,k-2)$, some sufficient matrix has row one-norms
+bounded by a fixed elementary function of $B_{q_*}$, including
+the final component case. Use the bit length of this cap as the
+budget in Corollary~\ref{cap}.
+A negative instance has no successful matrix, regardless of the cap.
+
+For the sharper iteration count in \eqref{time}, keep the ambient
+dimension fixed throughout the descent. Put $A=A_{26}$ and use the
+dimension-sensitive bound \eqref{twostage}. Here $m$ is bounded by a polynomial in $L$, independently
+of the previous rows. Use $U_m$ in \eqref{rec} in place of
+the dimension-uniform $U$. Hence, with a larger elementary $E$ and
+$P$ polynomial, the cost of each enlargement in \eqref{rec} is
+bounded by $E(A(E(B_j+A(P(L)))))$. There are at most $q_*$ such applications
+of $A$ after the initial $A(P(L))$. Between them there are only
+fixed elementary operations. To absorb these use
+$A(t+1)=A_{25}(A(t))$. In particular for every fixed elementary
+$H$, $H(A(t))+2\le A(t+1)$ for all sufficiently large $t$.
+Inductively an extra unit of slack in the argument of each
+application absorbs the elementary operations after it and leaves
+slack for the next application.
+
+Generate the resulting integer caps by their defining recursions.
+A fixed Ackermann row on unary arguments takes time polynomial in
+the output and input lengths in unary, by induction on the row
+and monotonicity of the intermediate values. The final feasibility
+decision is singly exponential in its length \cite{Renegar}.
+These elementary costs, including the sum over all stages,
+are absorbed by the same slack argument. Increasing the initial
+polynomial covers small inputs. This proves \eqref{time}, including
+the last inequality by the defining recursion of $A_{27}$.
+\end{proof}
+
+\begin{corollary}[Computable bound from effective Zilber--Pink]\label{general-computable}
+Assume \eqref{sc} and the effective listing theorem
+\cite[Theorem~1.2]{OpenAIEffectiveZP2026}. Then the certified equality
+problem with arbitrary $0\le k\le n$ and no relation data admits a
+total computable bound, in the input length, on the row norms of a
+sufficient matrix for each true equality. Consequently the bounded
+relation search has a total computable deterministic bit-time bound.
+\end{corollary}
+\begin{proof}
+\revision{Fix the one-dimensional mixed Shimura torus with canonical model
+$\mathbb G_m$ and its standard embedding in $\mathbb P^1$. Its powers
+give $T_m=(\mathbb G_m)^m$, with the product embedding followed by Segre.
+The finite period data required by the listing theorem can be fixed once
+for the one-dimensional torus \cite[Section~6.3 and Proposition~6.8]{OpenAIEffectiveZP2026}.
+Taking products of covers and charts and direct sums of the pulled-back
+systems constructs the data for each power \cite[Section~4.1]{OpenAIEffectiveZP2026}.
+Thus a single procedure handles all $m$. A Laurent system defines a
+locally closed subset of the projective model over $\Q$.
+
+Apply the listing theorem to this subset. The special closure $C_W$ of
+each listed optimum $W$ is a torsion coset. Compute its codimension $d$
+from its equations. Enumerate $v\in\Z^m$, retaining $v$ when the identity
+$x^v=1$ holds on $C_W$ and $v$ increases the rank of the retained rows.
+Test the identity by algebraic elimination. The characters constant on
+a coset of a codimension-$d$ subtorus form a lattice of rank $d$. Their
+constant values here are roots of unity, so a positive multiple of each
+basis character equals one on $C_W$. The search therefore stops at rank
+$d$, including immediately if $d=0$. To see that the retained rows span $M(W)$, observe that
+if $x^v=1$ on $W$, the component of that binomial locus containing the
+irreducible $W$ is a torsion coset, so it contains $C_W$.}
+
+There are finitely many encoded systems of length at most $s$ and
+dimensions $m\le s$. Running the procedure on all of them and taking
+the maximum gives a total computable cap $U(s)$ for the row norms of the
+bases needed in Lemma~\ref{step}.
+
+Use this $U$ in the recurrence \eqref{rec}. There are at most $\max(0,k-2)$
+enlargement rounds, so the cap on a sufficient relation matrix is
+computable from the input length. The remaining bounded searches and
+real-feasibility tests therefore have a total computable bit-time
+bound. The listing theorem supplies no primitive-recursive rate for
+$U$, which is why this argument gives only a computable bound.
+\end{proof}
+
+\subsection{The announced mixed Shimura estimate in torus coordinates}\label{app:height}
+
+\begin{proof}[Proof of Lemma~\ref{torusin}]
+We give the specialization because the height assertion in
+\cite{AlpogeDecember} is in an existentially chosen projective model.
+In particular its coordinates need not be the usual characters
+of a torus. We use only the last conjunct of
+\texttt{ZilberPinkHeights.Statement}. References to definitions
+in this proof are to \texttt{ZilberPinkHeights.lean} in the
+statement archive. See lines 87--202 and 327--395 for the
+model and height statements.
+
+The declaration at lines 385--388 starts with a dimension
+$n$, a mixed datum, a point of its period domain, and integers
+$0<N\le s$ with the datum \texttt{Small} at $s$. It provides a
+subgroup $\Lambda$, a finite coordinate set, and a model, with
+the subgroup index and model size bounded by $A_{26}(s+1)$.
+The \texttt{Eqns} clause cuts out the $\Lambda$-orbit hull of
+a rational Lie subalgebra generated in height $\omega$, at
+size $A_{26}(\omega+s+1)$. The \texttt{HeightsAtMost} clause
+can then be used with any arithmetic group $\Gamma$ containing
+$\Lambda$. It requires $V$ to be closed for $\Gamma$ and cut
+out in the chosen cone in size $b$. It cuts out every $\Gamma$-optimal
+$W$ in size $A_{26}(b+s+1)$ in that same model. The notion of
+size here bounds the total degree and the absolute values of
+the integer coefficients. It permits one algebraic auxiliary
+scalar whose annihilating polynomial has size at most the same
+bound. The proof transports these equations back to the torus.
+
+\paragraph{The datum and the quotient.}
+For $m\ge1$ take the integral Lie lattice with basis $H,E_1,\ldots,E_m$
+and brackets $[H,E_j]=2E_j$, $[E_j,E_l]=0$.
+In \texttt{MixedShimura.Datum} take $w=H$ and $u=0$.
+The graded pieces have weights zero and two, and
+$\operatorname{Kill}(H,H)=4m$. Thus the centrality condition holds,
+the only pure $J$ is zero, and the period domain consists of
+\[
+        \mu(t)=-H/2+\sum_j t_j E_j,\qquad t\in\C^m.
+\]
+Take $\mu_0=\mu(0)$, which belongs to \texttt{periodPoints}
+by using $J=v=s=0$ in that definition. Automorphisms in the
+file fix each $E_j$. The identity $[aH,E_j]=2E_j$ forces
+the $H$ coefficient of $aH$ to be one, so
+$aH=H+\sum_j g_j E_j$. Every such map acts by
+$t\mapsto t-g/2$ and preserves the period domain. Let
+$\Gamma$ be the full integral group
+$g\in\Z^m$. Its quotient has coordinates $z_j=\exp(4\pi i t_j)$.
+
+A frame at $\mu(t)$ has the form $B(t)G$ with
+$B(t)=\binom{2t^{\mathsf T}}{\mathrm{Id}_m}$ and
+$G\in\mathrm{GL}_m(\C)$, by the transpose eigenvector condition.
+The transpose action of $1+\operatorname{ad}s$ for a weight-two
+vector $s$ takes $B(t)$ to $B(t-s)$. Thus each individual form
+of index $\chi$ restricts on the standard frames to
+\[
+               f(B(t))=f(B(0))\exp(-2\pi i\chi_E\cdot t),
+\]
+where $\chi_E$ is its list of $E$ entries. For the full group
+a nonzero form has $-\chi_E/2\in\Z^m$.
+Conversely all such characters are weight-zero forms. On frames
+recover $t$ by inverting the bottom block, giving holomorphicity,
+and real translations preserve the absolute value. Since $u=0$,
+finite sums are allowed without an index restriction. Hence the
+closed sets for $\Gamma$ are precisely the pullbacks of algebraic
+closed sets in the torus. Irreducibility and dimension agree by
+the definitions using inclusion and chains. A rational Lie subalgebra
+meeting the domain cuts out a rational affine plane in $t$, and
+every rational affine plane occurs by adjoining its direction
+space to the span of one rational point $\mu(t)$. The orbit hulls
+therefore correspond exactly to torsion cosets. This identifies the
+notion of optimality used in the height statement.
+
+\paragraph{Recovering characters and the origin.}
+Take level $N=1$ and size $s_0=m+2$. The rank,
+structure constants and coordinates of $w$ meet
+\texttt{Small} at $s_0$, and the span condition there
+holds for $u=0$. The full integral group is arithmetic
+with the singleton transversal $\{1\}$. Write
+$F(b)=A_{26}(b+s_0+1)$ and $R_0=A_{26}(s_0+1)$.
+The assumed statement supplies a subgroup $\Lambda\subseteq\Gamma$
+of index at most $R_0$ and a model $\theta$ with at most $R_0$
+coordinates and indices of height at most $R_0$.
+Use the forms in \texttt{Model.form} at the origin.
+At least one is nonzero there by \texttt{Model.ne}. Its character
+formula makes it nonzero everywhere, so these forms represent
+$\theta$ everywhere. Omitting identically zero coordinates and
+normalizing one nonzero coordinate to one gives
+\begin{equation}\label{theta}
+                \theta_j(t)=c_j\exp(4\pi i\, l_j\cdot t),
+     \qquad l_j\in\Q^m,\quad c_j\ne0,
+\end{equation}
+where the $l_j$ are differences of two $-\chi_E/2$.
+All statements about the model use projective coordinates, so this
+normalization is harmless.
+
+The lattice generated by the $l_j$ contains $\Z^m$. Indeed its
+real dual group of periods $v$ satisfying $l_j\cdot v\in\Z$ for
+all $j$ is contained in $\Z^m$ by \texttt{Model.sep}, applied to
+$t=v/2$ and $0$. The rows thus span $\R^m$, and dualizing the
+lattice inclusion proves the claim. Each $z_i$ is consequently a
+Laurent monomial in the $\theta_j/c_j$, with exponents bounded
+elementarily in $R_0$. To see the bound, clear the denominators of
+the rows and the target by a common product and choose a nonsingular
+square row minor. Reduce the coefficients on all other rows modulo
+the absolute determinant, absorbing multiples into the chosen rows
+by the adjugate formula. Cramer's rule bounds the remaining
+coefficients.
+
+Apply \texttt{Eqns} to $\Q H$ with $\omega=1$. The $\Lambda$-orbit
+of $0$ in $t$ is cut out in the model by equations of size at most
+$F(1)$ over one algebraic number of that size. Its projective image
+is the singleton $[c]$ by \eqref{theta} and $\Lambda$-invariance.
+Intersect these equations with \texttt{Model.eqn} for the full cone
+and normalize the chosen coordinate to one. In imposing equations
+on every nonzero scalar multiple, take each homogeneous part.
+This describes $c$ as a singleton using just two auxiliary algebraic
+numbers of bounded size. Allowing all roots of their defining
+polynomials, one can retain the fibers that are singletons by
+first-order quantification. The resulting finite set still contains
+$c$. Real elimination as in Lemma~\ref{smallchars} bounds the joint
+degree and logarithmic heights of the $c_j$ elementarily in $F(1)$.
+Here the size of an integer polynomial in the file bounds both
+degree and absolute coefficients. Even a set of such polynomials
+has an elementary bound on its cardinality, since there are finitely
+many coefficient lists of the stipulated sizes.
+
+\paragraph{Transporting the equations.}
+The following elementary bookkeeping explains the use of one
+auxiliary number in \texttt{CutOutOverIntegers}. A list of $a$
+algebraic numbers of joint degree $d$ and logarithmic heights
+at most $h$ can be expressed as rational polynomials in one
+algebraic number with all degrees and absolute integer data bounded
+elementarily in $a+d+\lceil h\rceil$. Multiply by a common
+denominator to obtain algebraic integers, using the product of the
+leading coefficients of their primitive minimal polynomials.
+The heights bound each polynomial's coefficient one-norm by
+$2^d\exp(dh)$. A linear combination of the integers with coefficients
+in $\{0,\ldots,d^2\}$ separates the field embeddings by avoidance
+of fewer than $d^2$ hyperplanes. It is a primitive element.
+Its conjugates have elementary size, hence so do its minimal
+polynomial coefficients. Interpolation in the power basis gives
+rational coefficients with elementary denominators and numerators.
+Indeed multiplying the Vandermonde system by its transpose gives
+a trace matrix and a trace right hand side of bounded integers,
+with nonzero determinant. Apply Cramer's rule.
+
+Express the input equations in the projective coordinates using
+\eqref{theta}, clear monomial denominators, and homogenize with
+the chosen coordinate. The preceding paragraph gives a description
+of the pullback of $V$ in the model of size $b$ elementary in
+$s+F(1)$. Now use \texttt{HeightsAtMost} with the full $\Gamma$,
+which contains $\Lambda$. The pullback of each optimal $W$ is
+cut out in the model in size at most $F(b)$.
+
+Finally take a common positive denominator $N_0$ of the $l_j$
+and put $u_i=\exp(4\pi i t_i/N_0)$. The preimage of $W$ under
+$u\mapsto u^{N_0}$ is cut out by substituting $c_j u^{N_0l_j}$
+in those model equations, taking all homogeneous parts as above.
+The description has elementary size in $s+F(b)$. Algebraic
+coefficients can be included as additional variables with their
+minimal polynomials, choosing the component over the desired tuple.
+The power map is finite and surjective, so one irreducible component
+maps onto $W$. Apply Lemma~\ref{smallchars} on it to the designated
+$u$ coordinates. A character is torsion there precisely when the
+corresponding character is torsion on $W$, and unit-valued
+characters there remain unit-valued after raising to $N_0$.
+These estimates give \eqref{twostage}. Indeed everything up to
+the application of \texttt{HeightsAtMost} is elementary in
+$s+A_{26}(m+4)$, and everything after it is elementary in the
+resulting bound. Absorbing the elementary operations by
+$A_{26}(t+1)=A_{25}(A_{26}(t))$ proves \eqref{torusbound}.
+The zero-dimensional ambient torus is immediate.
+\end{proof}
+
+\subsection{When a single degree estimate suffices}
+
+\cutcandidate{This sharper bound on a special class of inputs is independent of the uniform point bound and the sentence algorithms.}
+
+The omission of the high-degree binomials in Lemma~\ref{step}
+has a further consequence. In the absence of algebraic constants
+of infinite multiplicative order one can use just the geometric
+version of the announcement, uniformly over all rounds.
+
+\begin{corollary}\label{geometry}
+Assume \eqref{sc} and
+the geometric bound \texttt{MixedShimuraBounds.\allowbreak EffectiveBound}
+from the statement file \texttt{ZilberPinkConjecture.lean}
+in \cite{AlpogeDecember}. Suppose
+\[
+  v\in\Z^k,\quad \exp(v a_*)\in\Qa
+           \quad\Longrightarrow\quad \exp(v a_*)\text{ is a root of unity}.
+\]
+For arbitrary $n,k$ and no relation data the certified test takes
+bit time at most $A_{26}((L+c)^c)$ for an absolute $c$.
+\end{corollary}
+\begin{proof}
+Use the same Lie datum and full group as above. In this model
+a polynomial of total degree two is a sum of weight-zero characters
+with indices of height at most four. The geometric assertion bounds
+both the number of optimal subvarieties and the index height
+required to define a closed set having any one of them as a
+component by $N=A_{26}(P(L))$, for a fixed polynomial $P$.
+This uses the fixed dimension and degree of Lemma~\ref{step}.
+It is uniform in the coefficients of $D x_*=0$. On standard
+frames every nonzero summand is a scalar times a Laurent monomial
+with integral exponents of size at most $N$. After clearing
+denominators the space of equations has dimension bounded by
+the number of such monomials. B\'ezout thus bounds the degree of
+$W$ elementarily in $N$.
+
+Every constant monomial on $W$ has zero exponents on the auxiliary
+triples. Its value is algebraic, since automorphisms of $\C$ over
+$\Q$ permute the at most $N$ optimal subvarieties of the integer
+system and hence give at most $N$ conjugates of the value. Indeed a
+transcendental number has infinite orbit by extension of transcendence
+bases. The value at the lift of $P_0$ is a power of $i$ times
+$\exp(v a_*)$, so the hypothesis makes it a root of unity.
+Its order is at most $2N^2$. The divisor argument in
+Lemma~\ref{smallchars} gives a basis of constant characters of norm
+elementary in $N$, and multiplying by their orders gives a basis
+for Lemma~\ref{step}. The same row bound now works in every round,
+even in the last component case, where Lemma~\ref{step} may also
+be used. Apply Corollary~\ref{cap} and absorb the elementary costs
+by increasing the initial polynomial once.
+\end{proof}
+
+\subsection{Adaptive bounds without a supplied separation budget}
+
+\begin{theorem}[Adaptive bit bound for all quantifier blocks]\label{adaptive}
+Under \eqref{sc} there is a single algorithm deciding arbitrary
+sentences of $\B$ and $\mathcal C$ with no numerical advice. Assume
+also the height hypothesis of Theorem~\ref{general} for the time
+estimate. For a sufficiently large
+fixed elementary $E$, put
+\[
+  S=E^{\circ(2a+6)}(n+2)
+\]
+with $a$ as in Theorem~\ref{restrictedFO} and $C$ an absolute
+integer. Its deterministic bit time is at most
+\begin{equation}\label{adtime}
+                  A_{27}(C(S+1))\, (2+\lambda(S))^{S}.
+\end{equation}
+Only the actual separation in \eqref{lambda} occurs here. The
+algorithm neither computes $\lambda$ nor requests it as input.
+\end{theorem}
+\begin{proof}
+Use the complement reduction of Theorem~\ref{restrictedFO}.
+For each feasibility query enumerate the witness systems of
+Lemma~\ref{lex}, list their regular roots by Lemma~\ref{crossings}
+and test the original conditions. We verify the costs of both
+operations of that lemma. All symbolic lengths, including the
+systems from adjoining parameters, products of two such systems,
+Jacobians, tests and the substitutions below, can be bounded by a
+number $s$ with a further fixed elementary enlargement still at
+most $S$. This follows from the length bound of the lemma, since
+each initial witness system has size bounded by
+$E^{\circ(2a+4)}(n+2)$ after increasing $E$. In the estimates
+write $b=\lambda(S)$.
+
+\paragraph{Exact signs at previously isolated roots.}
+Replace $\tan(t/2)$ by $\sin t/(1+\cos t)$, clearing denominators
+positive on $[-2,2]$. At a zero this multiplies each Jacobian row
+by a nonzero factor. Lift the real system to a complex exponential
+one by adding $v_j=it_j$ for each argument used in trigonometric
+functions. Use the Laurent expressions for sine and cosine in
+$e^{v_j}$. The Schur complement of the new identity block is the
+original analytic Jacobian after denominators have been cleared.
+A regular real root therefore lifts to a regular complex root.
+We use certificates for this lift, with $q=1/2$ and $R=2$.
+Independent certified tuples can be tested together on a product
+of their boxes. For this minor variant of \eqref{tube}, choose
+$\epsilon$ to satisfy the perturbation bound in each block. The
+contractions are blockwise and the rest of Lemma~\ref{dimtest}
+is unchanged.
+
+Suppose the boxes and matrices have bit length at most $p$.
+The bound on sufficient relation rows in \eqref{rec} depends
+only on the equations, the test and $R$, including the elementary
+enlargement for the component case. In particular $B_0$
+can use the length of these symbolic data alone. None of the
+arguments in Lemma~\ref{step} or Lemma~\ref{torusin} uses the
+certificate. Run two procedures in parallel. The first
+enumerates full row rank integer matrices, including the empty
+matrix, in order of increasing maximum row one-norm,
+checking \eqref{dimension} directly and returning zero on success.
+The second refines numerical enclosures until they exclude zero
+and returns the resulting sign. A full relation basis suffices on
+a true equality under \eqref{sc}. Soundness of every successful
+dimension test is unconditional. Thus no cap is needed to run the
+algorithm. For estimating the first procedure on a true equality
+let $B$ be the cap from Theorem~\ref{general}. In the $O(s)$ original real
+coordinates the expanded polynomials have degrees and coefficient
+bit sizes bounded by $(B+p+s+2)^{O(s)}$, by the Taylor construction
+of \eqref{tube}. Dimension at least $j$ is equivalent to some
+projection to $j$ coordinates containing an open ball, by
+semialgebraic cell decomposition. This uses a fixed number of
+quantifier blocks, including the existential lift of each point
+in the ball. Real elimination \cite{Basu,Renegar} and enumeration
+of at most $(2B+1)^{O(s^2)}$ matrices therefore cost at most
+\[
+                A_{27}(c(s+1))\,(2+p)^{E_1(s)}
+\]
+for a fixed elementary $E_1$ and absolute $c$. This implementation
+keeps the exponent of $p$ independent of $B$.
+
+For the second procedure on a nonzero test,
+the contraction with factor $1/2$ gives $u$ bits by $O(u+1)$
+iterations with rounding error at most $2^{-u-3}$ per step,
+increasing $u$ to keep the iterates inside the box. One may also
+project rounded iterates back onto the box, a nonexpanding map
+fixing the root. Termwise derivative bounds, Taylor evaluation
+and \eqref{lambda} give polynomial bit cost in $s+p+b$ for this
+part, using the cleared real test at the real tuple.
+
+\paragraph{Isolation after counting.}
+With the parameters adjoined, seek roots of the entire lifted
+square system $G$ at once. This allows extraneous roots over
+other parameter values. Check the parameter coordinates against
+the previously specified roots using the product test just proved.
+Also check the cube conditions and remove repetitions by that test.
+There is no need to estimate how closely the parameters must be
+approximated before starting a new search.
+
+Run successive integer stages $p$, with $p$ initially large enough
+that $2^p$ bounds the first and second derivatives of $G$ on the
+complex box of real and imaginary parts at most two, in operator
+norm. A polynomial in $s$ suffices for this initial $p$. Set
+$\rho=2^{-4p}$. Look for centers $c=(t,it_*)$, where $t$ is real
+in $[-3/2,3/2]^d$ and $t_*$ denotes the coordinates with partners,
+and real preconditioners $A$ of norm at most $2^p$ satisfying
+\[
+              \|I-A DG(c)\|_\infty<1/8,\qquad
+              \|A G(c)\|_\infty<\rho/16 .
+\]
+These strict inequalities suffice since preconditioned derivative
+variation is at most $2^{2p}\rho$. For large enough initial $p$,
+\eqref{contraction} holds and the root is within $\rho/8$ of $c$.
+It has real $t$ coordinates. Indeed conjugating $t$ and sending
+$v$ to $-\bar v$ preserves both the zero set and the centered box,
+so uniqueness fixes the root.
+
+Here are details of the search and its precision cost. Replace
+$G,DG$ at centers by rational Taylor polynomials, with errors
+after multiplication by $A$ below $\rho/1024$. Degrees and
+coefficient bit sizes polynomial in $s+p$ suffice by the bounded
+arguments. Impose thresholds $1/16$ and $\rho/32$ respectively
+on these approximations. After each accepted center exclude
+the open ball of radius $\rho/2$ about it from the search for
+further centers at this stage. Use real feasibility and binary
+subdivision of the center and matrix coordinates to find a
+rational approximation to a feasible pair, if one exists. At
+each bisection retain a closed half meeting all the conditions.
+Polynomially many bits in $s+p$ suffice to round with center error
+less than $\rho/100$ and to preserve the original looser inequalities,
+by the derivative bounds. Enforce the center symmetry exactly
+and keep the matrix norm at most $2^p$, for instance by scaling
+the rounded matrix down by a rational factor if needed.
+The bounds on the center coordinates can be preserved by clipping.
+
+Two accepted centers at this stage cannot represent the same
+root, since they are at least $\rho/2-\rho/100$ apart and each
+root is within $\rho/8$ of its center. Thus there are at most
+elementarily many accepted centers in $s$, by the regular-root
+bound applied to the joint real system on the double cube.
+This bound includes discarded candidates. The semialgebraic
+search uses polynomially many variables in $s$ alone. Absolute
+row sums can be encoded by all sign choices. The fixed-block
+elimination bound gives bit cost at most $(2+p)^{E_2(s)}$ per
+stage apart from sign tests, for a fixed elementary $E_2$.
+
+At any desired root the determinant of the cleared joint real
+system is at least $2^{-b}$ in modulus. The Schur complement and
+cofactor estimates bound the inverse of the lifted real Jacobian
+by $2^{\operatorname{poly}(s)+b}$. Consequently for
+$p\ge\operatorname{poly}(s)+b$ with a sufficiently large polynomial,
+the exact root and its inverse are feasible for the tighter Taylor
+tests unless already excluded. An excluded root is in a previously
+certified box, so has been found. End a stage when the search
+is exhausted, stopping the algorithm as soon as the prescribed
+number of distinct roots has been retained. Zero requested roots
+require no search. All actual certificates obtained this way have
+length polynomial in $s+b$, including certificates for candidates
+that are later rejected. Their numerical data never enter the
+symbolic input to another counting problem.
+
+Combining the two operations and absorbing fixed elementary
+increases of $s$ into $S$ proves \eqref{adtime}.
+\end{proof}
+
+There is also a direct computation of $\sigma(s)$ under \eqref{sc}.
+Enumerate the displayed systems through length $s$ and list the
+regular roots by Lemma~\ref{crossings} with the two procedures
+of Theorem~\ref{adaptive}. For distinct roots, compare their
+coordinate differences with $\pm 2^{-b}$ by the certified sign
+test for successive $b$, starting at zero. At each pair a nonzero
+difference eventually exceeds the threshold in modulus. Taking
+the maximum of the least successful $b$ over all pairs, with
+equality at the threshold allowed, computes $\sigma$.
+Thus the separation parameter can be defined and computed without
+invoking a decision procedure for the full theories.
+
+\subsection{Global exponentiation without a supplied budget}
+
+\begin{corollary}[Adaptive global bound]\label{cor:adaptive-global}
+Under the hypotheses of Theorem~\ref{general}, decision and existential
+conversion in $\mathcal G$ have an algorithm with no numerical advice
+and bit time $D_\lambda^{\circ R(n)}(R(n))$, with the notation of
+Theorem~\ref{globalpr} and sufficiently large primitive-recursive $P,R$.
+\end{corollary}
+\begin{proof}
+Use the projection construction of Theorem~\ref{globalpr}. Replace the
+supplied-budget routine for restricted decisions by Theorem~\ref{adaptive}.
+For restricted formula conversion, retain the symbolic complement and
+projection algorithm of Theorem~\ref{restrictedFO} and answer each
+restricted feasibility query by the adaptive decision algorithm. Its
+symbolic bounds hold for every answer path. For records of total length
+$s$, all query lengths and their number have primitive-recursive bounds
+in $s$. By \eqref{adtime} a whole batch fits in $P(s+\lambda(P(s)))$:
+the format bound is primitive recursive in the query length, $A_{27}$
+is a fixed row, and $\lambda$ is nondecreasing. In the numerical searches,
+test successive candidates until the first valid one. The bounds on its
+size from \eqref{eq:baseheight} and Lemma~\ref{lem:baseprep} use the
+actual $\lambda$. The round count in Section~\ref{sec:projectioncost}
+depends only on the symbolic recursion. Applying the batch bound at
+each round, including the final graph conversions, proves the claim.
+\end{proof}
+
+\subsection{Bounds when the number of analytic evaluations is small}
+
+\revision{We return to the adaptive algorithm to obtain a bound uniform
+in the matrix dimension. Here the number of distinct exponential and
+trigonometric evaluations determines which separation function enters
+the running time. The assumptions are those of the general point test.}
+
+Write $\lambda_j(s)$ for \eqref{lambda} with at most $j$ distinct
+evaluations in the system and test together, counting a sine and a
+cosine at the same coordinate as one. In particular ordinary algebraic
+variables do not count.
+
+\begin{corollary}[Feasibility and bounded continuous Skolem]\label{flowcost}
+Assume the Schanuel inequality and the height estimate of
+Theorem~\ref{general}. Feasibility of a Boolean combination of analytic signs on a unit cube of length $n$
+with $l$ evaluations has deterministic bit cost at most
+\[
+        A_{26}^{\circ j}((n+c)^c)\,
+        \big(2+\lambda_j(E(n+2))\big)^{E(n+2)},
+        \qquad j=c(l+1)^2 ,
+\]
+for a fixed elementary $E$ and absolute integer $c$. The same
+estimate with $l=2d$ applies to the existence of a zero, and to
+nonnegativity, of $u^{\mathsf T}e^{tA}v$ on $[0,T]$ for a real
+algebraic $d\times d$ matrix and real algebraic vectors, with
+binary rational $T\ge0$. Here $n$ counts the total input including
+defining polynomials and isolating intervals.
+\end{corollary}
+\begin{proof}
+The regular witnesses in Lemma~\ref{lex} require only the input
+evaluations, allowing the paired trigonometric function. Restrict
+the enumeration accordingly. In Lemma~\ref{crossings} there are
+at most $l$ releases on a path. Each level retains at most two
+blocks of earlier roots in addition to the current block, each
+with at most $l$ evaluations. Use the same parameter coordinates
+wherever they recur. Neither closure nor differentiation introduces
+other functions. Signs at an endpoint may also test the released
+function there. In the algebraic base case substitute only the
+coefficient expressions actually used. Consequently even the
+joint systems for comparing candidates, and their tests and
+determinants, have at most $O((l+1)^2)$ evaluations. The complex
+lift uses at most one exponential argument per evaluation.
+The symbolic sizes in the proof of Theorem~\ref{adaptive} are
+elementary in $n$ here. Apply \eqref{time} to the symbolic data
+as in that proof and absorb the elementary increases using the
+Ackermann recursion. This proves the first assertion.
+
+For the flow use the usual Jordan decomposition for bounded
+continuous Skolem \cite{COW2023}. For each block pattern specify
+$A=PJQ$ and $PQ=QP=I$ by real polynomial equations
+in the real and imaginary parts. For a block $\alpha I+N$ of
+size $m$ its exponential is
+\[
+                e^{t\alpha}\sum_{h=0}^{m-1}(tN)^h/h! .
+\]
+Choose a nonnegative integer $b$ with $2^b>T\|A\|_\infty$
+using the isolating intervals. It can be taken polynomial in $n$.
+Compute $e^{t\alpha}$ by $b$ complex squarings starting at
+\[
+ e^{t\operatorname{Re}\alpha/2^b}
+ \big(\cos(t\operatorname{Im}\alpha/2^b)
+        +i\sin(t\operatorname{Im}\alpha/2^b)\big).
+\]
+The two arguments lie in $I$ by the eigenvalue bound. Thus
+each block needs at most two evaluations. Encode the ordinary
+operations by gate equations, specify the algebraic data by
+their defining conditions, and put the ordinary variables on
+cubes as in Theorem~\ref{focircuit}. The length per pattern is
+polynomial in $n$, using repeated squaring also for any binary
+monomial exponents. Test for a zero or for a negative value,
+negating the latter answer for nonnegativity. The at most $2^d$
+patterns cost only an elementary factor.
+\end{proof}
+
+\subsection{A finite-table test for global exponentiation}\label{app:tables}
+
+\cutcandidate{This second decision procedure has its own table-size parameter. The separation and model-completeness theorems use preparation alone.}
+
+The table order measures how large a finite part of an exponential field must be
+tested to rule out an incorrect answer. Its definition involves
+only real feasibility with \emph{restricted} functions and at most
+two quantifier blocks. In particular the alternations of the input
+do not recur in the feasibility tests.
+
+Use the restricted language together with a new symbol $F$ for
+global exponential. We use the relative axiomatization of van den
+Dries and Speissegger \cite[Theorem~B]{vdDS2000}, in the formulation of \cite[Theorem~6.2.5]{Foster}. Over $\Th(\B)$ it suffices
+that $F$ be an increasing group isomorphism from the additive
+group onto the positive multiplicative group, agree with
+$\exp_I$ on $[0,1]$, and satisfy
+\[
+             x>m^2\ \Longrightarrow\ F(x)>x^m\quad(m=1,2,\ldots).
+\]
+Here $\B$ is a reduct of the restricted analytic field, hence
+polynomially bounded and o-minimal with rational field of exponents
+\cite{vdDM}. Compatibility with rational powers follows from
+the group law. Introduce a function $J$ with $F(J(x))=x$ for
+$x>0$ to write all the requirements universally.
+
+For either sign $\psi$ of an input sentence $\varphi$, put $\psi$
+in prenex form and replace each existential variable by a new
+function of the preceding universal variables. This gives a
+universal sentence with new symbols, including constants for empty
+argument lists. A structure satisfies $\psi$ exactly when the new
+symbols can be chosen to satisfy the universal sentence.
+
+For every quantifier-free base formula $\theta(u,v)$ also introduce
+a tuple of witness functions $f_\theta(u)$, one component per
+coordinate of $v$. Require
+\begin{equation}\label{witness}
+   \theta(u,v)\ \Longrightarrow\ \theta(u,f_\theta(u))
+                \qquad\text{for all }u,v .
+\end{equation}
+These functions may be chosen arbitrarily when there is no witness.
+A table of order $r$ assigns real numbers to all ground terms of
+binary length at most $r$ in this vocabulary, using the full formula
+as part of the name of a witness symbol. Use a fixed tree encoding
+in which subterms have no greater length. Impose these tests.
+\begin{enumerate}
+\item Evaluate the base functions as in $\B$. For all new symbols
+require equal outputs for equal input tuples wherever both
+applications occur.
+\item Impose all ground instances of the universal sentence and the
+relative axioms whose written lengths are at most $r$, using
+$m\le r$ in the growth axioms.
+\item For every $\theta$ of length at most $r$ and ground tuple $u$
+for which the arguments and all the displayed witness applications
+are in the table, impose \eqref{witness} for \emph{all real} $v$.
+\end{enumerate}
+Use a length cutoff on the written tuple $u$ as well, say $r$.
+Every particular test is present for all sufficiently large $r$.
+The table is feasible if some assignment passes. This amounts to
+an $\exists\forall$ sentence of $\B$ of length at most
+$2^{(n+r+2)^{O(1)}}$, constructible in that time. Quantify all
+entries existentially, impose the function and equality constraints
+on them, and move all the universal $v$ variables to the second
+block. Tests involving $F,J$ refer only to table entries.
+
+\begin{theorem}[Finite table bound]\label{global}
+Let $H(n)$ be the least $r$ such that for every sentence of length
+at most $n$ exactly one of its two signs has a feasible table of
+order $r$. Then $H(n)$ is finite and is computable under
+\eqref{sc}. There is an adaptive algorithm for $\mathcal G$ using
+at most $2H(n)+2$ tests of the indicated form. Under the hypotheses
+of Theorem~\ref{general} its bit cost satisfies \eqref{adtime} with
+\[
+                          S=E(n+H(n)+2)
+\]
+for a sufficiently large fixed elementary $E$.
+The bound includes the search over table orders.
+\end{theorem}
+\begin{proof}
+The true sign always has a table by choosing actual functions on
+the real numbers. Conversely suppose a sign has tables of
+arbitrarily large order. Each table extends the partial functions
+to total functions on the reals by assigning arbitrary values off
+the table. By compactness there is an expansion of a model of
+$\Th(\B)$ satisfying all the ground requirements simultaneously,
+including the universal quantification over $v$ in each ground
+instance of \eqref{witness}. Indeed any finite collection is realized
+using one sufficiently large table.
+
+Take the substructure generated by the ground terms. Its base
+reduct is elementary in the ambient base model. To verify the
+Tarski--Vaught test, every base formula is equivalent modulo
+$\Th(\B)$ to an existential formula with quantifier-free matrix,
+by the projection and complement construction used in
+Theorem~\ref{restrictedFO}, leaving the parameters free. The
+conversion to cubes uses definable changes of variables, and
+the analytic functions on the cube are expressible by restricted
+graphs. Apply \eqref{witness} to the matrix, including all its
+existential variables in $v$. Whenever the ambient model has a
+witness over a ground tuple, the generated structure contains one.
+
+All the universal relative axioms and the universal sentence hold
+in the generated structure, since every tuple there is named by
+terms. Thus the sign holds in a model of the complete global
+theory. It must be true. Infeasibility persists under increasing
+the order by restriction of tables, so taking the maximum over
+finitely many sentences proves finiteness. Testing the two signs
+in order until one fails decides each sentence and also computes
+$H$ by finite enumeration under \eqref{sc}. For the time bound,
+apply Theorem~\ref{adaptive} separately at each order. Flattening
+the two blocks adds only a constant number of blocks, so a fixed
+elementary $E$ suffices for $S$, including the increase
+needed to absorb the number of tests.
+\end{proof}

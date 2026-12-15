@@ -1,0 +1,2627 @@
+% !TEX root = separation.tex
+\section{Explicit constants}\label{sec:constants}
+
+\newcommand{\Xc}{\mathsf X}
+\newcommand{\Bact}{B_{\rm act}}
+\newcommand{\Bpath}{B_{\rm path}}
+\newcommand{\CmC}{C_{\rm m}^{\mathbb C}}
+\newcommand{\CmR}{C_{\rm m}^{\mathbb R}}
+\newcommand{\CmK}{C_{\rm m}^{\rm K3}}
+\newcommand{\Cst}{C_{\rm st}}
+\newcommand{\Corb}{C_{\rm orb}}
+\newcommand{\Npath}{N_{\rm path}}
+\newcommand{\Mloc}{M_{\rm loc}}
+\newcommand{\cloc}{c_{\rm loc}}
+\newcommand{\Dloc}{D_{\rm loc}}
+\newcommand{\kloc}{k_{\rm loc}}
+\newcommand{\Xib}{\Xi}
+\newcommand{\eb}{\bar e}
+\newcommand{\clg}[1]{\lceil\log_2#1\rceil}
+
+\subsection{Scope and conventions}\label{cn:sec:scope}
+
+Theorem~\ref{th:uniformrow} needs a primitive-recursive bound
+for the outer threshold of Proposition~\ref{prop:joint}. Existence
+of absolute constants suffices for that purpose, by
+Remark~\ref{rd:rem:effective}. Here we ask how large a threshold
+suffices when numerical values of the local estimates are given.
+
+\paragraph{Assumptions.} For this appendix assume the additional
+numerical bounds below and in Section~\ref{rd:sec:explicit}.
+The formulas use
+$\Xc$ from Section~\ref{cn:sec:F3} and the format and precision
+parameters $(F,r,\lceil1/e\rceil)$. The spread threshold also uses
+the constant $L$ from (S1), which bounds the cost of specializing
+the moving tests. Its dependence on the format is primitive recursive.
+We leave its numerical value unevaluated. Every bound is nondecreasing in $\Xc$.
+The number $\Xc<100238$ uses (DM), (WC), (PV), (FM) and (CV); all
+formulas in $\Xc$ hold without them. The values are crude upper
+bounds. No attempt is made to optimize them. Where a bound is not
+proved in the body of the paper, we give a short derivation from
+the cited results of \cite{Adelic} and of this paper, except for the
+values listed in the next paragraph.
+
+\paragraph{Additional numerical assumptions.} In addition to the
+bounds of Section~\ref{rd:sec:explicit}, the calculation assumes
+the exit-time bound
+$\mathbb E|B_\tau-B_0|^2\le12.985\,k+2.25$ and with it
+$c_v<5.2721$ (Section~\ref{cn:sec:square}); the split
+$2.958+2\Xc$, $23.577$, $5.322$ of $D_{\rm G}$
+(Section~\ref{cn:sec:square}); the comparator constant $\GG\le10$
+beyond the three factors named in Section~\ref{cn:sec:grid}; the
+value $\Cd=39$ of (BK3) (Section~\ref{cn:sec:grid}); the leaf
+envelope $(5.640\cdot10^5,17,32)$ in the proof of
+Proposition~\ref{cn:prop:loc}; the resultant size bound $(2M+6)H^2$
+and with it $C(M)=24\cdot10^M$ (Section~\ref{cn:sec:order}); the
+height inequality for a rational map behind $C''$
+(Section~\ref{cn:sec:bstar}); the count $K_L$
+(Section~\ref{cn:sec:seed}); and the rule $r\ge16i$ for an order
+leaf needed at precision index $i$ (Sections~\ref{cn:sec:bstar}
+and~\ref{cn:sec:open}). In particular, the numerical
+factors in (GF), (TM)(d), (WC), (R1)--(R8), (O1)--(O2),
+(GO1)--(GO3), (AV1), (AV3) and (Q1)--(Q5) are hypotheses wherever
+a derivation is absent. The proof of (TE) gives (TM)(a)--(c) and (E9e).
+
+\paragraph{Units and parameters.} Distances, defects, lengths and
+energies are in the units of \cite[Section~D2]{Adelic}, entropies
+are in nats and per copy, and $\hbin$ is the binary entropy. In
+Section~\ref{cn:sec:analytic}, $k\ge3$ is the scale and $r=\log k$,
+as in Sections~\ref{sec:readings}--\ref{sec:rates-sub}. In
+Section~\ref{cn:sec:format}, $(F,r,e)$ is the format of
+Section~\ref{sec:threshold}, $\eb=\lceil1/e\rceil$, and $\log k$
+is written $r_0$. Logarithms without base are natural.
+
+\paragraph{Notation.} Several letters have more than one meaning
+in Sections~\ref{sec:transport}--\ref{sec:rates-sub}. In this
+appendix they are written as follows.
+\begin{center}
+\small
+\begin{tabular}{p{2.3cm}p{6.0cm}p{4.4cm}}
+\hline
+Here & Meaning & Written in the text as\\
+\hline
+$\Bact$ & bound for the excess, $\sqrt{c_v}$ and the
+displacements of the activation and of $v$, (CH\ref{ch:P:F11}) &
+$B_0$ in Section~\ref{sec:rates-cusp}\\
+$\Bpath=3$ & path bound $p_0(S_0,S_1)\le\Bpath$ & $B_0$ in
+Proposition~\ref{prop:path}, Corollary~\ref{er:cor:pr},
+Lemma~\ref{go:lem:B0}\\
+$B_{\rm jp}=3T\sqrt{2W}$ & bound in \eqref{eq:jointprecision} &
+$B_0$ there\\
+$B_{\rm disk}=2$ & constant of Lemma~\ref{lem:disktime} & $B_0$
+there\\
+$\CmC$ & bound for $d(m_2,p)$ & $C_m$ in
+Section~\ref{sec:rates-cusp}\\
+$\CmR$ & bound for $d(m,p)$ & distance part of $\Cm$\\
+$\CmK$ & (K3): bound for $d(m,p)$ and $|\ell(m)-\ell(p)|$ & $\Cm$
+in Section~\ref{sec:rates-square}\\
+$C_R$ & constant of Theorem~\ref{ri:thm:R} & $C_R$\\
+$C_{\rm disk}(R)$ & disk constant $4\sqrt2R$ of
+Lemma~\ref{go:lem:disk} & --\\
+$C_0^{\rm harm}$ & constant of Lemma~\ref{go:lem:harm} & $C_0$
+there\\
+$C_0$ & cusp coefficient of Lemma~\ref{lem:cuspcost} & $C_0$\\
+$C_1^{\rm Tay}$ & Taylor constant of the factorization of
+Lemma~F.4 & --\\
+$C_1$ & stability constant of Lemma~\ref{lem:disktime} & $C_1$\\
+$C_1'=8$ & cutoff ratio $L_{\rm cut}=C_1'D$ of the gate bound &
+$C_1$ and $L$ in the proof of Proposition~\ref{prop:joint}\\
+$L$ & order bound of \eqref{eq:realize} and Lemma~\ref{lem:capclip} & $L$\\
+$\Cst=7$ & stop constant of \cite[Section~G5]{Adelic} & $C$ in
+Sections~\ref{sec:rates-grid}--\ref{sec:rates-sub}\\
+$C_{\rm fmt}$ & integer $C$ of Section~\ref{sec:threshold} & $C$
+there\\
+$C_\varphi$ & constant in $\varphi_M(j)\le\exp(C_\varphi j^{14})$ &
+$C'$ in Theorem~\ref{ch:thm:claimC}\\
+$Q_p$, $m_p$ & layer count and path parameter of
+Corollary~\ref{er:cor:pr} & $Q_0$, $m$ there\\
+$Q_0$ & menu count of the proof of Proposition~\ref{prop:joint} in
+Section~\ref{cn:sec:bstar}; layer count of
+Construction~\ref{go:con:grid} in Section~\ref{cn:sec:open} & $Q_0$
+in both places\\
+$B_{\rm fp}=3$ & bound of Corollary~\ref{cor:firstpath} & $B_1$ there\\
+$B_{\rm pl}$, $N_{\rm pl}$ & bound and number of placements of
+Lemma~\ref{lem:ppsize} & $B_1$, $P$ there\\
+$P$ & local cost of the proof of Theorem~\ref{go:thm:order} & $P$
+there\\
+$J$, $J_0$ & constants of Lemma~\ref{lem:test} & $J$, $J_0$\\
+$J_\epsilon$, $J_{\rm loc}$ & exponent of $\epsilon_0$; tail
+threshold in Proposition~\ref{cn:prop:loc} & --\\
+$h_{\rm m}$, $h_0$ & marker entropy; depth of the flag and center
+expression & --, $h_0$\\
+$\eta_f$ & $\log_2$-norm bound of $f^\circ$ & --\\
+$a_*$, $a_{\rm sym}$ & $7\pi\kappa_u/12$; dimension of a symmetric
+power & $a_*$ in Remark~\ref{ch:rem:constants}; --\\
+$k_{\rm abs}^{\rm sq}$, $k_{\rm abs}^{\rm cusp}$ & thresholds of
+Sections~\ref{fs:sec:abs} and~\ref{ch:sec:constants} &
+$k_{\rm abs}$\\
+\hline
+\end{tabular}
+\end{center}
+
+%======================================================================
+\subsection{Numerical bounds for the comparison}\label{rd:sec:explicit}
+
+The first group of bounds specifies constants for the analytic
+estimates. The second bounds the sizes and depths of the finite
+constructions. Only (TM)(a)--(c) and (E9e) also occur in the main
+argument, where they form (TE) of Section~\ref{rd:sec:scale}.
+The labels (E1), (F5), (O1), (O2) and (Q1)--(Q5) below are local
+to this appendix.
+
+\subsubsection*{Analytic estimates}
+
+\paragraph{(F5) Lemmas F.4 and F.5.}\label{rd:F5}
+\emph{In the proof of Lemma~F.5 the displacement at the lower
+temperature is bounded by composing conditional special unitaries
+with two copies of one fixed positive diagonal, and Lemma~F.2 is
+applied to that diagonal. In the proof of Lemma~F.4(2),(3) the
+bound ``at most $C\sqrt{H(T)}$ by Section~B6'' is the anchor-line
+distance $(u-l)\sqrt{H(T)}$ of Section~D2.}
+
+For the construction see \cite[Lemmas~F.4--F.5, pp.~138--139]{Adelic}.
+The choice of the diagonal and its effect on $\CS$, $\CSo$ and
+$C_5$ are given in Section~\ref{cn:sec:F5}.
+
+\emph{Used in:} $\CS$, $\CSo$, $C_5$, $C_{F4}$ and $C_4$ of
+Section~\ref{cn:sec:F5}, and through them $B_{\rm act}$, $\Delta_1$,
+$\Delta_J$, $c_F$, $C_Q$, $C_I$, $C_*$, $C_\varphi$, $k_\Theta$,
+$k_1$ and $\Cd$.
+
+\paragraph{(TM) Tail mechanisms.}\label{rd:tails}
+\emph{In the proofs of Theorem~E.13, Lemmas~E.3 and~E.9 and in
+Section~E1:
+(a) a test displacement $\delta$ for adding a tail into a fresh
+anchor gives a swap of displacement $2\delta$, the reverse shear
+being free; a swap test of displacement $\delta'$ gives splitting
+error $\delta'$ (Lemma~D.1) and capped splitting error $2\delta'$;
+(b) the predicted borrow of Lemma~E.9 uses a buffer of
+$\lfloor i/2\rfloor$ digits, with misprediction probability at most
+$2^{-\lfloor i/2\rfloor}$ per wire, and the boundary events of the
+low-tail argument have probability at most
+$4\cdot2^{-\lfloor i/2\rfloor}$ per wire;
+(c) the single word of bounded length of Lemma~E.3 is a word of
+six letters, four toggles of a fresh hot bit and two conjugated
+transpositions;
+(d) in the fine-label estimate of Theorem~E.13 the integer
+corrections and the statistic of an affected copy are sent anew,
+at $m(R+2)\log2$ nats per affected copy.}
+
+These conditions concern the swap test, the borrow and boundary
+events, the word implementing the transposition, and the cost of
+the fine labels in \cite[Section~E1, Lemmas~E.3, E.9 and
+Theorem~E.13]{Adelic}. For (c) the word is
+$(T_{a+d}\tau'T_{a+d})(T_a\tau'T_a)$, where $\tau'$ is conjugate
+to a transposition by a shear free under the upper cap.
+Parts (a)--(c) coincide with (TE)(a)--(c). Part (d) is used
+only in this appendix.
+
+\emph{Used in:} the tail data, $C_{\rm m}^{\rm K3}$, $\Ct$, $\Ct'$
+and the localization constants of
+Section~\ref{cn:sec:analytic}; as (TE)(a)--(c), in
+Lemma~\ref{go:lem:layerloc}.
+
+\paragraph{(E9e) Either-input cases of Lemma~E.9.}\label{rd:E9e}
+\emph{In the two cases of Lemma~E.9 in which only one input has
+tails, the output errors are those of the tailed input: high tails
+pass to the higher output with errors $8\delta_i$, and low tails
+pass to the lower output with errors
+$2m\sum_{i'\ge i}\bigl(2\delta_{\lfloor i'/2\rfloor}
++12T\sqrt{\hbin(4m2^{-\lfloor i'/2\rfloor})}\bigr)$, the factor $2m$
+being the capping factor $2$ for each of the $m$ wires, one digit
+per wire at each depth.}
+
+This is (TE)(e) of Section~\ref{rd:sec:scale}, for the one-input
+cases of \cite[Lemma~E.9, pp.~123--124]{Adelic}. The factor $8$
+uses the swap test of (TM)(a). The low-tail bound counts both
+boundary events in (TM)(b).
+
+\emph{Used in:} the localization constants of
+Section~\ref{cn:sec:loc}; as (TE)(e), in Lemma~\ref{go:lem:layerloc}.
+
+\paragraph{(SL) Slices and shifts keep tails.}\label{rd:SL}
+\emph{Temperature slicing to a subinterval and a central shift map
+a product of an anchor and a tail to a product of the same form
+for the new cap interval. Since both maps are nonexpansive, tail
+errors do not increase.}
+
+See \cite[Proposition~E.8 and Section~E8]{Adelic} for the action
+on the sliced interval $I_0$.
+
+\emph{Used in:} the localization constants of
+Section~\ref{cn:sec:loc}.
+
+\paragraph{(DS) Dyadic shifts.}\label{rd:DS}
+\emph{The step with threshold $j$ is the dyadic shift of the step:
+$p_j=g_{j\log2}\,p$. Dilation by a power of two is a relabelling
+of positions, and it moves tails and their errors with the
+positions.}
+
+With the normalization of \cite[Sections~E1 and E8]{Adelic}
+the corresponding length is $\ell(p_j)=-mTj\log2$.
+
+\emph{Used in:} $\Cp$ and the localization constants of
+Sections~\ref{cn:sec:grid} and~\ref{cn:sec:loc}.
+
+\paragraph{(DT1) Flag equivariance.}\label{rd:DT1}
+\emph{``Flag equivariance'' in the proof of Lemma~E.12 is
+Lemma~E.7 applied to the comparator written as a change of
+coordinates followed by grading, with the lower output the
+quotient factor on $X-Y$ and the higher output the kernel factor on
+the diagonal. The section used for the change of coordinates does
+not matter.}
+
+In particular, for two dilates of a Maxwell state the outputs
+are $g_ta\wedge g_va=g_wa$ and $g_ta\vee g_va=g_{t+v-w}a$ with
+$w=\tfrac12\log(e^{2t}+e^{2v})$. See
+\cite[Section~E4a and proof of Lemma~E.12]{Adelic}.
+
+\emph{Used in:} the tails of non-dyadic dilates of the marker,
+hence the localization constants of
+Section~\ref{cn:sec:loc}.
+
+\paragraph{(G2r) Speeds through the ordinary comparator.}\label{rd:G2r}
+\emph{For the ordinary comparator the displayed rules of
+Section~G2 hold for shear speeds with factor one: from the higher
+output the smaller of the two input bounds, from the lower output
+their sum, into an output with the roles interchanged.}
+
+See \cite[Section~G2, p.~162]{Adelic} for the shear comparison.
+
+\emph{Used in:} $\GG$, $c_{\rm sh}$ and $C_{\rm sp}$ of
+Section~\ref{cn:sec:grid}.
+
+\paragraph{(GF) Comparison factors.}\label{rd:GF}
+\emph{The shear-speed bound between clamped outputs is at most three
+times the bound between the stops, each further comparison at most
+doubles it, and dilation speeds do not increase. Local generation
+costs a factor $2$, and a product of $f$ nodes a factor
+$\sqrt f$.}
+
+For the comparison in \cite[Sections~G2 and G5]{Adelic},
+(G2r) gives the factor two at each further step, since a sum of
+two input bounds is at most twice their maximum.
+
+\emph{Used in:} the orbit constant $C_{\rm orb}$ of
+Theorem~G.9(1), and through it $C_0$ and $C_1$ of
+Section~\ref{cn:sec:format}.
+
+\paragraph{(DM) Damping.}\label{rd:DM}
+\emph{The damping in the proof of Lemma~F.3 is one operator $g$ on
+the hub register of dimension $D=4^B$, equal to
+$\exp(-2\sqrt\epsilon s)$, up to an arbitrarily small rational
+rounding, on the isotypic component of highest weight $s$ of the
+diagonal $\mathrm{SL}_2$ on the $B$ mode pairs. Its effect is
+$\lambda D^{-1}|\log\det g|$ by the determinant rule of
+Lemma~B.2, and restoring the damping loss adds this amount once.}
+
+The determinant rule in \cite[Lemma~B.2, p.~28]{Adelic} is
+$v(gT)=v(T)+\frac\lambda d\log|\det g|$. The charge here includes
+the restoration of the damping loss in
+\cite[proof of Lemma~F.3, pp.~135--137]{Adelic}.
+
+\emph{Used in:} $C_{F3}$, $c_{F3}$ and $\mathsf X$ of
+Section~\ref{cn:sec:F3}.
+
+\paragraph{(WC) Width charges.}\label{rd:WC}
+\emph{The bare term $h$ in $C\sqrt\epsilon+h+k^2e^{-ca}/h$ is the
+total charge of the sum bound per tensor factor in the limit
+$B\to\infty$. The sum bound charges $w\log N$ for a sum of $N$
+terms. The charges are $w\log2$ per factor for the $2^m$ tags and
+$w\log4^4$ per gate for the degrees modulo four at its four ports,
+with at most one gate per factor, so the coefficient of $w$ per
+factor is $9\log2$. The other charges vanish in the order of
+limits power, hub, $B$. The constant $C$ in $w=h+Ck/\sqrt B$ is
+$|u-l|$.}
+
+The finite sum bound of \cite[Section~B7, p.~43]{Adelic}
+charges $\log(N+1)$ for $N$ terms. Per factor,
+$\log(2^m+1)/m\to\log2$ and $\log(4^{4g}+1)/g\to\log4^4$.
+This gives the stated charge for the tags and port degrees of
+\cite[proof of Lemma~F.3, pp.~136--137]{Adelic}.
+
+\emph{Used in:} $C_{F3}$, $c_{F3}$ and $\mathsf X$ of
+Section~\ref{cn:sec:F3}.
+
+\paragraph{(PV) Planar vector.}\label{rd:PV}
+\emph{The random vector of the scored exterior power formula, for
+points of the plane, is $Z=\sqrt S\,G$, with $G$ a standard planar
+Gaussian independent of $S=2\sum_{j\ge1}E_j/j^2$, the $E_j$
+independent standard exponentials. The ports of the split hub are
+$(h,kl/\sqrt B)$ and $(h,ku/\sqrt B)$ and the cloud points are
+$(0,kl/\sqrt B)$ and $(0,ku/\sqrt B)$. Multiplying by $Bb$ counts at
+most $B$ colours per gate.}
+
+This specifies the mixture and the count used for the planar
+density estimate in \cite[Section~B7 and pp.~136--137]{Adelic}.
+
+\emph{Used in:} $C_{F3}$, $c_{F3}$ and $\mathsf X$ of
+Section~\ref{cn:sec:F3}.
+
+\paragraph{(FM) Fourth moment.}\label{rd:FM}
+\emph{Convex domination through the origin is the domination
+$X_{AE}\le_{\rm cx}X_{AC}\oplus X_{CE}$ (comonotone sum) of the proof
+of Lemma~B.5, applied along $p\to O'\to O\to gO\to gO'\to gp$,
+where $p=Q(kl)\otimes Q(ku)$ and $O'=Q(kl)\otimes Q(0)$. The row
+action preserves relative laws, a common tensor factor leaves them
+unchanged, and $X_{O,gO}$ is the limit of the empirical laws of
+$\lambda\log\sigma_i(g)$.}
+
+See \cite[Lemma~B.5, Section~B3 and p.~137]{Adelic} for the
+relative laws in the fourth moment estimate.
+
+\emph{Used in:} $C_{F3}$, $c_{F3}$ and $\mathsf X$ of
+Section~\ref{cn:sec:F3}.
+
+\paragraph{(CV) Conversion and count.}\label{rd:CV}
+\emph{Converting to the units of Section~D2 multiplies raw
+distances by $\sqrt2/k$. In the passage from the exterior action to
+one controlled bit, the elementary commutator uses four exterior
+shears of magnitude $e^{-ak/2}$, adding two coefficients uses two
+commutators, and multiplying two disjoint elementary matrices uses
+two of these sums. Conjugations by controlled diagonal special
+unitaries and signed permutations within the $u$ registers cost
+nothing. The total factor is $16$.}
+
+This is the count for the passage from the exterior action to a
+controlled bit in \cite[proof of Lemma~F.3, p.~137]{Adelic}.
+
+\emph{Used in:} $C_{F3}$, $c_{F3}$ and $\mathsf X$ of
+Section~\ref{cn:sec:F3}.
+
+\subsubsection*{Sizes and depths of finite constructions}
+
+\paragraph{(DT2) Dilate averages and depth.}\label{rd:DT2}
+\emph{In Definition~\ref{go:def:adm}, averaging dilates $g_s$ over
+$s\in[0,k]$ of a node $z$ is the barycentre of the image of the
+uniform law on $[0,k]$ under $s\mapsto g_sz$. ``At most six of the
+following operations'' bounds the number of operations on each path
+from the node to an admissible node of its expression.}
+
+\emph{Used in:} the localization constants of
+Section~\ref{cn:sec:loc}.
+
+\paragraph{(R1) Product factors.}\label{rd:R1}
+\emph{A product in a measurement diagram has at most $2\ell_0$
+factors, $\ell_0$ the leaf count of the flag and center expression.
+Each factor is a subquotient of a copy of the system of rank at
+most $r_U$.}
+
+This bounds the number of copies in the residue computations
+of Proposition~\ref{prop:joint}.
+
+\emph{Used in:} the label bound $W_0$ of
+Section~\ref{cn:sec:wire}.
+
+\paragraph{(R2) Rates of padded endpoints.}\label{rd:R2}
+\emph{In the proof of Lemma~\ref{lem:ppsize} the total rate of one
+endpoint is at most the number of groups times the label bound
+$W_{\rm lf}$ of a leaf. Enlargement by $N_{\rm pl}$ placements multiplies the group count and
+the rate by at most $N_{\rm pl}$.} Here $N_{\rm pl}$ is the number of
+placements, written $P$ in that lemma.
+
+Sum the padded endpoint rates over the groups of
+Lemma~\ref{lem:ppsize}, counting each occurrence after duplication.
+
+\emph{Used in:} $W_1$, $s'$ and $W_1'$ of
+Section~\ref{cn:sec:wire}.
+
+\paragraph{(R3) Leaf temperatures.}\label{rd:R3}
+\emph{The temperatures of the leaves in Lemma~\ref{lem:ppsize} are
+those of the recovery point $[u,E(Z)]_{1/Z}$ of
+Proposition~\ref{prop:recover}, at most $4U_*Z$ in units of $k$.}
+
+Here the leaves are the recovered inputs in the construction of
+Proposition~\ref{prop:joint}.
+
+\emph{Used in:} the temperature bound $H$ of
+Section~\ref{cn:sec:wire}.
+
+\paragraph{(R4) Scalar mode changes.}\label{rd:R4}
+\emph{The scalar mode changes of Corollary~\ref{cor:mode} obey the
+same Taylor-multiplier bound as the gates, so they do not enlarge
+the constant $A$ of Proposition~\ref{prop:recover} beyond the gate
+bound.}
+
+The relevant norm estimate is that of Lemma~\ref{lem:twodisks}.
+
+\emph{Used in:} $A_{\rm rec}$ and $H$ of
+Section~\ref{cn:sec:wire}.
+
+\paragraph{(R5) Orbit exponent per layer.}\label{rd:R5}
+\emph{The orbit-speed exponent of Proposition~\ref{prop:fullgrid}
+satisfies $C(N,m)\le m^2c_{\rm st}c_G^{2N+2}$: the constant factor
+$c_G$ per layer is applied over at most $2N+2$ layers on each side
+of the initial line, $c_{\rm st}$ bounds the initial product speed
+exponent, and the bounds of $m^2$ entries are added.}
+
+The layer count is that of Proposition~\ref{prop:fullgrid} and
+Lemma~\ref{go:lem:speeds}.
+
+\emph{Used in:} $C_0$ of Section~\ref{cn:sec:wire}, with
+$c_{\rm st}=17$ (the bound $C_{\rm sp}\le17$ of
+Section~\ref{cn:sec:grid}) and $c_G=2$ (the doubling per comparison
+of (GF)). Doubling a speed bound $e^{Ck}$ gives
+$e^{Ck+\log2}\le e^{2Ck}$ for $Ck\ge\log2$, so the factor $c_G=2$ on
+the exponent bounds the doubling of the speed. It is crude: it makes
+$C(N,m)$ exponential in $N$, whereas the doubling adds only
+$\log2/k$ per layer to the exponent.
+
+\paragraph{(R6) Length of a center.}\label{rd:R6}
+\emph{A center of length at most $F$ has $s\le F$, so the ambient
+coordinates number $2s+3\le2F+3$.}
+
+Counting all coordinates in the length in
+Section~\ref{sec:threshold} would only decrease the bound.
+
+\emph{Used in:} all formulas of Section~\ref{cn:sec:format} with
+$2F+3$ variables.
+
+\paragraph{(R7) Generating paths.}\label{rd:R7}
+\emph{The generating paths of Lemma~\ref{lem:circle} and their
+translates are concatenations of at most $a$ generating loops,
+$a$ the rank of the block.}
+
+The translates in Lemma~\ref{lem:circle} use words of length
+at most $a$.
+
+\emph{Used in:} $N_{\rm path}$ of Section~\ref{cn:sec:gen}, with
+$a=a_{\rm sd}$.
+
+\paragraph{(R8) Depth of the center diagram.}\label{rd:R8}
+\emph{The center diagram adds at most $b+\lceil\log_2c_U\rceil+8$
+levels to the depth of the flag expression: the direct sum of the
+$c_U$ copies, the chain of Lemma~\ref{lem:wire}, at most $b-1$
+kernel gradings, one quotient grading and one graph residue.}
+
+This count applies to the expanded expression in the two
+residue computations of Proposition~\ref{prop:joint}.
+
+\emph{Used in:} $h_0$ and $\ell_0$ of Section~\ref{cn:sec:gen}.
+
+\paragraph{(O1) Format scale.}\label{rd:O1}
+\emph{The integer
+$B_{\rm ord}=8U_*(W_0+1)(R+1)(4n+2)(\bar q+1)r_U$ bounds, in the
+calculations of Sections~\ref{sec:rules}--\ref{sec:diskcost} and of
+the proof of Proposition~\ref{prop:joint}: the cap widths and the
+reciprocals of nonzero widths, the label sizes $L_X$, the
+reciprocal shifts, the number of components of every row, column
+or sum, the number of errors added along a chain of estimates, and
+both directed defects of every local pair used.}
+
+For the format $f$ of Section~\ref{sec:rules} we use
+caps of width at most
+$U_*$ after recentering, $L_X\le W_0$, shifts $\frac18$ and $T=\frac12$,
+rows of at most $(\bar q+1)r_U$ components, paths of at most $4n+2$
+edges, and defects of local pairs at most $r_U(4n+1)$ on pad
+intervals and $2(R+1)r_U$ on bands.
+
+\emph{Used in:} $P_{\rm ord}$, $V_{\rm split}$, $D_\beta$ and
+$L_{\rm ord}$ of Section~\ref{cn:sec:order}.
+
+\paragraph{(O2) Depth of the calculation.}\label{rd:O2}
+\emph{Counted in the rules of Section~\ref{sec:rules}, with a named
+sub-result as one level (two for Corollary~\ref{cor:fullinterval}
+and Lemma~\ref{lem:purecost}) and parallel uses whose errors add as
+one level, the calculation from the splitting tests to the center
+output has depth at most $4h_0+33$, where $h_0$ is the depth of the
+flag and center expression. The summands are $8$ for
+Lemma~\ref{lem:splitcost}, $4$ for Lemma~\ref{lem:activecost},
+$12$ for Proposition~\ref{prop:flagcost}, one level for the placement
+of the assignment in the interval, and $4(h_0+1)+4$ for the
+center operations. The outputs of the grid of
+Proposition~\ref{prop:fullgrid} enter this calculation as leaves;
+the depth of the grid itself is not counted here.}
+
+The grid is counted separately. Its outputs are needed at
+precision $1/m_*$, and the choice $\epsilon_0(N_g,m_*)$ in
+Theorem~\ref{go:thm:order} accounts for its depth
+(Section~\ref{cn:sec:open}).
+
+\emph{Used in:} $V_{\rm split}$, $D_\beta$, $m_*$ and $L_{\rm ord}$ of
+Section~\ref{cn:sec:order}.
+
+\paragraph{(GO1) Format scale of the grid.}\label{rd:GO1}
+\emph{The integer $B_{\rm ord}$ of (O1) bounds, in the proofs of
+Theorem~\ref{go:thm:order} and Proposition~\ref{go:prop:firstline}
+at radius $N\le4n+4$: the cap widths and reciprocal widths (at most
+$1$ and $4$), the label sizes of the grid nodes, the reciprocal
+shifts ($8$), the number of components of every product and chain
+of estimates used in an order rule, and both directed defects of
+the local pairs to which (MI1)--(MI3) are applied (at most
+$(4N+2)T\le16n+18$ in normalized units).}
+
+This extends (O1) to the grid in the calculation with
+(MI1)--(MI3). Each listed bound is at most $8(4n+2)U_*\le B_{\rm ord}$,
+except the label sizes, which are at most $W_0\le B_{\rm ord}$.
+
+\emph{Used in:} $\epsilon_0$, $K$, $m_p$, $Q_p$ and $X_g$ of
+Section~\ref{cn:sec:open}.
+
+\paragraph{(GO2) Costs and leaf thresholds in the order theorem.}\label{rd:GO2}
+\emph{In the proof of Theorem~\ref{go:thm:order}, the local cost is
+$P=P_{\rm ord}(16B_{\rm ord},\cdot)$. It is a common cost for
+(MI1)--(MI3), the transverse identification and the first line,
+with depth counted in applications of $P$.
+Theorem~\ref{go:thm:signs} and the choices of
+Corollary~\ref{go:cor:transverse} are leaf thresholds. They are
+imposed at the precision index of the step that uses them, which is
+at most $256\,P^{(\mathcal D(N)+1)}(m)$.}
+
+Here $B=B_{\rm ord}$ by (GO1).
+
+\emph{Used in:} $\epsilon_0$, $K$, $m_p$, $Q_p$ and $X_g$ of
+Section~\ref{cn:sec:open}.
+
+\paragraph{(GO3) Grid radius.}\label{rd:GO3}
+\emph{The path of Proposition~\ref{prop:fullgrid} has $4n+4$
+extension steps on each side of the distinguished positions $0,1$,
+so $N_p=8n+8$ as in Corollary~\ref{er:cor:pr}. Its order, sign and
+purity clauses are those of Theorem~\ref{go:thm:order} at radius
+$N_g=4n+4$, restricted to $-n\le i,j\le n$.}
+
+Thus $N_p=2N_g$ in Construction~\ref{go:con:grid}.
+
+\emph{Used in:} $\epsilon_0$, $K$, $m_p$, $Q_p$ and $X_g$ of
+Section~\ref{cn:sec:open}.
+
+\paragraph{(E1) Format of the splitting formula.}\label{rd:E1}
+\emph{For cover degree $d$ and a polynomial $P$ of format
+$(n_P,A_P,D_P,H_P)$, put $\sigma=d(1+D_P)$, $t=4d^3(\sigma+1)$ and
+$D_0=8d^2(\sigma+1)+D_P$. The formula defining the enlarged finite
+set in the proof of Lemma~\ref{lem:splitline} has at most $8t^2$
+bound variables and format at most
+$(n_P+8t^2,\,A_P+8t^2+tB_{\rm sel},\,D_0,\,H_P+2D_0^2+\log B_{\rm sel})$,
+where $B_{\rm sel}$ is the cutoff of the selection of
+representatives.}
+
+The bound counts the following clauses in the proof of
+Lemma~\ref{lem:splitline}: presentations of the splitting type, the
+algebra identities, the Jacobian test, the trace form, the
+isomorphism relation, the selection of representatives and the
+root data.
+
+\emph{Used in:} $C_{\rm lh}$ of Section~\ref{cn:sec:order}.
+
+\paragraph{(S1) Size of a specialized test.}\label{rd:S1}
+Put $a=b_*$ and $T_0=K^{1/a}$. The tests in
+Lemma~\ref{lem:spreadcost} include minors formed after choosing
+the equations of the sheet and their chain. Write a cleared test
+as $P(X,V)$ with the rational moving entries $V_i$ left as
+indeterminates. Include any bases chosen in lattice elimination
+among these entries. After clearing fixed denominators, $P$ is an
+integer polynomial. Take the maximum over the finite pivot choices,
+coordinate changes and test templates at this format. Let $d_X,d_V$
+bound the respective total degrees, let $h$ bound
+$\lceil\log_2(1+\|P\|_1)\rceil$, and let $s$ bound the number of
+entries. Bound the rational height of each entry by $T_0^E$,
+using the orbit and lattice bounds of Lemma~\ref{lem:spreadcost}.
+All these bounds are primitive recursive in the format parameters:
+for the templates one can expand the bounded lists of minors with
+formal coefficient slots; for $E$ compose the power bounds in
+Lemma~\ref{lem:orbit} and in the rational basis changes of
+Lemma~\ref{lem:spreadcost}. Fixed chart coefficients can be
+included in $P$.
+
+For $V_i=p_i/q_i$, clearing by $\prod_i q_i^{d_V}$
+increases the coefficient one-norm by at most $T_0^{Esd_V}$:
+each monomial contributes a product of at most $sd_V$ numerator
+or denominator factors. Thus the degree plus logarithmic
+coefficient norm is at most $L(1+\log_2 T_0)$, where one may take
+$L=1+d_X+h+Esd_V$. For $T_0\ge 2L$ and $T_0\ge2$ this is
+at most $T_0^2$. Before the fixed root change each root equation
+has size at most $T_0^2$; replacing a variable by its $N$th
+power raises this to at most $NT_0^2\le T_0^3$ once $T_0\ge N$.
+The new equations for retained roots have size at most $N+1$.
+These estimates give $A'=2$ in Corollary~\ref{cor:scalesrange}
+with the enlarged threshold below. The coefficients of the
+specialized tests may vary at every scale.
+
+\paragraph{(AV1) Frames on the deformation disk.}\label{rd:AV1}
+\emph{The flags $F(s)$ to which Lemma~\ref{lem:disktime} is applied
+in the proof of Proposition~\ref{prop:joint} are the steps of the
+Laurent flags of Proposition~\ref{prop:frame}, given in word and
+Tate coordinates by Cramer-normalized column bases with an identity
+block. They have rank at most $r_U$. Each entry is a quotient $N/f$
+of polynomials of degree at most $q_*$ in the basic entries, with
+integer coefficients of $\ell^1$-norm at most $2^{\nu_*}$. The
+pivot $f$ has order $\omega'\le p_0$ at $s=0$, and
+$g=p_0!\,6^{p_0}\prod_y(3-x_y)^{p_0}[s^{\omega'}]f$ is a factor of
+the exclusion polynomial. The base point lies on the chart of
+Proposition~\ref{prop:avoid}, where all coordinates are at most
+$\rho_{\rm ch}=7D_{\rm exc}+9$ and every factor of the exclusion
+polynomial, $3-x_y$ included, has modulus at least $\lambda_*$.}
+
+The final bound uses the estimate for $\lambda_*$ of
+Section~\ref{cn:sec:gen} for each factor.
+
+\emph{Used in:} $B_{\rm der}$ and $L_{\rm disk}$ of
+Section~\ref{cn:sec:open}.
+
+\paragraph{(AV2) The fixed exclusion polynomial.}\label{rd:AV2}
+For the fixed exclusion polynomial of degree at most $D_{\rm exc}$
+and coefficient one-norm at most $H_{\rm exc}$ use the
+substitutions $z_i=Nz_i'-m_it$, $y_i=(y_i')^N$,
+$I=I'-b_1$, $v=v'-b_2$. The resulting fixed-polynomial bound
+$S_{\rm test}$ is computed in Section~\ref{cn:sec:open}.
+The moving minors use the separate coefficient bound of (S1).
+
+\paragraph{(AV3) Absorbed chart constants.}\label{rd:AV3}
+\emph{In the proof of Lemma~\ref{lem:spreadcost}, under (S1), the
+constants absorbed by the rule ``a bounded constant is at most
+$K^{1/a}$'' for the fixed chart data are $S_{\rm test}$, the root order $N=N_{\rm cc}$, the
+integer and reciprocal-radius bound $B_{\rm av}$ of
+Proposition~\ref{prop:avoid}, and the derivative bound of its
+coordinate change on the new polydisk.}
+
+The absorption applies once $K^{1/a}$ exceeds each of these
+quantities.
+
+\emph{Used in:} $c_{\max}$ and $S_{\rm spr}$ of
+Section~\ref{cn:sec:open}.
+
+\paragraph{(Q1) Path length.}\label{rd:Q1}
+\emph{The path systems realized in Proposition~\ref{prop:seed} are
+those of Theorem~\ref{th:generate}. Their words have length at most
+$n+d+4$, so the suspensions $Z_j$ that occur have $j\le n+d+4$.}
+
+Use the order and tensor length of Corollary~\ref{cor:gen}.
+
+\emph{Used in:} the seed data of Section~\ref{cn:sec:seed}.
+
+\paragraph{(Q2) Blocks.}\label{rd:Q2}
+\emph{A block of Lemma~\ref{lem:circle} is a tensor product of at
+most $d+1$ seed local systems on one parameter line, taken after
+the changes of line coordinate fixing $0$ and $1$ and after the
+power substitution.}
+
+The changes of parameter in Proposition~\ref{prop:seed} separate
+the required punctures across the tensor factors.
+
+\emph{Used in:} $D_\lambda$, $D_{\rm pu}$, $H_{\rm pu}$ and
+$a_{\rm sd}$ of Section~\ref{cn:sec:seed}.
+
+\paragraph{(Q3) Charts of the model.}\label{rd:Q3}
+\emph{The model $X$ of Lemma~\ref{lem:compactify} is the wonderful
+model of the building set named there. Let $S$ be a maximal nested
+set, with an adapted basis chosen among the arrangement forms and
+chart coordinates $u_B$, $B\in S$. For an arrangement form
+$\alpha$ let $A$ be the smallest member of $S$ containing it. Then
+$\alpha$ pulls back to $\bigl(\prod_{B\in S,\,B\supseteq A}u_B\bigr)P_\alpha$,
+where $P_\alpha=1$ if the line $\C\alpha$ belongs to $S$ and
+otherwise $P_\alpha$ is a multilinear polynomial. The chart $U_S$
+is the principal open set of $\mathbb A^j$ where
+$g_S=\prod_{\C\alpha\notin S}P_\alpha$ does not vanish, so every
+arrangement form is a monomial times a unit on $U_S$. These charts,
+for $S$ running over the maximal nested sets, cover $X$.}
+
+Here the index ranges over the full projective building-set
+description, including the hyperplanes. In homogeneous nested-set
+coordinates the top scaling coordinate is normalized to one on the
+projective chart. For $j=1$ the hyperplanes are points and provide
+distinct chart indices. The displayed atlas and its chart sizes
+are additional hypotheses for the numerical counts below. The
+proof of Lemma~\ref{lem:compactify} uses the affine charts of the
+projective graph embedding and gives a primitive-recursive bound
+independently of (Q3).
+
+\emph{Used in:} the chart count, the numbers of chart variables
+and equations, and $a_{\rm div}$ of Section~\ref{cn:sec:seed}.
+
+\paragraph{(Q4) Lefschetz pencils.}\label{rd:Q4}
+\emph{A general pencil of the quartic subsystem in the proof of
+Proposition~\ref{prop:seed} is a Lefschetz pencil.}
+
+The subsystem is the one used for the discriminant calculation
+in Proposition~\ref{prop:seed}(3).
+
+\emph{Used in:} $a_V$ and $a_{\rm sd}$ of
+Section~\ref{cn:sec:seed}.
+
+\paragraph{(Q5) Torsion centre.}\label{rd:Q5}
+\emph{The exceptional set that the torsion centre of
+Proposition~\ref{prop:seed} avoids is the zero set of the seed
+exclusions before the field norm.}
+
+This is the exclusion on the one-dimensional base of the scalar
+graphs of Proposition~\ref{prop:seed}.
+
+\emph{Used in:} $N_{\rm tor}$ and $D_{\rm fix}$ of
+Section~\ref{cn:sec:seed}.
+
+\paragraph{(CA) Cauchy radius at a moving endpoint.}\label{rd:CA}
+\emph{At a moving endpoint the Cauchy disk has radius $|w|/2$, half
+the separation of the endpoint from the cusp.}
+
+The endpoint has separation $|w|$
+from the cusp and at least half its central separation from the
+other marked points, so for $|w|$ below the clearance this disk is
+admissible.
+
+\emph{Used in:} $c_A$ and $L_{\rm gate}$ of
+Section~\ref{cn:sec:wire}.
+
+%======================================================================
+\subsection{The analytic constants}\label{cn:sec:analytic}
+
+\subsubsection{Units and Lemmas F.2, F.4 and F.5}\label{cn:sec:F5}
+
+\paragraph{Units.} Squared distances and energies of
+\cite[Section~D2]{Adelic} carry the factor $2/k^2$ (p.~101), so
+distances carry $\sqrt2/k$ relative to raw units, and the raw drift
+of a gate is the root mean square of its one-copy log singular
+values (Section~F1, p.~133). Hence (P1) holds with
+$\kappa_u=\sqrt2$. The drift of $\Phi_z(w)=\exp(kwz)$ is at most
+$\sqrt2\|wz\|_2$, so $\Cdr=4\sqrt2\pi<17.78$ for $|w|\le2\pi$,
+$|z|\le2$.
+
+\paragraph{Choice of diagonal.} We use (F5) of
+Section~\ref{rd:sec:explicit}, with the fixed diagonal
+$\mathrm{diag}(e^s,e^{-s})$, $s=C_0^{F5}k/2$ and
+$C_0^{F5}=\sup|w||z|$. Taking $s=C_0^{F5}k$ instead would double the first
+three bounds below. The second sentence of (F5) is needed for
+$C_{F4}$ and $C_4$.
+
+\begin{lemma}\label{cn:lem:F5}
+Under (F5):
+$\CS=\CSo=4\sqrt2\pi<17.78$ for $|w|\le2\pi$, $|z|\le2$,
+$0\le l\le u\le1$; $C_5=2\sqrt2\pi<8.886$ for $|z|\le1$; and
+$C_{F4}=C_4=2(u-l)\le2$.
+\end{lemma}
+\begin{proof}
+Each pair of conjugate frequencies acts by a unitary diagonal times
+$\mathrm{diag}(e^t,e^{-t})$ with $|t|\le C_0^{F5}k$. Every such
+diagonal with $0\le t\le2s$ is $W_1DV_\theta DW_2$ with
+$D=\mathrm{diag}(e^s,e^{-s})$, a rotation $V_\theta$ and
+$W_1,W_2\in\mathrm{SU}(2)$, by continuity of the largest singular
+value of $DV_\theta D$ in $\theta$. Conditional special unitaries
+fix the state at the lower temperature, so the displacement is at
+most $2\disp(D)$. Lemma~F.2 bounds $\disp(D)$ by the drift
+$\sqrt2s/k=C_0^{F5}/\sqrt2$. This gives $\sqrt2C_0^{F5}$, which is
+$4\sqrt2\pi$ for $C_0^{F5}=4\pi$ and $2\sqrt2\pi$ for
+$C_0^{F5}=2\pi$. Comparing back on the label factor moves the state
+by $(u-l)\sqrt{H(T)}$, and moving a state by $\delta$ changes a
+displacement by at most $2\delta$; hence $\CSo=\max\{\CS,2\}$ and
+$C_{F4}=C_4=2(u-l)$.
+\end{proof}
+
+\paragraph{Lemma F.4 without the inverse function theorem.} Every
+$X=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in
+\mathrm{SL}_2(\C)$ with $|b|,|c|,|d-1|\le\frac14$ satisfies
+$X=(I+xE_{12})(I+yE_{21})(I+zN)$, where
+$N=\frac12\left(\begin{smallmatrix}-1&1\\-1&1\end{smallmatrix}\right)$,
+\[
+ y=c+d-1,\qquad z=\frac{2(d-1)}{c+d},\qquad
+ x=\frac1d\Big(b-\frac{d-1}{c+d}\Big),
+\]
+and $|x|,|y|,|z|\le1$. This is checked by multiplying out. It
+replaces the inverse function theorem in the proof of
+\cite[Lemma~F.4]{Adelic} (p.~138). With $r_1=0.16$, so that
+$|b|,|c|,|d-1|\le0.16$, and $M_0=1$ in \eqref{eq:eq:c2} it gives
+$c_2=1$. For the blocks
+$\mathrm{diag}(e^{w\zeta},e^{-w\zeta})$, $|w|\le2\pi$, Cauchy's
+estimate on $|\zeta|\le\log\frac54/(2\pi)$ gives Taylor coefficients
+at most $(C_1^{\rm Tay})^j$ with $C_1^{\rm Tay}=2\pi/\log\frac54
+<28.16$. Running the uniform part of the proof of Lemma~F.4(1) with
+this factorization gives, for $|z|\le e^{-ak}$ and
+$k\ge\frac2a\log(C_1^{\rm Tay}k)$,
+\[
+ \disp(\Phi_z)\le\frac{12\,C_{F3}}{e^{c_{F3}a/2}-1},
+\]
+where $C_{F3},c_{F3}$ are the constants of (F1) in Lemma~F.3. At
+$a=2$ the threshold is $k_{F2}=5$, and we put
+\[
+ \Xc:=C_{F2}=\frac{12\,C_{F3}}{e^{c_{F3}}-1}.
+\]
+Consequently $C_R=\max\{1+C_{F2},C_4\}=\max\{2,1+\Xc\}$ with
+$k_R=5$.
+
+\subsubsection{Lemma F.3 and the constant $\Xc$}\label{cn:sec:F3}
+
+\begin{proposition}\label{cn:prop:F3}
+Assume (DM), (WC), (PV), (FM) and (CV). Let the temperatures of
+\cite[Lemma~F.3]{Adelic} satisfy $|l|,|u|\le1$, and put
+$\delta=\max\{|u-l|,\frac12\}$ and $\Sigma=|l|+|u|$. Then (F1)
+holds with
+\[
+ c_{F3}=\frac1{24\delta},\qquad
+ C_{F3}=16\sqrt2\,(2C_{\rm tail})^{1/3}M_4^{2/3},
+\]
+where $C_{\rm tail}=4/\sqrt\pi+2\delta\sqrt{18\log2\cdot C_{\rm B7}}$,
+$M_4=2\cdot3^{1/4}\sqrt{\log2}\,\Sigma
++(\frac34)^{1/4}\operatorname{arsinh}\frac12$, and
+$C_{\rm B7}<0.30479$ is the constant of the planar density bound
+$f(x,y)\le C_{\rm B7}e^{-|y|}$. For $\delta=\Sigma=2$:
+$C_{F3}<175.8481$, $c_{F3}=\frac1{48}$ and $\Xc<100238$.
+For $0\le l\le u\le1$ we may take $C_{F3}<149.3144$,
+$c_{F3}=\frac1{24}$ and $\Xc<42113$.
+\end{proposition}
+\begin{proof}[Derivation]
+The proof on pp.~135--137 uses four estimates of Appendix~B of
+\cite{Adelic} without constants. The numerical bounds used here are the
+damping cost $C\sqrt\epsilon$ with $C=4/\sqrt\pi$, by the
+determinant rule of Lemma~B.2 applied to the damping operator
+(DM); the width $w=h+\delta k/\sqrt B$ with charge $9\log2$ per
+factor (WC); the planar density of $Z=\sqrt SG$, bounded by
+$C_{\rm B7}e^{-|y|}$ with $C_{\rm B7}=f(0)e^{r_*}$,
+$f(0)=7\zeta(3)/(4\pi^3)$ and $r_*$ the root of
+$\mathrm K_0(r_*)=\pi f(0)$ for the Bessel function $\mathrm K_0$
+(PV); and the fourth moment $\|X\|_4\le M_4k$ along the chain of
+(FM). The proof then gives a tail integral $C_{\rm tail}ke^{-c'a}$
+with $c'=1/(4\delta)$. The interpolation
+$\|X\|_2\le\|X\|_1^{1/3}\|X\|_4^{2/3}$ gives the exterior estimate
+with exponent $c'/3$, and the last step uses shears of magnitude
+$e^{-ak/2}$, which halves it. With the factor $16$ and the
+conversion $\sqrt2/k$ of (CV) this is (F1) with the stated
+constants. For the numerical bounds, $M_4<4.8306321$ when
+$\Sigma\le2$. Using $C_{\rm B7}<0.30479$ gives the following
+upper bounds, rounded upwards in each column. In the last column
+we use $e^v-1\ge v+v^2/2+v^3/6+v^4/24$ at $v=1/(24\delta)$.
+\[
+\begin{array}{c|ccc}
+ \delta & C_{\rm tail} & C_{F3} & 12C_{F3}/(e^{c_{F3}}-1)\\ \hline
+ 2 & 10.057023 &175.8481 &100237.1\\
+ 1 &  6.156891 &149.3144 &42112.9
+\end{array}
+\]
+The second row applies throughout $0\le l\le u\le1$ by
+increasing $\delta$ to $1$.
+\end{proof}
+
+All formulas below are stated in terms of $\Xc$, and evaluated at
+$\Xc\le\bar\Xc:=100238$ where a number is given.
+
+\subsubsection{The marker, the activation and the tails}\label{cn:sec:square}
+
+\paragraph{Marker.} In the proof of \cite[Theorem~E.13]{Adelic}
+(p.~127) the conditional entropy per real coordinate of the new
+integer parts given the old ones and the pool is at most
+$h_{\rm m}=\log(1+\sqrt{8\pi})+\frac12<2.2940$, by Gibbs' inequality for
+an integer variable of second moment at most $4$. Hence
+$d(a,p)\le b_0+2T\sqrt{mh_{\rm m}}$ in Theorem~E.13, and for the markers
+($b_0=0$, $T=1$)
+\[
+ d(m,p)\le\CmR:=2\sqrt{h_{\rm m}}<3.0292,\qquad
+ d(m_2,p)\le\CmC:=2\sqrt{2h_{\rm m}}<4.2839,\qquad \ell(m)\le\ell(p).
+\]
+The threshold is $k_m=3$.
+
+\paragraph{Passing state.} In \cite[Proposition~F.11]{Adelic} with
+the unit lattice and hole radius $e^{-2k}$, the exit time of
+Lemma~F.10 satisfies
+$\mathbb E|B_\tau-B_0|^2\le12.985\,k+2.25$ (stages of radius
+$3d_0$, the annulus formula and Wald's identity). Gibbs' inequality
+for the knot then gives $c_v<5.2721$ (an additional numerical assumption, Section~\ref{cn:sec:scope}), so (K2) holds with
+\[
+ \CL=5.28,\qquad \CDi=c_v/2+\CmC<6.93
+\]
+for $k\ge3$.
+
+\paragraph{Activation.} For $k\ge5$, the phase displacement of the
+activation in \cite[Propositions~F.11 and F.12]{Adelic} satisfies
+\[
+ \CP\le D_{\rm tc}+2m_GD_{\rm G}<347.99+20\Xc,
+\]
+with $D_{\rm tc}=8\pi+2\sqrt{2h_{\rm m}}<29.417$ (translation and
+carry), $m_G=5$ Gaussian differences for the rotated frequencies,
+and $D_{\rm G}<31.857+2\Xc$ for one Gaussian list (Lemma~F.4(2) and
+(F2), with Gaussian variance $(\frac{15}4\pi)^2$). The last bound is
+the sum of $2.958+2\Xc$ for the residual of rounding the Gaussian to
+the nearest Gaussian integer, $23.577$ for the second moment
+$\mathbb E|w_{\rm int}|^2<138.96$ of the integer part and $5.322$
+for its entropy $H(w_{\rm int})<7.079$ (an additional numerical assumption, Section~\ref{cn:sec:scope}). The displacement
+of $v$ is at most $45.51+2\Xc$. So
+\[
+ \Bact=347.99+20\Xc,\qquad k_0=5 .
+\]
+
+\paragraph{Tails.} Assume (TM)(d). The marker has high tails above
+$0$ with capped errors $\delta^H_i=8T\sqrt{mh_i}$, $i\ge6$, where
+$h_i=\hbin(q_i)+q_i(c_\star+\log(3+\frac23\,2^{-3i/2}))$,
+$q_i=3\cdot2^{-i/2}$ and $c_\star=\log(\pi\coth\pi-1)<0.76703$. The
+activation has low tails below $-2R$ with errors
+$\delta^L_i=4T\sqrt{\hbin(q_i')+q_i'm(R+2)\log2}$,
+$q_i'=3m2^{-(R+i)/2}$. Lemma~E.9 transports them with errors
+\[
+ 4\Big(2\big(\delta^x_{\lceil i/2\rceil}+\delta^y_{\lceil i/2\rceil}\big)
+ +2T\sqrt{m\,\hbin(2^{-\lfloor i/2\rfloor})}\Big)
+\]
+for the high tails of the lower output (the correction of the
+predicted borrow is a vector of $m$ per-wire indicators,
+Lemma~\ref{go:lem:transport}), and
+$2m\sum_{i'\ge i}\bigl(2(\delta^x_{\lfloor i'/2\rfloor}
++\delta^y_{\lfloor i'/2\rfloor})
++12T\sqrt{\hbin(4m2^{-\lfloor i'/2\rfloor})}\bigr)$ for the low tails
+of the higher output. By the one-sided length bound of Section~E1,
+high tails above $j$ with errors $\delta=(\delta_i)$ give
+$\ell(x)\ge\ell(p_j)-S(\delta,m)$ and low tails give
+$\ell(x)\le\ell(p_j)+S(\delta,m)$, where
+\[
+ S(\delta,m)=\sum_{i\ge0}\min\bigl\{mT\log2,\ \sqrt{m\log2}\,\delta_i\bigr\},
+\]
+with $T=1$ and $\delta_i=\infty$ where no error is given. Writing
+the directed defects as differences of lengths by the comparator
+identity and bounding each length by its tails at $j=0$ (at $j=-n$
+for the third), with $R=12$ for the activation, the worst case of
+$R=\lceil4k\rceil$ since $q_i'(R+2)$ decreases in $R$. The tail
+inputs are: for $A^+$ high tails above $0$ with the marker errors
+$\delta^H_i$ at $m=2$; for the marker $m_2$ low tails with the
+errors $\delta^L_i$ at $R=0$; and for the step $p$ both tails at
+$0$ with zero error. Then
+\[
+\begin{aligned}
+ D(m_2,A^+)&\le S(\delta^L(m_2),2)+S(\delta^H(m_2\wedge A^+),2)<34.993+128.349,\\
+ D(p,A^+)&\le S(\delta^H(p\wedge A^+),2)<116.567,\\
+ D(A^+,y)&\le S(\delta^L(A^+\vee y),2)+S(\delta^H(m_2),2)<151.901+41.021,\\
+ 0\le\ell(p)-\ell(m)&\le S(\delta^H(m),1)<20.511,
+\end{aligned}
+\]
+for $y$ a dyadic shift of $m_2$ to $-n\le-2R$. The terms are finite
+for $i\ge16$ and decrease geometrically; the sums were evaluated to
+$i=6000$ and the remainder bounded by the geometric series. With
+the entropy term $\sqrt{m\,\hbin(\cdot)}$ the two sums of lower
+outputs are $128.34828$ and $116.56684$; the initial terms, where
+the two forms differ most, are cut off by the minimum with
+$mT\log2$.
+The largest of the three defect bounds is below $192.93$, so
+Lemma~\ref{fs:lem:tails} and (K3) hold for every $k\ge3$ with
+\[
+ \Ct=192.93+\log2<193.624,\qquad \CmK=20.52 .
+\]
+The term $\log2$ covers the non-dyadic dilates
+$g_sm_2$ through (E3): $D(g_tm_2,A^+)\le D(m_2,A^+)+\log(1+e^{-2t})$.
+Temperature slicing does not increase $D$ or $d$
+(Propositions~E.8 and~E.10), so with the step $p'$ on $I_0$ of
+Section~\ref{fs:sec:I0}, $\Ct'\le\Ct$ and $\Cm'\le\CmR<3.03$.
+
+\subsubsection{The first square and the clamp}\label{cn:sec:first}
+
+For the constants of Section~\ref{sec:rates-square} and
+Theorem~\ref{ce:thm:K} we retain $\CP\le\Bact=347.99+20\Xc$,
+$\CS=\CSo=4\sqrt2\pi$ and $\Ct=192.93+\log2$ throughout.
+In particular $c_{\rm ref}=\CSo(1+\sqrt{\log2})$,
+$c_{\rm car}=\CSo(1+\sqrt{2\log2})$ and
+$\varepsilon=\sqrt{6\log2}$. Using $\pi<3.141592654$ and
+$\log2<0.693147181$ gives
+\[
+\begin{aligned}
+ \Delta_1&=2(\CP+\CS)<731.524+40\Xc,\\
+ \Delta_{R_2}&=2\Delta_1<1463.047+80\Xc,\\
+ \Delta_J&=16\CP+8(c_{\rm ref}+c_{\rm car})+16\varepsilon+4\CS
+             <6241.662+320\Xc .
+\end{aligned}
+\]
+The bound on $\Delta_{R_2}$ uses $4(\CP+\CS)$ before rounding.
+With $a_R=\sqrt2\,\CDi<9.801$ and
+$a_J=a_R+4\CmK+1<92.881$ this yields
+\[
+\begin{aligned}
+ a&=\Delta_1+\sqrt2\,\Delta_J<9558.6+492.6\Xc,\\
+ U&=4(a_J+a_R+\Delta_J+\Delta_{R_2})<31230+1600\Xc,\\
+ U'&=2(a_J^2+a_R^2)<17446 .
+\end{aligned}
+\]
+For the clamp we obtain
+\[
+ C_F=6\log2+\Ct+1<198.9,\quad
+ C_K=3\sqrt{2(9\log2+\Ct+1)}<60.15,\quad k_K=3,
+\]
+and $k_{\rm abs}^{\rm sq}=5$. The value of $C_F$ uses the self-defect
+bound of Proposition~\ref{fs:prop:clamp}, which holds by (E3) for
+the localized Maxwell state $a\vee L_{\rm st}$
+(Remark~\ref{ce:rem:sharp}(a)). Omitting that improvement gives
+$C_F'=9\log2+\Ct+1=193.93+10\log2<200.862$.
+Every use of $C_F$ below holds with either value. The factor
+$2$ in $\Delta_1$, $\Delta_{R_2}$ and $\Delta_J$ is the cost of the
+crossing step in Theorem~\ref{fs:thm:F8}. The constant $c_F$ of
+Corollary~\ref{fi:cor:cF} is defined there as
+$c_{F1}+c_{Dm}+c_{DR}+c_{dm}+c_{dR}+c_{\rm ch}$, with each term
+written in the paragraphs ``The constants'' and ``The clauses''
+before it as sums, products and square roots of $\CP$, $\CS$, $\CSo$,
+$\CL$, $\CDi$, $\Cm$, $\Ct$, $\Ct'$, $\Cm'$, $\sigma=\log2$,
+$\sigma'=\frac12\log2$ and $\pi$. All of these are numbers except
+$\CP\le\Bact\le368(1+\Xc)$. Bound each intermediate quantity by
+$A(1+\Xc)^p$, with sums giving $(A_1+A_2,\max p_i)$, products
+$(A_1A_2,p_1+p_2)$ and square roots $(\sqrt A,p/2)$. Since $\CP$
+enters $c_{\rm hi}^2$, $c_a^2$ and $(\delta'_{12}+c_{34})^2$ only under
+a square root, the result has $p=1$. In this scheme
+$c_{JR}\le5.681\cdot10^4(1+\Xc)$ and $c_M\le3.668\cdot10^4(1+\Xc)$;
+the dominant term is $c_{dR}\le2.010\cdot10^6(1+\Xc)$, most of it
+from $c_{\rm Mo}\le1.719\cdot10^6(1+\Xc)$. Hence
+\[
+ c_F\le2.789\cdot10^6(1+\Xc),\qquad c_F<8.04\cdot10^9\ \text{for}\
+ \Xc\le\bar\Xc,
+\]
+the second by evaluating the expression at $\bar\Xc$. Claim~D holds
+at precision $1/j$ for $k\ge\kappa_F(j)=\max\{5,\lceil\exp((c_Fj)^8)
+\rceil\}$. Corollary~\ref{fs:cor:claimD} writes the modulus as
+$\max\{k_{\rm abs},3^{(cj)^8}\}$ with $c=\lceil c_F\rceil$; its proof
+uses only $r^{1/8}\ge c_Fj$, which both forms give, so either may be
+used.
+
+\subsubsection{The cusp chain}\label{cn:sec:cusp}
+
+With $\kappa_u=\sqrt2$, $a_*=7\pi\kappa_u/12<2.5917$ and
+$c_b=8\pi\sqrt{\log2}\,\kappa_u<29.592$, the constants of
+Remark~\ref{ch:rem:constants} are
+\[
+\begin{gathered}
+ C_E=\max\{12c_b+13,\ 3\pi^2\max\{\kappa_u,2a_*\}^2+18a_*^2\}<916.42,
+ \quad k_E=3,\\
+ C_Q=\max\{1+C_{\rm hole}+100c_0+100\kappa_u\log2,\ 52.14\,\kappa_u\}
+ <336.23+\Xc,\quad k_Q=3,\\
+ C_R=\max\{2,1+\Xc\},\quad k_R=5,\qquad
+ C_I=\Bact+4\pi+2C_4<364.6+20\Xc,\quad k_I=5,
+\end{gathered}
+\]
+with $c_0=\max\{C_{F4}\sqrt{2\log2},2\sqrt{\log2}\}<2.3549$,
+$C_{\rm hole}=\Xc+2\sqrt{\log2}+\sqrt2/30$, $n_{\rm el}=24$ and
+$c_{\rm el}=4$ (Remark~\ref{eq:rem:nel}).
+
+To bound \eqref{ch:eq:K3} uniformly in $H$, first remove the
+jumps in the second entry of \eqref{ch:eq:BH}. For $H\ge4$,
+$\lceil\sqrt H\rceil\le\sqrt H+1\le\frac32\sqrt H$.
+Let $\widehat K_3$ use this last upper bound in place of the
+ceiling, with the following substitutions in
+\eqref{ch:eq:KQ}--\eqref{ch:eq:K3}:
+\[
+\begin{gathered}
+ C_Q=336.3+\Xc,\quad C_I=364.6+20\Xc,\quad
+ B_0=\Bact,\quad C_m=4.2839,\\
+ C_R=\max\{2,1+\Xc\},\quad C_5=2\sqrt2\pi,\quad
+ c_B(H)=30+1.6H+\log4 .
+\end{gathered}
+\]
+These substitutions only increase the upper bound. Put $s=1+H$.
+Then $c_B(H)/s$ is decreasing, so $K_Q(H)/s^3$ with these
+substitutions is decreasing. In the four entries for $B_H$,
+each of $H+1.5$, $\sqrt H$, $\sqrt{H+1.443}$ and the square
+roots of the logarithmic expressions is nonincreasing after
+division by $s$, by differentiation. Each term has at most
+two such factors, counting an explicit $s$ as one. Hence the
+modified maximum divided by $s^2$ is nonincreasing. It follows
+that $\widehat K_3(H)/s^6$ is nonincreasing. Thus we may take
+\[
+ K_3(H)\le C_*(1+H)^6,\qquad C_*=\widehat K_3(4)/5^6 .
+\]
+At $H=4$ each substituted coefficient is at most its value at
+$\Xc=0$ times $1+\Xc$. The expression is at most quadratic
+in these coefficients. Evaluating first at $0$ and then at
+$\bar\Xc=100238$ gives
+\[
+ C_*\le2.806\cdot10^{15}(1+\Xc)^2,\qquad
+ C_*<2.496\cdot10^{20}\quad(\Xc\le\bar\Xc).
+\]
+In Theorem~\ref{ch:thm:claimC}, $(3120jK_3(9422j))^2\le
+(3120\cdot9423^6C_*)^2j^{14}$, so $\varphi_M(j)\le
+\exp(C_\varphi j^{14})$ with
+\[
+ C_\varphi=1+(3120\cdot9423^6C_*)^2\le3.757\cdot10^{85}(1+\Xc)^4,
+ \qquad C_\varphi<2.98\cdot10^{95}\ \text{for}\ \Xc\le\bar\Xc,
+\]
+provided $K_0(9422)\le e^{C_\varphi}$. Here we used
+$1+(3120\cdot9423^6\cdot2.496\cdot10^{20})^2<2.973\cdot10^{95}$.
+The proviso holds with the
+value of $k_\Theta$ below, since $C_\varphi\ge1+\varrho_*$ and
+$k_{\rm abs}^{\rm cusp}\le k_\Theta$. The last inequality uses
+$k_1\le k_\Theta$: by \eqref{ch:eq:K3}, $K_3(9422)\ge3K_Q(9422)^2>
+10^{32}$, so $\varrho_*>10^{70}$, while
+$\log k_1\le32a^2+\log2<7.9\cdot10^{16}$ for $\Xc\le\bar\Xc$
+(Section~\ref{cn:sec:grid}).
+
+\subsubsection{The theta threshold}\label{cn:sec:theta}
+
+Let $k_\flat$ be the largest of the thresholds $k_0,k_m,k_E,k_Q,k_R,
+k_I,k_K$ and $k_{F2}$; the threshold $k_{F2}=5$ of Lemma~F.4 at
+$a=2$ (Section~\ref{cn:sec:F5}) is the only one that enters through
+Lemmas~F.3 and~F.4, since (F1) of Lemma~F.3 is used only inside
+$k_{F2}$. By the values above $k_\flat=5$.
+
+\begin{proposition}[The theta threshold]\label{cn:prop:ktheta}
+Put $k_\flat^\natural=\max\{k_\flat,\lceil\exp(4(\Bact+\CmC)^2)\rceil\}$,
+\[
+ \varrho_*=\max\bigl\{(3120\,K_3(9422))^2,\ 14400(9\log2+\Ct+1),\
+ 215,\ (12.8(C_E+1))^{5/2}\bigr\},
+\]
+\[
+ k_\Theta=\max\bigl\{k_\flat^\natural+150849,\
+ \lceil1.0342\cdot10^9C_E\rceil,\ \lceil3680(C_E+1)\rceil,\
+ \lceil\exp\varrho_*\rceil\bigr\}.
+\]
+Then ($\Theta$1)--($\Theta$4) of Lemma~\ref{er:lem:theta} hold for
+all $k\ge k_\Theta$. Numerically
+$K_3(9422)\le7.7734\cdot10^{32}(336.3+\Xc)^2$ and
+\[
+ k_\Theta=\bigl\lceil\exp\varrho_*\bigr\rceil,\qquad
+ \varrho_*\le5.9\cdot10^{72}(336.3+\Xc)^4,
+\]
+so $\varrho_*<7.55\cdot10^{82}$ at $\Xc=0$ and
+$\varrho_*\le6.04\cdot10^{92}$ for $\Xc\le\bar\Xc$.
+\end{proposition}
+\begin{proof}[Derivation]
+($\Theta$4) comes first. Clamping is nonexpansive, and
+$A^-=\iota A^+$ for the reflection $\iota$ of the second real
+coordinate, an isometry fixing $m_2$. With the excess bound of
+(CH\ref{ch:P:F11}) and $d(m_2,p)\le\CmC$,
+\[
+ d(S_0,S_1)\le d(A^-,A^+)\le2d(A^+,m_2)\le2(\sqrt r+\Bact+\CmC)
+ \le3\sqrt r
+\]
+once $r\ge4(\Bact+\CmC)^2$. The proof of
+Theorem~\ref{ch:thm:motion} uses $k_\Theta$ only through
+($\Theta$4) and $k_{\rm abs}^{\rm cusp}$ only through the thresholds
+in $k_\flat$ and ($\Theta$4). So it holds with $K_0(H)$ replaced by
+$k_\flat^\natural+16H+97$. At $H=9422$ the term $4711/H$ is at most
+$\frac12$ and $r\ge\varrho_*$, $k\ge3680(C_E+1)$ make each other
+term at most $\frac1{10}$. This gives ($\Theta$3) and ($\Theta$1).
+For ($\Theta$2), the variational inequality (C4) in Step~1 of the
+proof of Proposition~\ref{sl:prop:L1}, with the test field
+$\Psi_H^{\otimes2}$ of energy at most $2(C_E+1)/k$
+(Theorem~\ref{ch:thm:core}(1)), gives
+$J(F_{S,t})\le2(C_E+1)/k+\delta^2/(2t)$ under (SB) and (BL); at
+$t=t_0$ this is at most $r/t_0$. In \eqref{ch:eq:K3},
+$K_Q(H)=C_Q(1+1.2\cdot10^4c_B(H)(1+H)^2)+1$ by \eqref{ch:eq:KQ},
+with $c_B(H)=30+1.6H+\log^+c_{\rm el}$, so $c_B(9422)<15106.6$ and
+$1.2\cdot10^4c_B(9422)\cdot9423^2<1.60964\cdot10^{16}$. The terms
+$C_Q\Delta$ and $C_Q\Delta_\beta$ of Remark~\ref{ch:rem:KQ}, with
+$\Delta\le18.1+3.41H$ and $\Delta_\beta\le18+5.9H+n_{\rm el}(\log(1+
+c_{\rm el})+6.9+0.8H)$, add less than $2.7\cdot10^5C_Q$ at $H=9422$.
+So $K_Q(9422)\le1.6097\cdot10^{16}(336.3+\Xc)+1$, and the first
+entry of $B_H$ in \eqref{ch:eq:BH} dominates, which gives the bound
+on $K_3$. The other entries of $k_\Theta$ are below
+$\exp\varrho_*$.
+\end{proof}
+
+This replaces the transfer in Lemma~\ref{er:lem:theta}.
+
+\subsubsection{Path, grid and sweep constants}\label{cn:sec:grid}
+
+\paragraph{Path.} $B_{\rm fp}=3$ in Corollary~\ref{cor:firstpath} for
+$k\ge k_\Theta$, by ($\Theta$3) and ($\Theta$4). The bound
+$\Bpath=3$ of Lemma~\ref{go:lem:B0} holds for
+\[
+ k\ge k_1:=\bigl\lceil\exp(32a^2)\bigr\rceil,\qquad
+ a=\Delta_1+\sqrt2\Delta_J<9558.6+492.6\Xc .
+\]
+Indeed each clamp adds at most $C_F'=9\log2+\Ct+1$ to each directed
+defect by Proposition~\ref{fs:prop:clamp},
+Theorem~\ref{fs:thm:unit}(vi) gives
+$D(A^\mp,A^\pm)\le r+\lambda a+c'$ with $\lambda\le\sqrt{2r}$ and
+$c'=3\CL+4\Ct+4\CmK+3\log2
+=3(5.28)+4(192.93)+4(20.52)+7\log2<874.493$, and so
+$rp_0(S_0,S_1)\le2r+2\sqrt2a\sqrt r+2c'+4C_F'\le3r$ once
+$r\ge32a^2\ge4c'+8C_F'$.
+
+\paragraph{Comparator speeds.} Under (G2r), the constant of
+\cite[Lemma~G.2]{Adelic} is $\GG\le10$ (an additional numerical assumption, Section~\ref{cn:sec:scope}): the area bound holds with
+constant $2$, the shear speed of $(a,a)$ is at most $p_0/\sqrt2$,
+and rescaling by $\sqrt2^{\pm1}$ multiplies shear speeds by at most
+$\sqrt2$. The sign clause of Theorem~\ref{go:thm:signs} then holds
+at precision $1/m$ once also $r\ge m^2(8\sqrt{60}\,R+1)^2$, which
+for $R\ge1$ follows from $r\ge(63mR)^2$. In Lemma~\ref{go:lem:speeds},
+$c_{\rm sh}=1$ for the ordinary comparator and $\sqrt2$ for the
+normalized one, and $C_{\rm sp}\le2\Cst+3=17$, since pairwise shear
+speeds between clamp outputs are at most
+$\sqrt2(e^{(2\Cst+2)k}+1)\le e^{(2\Cst+3)k}$.
+
+\paragraph{Profile and distance.} Under (DS),
+$d(g_tm,p_{\lfloor t/\log2\rfloor})\le d(g_um,m)+d(m,p)$ with
+$u\in[0,\log2)$, and $d(g_um,m)^2\le\log(1+4\sinh^2u)<\log\frac{13}4$.
+So (BK2) holds with $\Cp\le\CmR+\sqrt{\log(13/4)}<4.115$. Following
+derived nodes through at most six operations against the marker
+gives (BK3) with $\Cd=39$ (an additional numerical assumption, Section~\ref{cn:sec:scope}) for
+\[
+ k\ge k_{\rm dist}:=\max\bigl\{16B^2r,\ 16(\sqrt r+412.44+20\Xc)^2,\
+ 34\bigr\},
+\]
+where $B$ bounds $d(x,\{S_0,S_1\})/\sqrt r$ for the admissible
+nodes used; for the path $B=13\cdot2^{Q_p/2}$ by
+Lemma~\ref{er:lem:dist}. Here $412.44+20\Xc$ bounds
+$C_K+\Bact+\CmC$.
+
+\paragraph{Orbit speeds.} Under (GF), with stop constant $\Cst$,
+index range $N$ and $f$ factors, the orbit speeds of
+\cite[Theorem~G.9(1)]{Adelic} are at most $\exp(\Corb k)$ with
+\[
+ \Corb(N,f)=2\Cst+2+\frac{(2N+\frac32)\log2+\log(3\sqrt f)}k
+ \le16.72+0.47N+0.17\log f
+\]
+for $\Cst=7$ and $k\ge3$. Indeed by (E3) the shear between
+$g_sm_2$ and $g_{s'}m_2$ has speed at most $\sqrt2e^{s-s'}$, the
+stops have $s-s'\le(2\Cst+2)k$ and convexity passes this to their
+barycentres, and (GF) contributes the factors $3$, $2^{2N}$, $2$ and
+$\sqrt f$. Since $34\cdot4^N\ge34+102N$ and $34m^2\ge34+0.17\log m$,
+$\Corb(N,m)\le m^2\cdot17\cdot2^{2N+2}$. The constants of (R5) are
+$c_{\rm st}=17$, the bound $C_{\rm sp}\le17$ on the initial product
+speed exponent above, and $c_G=2$, the factor per comparison of (GF);
+(R5) gives the corresponding bound for
+Proposition~\ref{prop:fullgrid}.
+
+\subsubsection{Localization and the sweep}\label{cn:sec:loc}
+
+\begin{proposition}[Localization]\label{cn:prop:loc}
+Assume (TM)(d), (SL), (DS), (DT1) and (DT2), and let $\Cst=7$.
+Then (BK1) holds with
+\[
+ \cloc=\frac{\log2}{4352}<1.593\cdot10^{-4},\qquad
+ \Dloc=\frac{2(\Cst+7)}{\log2}+1<41.40,\qquad
+ \Mloc<6.66\cdot10^{34},
+\]
+for all $k\ge\kloc:=2113$.
+\end{proposition}
+\begin{proof}[Derivation]
+Say that $x$ has envelope $(A,\kappa,i_0;J)$ if it has high tails
+above $J$ and low tails below $-J$ with errors at most
+$A2^{-i/\kappa}$ for $i\ge i_0$.
+
+\emph{Dilates of Maxwell states.} By (DT1), for a localized Maxwell
+state $a$ and real $t,v$, the comparator on $(g_ta,g_va)$ has
+outputs $g_wa$ and $g_{t+v-w}a$, $w=\frac12\log(e^{2t}+e^{2v})$. For
+$0<u<\log2$ choose $t=\log2$ and $v$ with $t+v-w=u$. Then $g_ua$ is
+the higher output on $(g_{\log2}a,g_va)$, and by (DS) and
+Lemma~E.9 its high tails are those of the dyadic shift with
+threshold moved by one and errors multiplied by $8$ ((E9e)). The low
+tails pass through the same representation by the low-tail rule of
+Lemma~E.9.
+
+\emph{Normal form.} Dilations commute with both comparator outputs,
+with slicing and central shifts, and with barycentres. By (DT2)
+every derived node is therefore obtained from nodes $g_\tau c$, with
+$c$ admissible and $\tau\in[-3\log2,6k]$, by ordinary comparators,
+barycentres, slices and central shifts, with at most six
+comparators on each path. The dilations land on the stops, which are
+barycentres of dilates of $m_2$. With the marker tails of
+Section~\ref{cn:sec:square}, barycentres (Sturm's contraction) and
+(SL), every leaf $g_\tau c$ has envelope $(5.640\cdot10^5,17,32;J_{\rm loc})$
+(an additional numerical assumption, Section~\ref{cn:sec:scope}) with $J_{\rm loc}\le(\Cst+7)k/\log2+1$.
+
+\emph{Comparators.} If $x,y$ have envelope $(A,\kappa,i_0;J)$, each
+comparator output has envelope $(A',2\kappa,2i_0+1;J)$ with
+\[
+ A'=\max\Bigl\{16A+8T_1,\ \frac{32A\,2^{1/(2\kappa)}}{1-2^{-1/\kappa}}+48T_2\Bigr\},
+\]
+$T_1=\sup_{i\ge2i_0+1}2^{i/(2\kappa)}\sqrt{2\hbin(2^{-\lfloor i/2\rfloor})}$
+and $T_2=\sup_{i\ge2i_0+1}2^{i/(2\kappa)}\sum_{i'\ge i}
+\sqrt{\hbin(2^{3-\lfloor i'/2\rfloor})}$, by the transport rules of
+Section~\ref{cn:sec:square}. Six steps give $A_6<4.680\cdot10^{27}$,
+$\kappa_6=1088$ and $i_6=2111$.
+
+\emph{Conclusion.} Let $k\ge\kloc$ and $n\ge\Dloc k$, so
+$n\ge2J_{\rm loc}+i_6$. For $N\ge n$ and $i=N-J_{\rm loc}\ge\max\{N/2,i_6\}$,
+splitting off both tails costs at most
+$5\delta^H_i+4\delta^L_i\le9A_62^{-i/\kappa_6}$ under (TM)(a), as in
+the proof of Lemma~\ref{go:lem:layerloc}, so
+$d(x,\rho_Nx)\le2\varepsilon_N$ with
+$\varepsilon_N\le10A_62^{-N/(2\kappa_6)}$. Lengths telescope over
+$N$, with Lipschitz constant $\sqrt{4(N+1)\log2}$ on the band of
+radius $N+1$. With $a=\log2/2176$ this gives
+\[
+ d(x,\rho_nx)+|\ell(x)-\ell(\rho_nx)|
+ \le\Bigl(20+\frac{80\sqrt{\log2}\,e^{a/2}}{\sqrt{ae}\,(1-e^{-a/2})}\Bigr)
+ A_6\,e^{-an/2},
+\]
+and the bracket is below $1.4215\cdot10^7$.
+\end{proof}
+
+\begin{corollary}[Sweep]\label{cn:cor:sweep}
+Under the hypotheses of Proposition~\ref{cn:prop:loc} and (G2r), in
+\eqref{go:eq:C2}: $A=\Dloc\log2+2<30.70$, $c_V<130.8$, $C_w<67.52$,
+$c_1<6103$, $C_8<12.64$,
+\[
+ C_3<3.243\cdot10^6,\qquad C_2<1.298\cdot10^7,
+\]
+and Theorem~\ref{go:thm:sweep} holds for $k\ge\max\{k_2,
+k_{\rm dist}\}$ with
+\[
+ k_2=\max\Bigl\{3,\ 2\Cp^2,\ \frac2c\log^+\frac{6\Mloc}{\sqrt{ec}},\
+ \kloc\Bigr\}\le25478,\qquad c=\cloc\Dloc<0.006594 .
+\]
+\end{corollary}
+\begin{proof}
+Substitute in \eqref{go:eq:C2} with $\GG=10$, $\Cd=39$ and
+$\Cp<4.115$. For $k_2$: in the proof of Lemma~\ref{go:lem:prop2},
+$2\Mloc e^{-ck}(T_J\sqrt{2(k+1)}+1)\le6\Mloc(ec)^{-1/2}e^{-ck/2}\le1$
+for the stated $k$; $2/c<303.35$ and
+$\log(6\Mloc/\sqrt{ec})<83.99$.
+\end{proof}
+
+Proposition~\ref{cn:prop:loc} and Corollary~\ref{cn:cor:sweep} concern
+derived nodes, at most six comparators from clamp outputs. The nodes
+of the grid used in Lemma~\ref{lem:activecost} are up to $2N+3$
+comparators from clamp outputs (Theorem~\ref{go:thm:gridsweep}), and
+the constants become functions of $N$.
+
+\begin{corollary}[Sweep on the grid]\label{cn:cor:gridsweep}
+Assume the hypotheses of Proposition~\ref{cn:prop:loc} and (G2r).
+Let $N\ge1$, $d_*=2N+3$, and let $Q_0$ be the layer count of the
+grid $\mathcal G_k(N,\epsilon_0)$ of Construction~\ref{go:con:grid}.
+In Lemma~\ref{go:lem:layerloc} one may take
+$(\Lambda_0,\kappa_0,i_0)=(5.640\cdot10^5,17,32)$ and
+$D_{\rm lf}=(\Cst+7)/\log2$, with $j_0=\lfloor(\Cst+7)k/\log2\rfloor+1$.
+For $k\ge k_{\rm dist}$, with $B=13\cdot2^{Q_0/2}$, one may take
+$E_0=\frac12$ in Theorem~\ref{go:thm:gridsweep}. Then
+\begin{gather*}
+ D_{\rm g}=\frac{28}{\log2}+1<41.40,\quad A<30.70,\quad c_V<130.8,\quad
+ C_8<12.64,\quad C_e(N)=3\cdot2^N,\\
+ C_w(N)\le2^{N+2}+27.52,\qquad c_1(N)\le(2^{N+2}+39)^2,\\
+ C_3(N)\le575\,(2^{N+2}+39)^2,\qquad C_2(N)\le2301\,(2^{N+2}+39)^2,\\
+ \cloc(N):=c_{d_*}=\frac{\log2}{544\cdot4^N},\qquad i_{d_*}=264\cdot4^N-1,\\
+ \Mloc(N):=M_{d_*}\le410\,(136\cdot4^N)^{3/2}\Lambda_{2N+3},\\
+ \log_{10}\Lambda_{2N+3}\le15.443+7.364N+0.6021N^2,
+\end{gather*}
+and Theorem~\ref{go:thm:gridsweep} holds for
+$k\ge\max\{k_2(N),k_{\rm dist}\}$, where $k_2(N)$ is the threshold
+there with $k_{\rm abs}$ omitted, and
+\[
+ k_2(N)\le53\cdot4^N(N+8)^2 .
+\]
+\end{corollary}
+\begin{proof}[Derivation]
+\emph{Leaves.} The proof of Proposition~\ref{cn:prop:loc} gives the
+leaf envelope $(5.640\cdot10^5,17,32;j_0)$ for $g_\tau c$ with
+$\tau\in[-3\log2,6k]$. It holds verbatim for $|\tau|\le6k$. Only the
+low tails of the upper stop $U_\tau=\operatorname{bar}_sg_{s+\tau}m_2$,
+$s\in[-(\Cst+1)k,-\Cst k]$, use the lower bound on $\tau$. For
+$\tau\ge-6k$ the dilation $t=s+\tau\ge-(\Cst+7)k$ has
+$\lfloor t/\log2\rfloor\ge-\lceil(\Cst+7)k/\log2\rceil\ge-j_0$. The
+high tails of $U_\tau$ need $t\le(6-\Cst)k<0$, and those of the lower
+stop need $t\le(\Cst+7)k$; both hold. The error sequences do not
+depend on $\tau$. The proof of Lemma~\ref{go:lem:layerloc} uses only
+$j_0\le D_{\rm lf}k+1$, which holds. So
+$D_{\rm g}=2D_{\rm lf}+1=28/\log2+1$, $\kappa_{d_*}=17\cdot2^{2N+3}
+=136\cdot4^N$, $i_{d_*}=33\cdot2^{2N+3}-1$ and
+$\Lambda_{2N+3}=5.640\cdot10^5\cdot850^{2N+3}\cdot2^{(2N+3)(N+1)}$, whose
+logarithm is the stated quadratic.
+
+\emph{Distance.} For $k\ge k_{\rm dist}$ the first step of the
+derivation of $\Cd$ in Section~\ref{cn:sec:grid} gives
+$d(S_i,m_2)\le\sqrt k/4$ and $d(x,\{S_0,S_1\})\le B\sqrt r\le\sqrt k/4$
+for the path nodes, so $d(x,m_2)\le\sqrt k/2$; slicing to $I_0$ is
+nonexpansive and maps $m_2$ to $m_{I_0}$. Hence $E_0=\frac12$ on
+line~$1$ and $C_e(N)=3\cdot2^N\le2^{N+2}$.
+
+\emph{Constants.} $A=28+\log2+2$, $\sqrt{c_V}<11.436$ and
+$2\sqrt A<11.081$ give $C_w(N)$, and
+$c_1(N)\le(C_w(N)+\sqrt{c_V})^2$. Next $8(A+1)<253.55$,
+$56\GG+2C_8<585.3$ with $\GG\le10$, and $(2^{N+2}+39)^2\ge2209$, so
+$C_3(N)\le253.55\cdot2.265\,(2^{N+2}+39)^2$; and
+$C_2(N)=4C_3(N)+8\log2$.
+
+\emph{Threshold.} With $c=c_{d_*}D_{\rm g}=(28+\log2)/(4\kappa_{d_*})$,
+$2/c=4.7398\cdot2^{d_*}$ and $6M_{d_*}/\sqrt{ec}\le557.1\,\kappa_{d_*}^2
+\Lambda_{d_*}$. Hence
+\begin{align*}
+ \frac2c\log\frac{6M_{d_*}}{\sqrt{ec}}
+ &\le4.74\cdot2^{d_*}\bigl(25.24+7.79d_*+0.347d_*^2\bigr)\\
+ &=37.92\cdot4^N(51.73+19.74N+1.388N^2)\le53\cdot4^N(N+8)^2 .
+\end{align*}
+The other entries are smaller: $i_{d_*}+2=264\cdot4^N+1$, $25$ and
+$2\Cp^2<34$.
+\end{proof}
+
+For $N=1,\dots,5$ the maximum defining $k_2(N)$ evaluates to at most $1.2\cdot10^4$,
+$5.9\cdot10^4$, $3.0\cdot10^5$, $1.5\cdot10^6$ and $7.2\cdot10^6$.
+The threshold $k_{\rm dist}$ depends on $Q_0$ through $16B^2r\le k$;
+the same condition is already required in
+Proposition~\ref{go:prop:path}.
+
+%======================================================================
+\subsection{Format bounds and the outer threshold}\label{cn:sec:format}
+
+This section writes the outer threshold $b_*(F,r,e)$ of
+Proposition~\ref{prop:joint} as a straight-line formula. Each line
+uses $(F,r,\eb)$, earlier lines, the constants of
+Section~\ref{cn:sec:analytic} and the quantities of the order
+theorem and the charts written in Section~\ref{cn:sec:open}. Heights of integer polynomials are
+naive heights (maximum modulus of a coefficient) unless they are
+written $\log$. Every line is a composition of $+$, $\cdot$,
+powers, factorials, binomial coefficients, $\max$ and
+$\lceil\log_2\cdot\rceil$, so it is elementary relative to those quantities, except
+$C_{\rm lh}$, which uses an iterate with a variable
+count and is primitive recursive.
+
+\subsubsection{The core}\label{cn:sec:core}
+
+From Section~\ref{sec:threshold} and the outer threshold in the
+proof of Proposition~\ref{prop:joint}:
+\[
+\begin{gathered}
+ \epsilon^{-1}=16r16^{F+1},\qquad C_{\rm fmt}=\bigl\lceil196608\,r\,16^{F+1}\bigr\rceil,\\
+ d=1+(F+1)!\,(C_{\rm fmt}+3)^{F+1},\qquad n=(C_{\rm fmt}+3)d,\\
+ \bar q=(d+F+1)^{F+1}\ge q,\qquad N=n,\qquad R=5+12n+2d,\qquad
+ m=64\,r\,16^{F+1}=4/\epsilon .
+\end{gathered}
+\]
+Here $C_{\rm fmt}=\lceil768/(1-\beta_+)\rceil$ with
+$1-\beta_+=\epsilon/16$; the ceiling matters only if $r$ is not an
+integer. The maximum in the definition of $d$ in
+Section~\ref{sec:threshold} is over $1\le h\le F+1$ and is attained
+at $h=F+1$. Also $q=\binom{d+h}{h}\le\bar q$ since
+$h\le s+1\le F+1$.
+
+\subsubsection{The seed data}\label{cn:sec:seed}
+
+Under (Q1)--(Q5), Lemma~\ref{lem:compactify} and
+Proposition~\ref{prop:seed} give the puncture polynomial
+($\lambda$-degree $D_\lambda$, $x$-degree $D_{\rm pu}$, height
+$H_{\rm pu}$), the seed exclusion polynomial after the field norm
+(degree $D_{\rm sd}$, height $H_{\rm sd}$), the seed rank
+$a_{\rm sd}$ (the rank of a block in Lemma~\ref{lem:circle}) and the
+degree $D_{\rm fix}$ of the fixed root extension as follows. Put
+$N_E=n+d+4$; by (Q1) the suspensions $Z_j$ have $j\le N_E$.
+
+\paragraph{Charts.} Put
+\[
+\begin{gathered}
+ N_{\rm fl}=2^{3N_E+2},\qquad a_{\rm div}=(N_{\rm fl}+1)^{N_E+1}+1,\qquad
+ K_1=2N_E+1+N_{\rm fl},\qquad K_L=4(N_E+1)a_{\rm div}K_1+3,\\
+ N_Z=2^{(3N_E+5)(N_E+2)},\qquad \nu_{\rm sd}=3N_E+5,\qquad k_{\rm sd}=N_E+2 .
+\end{gathered}
+\]
+The value of $K_L$ is an additional numerical assumption
+(Section~\ref{cn:sec:scope}).
+\emph{Derivation.} In homogeneous coordinates on $\mathbb P^j$ the
+arrangement consists of $s_0$, the $s_i$, the $s_i-s_0$ and the
+$j+1$ faces, $3j+2$ forms with at most two nonzero coefficients
+each, taken from $\{\pm1,-o,r\}$. A blown-up flat is an
+intersection of some of them, so there are at most $N_{\rm fl}$. A
+maximal nested set has $j+1$ members including the top, so by (Q3)
+$X$ has at most $(N_{\rm fl}+1)^{j+1}$ charts. Each blowup along
+$\{u_i=0\}\cap\Delta_i$ has the two charts of the proof of
+Lemma~\ref{lem:compactify} and the chart $u_i'=1/u_i$ near
+$u_i=\infty$, which the centre does not meet, and the seed
+varieties add two factors $\mathbb P^1$. This gives at most
+$4\cdot3^{j+1}(N_{\rm fl}+1)^{j+1}\le N_Z$ charts, since
+$(3N_E+5)(N_E+2)-(3N_E+3)(N_E+1)=5N_E+7\ge2+(N_E+1)\log_23$. Each
+is cut out in at most $\nu_{\rm sd}$ variables, the variable $t$
+with $tg_S=1$ included, by at most $k_{\rm sd}$ equations: the
+$g_i=\tilde f_i-u_iv_i$ and $tg_S-1$. Every row of the adapted
+basis matrix and of the matrices of Cramer's rule has at most two
+nonzero entries of norm one, $o$ occurs only in the row of $f_0$ and
+$r$ only in that of $f_j$. So, after multiplication by the basis
+determinant, each $P_\alpha$ of (Q3) has degree at most $j$,
+$(o,r)$-degree at most $2$ and $\ell^1$-norm at most
+$(j+1)2^{j+1}\le2^{2j+1}$, and $g_S$ has degree at most $(3j+2)j$,
+$(o,r)$-degree at most $2(3j+2)$ and $\log_2$-norm at most
+$(2j+1)(3j+2)$. Möbius inversion of $H-L_G=\sum_{F\subseteq G}E_F$
+gives $E_G=\sum_{F\subseteq G}\mu(F,G)(H-L_F)$, and $|\mu(F,G)|$ is
+at most the number of chains from $F$ to $G$, at most
+$(N_{\rm fl}+1)^j$. So the class of $\Delta_i$ has coefficients of
+absolute value at most $(N_{\rm fl}+1)^{j+1}$ in $H$ and the $L_F$,
+and $a=a_{\rm div}$ works in the proof of
+Lemma~\ref{lem:compactify}. Call the sections $\phi/m_G$ of $L_G$
+and the coordinates basic generators. A generator of
+$B\sim(2j+1)H+\sum_GL_G$ is a product of $K_1$ of them, and a
+generator of the very ample class of that proof, with the three
+coordinate factors of $L$ in Proposition~\ref{prop:seed}, is a
+product of at most $K_L$ factors. In a chart it has degree at most
+$(N_E+1)K_L$, $(o,r)$-degree at most $2K_L$ and $\log_2$-norm at
+most $(2N_E+1)K_L$, and there are at most $(3N_E+2)^{K_L}$
+generators.
+
+\paragraph{Certificates.} Let $f_1,\dots,f_m\in\Z[\pi][u_1,\dots,u_\nu]$
+have $u$-degree at most $\delta\ge3$ and no common zero over the
+algebraic closure of $\Q(\pi)$. By \cite{Kollar} there is an
+identity $\sum g_if_i=1$ over $\Q(\pi)$ with $\deg g_i\le\delta^\nu$
+under either form of the bound (on $\deg g_i$ or on
+$\deg g_if_i$), so $\deg g_if_i\le\delta^\nu+\delta$. The rows of the
+linear system for the $g_i$ are indexed by monomials of degree at
+most $\delta^\nu+\delta$, at most $(\delta^\nu+\delta+1)^\nu$ of
+them, and each column consists of distinct coefficients of one
+$f_i$. A nonzero minor $\Delta$ of maximal size, as in the proof of
+Proposition~\ref{prop:seed}, therefore has degree in each parameter
+at most $(\delta^\nu+\delta+1)^\nu$ times that of the $f_i$, and
+$\|\Delta\|_1\le\max_i\|f_i\|_1^{(\delta^\nu+\delta+1)^\nu}$ by
+expanding the determinant multilinearly in the columns. Here
+$\|\cdot\|_1$ is the sum of the absolute values of the coefficients.
+Apply this on each chart to the chart equations, the member
+$\sigma$ and the maximal minors of their Jacobian (of size one more
+than the number of chart equations, at most $k_{\rm sd}+1$), with
+parameters $(o,r,\lambda)$. Put
+\[
+\begin{gathered}
+ \delta_\sigma=4(N_E+1)K_L,\qquad
+ \delta_{\rm sg}=\delta_\sigma+N_E(4N_E+3),\qquad
+ \delta_{\rm or}=8N_E+6+8K_L,\\
+ R_K=\bigl(\delta_{\rm sg}^{\,\nu_{\rm sd}}+\delta_{\rm sg}+1\bigr)^{\nu_{\rm sd}},\qquad
+ \Gamma=N_ZR_K\bigl(8N_ZR_K+2^{\nu_{\rm sd}+3}\bigr)+1,\\
+ \beta_R=(2N_E+1)(3N_E+2)+2\clg{(3N_E+2)}+1,\\
+ \beta_{\rm sg}=\clg{(5\Gamma)}+4K_L\bigl(\clg{(3N_E+2)}+2N_E+1\bigr)\\
+ \qquad+\clg{\delta_\sigma}+(N_E+1)\bigl(2N_E+2+\clg{(N_E+1)}\bigr)+\beta_R,\\
+ D^{(1)}_\lambda=4N_ZR_K,\qquad D^{(1)}_{\rm pu}=N_ZR_K\delta_{\rm or},\qquad
+ \eta_f=N_ZR_K\beta_{\rm sg}+2D^{(1)}_\lambda+4D^{(1)}_{\rm pu},\\
+ a_V=N_ZR_K,\qquad N_{\rm pow}=(2a_V^2)!,\qquad
+ \Gamma_\mu=2(d+1)(D^{(1)}_\lambda)^2+1,\\
+ N_{\rm fam}=(N_E+3)(2F+5)^2,\qquad N_{\rm tr}=N_{\rm fam}\Gamma_\mu .
+\end{gathered}
+\]
+\emph{Derivation.} A member is $\sigma=\sum_kc_k\Phi_k$ with $\Phi_k$
+products of four generators of $L$ and $c_k(\lambda)$ of degree at
+most four, with all free coefficients in $\{0,\dots,\Gamma-1\}$. So
+$\sigma$ has degree at most $\delta_\sigma$, $(o,r)$-degree at most
+$8K_L$, $\lambda$-degree at most $4$ and
+$\log_2\|\sigma\|_1\le\clg{(5\Gamma)}+4K_L(\clg{(3N_E+2)}+2N_E+1)$.
+The maximal Jacobian minors have degree at most $\delta_{\rm sg}$: the rows
+of the $g_i$ contribute $N_E$ each, the row of $tg_S-1$ contributes
+$(3N_E+2)N_E$ and the row of $\sigma$ at most $\delta_\sigma$. Their
+$(o,r)$-degree is at most $\delta_{\rm or}$, and by row expansion
+with $\sum_v\|\partial_vg\|_1\le\deg g\cdot\|g\|_1$ their
+$\log_2$-norm is at most $\beta_{\rm sg}$; the term $\beta_R$ is the
+row of $tg_S-1$. Only the row of $\sigma$ carries $\lambda$. The
+chart certificate $\Delta_c$ thus has $\lambda$-degree at most
+$4R_K$, $(o,r)$-degree at most $R_K\delta_{\rm or}$ and
+$\log_2$-norm at most $R_K\beta_{\rm sg}$. Let $f$ be the product of
+the $\Delta_c$ over the at most $N_Z$ charts and $f^\circ$ its
+primitive square-free part in $\lambda$, with the factors $\lambda$ and $\lambda-1$ removed. Smoothness at one is imposed by the separate smooth-member certificates of item~2 of Proposition~\ref{prop:seed}. Since $f^\circ$ divides $f$, the Mahler measure gives
+$|f^\circ_\alpha|\le2^{D^{(1)}_\lambda+2D^{(1)}_{\rm pu}}\|f\|_1$ for
+every coefficient, hence $\log_2\|f^\circ\|_1\le\eta_f$. By (Q4) a
+general linear pencil is a Lefschetz pencil, and we take one whose
+member at $\lambda=\infty$ is smooth. For it the same product of
+certificates, with $\sigma$ linear in $\lambda$, is a nonzero
+polynomial of $\lambda$-degree at most $N_ZR_K$ whose roots include
+all singular members, so the vanishing summand has rank at most
+$a_V$. An eigenvalue of order
+$b$ of the local monodromy has $\varphi(b)\le a_V$, so $b\le2a_V^2$
+and $N_{\rm pow}$ makes the monodromy unipotent on every tensor
+product of seeds. The conditions on the free coefficients are the
+generic certificates, the transversality certificates of items~1
+and~2 of that proof (at most $2^{\nu_{\rm sd}}+4$ per chart), the
+leading coefficient of $f$, and the leading coefficient, the values
+at $0,1$ and the resultant with the derivative of $f^\circ$. Their
+degrees in the coefficients add up to at most
+$N_ZR_K(8N_ZR_K+2^{\nu_{\rm sd}+3})$, so the grid
+$\{0,\dots,\Gamma-1\}$ suffices. The grid size enters only
+$\beta_{\rm sg}$. By (Q2) a block is a tensor product of at most
+$d+1$ seeds, the $i$th reparametrized by
+$\lambda\mapsto\lambda/(\lambda+\mu_i(1-\lambda))$ and then
+$\lambda=\varpi^{N_{\rm pow}}$. This multiplies the norm of a
+polynomial of degree $D$ by at most $(1+2\mu_i)^D$. For $\mu_i\ne1$
+the leading coefficient of the transformed $f^\circ$, with
+denominators cleared, is $(1-\mu_i)^Df^\circ(1/(1-\mu_i))$, a
+polynomial of degree at most $D^{(1)}_\lambda$ in $\mu_i$ that is
+nonzero because its coefficient of $(1-\mu_i)^D$ is $f^\circ(0)$.
+Integers $1\le\mu_i\le\Gamma_\mu$ keep the punctures of different
+factors apart and these leading coefficients nonzero, since the
+relevant resultants have degree at most $(D^{(1)}_\lambda)^2$ in each
+$\mu_i$ and $d(D^{(1)}_\lambda)^2+D^{(1)}_\lambda<\Gamma_\mu$. A family
+is fixed by its length $j\le N_E$ and an ordered pair of endpoints
+among at most $2F+5$ points, which gives $N_{\rm fam}$. A
+transformed family is a family together with a parameter
+$\mu\in\{1,\dots,\Gamma_\mu\}$; there are at most $N_{\rm tr}$.
+
+\paragraph{Exclusions and values.} Put
+\[
+\begin{gathered}
+ D_\lambda=N_{\rm pow}\bigl((d+1)D^{(1)}_\lambda+1\bigr),\qquad
+ D_{\rm pu}=(d+1)D^{(1)}_{\rm pu},\\
+ \log_2H_{\rm pu}\le(d+1)\bigl(\eta_f+D^{(1)}_\lambda\clg{(1+2\Gamma_\mu)}\bigr),\\
+ a_{\rm sd}=a_V^{\,d+1},\qquad
+ D^{\rm pre}_{\rm sd}=18\,N_{\rm tr}^2N_Z^2R_K^2\delta_{\rm or},\\
+ h^{\rm pre}_{\rm sd}=45\,N_{\rm tr}^2N_Z^2R_K^2\bigl(\beta_{\rm sg}
+ +4\delta_{\rm or}+\clg{(1+2\Gamma_\mu)}+8\bigr),\\
+ N_{\rm tor}=2D^{\rm pre}_{\rm sd}+4,\qquad
+ D_{\rm fix}=2\,N_{\rm tor}\bigl((N_{\rm pow}D^{(1)}_\lambda)!\bigr)^{N_{\rm tr}},\\
+ D_{\rm sd}=D_{\rm fix}D^{\rm pre}_{\rm sd},\qquad
+ \log_2H_{\rm sd}\le D_{\rm fix}\,h^{\rm pre}_{\rm sd} .
+\end{gathered}
+\]
+The puncture count of Lemma~\ref{lem:circle} is $s_p=D_\lambda$.
+\emph{Derivation.} The block puncture polynomial is
+$P_{\rm bl}=\varpi\prod_ig_i(\varpi^{N_{\rm pow}})$, with at most $d+1$
+factors, where $g_i=(f_i^\circ)^{\varphi_{\mu_i}}$ is $f_i^\circ$ after
+the change of parameter
+$\varphi_\mu(\lambda)=\lambda/(\lambda+\mu(1-\lambda))$ with
+denominators cleared; this gives $D_\lambda$, $D_{\rm pu}$ and
+$H_{\rm pu}$. The rank of a tensor product is the product of the
+ranks, which gives $a_{\rm sd}$. For each family the exclusions
+before the field norm are $or(1-o)(1-r)(o-r)$; the at most $N_Z$
+basis determinants, of degree at most $2$; the leading coefficient
+of $f$, and the leading coefficient, the values at $0,1$ and the
+resultant with the derivative of $f^\circ$; and the at most
+$N_Z(2^{\nu_{\rm sd}}+4)$ transversality and smoothness
+certificates. For each transformed family with $\mu\ne1$ the
+exclusion is the leading coefficient $(1-\mu)^Df^\circ(1/(1-\mu))$
+of the transformed $f^\circ$, of degree at most $D^{(1)}_{\rm pu}$
+and $\log_2$-norm at most
+$\eta_f+D^{(1)}_\lambda\clg{(1+2\Gamma_\mu)}$; for $\mu=1$ it is the
+leading coefficient of $f^\circ$. For each pair of transformed
+families that occur in a common block the exclusion is the
+resultant of their transformed $f^\circ$, of degree at most
+$2D^{(1)}_\lambda D^{(1)}_{\rm pu}$ and $\log_2$-norm at most
+$2D^{(1)}_\lambda(\eta_f+D^{(1)}_\lambda\clg{(1+2\Gamma_\mu)})$, by
+$\|\mathrm{Res}(F,G)\|_1\le\|F\|_1^{\deg G}\|G\|_1^{\deg F}$. With
+$2^{\nu_{\rm sd}}+4\le N_ZR_K$ and
+$\eta_f\le N_ZR_K(\beta_{\rm sg}+8+4\delta_{\rm or})$, each family
+contributes degree at most $10N_Z^2R_K^2\delta_{\rm or}$ and
+$\log_2$-norm at most $12N_Z^2R_K^2(\beta_{\rm sg}+8+4\delta_{\rm or})$,
+each transformed family at most $N_ZR_K\delta_{\rm or}$ and
+$5N_Z^2R_K^2(\beta_{\rm sg}+8+4\delta_{\rm or}+\clg{(1+2\Gamma_\mu)})$,
+and each pair at most $8N_Z^2R_K^2\delta_{\rm or}$ and
+$32N_Z^2R_K^2(\beta_{\rm sg}+8+4\delta_{\rm or}+\clg{(1+2\Gamma_\mu)})$.
+Summing over at most $N_{\rm fam}\le N_{\rm tr}$ families,
+$N_{\rm tr}$ transformed families and $N_{\rm tr}^2$ pairs, with
+$N_{\rm tr}\ge2$, gives $D^{\rm pre}_{\rm sd}$ and
+$h^{\rm pre}_{\rm sd}$. By (Q5) roots of unity of order at most
+$N_{\rm tor}$ suffice for the torsion centre. The fixed root
+extension is generated over $\Q(x)$ by $\ii$, one root of unity of
+order at most $N_{\rm tor}$ and the roots of
+$g(\varpi^{N_{\rm pow}})$ for each transformed family, which gives
+$D_{\rm fix}$. All exclusions lie in $\Z[x]$, so their field norm is
+their power with exponent the degree of that extension, at most
+$D_{\rm fix}$. We take the seed part of the exclusion polynomial to
+be the product of the $D_{\rm fix}$th powers of the seed exclusions;
+this multiplies the field norm by further copies of the same factors
+and gives $D_{\rm sd}$ and $H_{\rm sd}$.
+
+The leading coefficient of $P_{\rm bl}$ is the product of the leading
+coefficients of the $g_i$, and its value at $1$ is
+$\prod_if_i^\circ(1)$. Its discriminant is a nonzero integer times
+\[
+ \prod_i\mathrm{lc}(g_i)^{N_{\rm pow}-1}f_i^\circ(0)^{N_{\rm pow}+1}
+ \mathrm{disc}(f_i^\circ)^{N_{\rm pow}}\prod_{i<j}
+ \mathrm{Res}(g_i,g_j)^{2N_{\rm pow}},
+\]
+by the identities
+\[
+\begin{gathered}
+ \mathrm{disc}(AB)=\mathrm{disc}(A)\,\mathrm{disc}(B)\,\mathrm{Res}(A,B)^2,\qquad
+ \mathrm{disc}(g(\varpi^N))=\pm N^{N\deg g}\mathrm{lc}(g)^{N-1}
+ g(0)^{N-1}\mathrm{disc}(g)^N,\\
+ \mathrm{Res}(g_i(\varpi^N),g_j(\varpi^N))=\pm\mathrm{Res}(g_i,g_j)^N,\qquad
+ g_i(0)=\mu_i^Df_i^\circ(0),\qquad
+ \mathrm{disc}(g_i)=\mu_i^{D(D-1)}\mathrm{disc}(f_i^\circ),
+\end{gathered}
+\]
+the last because $g_i$ comes from a binary form of degree $D$ by a
+change of parameter of determinant $\mu_i$. A
+transformed family occurs at most once in a block, so each seed
+exclusion occurs in these three quantities with exponent at most
+$(d+1)(N_{\rm pow}+1)\le D_{\rm fix}$. So each of them is a nonzero
+integer times a divisor of a product of seed exclusions whose cofactor
+is a product of factors of the exclusion polynomial. Since the family
+exclusion is
+$\mathrm{Res}(f^\circ,f^{\circ\prime})=\pm\mathrm{lc}(f^\circ)\,\mathrm{disc}(f^\circ)$,
+this cofactor includes $\mathrm{lc}(f^\circ)^{D_{\rm fix}}$. This is
+the form used for $\lambda_*$ below.
+
+Here $\log_2N_{\rm fl}\approx3N_E$, $\log_2a_{\rm div}\approx3N_E^2$,
+$\log_2\delta_{\rm sg}\approx3N_E^2$ and
+$\log_2R_K\approx\nu_{\rm sd}^2\log_2\delta_{\rm sg}\approx27N_E^4$.
+So $D^{(1)}_\lambda$ is about $2^{27N_E^4}$, and $D_{\rm fix}$ is about
+three exponentials in $N_E$.
+
+\subsubsection{The generation side}\label{cn:sec:gen}
+
+\paragraph{One instance of Theorem~\ref{th:generate}.} Corollary~\ref{cor:gen}
+applies Theorem~\ref{th:generate} to \eqref{eq:flag} with $e=2F+3$
+base coordinates, of which $F$ are Kummer coordinates, tensor length
+$d+1$ and order at most $n$. With $N_E=n+d+4$ put
+\[
+\begin{gathered}
+ r_E=2^{N_E+1}-1,\quad r_Y=2^{N_E+d+1},\quad
+ a_H=4^{N_E+d+1},\\
+ H_{\rm arc}=4a_H^2+a_H,\qquad L_{\rm ser}=H_{\rm arc}+1+n,\qquad
+ \tau_T=\tbinom{n+2F+2}{2F+3},\\
+ \rho_U=\tbinom{d+F+1}{F+1}(1+\tau_T)+\tau_T(2F+4),\qquad
+ \sigma_X=(1+\tau_T)(F+1)^{d+1}+\tau_T(2F+4),\qquad
+ r_X=\sigma_X2^{d+1},\\
+ \delta_J=d+(F+1)n,\qquad
+ \beta_J=2n+2d+\clg{\tbinom{n+2F+3}{2F+3}}+d\,\clg{(n!)},\\
+ \delta_v=\rho_U\delta_J+2d,\qquad
+ \beta_v=\clg{(\rho_U!)}+\rho_U\beta_J+d\,\clg{(2F+4)}+\clg{\rho_U},\\
+ n_E=\sigma_X(d+1),\quad n_Y=\sigma_X(d+2)+1,\quad
+ \mu(j)=\tbinom{j+2F+4}{2F+4},\\
+ T_{\rm vec}=\bigl(n_E(H_{\rm arc}+1)(N_E+d+2)+2n_Y\bigr)r_Y+\sigma_X,\\
+ M_0=2(L_{\rm ser}-1)(F+1)+\delta_v+n,\\
+ n_{\rm in}=n_Yr_Y\mu(M_0)+T_{\rm vec}\mu(n)(L_{\rm ser}+1),\\
+ n_{\rm con}=T_{\rm vec}\mu(n)(L_{\rm ser}-n+1)
+ +n_Yr_Y\mu(M_0)\bigl(2+(2F+4)^{n+1}\bigr)\\
+ \qquad+T_{\rm vec}(n+1)(2F+4)^n,\\
+ h_{\rm gen}=\clg{n_{\rm in}}+\clg{n_{\rm con}}+\clg{(H_{\rm arc}+1)}+n+4d+11,\\
+ h_{\rm cor}=h_{\rm gen}+\clg{(n+1)}+\clg{\rho_U}+4 .
+\end{gathered}
+\]
+\emph{Derivation.} $E_{N_E}$ has rank $r_E$, every space $Y$ has
+dimension at most $r_Y$, the adjoint system of
+Lemma~\ref{lem:finitearc} has rank at most $a_H$, and its
+Wronskian bound gives $H_{\rm arc}$. The degree $M_0$ replaces the
+doubling rule in the proof of Theorem~\ref{th:generate} by a weight
+count: give the $\xi_i$ weight one and $\pi_0$ weight $-1$; then the
+$x_i$ have weight one, the transport coefficient at $s^k$ has degree
+at most $k$ in $1/(3-x_y)$, and after multiplying by
+$\prod_y(3-\xi_y)^{2L_{\rm ser}-2}$ every numerator through order
+$L_{\rm ser}-1$ has degree at most $M_0$. The inputs are the monomial
+inputs and the remainder powers, and the constraints are the
+rational relations, two compatibility relations per monomial input,
+the tuple tests \eqref{eq:finitecomm}, the tests of length $n+1$ and
+the remainder tests. In the proof of Theorem~\ref{th:generate},
+with $m=n$ and $d_0=d+1$, the stages are composed in series: the
+direct sum of the inputs, bracketed as a balanced tree, has depth at
+most $\clg{n_{\rm in}}$; each constraint uses at most $m+d_0+4$
+operations, and their intersection with the input sum, balanced, adds
+at most $\clg{n_{\rm con}}+1$; an arc flag uses one transport and
+fewer than $d_0$ tensor products, at most $d_0$ levels; a
+single-jump flag uses at most $H_{\rm arc}$ intersections, balanced
+in $\clg{(H_{\rm arc}+1)}$ levels, and at most $2d_0$ quotients and
+tensor products; and the specialization and projection add $2$. The
+sum is at most
+$\clg{n_{\rm in}}+\clg{n_{\rm con}}+\clg{(H_{\rm arc}+1)}+m+4d_0+7$,
+which is $h_{\rm gen}$. Corollary~\ref{cor:gen} runs
+$\rho_U(n+1)$ instances and four further operations at the center.
+
+\paragraph{Proposition~\ref{prop:frame}: orders and exclusions.} In
+one instance each step of the flag on the joint graph is the kernel
+of a single stacked matrix in $n_{\rm src}=n_{\rm in}r_Y$ source
+coordinates whose entries are sums of at most
+$r_{\rm tgt}=2^{n+1}r_Y$ products of at most $n+2$ solution entries.
+Its saturation needs one further minor. Put
+\[
+\begin{gathered}
+ q_*=n_{\rm src}^2(n+2),\quad
+ r_s=2F(H_{\rm arc}+1)r_E^2+2F+6,\quad
+ b_s=(F+2)(H_{\rm arc}+1)+2F+6,\quad
+ a_{\rm sym}=\tbinom{r_s+q_*}{q_*},\\
+ p_0=a_{\rm sym}^2(b_s+1)+a_{\rm sym},\qquad
+ \Delta_p=L_{\rm ser}!\,6^{L_{\rm ser}}\bigl((L_{\rm ser}+1)!\bigr)^{2L_{\rm ser}},\\
+ \beta_p=1+4L_{\rm ser}(F+1)+\beta_v+\delta_v
+ +L_{\rm ser}\bigl(15+\clg{(H_{\rm arc}+1)}\bigr),\qquad
+ \beta_c=\beta_p+\clg{\Delta_p},\\
+ \nu_*=(n_{\rm src}+1)\clg{(n_{\rm src}!)}+n_{\rm src}^2
+ \bigl(\clg{r_{\rm tgt}}+\beta_c\bigr),\\
+ \delta_f=(F+1)p_0,\\
+ h_f=\nu_*+\clg{\tbinom{p_0+q_*}{q_*}}+\clg{(p_0!)}
+ +p_0\bigl(10+\clg{(H_{\rm arc}+1)}+2F\bigr),\\
+ n_f=8\rho_U(n+2)^2,\qquad D_{\rm frame}=n_fr_X^3\delta_f,\qquad
+ \log_2H_{\rm frame}\le n_fr_X^3\bigl(h_f+3\clg{(r_X!)}\bigr).
+\end{gathered}
+\]
+\emph{Derivation.} Every pivot is a polynomial of degree at most
+$q_*$ in the solution entries. These solve a system of rank $r_s$
+whose denominator has degree $b_s$, and the Wronskian bound of
+Lemma~\ref{lem:finitearc} for its $q_*$th symmetric power bounds every
+nonzero pivot order by $p_0$. The map coefficients have denominators
+dividing $\Delta_p$ and $\log_2$-norms at most $\beta_p$, by majorant
+series at radius $2^{-15}/(H_{\rm arc}+1)$; $\nu_*$ bounds the
+$\log_2$ of the $\ell^1$-norm of a pivot. Each exclusion factor has
+degree at most $\delta_f$ and $\log_2$-norm at most $h_f$; there are
+at most $n_f$ of them, and the three nested central rank
+conditions on matrices of size at most $r_X$ give the factor
+$r_X^3$. The exclusion polynomial of Lemma~\ref{lem:spreadcost} is
+then
+\[
+ D_{\rm exc}=D_{\rm fix}D_{\rm frame}+D_{\rm sd},\qquad
+ \log_2H_{\rm exc}\le D_{\rm fix}\log_2H_{\rm frame}+\log_2H_{\rm sd},
+\]
+since the factors of Proposition~\ref{prop:frame} lie in $\Z[x]$ and
+their field norm is their $D_{\rm fix}$th power. The pole-order bound
+$p_0$ also gives the exponent range
+$J_c\le\max\{8,2^{r_U^2+1}(p_0+2)\}$ of
+Lemma~\ref{lem:framecost}.
+
+\paragraph{Lemma~\ref{lem:theta} and Proposition~\ref{prop:avoid}.}
+For $D,H\ge1$ put
+\[
+\begin{gathered}
+ R_\theta=2D(1+H),\quad A_\theta=4^DR_\theta9^{R_\theta}(1+2HR_\theta)^{1+4^D},\quad
+ L_\theta=\max\bigl\{16A_\theta^4,\ 4^DH(1+HR_\theta)^{4^D}+2\bigr\}+1,\\
+ n_\theta=2L_\theta(1+4^D),\qquad
+ B_\theta(D,H)=D\Bigl(1+n_\theta\clg{\bigl(n_\theta(1+R_\theta)H\bigr)}
+ +(2D+1)(3+2H)\Bigr).
+\end{gathered}
+\]
+Then $|P(2\pi\ii)|\ge2^{-B_\theta(D,H)}$ for every nonzero
+$P\in\Z[T]$ of degree at most $D$ and height at most $H$, and
+$\log_2B_\theta\le2^{2D+3}\log_2(9DH^2)+60DH+40$. This follows the
+proof of Lemma~\ref{lem:theta} with support radius $R_\theta$: the
+error sum is at most $A_\theta^p$, a prime $p\in(L_\theta,2L_\theta]$
+makes it at most $(p-1)!/2$, and the other $2D-1$ factors have
+modulus at most $2^{3+2H}$. For $P$ of degree $D$ and height $H$ in
+the $2F+3$ variables $(t,z,y,I,v)$ put $L_a=D+1$ and
+\[
+\begin{gathered}
+ B_{\rm gr}=2^{B_\theta(D,H)}\bigl(L_a^2(7L_a)^{L_a(L_a^2-1)}\bigr)^F
+ L_a^{2L_a^2},\qquad
+ \Delta_a=\tbinom{D+2F+3}{2F+3}HD(7L_a+1)^{D-1},\\
+ N_{\rm cc}=12L_a\Delta_aB_{\rm gr},\qquad
+ B_{\rm av}(D,H)=12L_a^2\Delta_aB_{\rm gr}.
+\end{gathered}
+\]
+In Proposition~\ref{prop:avoid} the integers $N=N_{\rm cc}$,
+$|m_i|$, $|b_j|$ and the reciprocal radius are at most $B_{\rm av}$,
+and $|P|\ge1/(2B_{\rm gr})$ on the new polydisk. Indeed the leading
+coefficient in $t$ is at least $2^{-B_\theta}$ at $2\pi\ii$; the grid
+matrix for a pair $(z_i,y_i)$ is a confluent Vandermonde matrix at
+the $L_a$th roots of unity, with determinant of modulus at least one,
+so cofactors give $\|G^{-1}\|_\infty\le L_a^2(7L_a)^{L_a(L_a^2-1)}$;
+the shifted variables $I,v$ give $L_a^{L_a^2}$ each; and $\Delta_a$
+bounds the derivative on the unit neighbourhood of the grid point.
+
+\paragraph{Copies, subbands and depth.} With $N_{\rm cc}$ and
+$B_{\rm av}$ evaluated at $(D_{\rm exc},H_{\rm exc})$:
+\[
+\begin{gathered}
+ D_R=F\,N_{\rm cc},\qquad
+ c_U=1+F(D_R+1)\tbinom{D_R+2F+3}{2F+3},\qquad r_U=\rho_Uc_U,\\
+ b=2+\bigl\lceil512\,R\,(1+r_U^2)\,r\,16^{F+1}\bigr\rceil,\qquad
+ h_0=h_{\rm cor}+\clg{c_U}+b+8,\qquad \ell_0=2^{h_0} .
+\end{gathered}
+\]
+The root change $y=(y')^{N_{\rm cc}}$ multiplies degrees by at most
+$N_{\rm cc}$, and in the proof of Lemma~\ref{lem:wire} a monomial of
+degree at most $D_R$ costs at most $D_R+1$ copies. The subband count
+is $b=2+\lceil4R/\varepsilon_m\rceil$ of Lemma~\ref{lem:spreadcost}
+with $\varepsilon_m=(\alpha-\alpha_0)/(4(1+r_U^2))$ and
+$\alpha-\alpha_0=\epsilon/2$. The depth $h_0$ of the flag and center
+expression uses (R8), and a tree of binary operations of depth
+$h_0$ has at most $2^{h_0}$ leaves. A bound of this form is used only
+for this expression, never for the extraction expressions below.
+
+\paragraph{Charts and paths.} The fixed chart of
+Proposition~\ref{prop:avoid} is a polynomial map with integer
+coefficients bounded by $B_{\rm av}$, so
+$D_{\rm ch}=N_{\rm cc}$ and $H_{\rm ch}=\clg{B_{\rm av}}+1$ in
+logarithmic height. On the chart all coordinates are at most
+$\rho_{\rm ch}=7D_{\rm exc}+9$. Put
+\[
+\begin{gathered}
+ U_f=\tbinom{D_{\rm pu}+2F+3}{2F+3}H_{\rm pu}\rho_{\rm ch}^{D_{\rm pu}},\qquad
+ \lambda_*=\Bigl(B_{\rm av}H_{\rm exc}\tbinom{D_{\rm exc}+2F+3}{2F+3}
+ \rho_{\rm ch}^{D_{\rm exc}}\Bigr)^{-1},\qquad
+ R_{\rm mod}=1+U_f/\lambda_*,\\
+ {\rm sep}_*=\sqrt3\,\lambda_*^{1/2}D_\lambda^{-(D_\lambda+2)/2}
+ \bigl(\sqrt{D_\lambda+1}\,U_f\bigr)^{-(D_\lambda-1)},\qquad
+ {\rm dist}_*=\lambda_*\bigl(U_f(1+R_{\rm mod})^{D_\lambda-1}\bigr)^{-1},\\
+ R_p=\bigl\lceil\max\{2,R_{\rm mod},1/{\rm sep}_*,1/{\rm dist}_*\}\bigr\rceil,
+ \qquad V=\bigl(20R_p(R_p+1)+1\bigr)^2,\\
+ \Npath=16000\,(2R_p+4)\,R_p\,(D_\lambda+1)\,(a_{\rm sd}+1)(2V+1).
+\end{gathered}
+\]
+By the derivation in Section~\ref{cn:sec:seed}, the leading
+coefficient, the discriminant and the value at $1$ of the block
+puncture polynomial are nonzero integers times divisors of the
+exclusion polynomial whose cofactors are products of its other
+factors, so their moduli are at least $\lambda_*$ on the chart. Cauchy's root bound,
+Mahler's discriminant inequality \cite{Mahler} with Landau's
+inequality, and the distance from the base point $1$ give $R_p$. On
+the grid of step $1/(10R_p)$ with clearance $1/(100R_p(D_\lambda+1))$
+of Lemma~\ref{lem:circle}, a based loop has at most $2V+1$ segments,
+all points have modulus at most $2R_p+3$, and the count of the
+verification of the recovery input bounds ($40(R+1)(Q+1)$ parts per
+segment) gives $\Npath$ when a generating path is a concatenation of
+at most $a_{\rm sd}$ loops, by (R7). With $R+1\le2R_p+4$ and
+$Q+1=100R_p(D_\lambda+1)$ this count has the factor
+$4000(2R_p+4)R_p(D_\lambda+1)$ per segment; the factor $16000$ in
+$\Npath$ is a weaker bound.
+
+\subsubsection{The wire construction and Lemma~\ref{lem:ppsize}}\label{cn:sec:wire}
+
+\paragraph{Order of the counts.} The quantities of this section are
+computed in the order
+\[
+ h_0\to\ell_0\to W_0\to\Xib\to(M_{\rm ext},U_*)\to(\ell,h_1,W_{\rm lf})
+ \to(H,\tau_0,s,W_1)\to N_{\rm pl}\to h'\to(M,q_{\rm pp},J)
+\]
+of the proof of Proposition~\ref{prop:joint}. No line uses a later
+quantity. Two label bounds and two leaf counts are kept apart: $W_0$
+bounds $L_X$ for the measured products and is the $W$ of
+\eqref{eq:jointprecision}, while $W_{\rm lf}$ bounds the labels of the
+leaves of the extraction expressions; $\ell_0$ counts the leaves of
+the flag and center expression, and $\ell$ those of the extraction
+expression before the placements of Lemma~\ref{lem:ppsize}.
+
+\paragraph{Labels, caps and clipping.} Under (R1), and from
+\eqref{eq:jointprecision}, Lemma~\ref{lem:capclip} and
+Corollary~\ref{cor:extract} at allowance $\xi/100$,
+\[
+\begin{gathered}
+ W_0=8(R+1)\,r_U\,\ell_0,\qquad \Xib=\xi^{-1}=2^{1536\,\eb\,W_0},\qquad
+ u=72\,\eb\,W_0,\qquad z=2^{-64\eb(b+2)},\\
+ U_*=2400\,\ell_0\,W_0\,\Xib,\qquad M_{\rm ext}=(1200\,\ell_0W_0\Xib)^2,\qquad
+ L=2\cdot10^8\,U_*^2\,W_0\,\Xib .
+\end{gathered}
+\]
+A real coordinate contributes at most $2R+2$ to $L_X$, a complex wire
+$4R+4$, a copy at most $r_U$ complex wires and a measured product at
+most $2\ell_0$ factors. Item~1 of ``Accuracy and calibration before
+the grid'' in the proof of Proposition~\ref{prop:joint} divides the
+allowance
+$\xi/100$ by the number of extractions in the expanded diagram. A
+measured expression is a product followed by one residue $V/U$
+(``The two residue computations'' there), and by item~3 one residue
+uses two nested extractions; so there are two extractions, and the
+copies they make are counted in the extraction counts below. We
+charge each extraction the smaller allowance $\xi/(100\ell_0)$,
+which is admissible since $\ell_0=2^{h_0}\ge2^{10}$ (as $h_0\ge10$).
+In Corollary~\ref{cor:extract} the term
+$2TB_{\rm jp}/A$ is at most $\xi/(400\ell_0)$ for
+$A=1200\ell_0W_0\Xib$, the term $B_{\rm jp}/\sqrt{M_{\rm ext}}$ is at most
+$\xi/(400\ell_0)$ for $M_{\rm ext}=A^2$, since $B_{\rm jp}\le3W_0$, and
+the recentering caps have width $2A$.
+
+\paragraph{Extraction counts.} Put
+\[
+ \ell=2(\ell_0+1)(M_{\rm ext}+1)^2,\qquad h_1=h_0+2M_{\rm ext}+3,\qquad
+ W_{\rm lf}=(M_{\rm ext}+1)^2W_0 .
+\]
+By realization item~3 in the proof of Proposition~\ref{prop:joint},
+one residue uses two nested extractions. The first gives $2$ leaves,
+its $M_{\rm ext}$ placements and the cooling give $2M_{\rm ext}+1$, and
+the second places $M_{\rm ext}$ copies of the output of the first, so it
+gives at most $2M_{\rm ext}^2+4M_{\rm ext}+1$ leaves even if no leaf is
+shared between copies, of which $M_{\rm ext}^2$ contain a copy of the
+input with at most $\ell_0$ seed factors. So there are at most
+$\ell_0M_{\rm ext}^2$ occurrences.
+Recovery (Proposition~\ref{prop:recover}) replaces each by
+$[u,E(Z)]_{1/Z}$ with one $Z$ for all occurrences, so a leaf with
+seeds becomes at most $2\ell_0+1$ leaves, and
+$(2\ell_0+1)M_{\rm ext}^2+M_{\rm ext}^2+4M_{\rm ext}+1\le\ell$. One extraction adds
+$M_{\rm ext}+1$ chords (the move, the chain of the successive mean and
+the cooling), and recovery adds one, which gives $h_1$. A leaf carries
+the measured product (label at most $W_0$), at most $2M_{\rm ext}$
+auxiliary copies (each at most $W_0$) and one external reading of
+label at most $4(R+1)r_U=W_0/(2\ell_0)$ for each occurrence, in total
+at most $W_0(1+2M_{\rm ext}+M_{\rm ext}^2/2)\le W_{\rm lf}$.
+
+\paragraph{Disk, cusp and gate constants.} Since
+$L_{r_U}\beta\le1/(96r_U^3R)$ in Lemma~\ref{lem:disktime}, the second
+entry of $A$ there is below one, and with (GF)
+\[
+ C_1=\bigl\lceil16.72+0.47\,n+0.17\log r_U\bigr\rceil+3,\qquad
+ C_0=68\cdot4^n\,r_U^2+2,\qquad
+ B_V=154\,\ell\,\Npath\,(C_0+1),
+\]
+by (R5) with $2n+2$ layers for $C_0$ and by $\Corb(n,r_U)$ for
+$C_1$, since
+$17\cdot2^{2n+2}=68\cdot4^n$. For $B_V$: with the cutoff
+$L_{\rm cut}=C_1'D$, $C_1'=8$, and
+$\lambda_0D<2\mu\sqrt{r_0}$ (Corollary~\ref{cor:mode}), each gate
+and inverse has scaled log norm at most $77\Npath(C_0+1)$ on the
+sampling circle $|w|=e^{-C_0k}$ once $k\ge\log(32c_A)$, where $c_A$
+is the constant in $A_w\le c_A|w|^{-1}$. Under (CA), $c_A=1$: the
+step at the moving endpoint joins it to the first vertex of the path
+from $c\le\mu/2\le1/4$ and has length less than $1/2$, so in
+normalized coordinates $A_w=\max\{1,|q-p|/(|w|/2)\}\le|w|^{-1}$.
+
+\paragraph{Recovery and temperatures.} Under (R3) and (R4),
+\[
+\begin{gathered}
+ A_{\rm rec}=\max\bigl\{10^8(1+U_*^2)(1+W_0),\ 154\,\Npath(C_0+1)\bigr\},\qquad
+ Z=200\,A_{\rm rec}(1+\ell)\,\Xib,\\
+ H=23\,U_*\,Z .
+\end{gathered}
+\]
+Here $Z=2A_{\rm rec}/\chi$ with $\chi=\xi/(100(1+l))$ in
+Proposition~\ref{prop:recover} and $l\le\ell$. The leaf temperatures
+are at most $4U_*Z$ in units of $k$, Lemma~\ref{lem:ppsize} multiplies
+them by four, and the units of its variance estimate are
+$k/\sqrt2$, so $H\ge16\sqrt2\,U_*Z$ bounds the temperatures in those
+units.
+
+\paragraph{Template breakpoints.} In the wire construction of
+\cite[Section~13.1]{Mon} a template $[0,a]$ on a leaf contributes the
+endpoint temperatures $0$, $2a$ and $4a$ only, so an endpoint list on
+a leaf with $\kappa$ distinct template temperatures has at most
+$2\kappa+1$ groups when bits are ordered by temperature. A factor of
+rank at most $r_U$ carries at most $2r_U$ templates, the extraction
+templates included, and by the label count above a leaf has at most
+$2\ell_0+4\ell_0M_{\rm ext}+\ell_0M_{\rm ext}^2\le2\ell_0(M_{\rm ext}+1)^2$
+factors: those of the measured product, of the auxiliary copies and
+the external readings. So
+\[
+ \tau_0\le8\,r_U\,\ell_0(M_{\rm ext}+1)^2+1 .
+\]
+
+\paragraph{Groups, rates and placements.} The proof of
+Lemma~\ref{lem:ppsize} is applied at error $1/a$ with
+$a=100\,\ell\,\Xib$ (realization item~4 in the proof of
+Proposition~\ref{prop:joint}), where $\ell$ is the leaf count above,
+before the placements of that lemma. There are $2\ell$ endpoint
+lists, two per leaf, so their concatenation has at most $2\ell\tau_0$
+breakpoints, and the group count is this number plus one, multiplied
+by the number of lists:
+\[
+\begin{gathered}
+ s=2\ell\,(2\ell\tau_0+1),\qquad W_1=s\,W_{\rm lf},\qquad
+ B_{\rm pl}=10\,s\,H\sqrt{1+W_1},\\
+ N_{\rm pl}=\lceil16B_{\rm pl}^2a^2\rceil=1.6\cdot10^7\,s^2H^2(1+W_1)\,\ell^2\,\Xib^2,\qquad
+ s'=N_{\rm pl}\,s,\qquad W_1'=N_{\rm pl}\,W_1,
+\end{gathered}
+\]
+using (R2) for $W_1$, $s'$ and $W_1'$. Here $N_{\rm pl}$ is the number
+of placements $\lceil16B_{\rm pl}^2a^2\rceil$ of Lemma~\ref{lem:ppsize}
+(written $P$ there, and $B_{\rm pl}$ is its $B_1$).
+
+\paragraph{Clipping and lattice size.} In the proof of
+Lemma~\ref{lem:ppsize},
+\[
+\begin{gathered}
+ W_2=2\,W_1'\,H^2,\qquad
+ M=B_V+2\bigl(1+8aW_2\bigr)=B_V+2+1600\,\ell\,\Xib\,W_2,\\
+ h'=h_1+N_{\rm pl},\qquad
+ q_{\rm pp}=16M(h'+1)a=1600\,M(h'+1)\,\ell\,\Xib,\qquad
+ R_{\rm blk}=2\bigl[2(q_{\rm pp}+3)\bigr]^{h'+1}.
+\end{gathered}
+\]
+Here $h'$ bounds the depth of the enlarged tree, which exceeds the
+depth $h_1$ of the original tree by at most the number $N_{\rm pl}$ of
+placements, the midpoint included. The lattice expression has at most
+$[2(q_{\rm pp}+3)]^{h'+1}$ block columns and one block of equations
+per meet; $R_{\rm blk}$ also bounds the row-to-output ratios (two
+presentations) and $\log q_0\le q_0$. Each score has modulus at most
+$(2h'+3)M$.
+
+\subsubsection{The order side}\label{cn:sec:order}
+
+\paragraph{Precision rule.} Put $P_{\rm ord}(B,m)=2^{32}B^8m^4$. For a
+format scale $B\ge2$ satisfying the bounds of (O1), every rule of
+Lemmas~\ref{lem:ordercost}, \ref{lem:d7rate}, \ref{lem:purecost} and
+Corollary~\ref{cor:fullinterval} has cost $P_{\rm ord}(B,\cdot)$: inputs
+at precision $1/P_{\rm ord}(B,m)$ give the output at precision
+$1/m$, at every fixed $k$. Additive rules cost $2Bm$; replacement
+through a comparator costs $2^{10}B^4m^2$, by
+$d\le3\sqrt{2B\varepsilon}$ for order-equal inputs, nonexpansiveness
+and the Lipschitz bounds of lengths and defects; and
+Lemma~\ref{lem:d7rate} costs $2^{32}B^8m^4$, with $n\le25B^2m$ steps
+at one-step precision index $416B^2m^2$. Thresholds enter only at the
+leaves. The iterates are
+\[
+ P_{\rm ord}^{(j)}(B,m)=\bigl(2^{32}B^8\bigr)^{(4^j-1)/3}m^{4^j} .
+\]
+With (O1) and (O2),
+\[
+\begin{gathered}
+ B_{\rm ord}=8\,U_*(W_0+1)(R+1)(4n+2)(\bar q+1)\,r_U,\\
+ D_v=4h_0+33,\qquad D_{\rm calc}=D_v=4h_0+33,\\
+ V_{\rm split}=(\bar q+1)\,r_U\,P_{\rm ord}^{(D_v+1)}(B_{\rm ord},100\Xib),\qquad
+ D_\beta=4(\bar q+1)\,r_U\,(4n+2)\,V_{\rm split},\\
+ m_*=P_{\rm ord}^{(D_{\rm calc}+1)}(B_{\rm ord},100\Xib).
+\end{gathered}
+\]
+$V_{\rm split}$ is the reciprocal oscillation in
+Lemma~\ref{lem:selectexp} for Lemma~\ref{lem:splitcost} with
+$g\le(\bar q+1)r_U$ wires, and $D_\beta=\lceil4g(4N+2)/v\rceil$ is
+the length of the candidate list. $m_*$ is the precision index at
+which the leaf estimates of the whole calculation are needed. The
+grid of Proposition~\ref{prop:fullgrid} is not counted in
+$D_{\rm calc}$: its outputs are leaves of this calculation, needed at
+precision $1/m_*$, and its own depth is carried by
+$\epsilon_0(N_g,m_*)$ of Section~\ref{cn:sec:open}.
+
+\paragraph{Finite choice of scales.} In Proposition~\ref{prop:scales}
+and Corollary~\ref{cor:scalesrange} one may take $C_1(M)=6$,
+$C_2(M)=3\cdot2^M$, $C_3(M)=3$ and $C(M)=24\cdot10^M$, so
+$C_{\rm sc}(F)=C(2F+3)=24\cdot10^{2F+3}$ under (R6). These follow from
+the resultant bound: for $P,Q\in\Z[y_1,\dots,y_M][x]$ of size at most
+$H\ge2$, $\operatorname{Res}_x(P,Q)$ has size at most $(2M+6)H^2$
+(an additional numerical assumption, Section~\ref{cn:sec:scope}). With the threshold in (S1),
+$A'=2$ in Lemma~\ref{lem:spreadcost}.
+
+\paragraph{One elimination step.} For a quantifier-free formula of
+format $(n,A,D,H)$ (variables, atoms, total degree, logarithmic
+height), with $N_e=A(D+1)^2$, $D_e=AD(D+1)$ and
+$H_e=A(D+1)(H+n\log(D+1))$, eliminating one variable over an
+algebraically closed field gives format
+\[
+ \Phi(n,A,D,H)=\Bigl(n-1,\ 2^{A+(A+1)N_e+1},\ N_eD_e,\
+ N_e\bigl(H_e+n\log(D_e+1)+\log N_e\bigr)\Bigr)
+\]
+by the criterion of Lemma~\ref{lem:splitline} ($g^{D+1}$ not in the
+ideal, multipliers of degree at most $\max\{(D+1)\deg g,2D\}$) and the
+minors of the resulting linear system. The roots of the atoms of a
+final format $\varphi=(n,A,D,H)$ satisfy
+$\sum_{v\nmid\infty}n_v\log M_v\le A\,C_{\rm scal}(\varphi)(1+h_b)$ with
+$C_{\rm scal}(n,A,D,H)=(D+2)^2(H+(n+1)D)$.
+
+\paragraph{The constant of Proposition~\ref{prop:levelheight}.} Let
+$d_c$ be a cover degree and $\varphi_P=(n_P,A_P,D_P,H_P)$ the format of a
+polynomial. Let $\sigma,t,D_0$ be as in (E1),
+$(\cdot,A_1,D_1,\cdot)=\Phi^{(4t)}(n_P+4t,8t^2+A_P,D_0,H_P+2D_0^2)$,
+$B_{\rm sel}=A_1D_1$, $\varphi_0$ the format of (E1), and
+$\varphi_f=(n_f',A_f,D_f,H_f)=\Phi^{(8t^2)}(\varphi_0)$. Then
+Lemma~\ref{lem:splitline} holds with
+$C_{\rm split}(d_c,\varphi_P)=2A_fC_{\rm scal}(\varphi_f)$. With the
+exclusion polynomial of format
+$\varphi_{\rm ex}=(2F+3,1,D_{\rm exc},\log H_{\rm exc})$,
+\[
+\begin{gathered}
+ D_2=2^{r_U^2}D_{\rm ch}^{2F+3},\qquad e_0=D_2!,\qquad
+ \varphi_P=(2F+3,1,e_0D_{\rm exc},\log H_{\rm exc}),\\
+ C_{\rm lh}=\max\Bigl\{C_{\rm split}(D_2,\varphi_P)
+ +3C_{\rm scal}(\varphi_{\rm ex})+4\bigl(3+C_{\rm scal}(\varphi_{\rm ex})\bigr)
+ +8\,e_0\,r_U^2(R+1),\ D_2^2+4r_U^2(R+1)\Bigr\},
+\end{gathered}
+\]
+with one chart term ($n_{\rm ch}=1$), since the Puiseux denominator
+is $e=e_0|\mathrm{GL}_{r_U}(\Z/2^j)|$ for the largest level $2^j$
+used, and $\log e\le D_2^2+jr_U^2\log2$. The four terms of the
+first entry are the splitting loss in the Puiseux variable, the
+simple-root chart bound, the archimedean radii and the $2$-group
+kernel; the second entry bounds $\log e/(1+\log k)$ for the Puiseux
+denominator. The slope constant of \eqref{eq:tensorslope} is
+$J_{\rm slope}=3C_{\rm lh}+2$: the tensor-power slope and the
+archimedean binomials add one each, and the Taylor binomials at the
+places dividing $e$ add $2C_{\rm lh}$.
+
+\paragraph{The constant $J$ of Lemma~\ref{lem:test}.} The vertical
+positions are template temperatures, covered by $H$. So
+\[
+ J_0=\max\bigl\{C_0,\ 3C_{\rm lh}+2,\ H,\ W_1'+R_{\rm blk}\bigr\},\qquad
+ J=\max\{2,\ J_0,\ 2(h'+2)M\}.
+\]
+
+\subsubsection{The outer threshold}\label{cn:sec:bstar}
+
+\paragraph{Transport and menu.} From the numerical choices of
+Section~\ref{sec:transport} and the menu count in the proof of
+Proposition~\ref{prop:joint},
+\[
+\begin{gathered}
+ H_0=2^{18}L^3\Xib^2,\qquad \theta^{-1}\le2C_1H_0,\qquad
+ \tau^{-1}=2^{12}MJ\Xib^2,\qquad
+ N_1=16\,\bar q\,b\,D_\beta\,(2+4M\tau^{-1}),\\
+ C''=D_{\rm fix}\,D_{\rm ch}\Bigl(1+H_{\rm ch}
+ +\clg{\tbinom{D_{\rm ch}+2F+3}{2F+3}}\Bigr),\qquad
+ Q_0=10^7N_1J^6H_0\,\theta^{-1}\tau^{-2}+2(\bar q+1)C'' .
+\end{gathered}
+\]
+$C''$ comes from $1+h_b\le C'(1+h_X)$ with
+$C'=D_{\rm ch}(1+H_{\rm ch}+\log_2\binom{D_{\rm ch}+2F+3}{2F+3})$,
+the height inequality for a rational map of degree $D_{\rm ch}$
+(an additional numerical assumption, Section~\ref{cn:sec:scope}), and the fixed spreading of degree $D_{\rm fix}$.
+
+\paragraph{Spread bounds.} The lower bounds on $b_*$ in the proof of
+Lemma~\ref{lem:spreadcost} are
+\[
+ S_{\rm spr}=\max\Bigl\{96\,r\,16^{F+1}\,10^{2F+3},\
+ 192\,r\,16^{F+1}+1,\ \clg{c_{\max}}\Bigr\},
+\]
+for $b_*\ge C(F)\max\{1,A'\}/\eta$, $6/b_*<\epsilon/2$ and
+$b_*\ge\log_2c$ for every absorbed constant $c$; here $c_{\max}$ is
+the largest of $2L$ from (S1), $S_{\rm test}$, $N_{\rm cc}$ and the chart constants
+absorbed by the rule ``a bounded constant is at most $K^{1/a}$''. Its value is given in Section~\ref{cn:sec:open}.
+
+\paragraph{Thresholds on $\log k$.} Put $N_p=8n+8$,
+$m_p=\lceil12(N_p+1)/\epsilon_0\rceil$ with $\Bpath=3$ and
+$\epsilon_0=\epsilon_0(N_g,m_*)$ of Section~\ref{cn:sec:open},
+$Q_p=1+N_p(m_p+2)$ and $X_g=300\,m_*\,4^n6^{Q_p}$
+(Corollary~\ref{er:cor:pr}), and $H_\theta=9422\,m_*$, the height
+of Theorem~\ref{ch:thm:claimC} at precision $1/m_*$. The thresholds
+are:
+\begin{enumerate}
+\item grid energy: $L_{\rm grid}=\max\{\lceil\log k_\Theta\rceil,
+\lceil X_g^2\log3\rceil\}$;
+\item selection of exponents: $L_{\rm sel}=\max\{8V_{\rm split},\
+1024\,r\,16^{F+1}D_\beta\clg{J_c}\}$;
+\item extraction: $L_{\rm ext}=4r_U\ell_0\,(1600\,\ell_0\,U_*\Xib)^2$;
+\item gates and volume test: $L_{\rm gate}=\lceil\log\log(32c_A)\rceil+1=3$
+with $c_A=1$, and $3$;
+\item theta truncation: $\lceil\log K_0(H_\theta)\rceil$ with
+$K_0(H)=k_{\rm abs}^{\rm cusp}+16H+97$;
+\item leaf estimates of the order rules at precision $1/m_*$:
+\[
+ L_{\rm ord}=\max\Bigl\{16r_Um_*,\ \lceil(c_Fm_*)^8\rceil,\
+ \lceil X_g^2\log3\rceil+1,\ (8C_2^{\rm g}B_2m_*)^2,\ L_{\rm disk},\ L_{\rm fl}\Bigr\},
+\]
+where the first entry is the rule $r\ge16i$ for an order leaf at
+index $i$ (Section~\ref{cn:sec:scope}) at $i=m_*$, enlarged by the
+factor $r_U\ge1$, the third entry majorizes $L_{\rm grid}$ by
+Lemma~\ref{cn:lem:absorb}, $C_2^{\rm g}=\max\{C_2,C_2(N_g)\}$ with
+$C_2(N_g)\le2301(2^{N_g+2}+39)^2$ (Corollary~\ref{cn:cor:gridsweep}),
+$B_2=13\cdot2^{Q_p/2}$ bounds the
+normalized distances of the grid nodes (Lemma~\ref{er:lem:dist}),
+$L_{\rm fl}=\lceil1040\,n^2r_U^2m_*\rceil$ covers the scalar
+contraction terms of Proposition~\ref{prop:flagcost}, and
+$L_{\rm disk}=\lceil4\log(32d+8X_d+16)\rceil$ with
+$X_d=\log(192r_U^3(288r_U^3)^{r_U}B_{\rm der})$ for the radius $R'=2$
+and the derivative bound $B_{\rm der}$ of the chart in
+Lemma~\ref{lem:disktime} (Section~\ref{cn:sec:open}); here $d$ is the
+integer of Section~\ref{cn:sec:core}, and in the proof of
+Lemma~\ref{lem:disktime} the derivative after rescaling is at most
+$k^{4d}e^{-S_0/2}B_{\rm der}$. For $L_{\rm fl}$: with $N=n$,
+$\dim V\le r_U$ (the flags have rank at most $r_U$ by (AV1)), the
+terms in $\log2/\log k$ of the error at the end of the proof of
+Proposition~\ref{prop:flagcost} (through $\varepsilon'$,
+$\varepsilon_{\rm sp}'$ and the reference) have total coefficient
+\[
+ 5(16n+\dim V+1)+4(\dim V+1)+2\dim V
+ +6n\dim V\bigl(9(16n+\dim V+1)+2(\dim V+1)\bigr),
+\]
+that is $80n+11\dim V+9+6n\dim V(144n+11\dim V+11)\le1096\,n^2r_U^2$.
+Since $1096\log2<1040$, $\log k\ge L_{\rm fl}$ makes them at most
+$1/m_*$, below every precision of the calculation. The threshold
+$K(N_g,m_*)$ of Theorem~\ref{go:thm:order} needs no entry, since
+$\lceil\log K(N_g,m_*)\rceil\le\lceil X_g^2\log3\rceil+1$
+(Section~\ref{cn:sec:open}).
+\end{enumerate}
+Put $L_*=\max\{L_{\rm grid},L_{\rm sel},L_{\rm ext},L_{\rm gate},3,
+\lceil\log K_0(H_\theta)\rceil,L_{\rm ord}\}$, together with
+\[
+ \bigl\lceil\log\max\{k_1,k_2,\kloc,k_{\rm dist},k_2(N_g)\}\bigr\rceil .
+\]
+Here $k_2(N_g)$ and $C_2(N_g)$ are the threshold and constant of
+Theorem~\ref{go:thm:gridsweep} for the grid of
+Proposition~\ref{prop:fullgrid}, of radius $N_g=4n+4$, used in
+Lemma~\ref{lem:activecost} (Corollary~\ref{cn:cor:gridsweep}). The
+energy term of that sweep,
+\[
+ 2C_2(N_g)\cdot300\cdot4^{N_g}6^{Q_p}r^{-3/5},
+\]
+is at most
+$1/(8m_*)$ once $r\ge X_g^2\log3$, since then
+$r^{3/5}\ge X_g\cdot X_g^{1/5}$, $X_g\ge300\,m_*6^{Q_p}$ and
+$X_g^{1/5}\ge6^{Q_p/5}\ge16\,C_2(N_g)4^{N_g}$, as
+$Q_p\ge(8n+8)2^{64}$. Its distance and $1/r$ terms are covered by the
+entry $(8C_2^{\rm g}B_2m_*)^2$, since the normalized distances there
+are at most $2\le B_2$.
+
+\begin{lemma}[Absorption]\label{cn:lem:absorb}
+Let $F\ge1$ and $r\ge10$. Then the integer
+$\lceil X_g^2\log3\rceil+1$ majorizes $\lceil\log k_\Theta\rceil$,
+$\lceil\log\max\{k_1,k_2,\kloc,k_2(N_g)\}\rceil$ and the logarithm of the
+threshold $k_{\rm dist}$ at the path value of $B$, and
+$\lceil\log K_0(H_\theta)\rceil\le\max\{\lceil X_g^2\log3\rceil,
+\lceil\log(16H_\theta+102)\rceil\}+1$.
+\end{lemma}
+\begin{proof}
+$C_{\rm fmt}+3>5\cdot10^8$ and $d\ge C_{\rm fmt}+4$, so
+$n>2.5\cdot10^{17}$ and $X_g\ge300\cdot4^n$, hence
+$X_g^2\log3>10^{10^{17}}$. By Proposition~\ref{cn:prop:ktheta},
+$\log k_\Theta\le6.04\cdot10^{92}+1$ for $\Xc\le\bar\Xc$, and
+$\log k_1$, $\log k_2$, $\log\kloc$ are smaller, and
+$\log k_2(N_g)\le\log53+2N_g\log2+2\log(N_g+8)$ is far smaller. Since
+$k_{\rm abs}^{\rm cusp}\le k_\Theta$, $\log K_0(H)\le
+\log\max\{k_\Theta,16H+102\}+\log2$. The threshold $k_{\rm dist}$
+holds once $\log k\ge Q_p+12+2\log(412.44+20\Xc)$, which is below
+$X_g^2\log3$ since $X_g\ge6^{Q_p}$.
+\end{proof}
+
+\begin{theorem}[The outer threshold]\label{cn:thm:bstar}
+For the jet data of Proposition~\ref{prop:joint}, assume the
+additional numerical bounds of
+Sections~\ref{cn:sec:scope} and~\ref{rd:sec:explicit}. With the
+quantities of Sections~\ref{cn:sec:core}--\ref{cn:sec:bstar} and
+\ref{cn:sec:open} and
+\[
+ L_*=\max\bigl\{\lceil X_g^2\log3\rceil+1,\ L_{\rm sel},\ L_{\rm ext},\
+ L_{\rm gate},\ \lceil\log(16H_\theta+102)\rceil+1,\ L_{\rm ord}\bigr\},
+\]
+the integer
+\[
+ b_*(F,r,e)=\Bigl\lceil\max\Bigl\{S_{\rm spr},\ 2+4L_*,\
+ 128\,r\,16^{F+1}\Bigl(2\cdot10^7\,N_1J^6H_0^2\,C_1
+ \bigl(2^{12}MJ\Xib^2\bigr)^2+2(\bar q+1)C''+1\Bigr)\Bigr\}\Bigr\rceil
+\]
+is an outer threshold for Proposition~\ref{prop:joint}. Its formula
+does not contain $k_\Theta$, $k_1$, $k_2$ or $\kloc$, and it contains
+$\Xc$ only through $c_F$ in $L_{\rm ord}$. Its validity uses
+$\Xc\le\bar\Xc$, through Lemma~\ref{cn:lem:absorb} and through the
+paragraph ``Derivation of $K$'' of Section~\ref{cn:sec:open}
+($c_F<8.04\cdot10^9$, $C_\varphi<2.98\cdot10^{95}$).
+\end{theorem}
+\begin{proof}
+The third entry is $2m(Q_0+1)$ with $m=64r16^{F+1}$,
+$\theta^{-1}\le2C_1H_0$ and $\tau^{-2}=(2^{12}MJ\Xib^2)^2$; by the
+menu count in the proof of Proposition~\ref{prop:joint} it implies
+\eqref{eq:transportscale} for $K\ge2^{C(F)b_*^2}$. The entry
+$2+4L_*$ gives $\log k\ge L_*$ throughout that range, and $L_*$
+majorizes the thresholds on $\log k$ listed above by
+Lemma~\ref{cn:lem:absorb} and the bound on
+$\lceil\log K(N_g,m_*)\rceil$ of Section~\ref{cn:sec:open}. The entry $S_{\rm spr}$ contains the lower
+bounds of Lemma~\ref{lem:spreadcost}. Each listed quantity bounds the
+corresponding quantity of Sections~\ref{sec:transport}--\ref{sec:assembly}
+by the derivations above.
+\end{proof}
+
+The size is dominated by $\Xib=2^{1536\eb W_0}$ with
+$W_0=8(R+1)r_U\ell_0$ linear in $\ell_0=2^{h_0}$, by
+$J\ge[2(q_{\rm pp}+3)]^{h'+1}$ with $h'\ge N_{\rm pl}$, and by the iterates of
+$P_{\rm ord}$ in $m_*$. Through $\epsilon_0(N_g,m_*)$, $Q_p$ and
+with it $\log X_g$ lie one exponential above $m_*$, so
+$\lceil X_g^2\log3\rceil$ is the largest entry of $L_*$; it is
+still elementary. Already $r_U\ge\rho_U$ is a polynomial of
+degree $2F+3$ in $n$, the seed data are a few exponentials in
+$N_E=n+d+4$, and $\log_2\log_2B_{\rm av}$ is of order
+$2^{2D_{\rm exc}+3}$, so $b_*$ is a tower of exponentials of bounded
+height in $n+2d$, with the iterate of $\Phi$ in $C_{\rm lh}$ as the
+only step that is not elementary.
+
+%======================================================================
+\subsection{The order theorem and the charts}\label{cn:sec:open}
+
+\paragraph{The order theorem.} Under (GO1) and (GO2), the proof of
+Theorem~\ref{go:thm:order} has local cost
+$P(m)=P_{\rm ord}(16B_{\rm ord},m)=2^{64}B_{\rm ord}^8m^4$: (MI1)
+and (MI2) cost one application of $P$, (MI3) and the transverse
+identification two, an induction step four (the identification,
+then (MI2) and (MI3) in parallel on its output) and the first line
+three. The depth in applications of $P$ is at most
+$(2N+1)^4+24N+4$; we use the upper bound
+$\mathcal D_{\rm go}(N)=(2N+1)^4+24N+10$. The signs and the
+transverse choices are leaf thresholds. Hence
+\[
+ \epsilon_0(N,m)^{-1}=\bigl(2^{64}B_{\rm ord}^8\bigr)^{(4^{J_\epsilon}-1)/3}
+ m^{4^{J_\epsilon}},\qquad J_\epsilon=\mathcal D_{\rm go}(N)+4=(2N+1)^4+24N+14,
+\]
+and with $N_p=2N$, $m_p=\lceil12(N_p+1)\epsilon_0^{-1}\rceil$,
+$Q_0=1+N_p(m_p+2)$, every threshold of the proof holds for
+$k\ge\max\{k_\Theta,k_1,k_2\}$ and
+\[
+ k\ge K(N,m)=\bigl\lceil3^{X^2}\bigr\rceil,\qquad X=300\cdot4^N6^{Q_0}.
+\]
+The sign threshold $r\ge(16128\,\eta_1^{-1}(R_\epsilon+1))^2$ is
+exponential in the line-one precision $\eta_1^{-1}$, but $Q_0$ is
+linear in $\epsilon_0^{-1}=P^{(3)}(1/\eta_1)$, so it is absorbed. Under
+(GO3) the grid of Proposition~\ref{prop:fullgrid} is that of
+Theorem~\ref{go:thm:order} at $N_g=4n+4$, so $N_p=8n+8$, and its
+outputs are needed at precision $1/m_*$. So
+$J_\epsilon^*=(8n+9)^4+96n+110$, $\epsilon_0=\epsilon_0(N_g,m_*)$,
+$m_p=\lceil12(8n+9)\epsilon_0^{-1}\rceil$ and
+$\lceil\log K(N_g,m_*)\rceil\le\lceil X_g^2\log3\rceil+1$.
+
+\paragraph{Charts.} The Puiseux denominator of
+Proposition~\ref{prop:levelheight} is $e_0$ times the order of
+$\mathrm{GL}_{r_U}(\Z/2^j)$, so $n_{\rm ch}=1$. Under (AV1), put
+$\rho_0=\lambda_*/(2(H_{\rm arc}+1))$,
+$U_{\rm piv}=2^{\nu_*}55^{q_*}$ and
+$\lambda_{\rm piv}=\lambda_*/(p_0!\,6^{p_0}(\rho_{\rm ch}+3)^{Fp_0})$.
+On $|s|\le\rho_0$ every basic entry is at most $e^4<55$; the
+pivots have initial coefficient at least $\lambda_{\rm piv}$; and the
+flags of Lemma~\ref{lem:disktime} are defined on a disk of radius
+$\lambda_{\rm piv}\rho_0^{p_0+1}/(8U_{\rm piv})$ with derivative at most
+\[
+ B_{\rm der}=64\,r_U\,U_{\rm piv}^2\,\lambda_{\rm piv}^{-2}\,
+ \rho_0^{-(2p_0+1)},
+\]
+which also bounds the reciprocal radius. Take $R'=2$. Under (AV2)
+and (AV3), $S_{\rm test}=N_{\rm cc}D_{\rm exc}+\log_2H_{\rm exc}
++D_{\rm exc}\log_2(2B_{\rm av})$ and
+$c_{\max}=\max\{2L,S_{\rm test},55B_{\rm av}\}$.
+
+\paragraph{Derivation of the costs.} Write $B=B_{\rm ord}$ and
+$P_{\rm ord}=P_{\rm ord}(B,\cdot)$. For $c\ge1$ with $c^4\le16^8$,
+$P_{\rm ord}(B,cm)\le P(m)$, and $2P_{\rm ord}(B,m)\le P(m)$. By
+Section~\ref{cn:sec:order}, (MI1) and (MI2) cost $P_{\rm ord}$ and
+(MI3) costs $P_{\rm ord}^{(2)}$. By Corollary~\ref{go:cor:transverse}
+the transverse identification at precision $1/m$ needs inputs at the
+indices $9m'$, $P_{\rm ord}(3m')$, $P_{\rm ord}(m')$ and
+$P_{\rm ord}(256m')$ with $m'=P_{\rm ord}(m)$, all at most $P(P(m))$.
+An induction step applies (MI2) and (MI3) in parallel to the output
+of the identification, so it costs $P^{(2)}(P^{(2)}(m))$, the cost of
+(MI3) dominating that of (MI2). In Proposition~\ref{go:prop:firstline},
+$\epsilon_0^{-1}=2P_{\rm ord}^{(2)}(20P_{\rm ord}(8M))\le P^{(3)}(M)$ at
+line-one precision $1/M$. The depth of Theorem~\ref{go:thm:order} in
+applications of $P$ is at most $(2N+1)^4$ for the rectangles, $16N$
+for the $4N$ induction steps, $8N$ for purity, and $4$ for the first
+diamonds, the central nodes and the collection of the clauses. These
+sum to $(2N+1)^4+24N+4\le\mathcal D_{\rm go}(N)$. This gives
+$\eta_1=1/P^{(\mathcal D_{\rm go}(N)+1)}(m)$ by
+Lemma~\ref{go:lem:iterate}, and $J_\epsilon=\mathcal D_{\rm go}(N)+4$,
+with
+$P^{(j)}(m)=(2^{64}B^8)^{(4^j-1)/3}m^{4^j}$.
+
+\paragraph{Derivation of $K$.} Let $E=\epsilon_0(N,m)^{-1}$, $M_L=1/\eta_1$,
+$\omega=1/(32(N_p+1)E)$, $\delta_0=1/(8Q_0)$ and $B_p=13\cdot2^{Q_0/2}$
+as in Construction~\ref{go:con:grid}. Then $Q_0\ge72E$,
+$(N_p+1)E\le Q_0$ and $E\ge P(M_L)\ge2^{64}M_L$. Every order leaf is
+needed at index at most $E$, and every sign or transverse leaf at
+index at most $256M_L$ by (GO2). For $k\ge K(N,m)$ we have
+$r\ge X^2\log3\ge6^{2Q_0}$, and each threshold of the proof is at most
+$6^{2Q_0}$, using $C_2<1.298\cdot10^7$, $c_F<8.04\cdot10^9$ and
+$C_\varphi<2.98\cdot10^{95}$ for $\Xc\le\bar\Xc$, as in
+Lemma~\ref{cn:lem:absorb}:
+\begin{enumerate}
+\item energy and distances: $300\cdot4^N6^{Q_0}r^{2/5}\le k$ and
+$16B_p^2r\le k$ follow from $r\ge2\log(2704X)$;
+\item path (Proposition~\ref{go:prop:path}):
+$r\ge(3280(1+C_2)6^{Q_0}/\omega)^{5/3}$, $r\ge32\log2/\omega$,
+$r\ge(40C_2B_p/\omega)^2$ and $r\ge C_\varphi(1024Q_0(N_p+1)E)^{14}$,
+with $1/\omega\le32Q_0$;
+\item Claim~D at precision $1/E$: $r\ge\log3\,(\lceil c_F\rceil E)^8$ and
+$r\ge C_FE$;
+\item first-line propagation:
+$r\ge(822(2N+1)C_26^{Q_0}E)^{5/3}$ and $r\ge(15(2N+1)C_2B_pE)^2$;
+\item signs, at index $j\le256M_L$ and radius
+$R_\epsilon+1\le3+e^{20211\cdot256M_L}$, since
+$2C_0^{\rm harm}/\epsilon=256(1+\log2)(4+2\sqrt2)^2m'<20211m'$ with
+$m'\le256M_L$:
+$r\ge(63jR)^2$ follows from $r\ge\exp(40500\cdot256M_L)$, and
+$\exp(40500\cdot256M_L)\le e^E\le6^{2Q_0}$ since $E\ge2^{64}M_L$;
+\item transverse choices at index at most $256M_L$:
+$r\ge\log(1+(R_\epsilon+2)^2)$; $k\ge4C_o^2$
+with $C_o=17+\log9+(2N+3)\log2$; $k^{3/2}\ge2\log(128\cdot256M_L)$;
+$k\ge3$;
+\item order leaves at index at most $E$: $r\ge16E$, by the rule
+$r\ge16i$ for an order leaf at index $i$
+(Section~\ref{cn:sec:scope}).
+\end{enumerate}
+Here $Q_0\ge72E\ge72\cdot2^{64}>2^{70}$. For items 2 and 4 the
+bound $6^{2Q_0}$ holds because $(cQ_0)^{5/3}6^{5Q_0/3}\le6^{2Q_0}$
+for $c\le1.4\cdot10^{12}$ and $Q_0\ge100$, and
+$(cQ_0)^22^{Q_0}\le6^{2Q_0}$ for $c\le3\cdot10^{11}$. For the last
+condition of item~2, $(N_p+1)E\le Q_0$ gives
+$C_\varphi(1024Q_0(N_p+1)E)^{14}\le C_\varphi2^{140}Q_0^{28}$; here
+$\log C_\varphi+140\log2<317\le Q_0$ and $28\log Q_0\le Q_0$ since
+$Q_0>2^{70}$, so this is at most $e^{2Q_0}\le6^{2Q_0}$. For item~3,
+$(8.1\cdot10^9Q_0)^8\le6^{2Q_0}$ and $C_FE<3Q_0$. Every condition is
+monotone in $k$ past its threshold. At $(N_g,m_*)$ we have
+$\log\lceil3^{X^2}\rceil\le X^2\log3+1$ and $X\le X_g$, since
+$m_*\ge(100\Xib)^{4^{D_{\rm calc}+1}}\ge4^{3n+4}$; this gives the bound on $\lceil\log K(N_g,m_*)\rceil$.
+
+\begin{lemma}[Transport norms]\label{cn:lem:transport}
+In the word basis of \eqref{eq:pathode} and the column-sum norm,
+$\|A_0\|\le4$ and $\|A_1\|,\|A_y\|\le1$; the same holds for $A\otimes1$
+on a tensor product with constant factors. Let $|c|\le H_{\rm arc}$,
+$\nu=\min\{2,|3-y|\}$ and let $P_c(s)$ be the transport of
+\eqref{eq:pathode} along $t=3+cs$ with $P_c(0)=1$. Then
+$\|P_c(s)^{\pm1}\|\le e^4$ for $|cs|\le\nu/2$.
+\end{lemma}
+\begin{proof}
+$L_{X_0+X_1}$ maps a word $w$ to $X_0w+X_1w$, with terms of length
+greater than $N$ discarded, so each of its columns has at most two
+entries, equal to $1$. The same holds for $R_{X_0+X_1}$, and $L_{X_1}$,
+$R_{X_1}$ have at most one entry $1$ per column. This gives the norms
+of $A_0$, $A_1$, $A_y$, and tensoring with an identity does not change
+column sums. For $|cs|\le\nu/2\le1$ we have $|t|\ge2$, $|t-1|\ge1$ and
+$|t-y|\ge\nu/2$, so $\|A(t)\|\le2+1+2/\nu\le8/\nu$. Grönwall's
+inequality for $P_c'=cA(3+cs)P_c$ and for $(P_c^{-1})'=-P_c^{-1}cA(3+cs)$
+gives $\|P_c(s)^{\pm1}\|\le\exp(|cs|\cdot8/\nu)\le e^4$.
+\end{proof}
+
+\paragraph{Derivation of $B_{\rm der}$.} By (AV1),
+$\nu\ge\lambda_*$ at $y=x_y$. On $|s|\le\rho_0$ we have
+$|cs|\le\lambda_*/2$ and $|sx_i|\le\frac12$, so by
+Lemma~\ref{cn:lem:transport} the transport entries and those of the
+inverses are at most $e^4$, and $|\log(1+sx_i)|$, $|\log(1+s)|$,
+$|\log(1+s^2)|\le1$. Hence $|f|,|N|\le U_{\rm piv}$ there. Since $g$ is
+an exclusion factor, $|3-x_y|\le\rho_{\rm ch}+3$ and there are $F$
+Kummer coordinates, $|[s^{\omega'}]f|\ge\lambda_{\rm piv}$. Put
+$\rho_1=\lambda_{\rm piv}\rho_0^{p_0+1}/(4U_{\rm piv})$ and
+$B_h=2U_{\rm piv}/(\lambda_{\rm piv}\rho_0^{p_0})$. The functions
+$\tilde f=f/s^{\omega'}$, $\tilde N=N/s^{\omega'}$ are at most
+$U_{\rm piv}\rho_0^{-p_0}$ by the maximum principle, and
+$|\tilde f'|\le2U_{\rm piv}\rho_0^{-p_0-1}$ on $|s|\le\rho_0/2$ by
+Cauchy. So $|\tilde f|\ge\lambda_{\rm piv}/2$ on $|s|\le\rho_1$, every
+frame entry $h=\tilde N/\tilde f$ has $|h|\le B_h$ there, and
+$|h'|\le2B_h/\rho_1$ on $|s|\le\rho_1/2$. A basis matrix $V$ with an
+identity block has $\|V^+\|\le1$, so the orthogonal projector onto its
+span has derivative at most $2\|V'\|\le2r_U\max|h'|$, and the
+projection onto a summand $F_i\ominus F_{i+1}$ has derivative at most
+$4r_U\max|h'|\le8r_UB_h/\rho_1=B_{\rm der}$. In the proof of
+Lemma~\ref{lem:disktime} the $z$-disk of radius $R'=2$ is the $s$-disk
+of radius $2e^{-S_0/2}$. It lies in $|s|\le\rho_1/2$, because the
+condition defining $L_{\rm disk}$ forces $e^{S_0/2}\ge B_{\rm der}\ge8/\rho_1$.
+In $\log_2$ form,
+\[
+\begin{aligned}
+ \log_2B_{\rm der}&=6+\log_2r_U+2\nu_*+2q_*\log_255
+ +2\log_2\tfrac1{\lambda_{\rm piv}}+(2p_0+1)\log_2\tfrac1{\rho_0},\\
+ \log_2\tfrac1{\lambda_{\rm piv}}&=\log_2\tfrac1{\lambda_*}+\log_2(p_0!)
+ +p_0\log_26+Fp_0\log_2(\rho_{\rm ch}+3),\\
+ \log_2\tfrac1{\rho_0}&=1+\log_2(H_{\rm arc}+1)+\log_2\tfrac1{\lambda_*}.
+\end{aligned}
+\]
+
+\paragraph{Derivation of $S_{\rm test}$ and $c_{\max}$.} The fixed
+exclusion polynomial has degree at most $D_{\rm exc}$ and $\ell^1$-norm at
+most $H_{\rm exc}$. The substitution of (AV2) multiplies degrees by at
+most $N_{\rm cc}$; each substituted linear form has $\ell^1$-norm at
+most $2B_{\rm av}$, and $y_i\mapsto(y_i')^N$ keeps the norm. This gives
+$S_{\rm test}$ as a bound for the degree plus the $\log_2$ of the
+largest coefficient. On the new polydisk $|y_i'|\le1+3/N+1/B_{\rm av}$,
+since the grid values $\zeta^{n_i}$ have modulus one, so with
+$N_{\rm cc}\le B_{\rm av}$ the root change has derivative
+$N|y'|^{N-1}\le e^4N_{\rm cc}$, and the linear parts have derivative at
+most $2B_{\rm av}$. Including $2L$ for the moving tests gives $c_{\max}$.
+
+%======================================================================
+\subsection{Table of constants}\label{cn:sec:table}
+
+``Where'' names the result using the bound. The last column
+lists the additional conditions of Section~\ref{rd:sec:explicit}.
+The numerical assumptions in Section~\ref{cn:sec:scope} apply
+throughout. Every evaluation at $\Xc\le\bar\Xc$ also uses
+(DM), (WC), (PV), (FM) and (CV), as in
+Proposition~\ref{cn:prop:F3}.
+
+\begin{center}
+\small
+\begin{tabular}{p{2.1cm}p{4.3cm}p{3.5cm}p{2.3cm}}
+\hline
+Symbol & Value or bound & Where & Conditions\\
+\hline
+$\kappa_u$ & $\sqrt2$ & (P1) & --\\
+$\Cdr$ & $4\sqrt2\pi$ & (K5), \cite[Lemma~F.2]{Adelic} & --\\
+$\CS$, $\CSo$ & $4\sqrt2\pi<17.78$ & (K5) & (F5)\\
+$C_5$ & $2\sqrt2\pi<8.886$ & (U), \eqref{ch:eq:K3} & (F5)\\
+$C_{F4}$, $C_4$ & $2$ & Theorems~\ref{ri:thm:R}, \ref{ri:thm:I} & (F5)\\
+$c_2$, $C_1^{\rm Tay}$, $k_{F2}$ & $1$, $<28.16$, $5$ & Lemma~F.4 & --\\
+$C_{F3}$, $c_{F3}$ & $<175.8481$, $\frac1{48}$ & (F1) & (DM)--(CV)\\
+$\Xc=C_{F2}$ & $<100238$ & (F2) at $a=2$ & (DM)--(CV)\\
+$\CmR$, $\CmC$ & $<3.0292$, $<4.2839$ & (K3), (CH\ref{ch:P:E7m}) & --\\
+$\CL$, $\CDi$ & $5.28$, $6.93$ & (K2) & --\\
+$\CP\le\Bact$ & $347.99+20\Xc$ ($k\ge5$) & (K1), (CH\ref{ch:P:F11}) & (F5)\\
+$\Ct$, $\CmK$ & $<193.624$, $20.52$ & (K4), (K3) & (TM)\\
+$\Ct'$, $\Cm'$ & $\le\Ct$, $<3.03$ & (K4) & (TM)\\
+$C_F$, $C_K$ & $<198.9$, $<60.15$ & Prop.~\ref{fs:prop:clamp}, Thm.~\ref{ce:thm:K} & (TM)\\
+$\Delta_1$, $\Delta_J$ & $<731.6+40\Xc$, $<6241.7+320\Xc$ & Thm.~\ref{fs:thm:unit} & (F5), (TM)\\
+$c_F$ & $\le2.789\cdot10^6(1+\Xc)$; $<8.04\cdot10^9$ & Cor.~\ref{fi:cor:cF} & (F5), (TM)\\
+$C_E$ & $<916.42$ & Thm.~\ref{ch:thm:core}(1) & --\\
+$C_Q$ & $<336.23+\Xc$ & Thm.~\ref{ch:thm:core}(2) & (F5)\\
+$C_R$, $C_I$ & $\max\{2,1+\Xc\}$, $<364.6+20\Xc$ & Thm.~\ref{ch:thm:core} & (F5)\\
+$C_*$ & $\le2.806\cdot10^{15}(1+\Xc)^2$; $<2.496\cdot10^{20}$ & \eqref{ch:eq:K3} & (F5), (TM)\\
+$C_\varphi$ & $\le3.757\cdot10^{85}(1+\Xc)^4$; $<2.98\cdot10^{95}$ & Thm.~\ref{ch:thm:claimC} & (F5), (TM)\\
+$k_\flat$ & $5$ & Prop.~\ref{cn:prop:ktheta} & (F5), (TM)\\
+$k_\Theta$ & $\lceil e^{\varrho_*}\rceil$, $\varrho_*\le5.9\cdot10^{72}(336.3+\Xc)^4$; $\varrho_*\le6.04\cdot10^{92}$ & Lemma~\ref{er:lem:theta} & (F5), (TM)\\
+$k_{\rm abs}^{\rm sq}$, $k_{\rm abs}^{\rm cusp}$ & $5$; $\le k_\Theta$ & Sections~\ref{fs:sec:abs}, \ref{ch:sec:constants} & --\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{p{2.1cm}p{4.3cm}p{3.5cm}p{2.3cm}}
+\hline
+Symbol & Value or bound & Where & Conditions\\
+\hline
+$B_{\rm fp}$, $\Bpath$ & $3$ ($k\ge k_\Theta$), $3$ ($k\ge k_1$) & Cor.~\ref{cor:firstpath}, Lemma~\ref{go:lem:B0} & (F5), (TM)\\
+$k_1$ & $\lceil\exp(32(9558.6+492.6\Xc)^2)\rceil$ & Lemma~\ref{go:lem:B0} & (F5), (TM)\\
+$\GG$ & $\le10$ & (BK4) & (G2r)\\
+$c_{\rm sh}$, $C_{\rm sp}$ & $1$ ($\sqrt2$ normalized), $17$ & Lemma~\ref{go:lem:speeds} & (G2r)\\
+$C_0^{\rm harm}$, $C_{\rm disk}(R)$ & $2+2\log2$, $4\sqrt2R$ & Lemmas~\ref{go:lem:harm}, \ref{go:lem:disk} & --\\
+$\Cp$ & $<4.115$ & (BK2) & (DS)\\
+$\Cd$ & $39$ ($k\ge k_{\rm dist}$) & (BK3) & (F5), (TM)\\
+$\Corb(N,f)$ & $\le16.72+0.47N+0.17\log f$ & \cite[Thm.~G.9(1)]{Adelic} & (GF)\\
+$c_{\rm st}$, $c_G$ & $17$, $2$ & (R5) & (GF)\\
+$\cloc$, $\Dloc$ & $\log2/4352$, $<41.40$ & (BK1) & (TM), (E9e), (SL), (DS), (DT1), (DT2)\\
+$\Mloc$, $\kloc$ & $<6.66\cdot10^{34}$, $2113$ & (BK1) & same\\
+$C_3$, $C_2$ & $<3.243\cdot10^6$, $<1.298\cdot10^7$ & \eqref{go:eq:C2} & same, (G2r)\\
+$k_2$ & $\le25478$ & Thm.~\ref{go:thm:sweep} & same, (G2r)\\
+$\cloc(N)$, $\Mloc(N)$ & $\log2/(544\cdot4^N)$, $\le410(136\cdot4^N)^{3/2}\Lambda_{2N+3}$ & Lemma~\ref{go:lem:layerloc} at $d_*=2N+3$ & same\\
+$C_3(N)$, $C_2(N)$ & $\le575(2^{N+2}+39)^2$, $\le2301(2^{N+2}+39)^2$ & Thm.~\ref{go:thm:gridsweep} & same, (G2r)\\
+$k_2(N)$ & $\le53\cdot4^N(N+8)^2$, with $k_{\rm dist}$ & Thm.~\ref{go:thm:gridsweep} & same, (G2r)\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{p{2.1cm}p{4.3cm}p{3.5cm}p{2.3cm}}
+\hline
+Symbol & Value or bound & Where & Conditions\\
+\hline
+$N_Z$, $\nu_{\rm sd}$, $a_{\rm div}$ & $2^{(3N_E+5)(N_E+2)}$, $3N_E+5$, $(N_{\rm fl}+1)^{N_E+1}+1$ & Lemma~\ref{lem:compactify} & (Q1), (Q3)\\
+$D_\lambda$, $D_{\rm pu}$, $H_{\rm pu}$ & Section~\ref{cn:sec:seed} & Prop.~\ref{prop:seed}, Lemma~\ref{lem:circle} & (Q1)--(Q4)\\
+$a_{\rm sd}$ & $(N_ZR_K)^{d+1}$ & Lemma~\ref{lem:circle} & (Q2)--(Q4)\\
+$D_{\rm sd}$, $H_{\rm sd}$, $D_{\rm fix}$ & Section~\ref{cn:sec:seed} & Prop.~\ref{prop:seed}, Lemma~\ref{lem:spreadcost} & (Q1)--(Q5)\\
+$h_0$, $\ell_0$ & $h_{\rm cor}+\clg{c_U}+b+8$, $2^{h_0}$ & Prop.~\ref{prop:joint} & (R6), (R8)\\
+$r_U$ & $\rho_Uc_U$ & Lemma~\ref{lem:wire} & (R6)\\
+$W_0$, $U_*$ & $8(R+1)r_U\ell_0$, $2400\ell_0W_0\Xib$ & \eqref{eq:jointprecision}, Cor.~\ref{cor:extract} & (R1)\\
+$M_{\rm ext}$ & $(1200\ell_0W_0\Xib)^2$ & Cor.~\ref{cor:extract} & --\\
+$\ell$, $h_1$, $W_{\rm lf}$ & $2(\ell_0+1)(M_{\rm ext}+1)^2$, $h_0+2M_{\rm ext}+3$, $(M_{\rm ext}+1)^2W_0$ & Prop.~\ref{prop:joint}, item~3 & (R1)\\
+$\tau_0$ & $\le8r_U\ell_0(M_{\rm ext}+1)^2+1$ & Lemma~\ref{lem:ppsize} & --\\
+$c_A$, $L_{\rm gate}$ & $1$, $3$ & Prop.~\ref{prop:joint} & (CA)\\
+$N_{\rm path}$ & Section~\ref{cn:sec:gen} & Prop.~\ref{prop:joint} & (R7)\\
+$C_1$, $C_0$ & $\lceil\Corb(n,r_U)\rceil+3$, $68\cdot4^nr_U^2+2$ & Lemmas~\ref{lem:disktime}, \ref{lem:cuspcost} & (GF), (R5)\\
+$H$ & $23U_*Z$ & Lemma~\ref{lem:ppsize} & (R3), (R4)\\
+$s$, $N_{\rm pl}$ & $2\ell(2\ell\tau_0+1)$, $1.6\cdot10^7s^2H^2(1+W_1)\ell^2\Xib^2$ & Lemma~\ref{lem:ppsize} & (R2)\\
+$h'$ & $h_1+N_{\rm pl}$ & Lemma~\ref{lem:ppsize} & --\\
+$W_2$, $M$ & $2W_1'H^2$, $B_V+2+1600\ell\Xib W_2$ & Lemma~\ref{lem:ppsize} & (R2)\\
+$P_{\rm ord}$ & $2^{32}B^8m^4$ & Section~\ref{sec:rules} & (O1)\\
+$D_v=D_{\rm calc}$ & $4h_0+33$ & Section~\ref{sec:rules} & (O2)\\
+$P$ & $P_{\rm ord}(16B_{\rm ord},m)=2^{64}B_{\rm ord}^8m^4$ & Thm.~\ref{go:thm:order} & (O1), (GO1), (GO2)\\
+$\mathcal D(N)$, $J_\epsilon(N)$ & $(2N+1)^4+24N+10$ (upper bound), $\mathcal D(N)+4$ & Thm.~\ref{go:thm:order} & (GO2)\\
+$\epsilon_0(N,m)$ & $1/P^{(J_\epsilon(N))}(m)$ & Prop.~\ref{go:prop:firstline} & (GO1), (GO2)\\
+$K(N,m)$ & $\lceil3^{X^2}\rceil$, $X=300\cdot4^N6^{Q_0}$ & Thm.~\ref{go:thm:order} & (GO1), (GO2)\\
+$N_g$, $J_\epsilon^*$ & $4n+4$, $(8n+9)^4+96n+110$ & Prop.~\ref{prop:fullgrid} & (GO3)\\
+$m_p$, $Q_p$, $X_g$ & at $(N_g,m_*)$, Section~\ref{cn:sec:open} & Cor.~\ref{er:cor:pr} & (GO3)\\
+$n_{\rm ch}$, $R'$ & $1$, $2$ & Prop.~\ref{prop:levelheight}, Lemma~\ref{lem:disktime} & --\\
+$B_{\rm der}$ & $64r_UU_{\rm piv}^2\lambda_{\rm piv}^{-2}\rho_0^{-(2p_0+1)}$ & Lemma~\ref{lem:disktime} & (AV1)\\
+$S_{\rm test}$ & $N_{\rm cc}D_{\rm exc}+\log_2H_{\rm exc}+D_{\rm exc}\log_2(2B_{\rm av})$ & Fixed chart factors & (AV2)\\
+$c_{\max}$ & $\max\{2L,S_{\rm test},55B_{\rm av}\}$ & Lemma~\ref{lem:spreadcost} & (S1), (AV3)\\
+$C(M)$, $A'$ & $24\cdot10^M$, $2$ & Prop.~\ref{prop:scales}, Lemma~\ref{lem:spreadcost} & (R6), (S1)\\
+$C_{\rm lh}$, $J_{\rm slope}$ & Section~\ref{cn:sec:order}, $3C_{\rm lh}+2$ & Prop.~\ref{prop:levelheight} & (E1)\\
+$J_0$ & $\max\{C_0,3C_{\rm lh}+2,H,W_1'+R_{\rm blk}\}$ & Lemma~\ref{lem:test} & --\\
+$b_*$ & Theorem~\ref{cn:thm:bstar} & Prop.~\ref{prop:joint} & all\\
+\hline
+\end{tabular}
+\end{center}

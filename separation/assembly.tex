@@ -1,0 +1,1246 @@
+% !TEX root = separation.tex
+\section{A uniform threshold for the row test}\label{sec:assembly}
+
+We assemble the estimates in the order needed to use them at
+a single scale. The parameters for boundedness in
+Section~\ref{sec:rules} will be $F,r$ from
+Section~\ref{sec:threshold} and, for an approximation, its
+requested reciprocal accuracy. The two scale requirements are
+lower bounds on $b_*$ and $\log k$. Both can be imposed by
+increasing the lower bound on $b_*$, since
+$\log k\ge C(F)b_*^2(\log 2)/2$. In particular the admissible
+scale is uniform for all larger $K$. Write
+\[
+ \lambda=\gamma=\alpha_0=1-\epsilon,\quad
+ \alpha=1-\epsilon/2,\quad
+ \beta_-=1-\epsilon/8,\quad k=\lceil K^\lambda\rceil .
+\]
+Here $\epsilon=\eta/8$ as in Section~\ref{sec:threshold}.
+We will use the margins
+\[
+ \lambda\gamma>1-\kappa/2,\quad
+ \lambda\alpha_0>1-\eta/2,\quad
+ \gamma<\beta_-<\beta_+,\quad
+ 2\beta_- -1-\alpha=\epsilon/4 .
+\]
+Each positive difference has bounded reciprocal.
+
+\subsection{Data before the choice of grids}
+
+\begin{lemma}\label{lem:spreadcost}
+For the data entering the definition of $U(F,r)$, use the jet flag
+\eqref{eq:flag} and its construction in Sections~\ref{sec:generate}
+and~\ref{sec:models}. The seed presentations and fixed exclusions
+have bounded descriptions before choosing the sheet. One can choose
+a comparison chart and common band with the following bounds.
+\begin{enumerate}
+\item The algebraic formats of the fixed charts, radii
+in inverse units, lattice data for the seeds, bounds in
+Proposition~\ref{prop:frame} and ranges of weights and
+indices are bounded. The number of operations is bounded.
+\item The auxiliary chain of Lemma~\ref{lem:wire} and its
+row in adapted bases have subpower height. On the sheet
+the replacement active flag has a simultaneous frame
+with the chain of norm and inverse norm at most
+$\exp(C' k^\gamma)$ for bounded $C'$. The dormant flag
+has a tempered simultaneous frame in moving coordinates.
+The replacement costs at most $\exp(-C_0 k)$ in projection
+norm for any prescribed bounded $C_0$, past a bounded
+threshold.
+\item The orbit index satisfies $s_k\le K^{A/b_*}$ for
+bounded $A$. For a bounded number $b$ of subbands one
+can specify the $q$ row measurements on each subband in
+the original and receiving packets, with
+$(1+h_b+\log k)/\delta\le k^\alpha$ in the notation of
+Lemma~\ref{lem:test}. The band count and $A$ can be
+chosen independently of the required precision.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First take the system \eqref{eq:flag} of degrees and orders
+$d,n$ in the ambient coordinates. It does not involve the
+equations of $V$. Its jet matrices are obtained by finite
+series arithmetic in \eqref{eq:phi}, so their formats and
+those of an adapted frame are bounded by expansion of minors.
+Corollary~\ref{cor:gen} gives the finite expression for this flag.
+Its fixed maps are horizontal in the path and Tate realizations.
+Proposition~\ref{prop:frame} gives the cleared Laurent pivots and
+central rank tests for that expression, before any geometric
+spreading. Proposition~\ref{prop:seed} supplies its seed variations
+on a bounded algebraic open. Its relative cycles give the compatible
+arithmetic sections required by \cite[Section~10.1]{Mon}. The
+nearby-fiber cohomology maps identify the seed quotients with the
+original path and Tate systems and are compatible with their
+rational maps and with the Betti and de Rham realizations. Thus the
+bounded Laurent pivots and rank tests compute the same flags in
+the seed presentation. The lattice of each map is bounded by
+Proposition~\ref{prop:betti}. Section~\ref{sec:avoid} applies to
+these data after adjoining the roots for the puncture markings.
+Expand tensor products of
+Laurent flags on the initial systems before forming the
+diagram of sums and subquotients, as in
+\cite[Section~8.3a]{Mon}. This is finite distribution over
+the expression trees with the bounds of
+Theorem~\ref{th:generate}. Choose the generic path centers
+and torsion centers as in Proposition~\ref{prop:seed}.
+For a tensor of seeds use the independent changes of line
+coordinate in that proposition, choosing them at the common
+center before deforming. Independent choices are available
+even for repeated factors.
+
+The base extensions here can be made by adjoining the
+roots of the puncture polynomials, including their transforms,
+and fixed algebraic constants. Use the same roots for the
+sections through $s=0$ and their unique continuations for
+small $s$. Take the product of the exclusions in those
+propositions, including denominators, leading coefficients,
+discriminants, nonzero differences of sections and the supplied
+central rank conditions on the specialized frames. Work on the
+component of the fixed root extension carrying the chosen
+markings. Take the field norm of the product of its nonzero
+exclusions, and include the denominators of this norm and the
+discriminant needed for its finite \'etale chart. The norm is
+the product over actual field embeddings of this component.
+This excludes zero pivots at every lift on the component without
+requiring arbitrary permutations of the marked roots to preserve
+its equations. With the bounded field presentations just constructed,
+the multiplication determinant and clearing
+denominators give a nonzero integer polynomial of bounded
+description. No equations for a varying level cover enter this
+list.
+
+Apply Proposition~\ref{prop:avoid} to this polynomial.
+All its factors have bounded reciprocal modulus on the
+new chart by bounding the other factors above.
+Root bounds and the discriminants give bounded moduli and
+reciprocal separations for the punctures. Shrink the polydisk
+and the arc disks if necessary. To do so with bounded cost,
+use circles about each simple root of radius one fourth
+the minimum separation, bounding the polynomial there below
+by its leading coefficient times the radius to its degree,
+and use the coefficient derivative bounds for the perturbation.
+This also gives bounds on derivatives on the half disks.
+All path arguments stay off their excluded sections.
+Shrink further to keep the chosen logarithms in a disk of
+radius one about their initial values. Those values are
+bounded by the formula for the change of coordinates.
+
+Lemma~\ref{lem:circle} and Proposition~\ref{prop:betti}
+now give the lattice bounds on this chart. In applying
+the latter one can use the paths at the center followed
+by short endpoint paths throughout a smaller disk. The
+identification of Betti lattices is locally constant there.
+The central comparison in the path systems and its inverse
+are bounded. In particular the Laurent frame estimates
+pass to flat coordinates. For the dormant flags the path
+systems are mixed Tate, with the length quotients of
+\cite[Section~3.1]{MZV}. In a basis ordered by length, the
+triangular comparison in Proposition~\ref{prop:betti}
+identifies each weight grade with its summand
+$W_{2i}\cap F^i$ by a bounded matrix with bounded inverse.
+This remains true on tensor sums. In detail, for a mixed Tate
+fiber put $S_i=W_{2i}\cap F^i$. Its projection to
+$\operatorname{gr}_{2i}^W$ is an isomorphism. Injectivity follows
+because all grades of $W_{2i-2}$ have Hodge index below $i$.
+Surjectivity follows from strictness for $F$. The same argument on
+a sub-mixed Hodge structure $P$ gives
+$P=\bigoplus_i(P\cap S_i)$ and gives the corresponding splitting
+of a quotient. Thus the simultaneous frame can be built one
+weight at a time, even when the chain varies with the sheet.
+Choose orthonormal columns for $P_0\cap S_i$, extend them to
+$P\cap S_i$, and extend again to $S_i$. The basis change on each
+$S_i$ and its inverse have norm one. Combining the weights costs
+only the norm and inverse norm of the fixed splitting, bounded by
+the triangular comparison on the chart. The matrix and its
+inverse are block triangular for the weight order. Rescale a
+column of weight $m$ by its prescribed factor in $D$ and a row
+of weight $m'$ by the inverse of the coordinate change in the
+same convention. Each nonzero block has $m'\le m$ and the
+additional factor is at most $4k^{(m'-m)/2}$ in the moving
+coordinates of Proposition~\ref{prop:flagcost}. The same holds
+for the inverse. The rational change to the adapted lattice and
+its inverse are block triangular and have subpower norm by the
+minor bound. Consequently the resulting frame and inverse are
+tempered in moving coordinates. The argument applies to induced
+quotient flags by retaining the complementary columns.
+
+Only now rewrite the equations of $V$ and choose the
+direct copies for Lemma~\ref{lem:wire}. The increase of
+degree from the root change is bounded. Copies require
+no further open condition. Write $a=b_*$. The following
+rule keeps track of moving sizes. A bounded constant
+is at most $K^{1/a}$ after increasing the threshold on $a$.
+Products of boundedly many powers $K^{A'/a}$, and powers
+with bounded exponents, are again of this form with a
+new bounded $A'$. This also applies to the degrees and
+logarithmic coefficient norms after a bounded number of
+resultants by the determinant bound in
+Proposition~\ref{prop:scales}. For rational matrices of
+bounded dimensions it applies to the heights themselves
+under pivoting, saturation and passage to quotient bases
+by the minor and lattice estimates in
+Proposition~\ref{prop:flagcost}.
+
+The root equations of the sheet have size at most
+$K^{2/a}$ before the further bounded root extractions.
+The field degrees, including the fixed spreading, and sizes
+in Lemma~\ref{lem:orbit} therefore admit bounds $K^{A'/a}$.
+The lemma bounds the plane heights and the orbit index as
+claimed. The polynomial tests in Section~\ref{sec:jets}, including
+the simultaneous-frame pivots for the replacement active
+flag and the auxiliary chain, are rational polynomials in
+the transformed ambient coordinates after taking numerators.
+They are computed in the original path and Tate frames.
+The fixed geometric chart exclusions were handled by the
+field norm above.
+
+To bound a nonzero test value, retain the original base
+tuple $A$ of Proposition~\ref{prop:scales}. If an old omitted
+unit had equation $P(A,Y)=0$, the chosen $N$th root has
+equation $P(A,(Y')^N)=0$. If the old unit was $A_i$, add
+the equation $(Y')^N-A_i=0$. Keep the old equations for the
+other omitted coordinates. This uses at most one root
+variable per original coordinate, so there are at most $F$
+root equations, each with nonvanishing leading coefficient
+on the sheet. Substitute the prescribed affine changes for
+the remaining coordinates in the test and clear rational
+denominators. The integer test has size at most $K^{A'/a}$
+and the new root equations have size at most $K^{2A'/a}$
+for a bounded integer $A'$. The moving coefficients enter this bound through
+their rational heights and the minors used in the chain. The
+fixed chart exclusion was chosen before these coefficients.
+Appendix~\ref{sec:constants} details how to absorb the logarithmic
+heights if one wishes to use $A'=2$.
+Increase $a$ so that
+$a\ge A'C(F)/\eta$. Corollary~\ref{cor:scalesrange}
+applies to these equations over $A$ and gives the lower
+bound $\exp(-K^{1-\kappa/2})$ for a nonzero cleared test
+value on the chosen branch.
+Rational denominators and products of boundedly many
+reciprocal minors are absorbed in $\exp(C'k^\gamma)$.
+The distance to the transformed center is at most
+$\exp(-K^{1-6/a})$, by the bounded derivatives and
+item 1 of that proposition. Take $6/a<\epsilon/2$.
+This proves both the vanishing of the plane equations on
+the sheet and the projection error for the active flag
+before restriction to the chain. The proof of
+Lemma~\ref{lem:wire} and the simultaneous pivot calculation
+in Section~\ref{sec:jets} give the other stated bounds.
+
+Choose a common symmetric band of radius $R$ as in
+Proposition~\ref{prop:flagcost} on all objects, including
+the receiving line. Let $r_U$ be the rank of the system
+including the direct copies. Put
+\[
+  \varepsilon_m=(\alpha-\alpha_0)/(4(1+r_U^2)),\quad
+  m_0=\lfloor\varepsilon_m\log_2 k\rfloor,\quad
+  b=2+\lceil4R/\varepsilon_m\rceil .
+\]
+Subdivide the digit range into $b$ nearly equal intervals.
+Each has at most $m_0$ digits past a bounded threshold.
+Choose $q$ translates generating the orbit lattice by
+reduction modulo twice that lattice, as in
+\cite[Section~7]{Mon}. The depth-$m_0$ marking has orbit
+size at most $k^{\varepsilon_m r_U^2}$. The additional
+degree for the fixed charts and fields is bounded, and
+$1+h_b\le C'(1+h_X)$ by the fixed root equations and
+the height inequalities for rational functions on their
+domains. Apply Proposition~\ref{prop:scales}, item 3,
+including the chart lifts before the marking. The ratio
+for the selected packets is at most
+\[
+     C'' K^{1-\eta/2} k^{\varepsilon_m r_U^2}
+           \le k^\alpha
+\]
+for bounded $C''$. A repeated marking can use the same
+packet.
+Packets of distinct markings are already disjoint, since an
+embedding sends the returned point to exactly one lift of the
+sheet. To allocate $N\ge1$ packet labels, here $N=q+1$, to
+disjoint sets of places, let $F$ be the compositum of the
+common data field $K_0$ with the residue field of the returned
+point. Its degree is not bounded. Take a prime $N<p\le2N$ by
+Bertrand's postulate, and a rational prime $\ell$ unramified
+in $F$, for instance the least prime not dividing the
+discriminant of the minimal polynomial of an integral
+primitive element of $F$. Adjoin a root $\alpha$ of
+$T^p-\ell$. The binomial is irreducible over $F$. A proper
+factor of degree $d$ with $0<d<p$ would give a product
+$b\in F$ of its roots with $b^p=\ell^d$, and since $(d,p)=1$
+Bézout's identity $sd+tp=1$ would give $\ell=(b^s\ell^t)^p$,
+a $p$th power $\beta^p$ in $F$. At a prime $\mathfrak P$ of
+$F$ above $\ell$ this would give
+$p\,v_{\mathfrak P}(\beta)=v_{\mathfrak P}(\ell)=1$, which is
+impossible.
+
+Hence each complex embedding of $F$ has exactly $p$
+extensions to $F(\alpha)$, sending $\alpha$ to
+$\zeta_p^j\ell^{1/p}$ for $0\le j<p$, where $\ell^{1/p}>0$ and
+$\zeta_p=e^{2\pi\ii/p}$. Give the label $j<N$ the extensions
+with this value of $j$ of the embeddings in its packet. The
+new packets have the old cardinalities, and their masses drop
+by the factor $p\le2N$. They are pairwise disjoint. The packet
+embeddings send the specified square root of $-1$ to $\ii$, so
+no two of them are complex conjugate. Hence the labels occupy
+disjoint sets of infinite places, each with a specified
+embedding. The factor $2N$ fits in the strict exponent margin.
+The extension only allocates places. The returned point and
+the coefficients of the tests are unchanged, so their absolute
+heights are unchanged. The prime $\ell$ is chosen at the fixed
+scale after the point is returned and enters no bound. Taking
+all lifts of an allocated packet under any further extension
+preserves its mass and the disjointness.
+Saturation makes the chain exact
+modulo every power of two, so full transports preserve
+the subquotient and on each short band the transported
+row is evaluation. This is precisely the diagram of
+\cite[Section~7]{Mon}.
+\end{proof}
+
+\subsection{One joint comparison}
+
+\paragraph{Data for the finite comparison.}
+Fix $k$ and the packets of Lemma~\ref{lem:spreadcost}. Index a
+measurement by $(i,J)$, where $i$ is a receiving packet and $J$ a
+subband. Only packet $0$ and packet $i$ are compared for this
+measurement. In each of these packets use a diagram with center
+labels $U\subseteq V\subseteq X$ and a center state $c$ on $X$.
+The residue is the state on $V/U$. The two numerical readings are
+the distances for $X/U$ and $X/V$ of
+Section~\ref{sec:finitegrading}, at a common time $u$. We allow
+isomorphic label groups in the two packets, identified by the
+arithmetic transport. In particular $L_{X/U}$ and $L_{X/V}$
+agree in the two readings. The readings include the constant
+reference states at time $u$ in their respective prescriptions.
+
+Choose $W\ge1$ bounding $L_X$, put $T=1/2$ and
+$B_0=3T\sqrt{2W}$. For $0<e\le1$ choose an integer $u$ and
+positive dyadic $z,\xi$ such that
+\begin{equation}\label{eq:jointprecision}
+  u\ge\max\{1,8B_0^2/(eT)\},\qquad
+  z\le\frac{eT}{32(b+2)},\qquad
+  \xi\le \frac{eT}{256(1+\sqrt W+B_0/u)}.
+\end{equation}
+Using an integer upper bound on $\sqrt W$ suffices for making
+these choices with bounded reciprocals. For example, if $W$ is an
+integer then
+\[
+ u=72\lceil1/e\rceil W,\qquad
+ z=2^{-64\lceil1/e\rceil(b+2)},\qquad
+ \xi=2^{-1536\lceil1/e\rceil W}
+\]
+satisfy \eqref{eq:jointprecision}, since $B_0^2=9W/2$ and
+$2^{-y}\le1/y$ for $y=64\lceil1/e\rceil(b+2)$.
+
+We use the following hypotheses on these data.
+\begin{enumerate}
+\item Before choosing the embeddings, thermal data or grids, fix
+one finite menu. Each entry specifies prescriptions for both
+readings of every measurement, in both packets. Within each
+measurement they are the same arithmetic instructions at the two
+embeddings, including the scalar determinant corrections. The
+field containing the label instructions and the coefficient data
+at fixed $k$ is common to the menu and independent of the replica
+count and cloud index. The hypotheses on the volumes in
+Section~\ref{sec:transport} hold for this menu. In particular we
+require the bound of Lemma~\ref{lem:test}, for a common deterministic
+target for each volume, and the scale inequality
+\eqref{eq:transportscale}. All bounds in that inequality refer to
+the entire menu.
+\item For every choice of embeddings and admissible thermal data
+with cofinally many common successful counts for the menu, there
+is one entry giving all the following realizations.
+Let $p_i$ be the point selected in packet $i$, with $p_0=p$.
+Use the quotient $Q$ of the saturated chain in
+Lemma~\ref{lem:wire} in the marking of each packet. Let
+$x_i=\mathcal L(Q,F'_{p_i};G'_{p_i})$ on the full band, where
+$F'_{p_i}$ is induced by the replacement active flag and
+$G'_{p_i}$ by the dormant Hodge flag. This uses the selected
+grid for that packet and the convention of
+Proposition~\ref{prop:flagcost}. On the target complex wire in
+packet $i\ge1$ let $y_i$ be the assignment with weight $-2d$,
+active index zero and dormant index $2d$, on the same grid
+and band. These are capped states. The grades
+$x_{0,J},x_{i,J}$ are those of these same states for every row
+test. At $p$ in the original sheet the two inequalities
+of Proposition~\ref{prop:budget} hold with a source slope
+$\eta'\ge\eta_*$ and errors $0\le E_0,E_i\le e$.
+For each measurement, the center states $c$ have caps $[0,T]$ and
+self-defects at most $z$. Their residue sizes approximate the
+corresponding $P(L_{i,J};x_{0,J})$ and $P(L_J;x_{i,J})$ to
+error $e/4$ each, in the size units of
+Section~\ref{sec:error}. For each reading the disk conditions
+\eqref{eq:realize} hold with the target distance computed from
+that same center state. The disks may depend on the replica
+count. The center state and target distance for a reading are
+fixed once the embeddings, thermal data and common entry have
+been selected.
+\end{enumerate}
+In the last item it suffices to have the realizations for every
+sufficiently large dyadic count. The lower threshold on that
+count may depend on the data at fixed $k$.
+
+\begin{proposition}[Comparison from realized finite readings]\label{prop:joint}
+Under the preceding finite comparison hypotheses, the states
+satisfy the two size inequalities of Proposition~\ref{prop:budget}
+at the same $p\in S$, with
+\[
+  E_0,E_i\le e,\qquad
+  |P(L_{i,J};x_{0,J})-P(L_J;x_{i,J})|\le e
+                       \quad\text{for all }i,J.
+\]
+One sufficiently late successful dyadic count suffices for every
+measurement.
+
+For the jet data of Lemma~\ref{lem:spreadcost} there is a
+primitive-recursive function $b_0$ such that the two finite comparison hypotheses can
+be met for every $b_*\ge b_0(F,r,\lceil1/e\rceil)$ and every power
+of two $K\ge2^{C(F)b_*^2}$.
+\end{proposition}
+\begin{proof}[Comparison once the data are realized]
+Apply Proposition~\ref{prop:volumetest} to all the prescriptions
+in the menu. Its success event at a replica count tests every
+entry. The chosen embeddings and thermal data therefore have
+cofinally many common successful counts even if the entry used
+in the realization depends on them. For the selected entry take
+the maximum of the finitely many eventual realization cutoffs.
+Use a successful count above this maximum. For a pair of
+packets, the recovery argument may choose its own good phase
+on the two circles. The count and the embeddings are common and
+the two target distances are independent of those phase choices.
+
+For example, for one measurement in two packets this gives
+\[
+ |d_{X/U}^{(0)}-d_{X/U}^{(i)}|\le16\xi,
+ \qquad |d_{X/V}^{(0)}-d_{X/V}^{(i)}|\le16\xi .
+\]
+In each packet the squared-distance formula of
+Section~\ref{sec:finitegrading} for a quotient $Q$ reads its
+length from $(u^2 L_Q-d_Q^2)/(2u)$ with a one-sided error between
+$0$ and $B_0^2/(2u)$. The term $u^2L_Q$ cancels between packets.
+Since $d_Q\le B_0+u\sqrt W$, the difference in squared distances,
+divided by $2u$, is at most $(\sqrt W+B_0/u)16\xi$. Subtract
+the two length readings for $V/U$ and apply
+Lemma~\ref{lem:nestedfinite} in each packet. This gives exactly
+the error in \eqref{eq:readfinite}. By \eqref{eq:jointprecision}
+its three contributions in size units are each at most $e/8$.
+In particular their sum is at most $e/2$. The two errors $e/4$
+identifying the center residues with the row costs give the
+desired bound $e$. The argument applies to each measurement using
+the same count. The independent source and receiving size
+inequalities are supplied in the second hypothesis.
+\end{proof}
+
+\begin{proof}[Construction and uniformity for the jet data]
+We use the estimates of Section~\ref{sec:readings}, including
+the uniform tails (T) and (TE) in the grid construction and
+the fixed-scale comparisons (PS) and (MP) for the finite diagrams.
+For all grids take the same stop constant $C=7$.
+We construct the finite tests and prove their realization at fixed
+$k$ using the geometric estimates on the chosen grids. We first
+bound the data needed to set the outer scale, then choose the
+embeddings and construct the diagrams at the selected places.
+
+\paragraph{The two residue computations.}
+Take cap width $T=1/2$. Fix the ranges and the band of
+Lemma~\ref{lem:spreadcost}. Every group in the computations
+below has a bounded number of generators and bounded
+$L_X=\log|X|/\log k$. Indeed a common band uses at most
+$2R\log_2 k+2$ digits per real coordinate, a complex wire
+uses two such coordinates, and the number of copies in
+the sums and products is bounded. Here $W$ in
+\eqref{eq:jointprecision} bounds $L_X$ only for the measured
+products. They have at most $2\ell_0$ factors, where $\ell_0$
+and $h_0$ are the leaf count and the depth of the flag and center
+expression. The leaves of the extraction expressions of
+realization item~3 below carry in addition at most $2M_{\rm ext}$
+auxiliary copies of an unwanted factor, where $M_{\rm ext}$ is the
+number of placements of Corollary~\ref{cor:extract}, and one
+external reading for each occurrence of a seed. There are at most
+$\ell_0M_{\rm ext}^2$ occurrences, by item~3, and an external reading
+is a single copy. So the labels of these leaves are bounded in
+terms of $W$, $\ell_0$ and $M_{\rm ext}$ alone. If $W$ is $2\ell_0$ times a
+label bound for one copy, they are at most $(M_{\rm ext}+1)^2W$. This larger bound enters
+only the rates in Lemma~\ref{lem:ppsize}, not $W$. In
+Corollary~\ref{cor:extract} it enters only $B_0$, in the terms
+$2TB_0/A$. The term $B_1/\sqrt{M_{\rm ext}}$ involves only the
+label of the unwanted factor. In either of two nested extractions
+that factor is a subgroup or quotient of a measured product, never
+an auxiliary copy, so $B_1\le3T\sqrt{2W}$ independently of
+$M_{\rm ext}$. Subgroups and quotients
+cannot increase either bound for a finite abelian group.
+
+For each measurement use the following two diagrams in
+the sense of \cite[Section~10.1]{Mon}.
+\begin{enumerate}
+\item On the sampling circle form the Laurent flags that
+are to be specialized. Use their seed chains, addition of
+systems and the subquotient diagrams giving those flags.
+\item At the center perform the operations after specialization,
+take the chain of Lemma~\ref{lem:wire}, grade to the specified
+subband, and take the graph residue of the row with a cold
+factor as in Section~\ref{sec:error}.
+\end{enumerate}
+These are instructions on finite arithmetic labels. Indeed
+the comparison maps at the cusp are those of
+\cite[Proposition~8.2]{Mon}. The rational maps of the flag
+construction are maps at the common center. Along the arc
+they use the same flat coordinates, including when several
+deformations have only their central fiber in common.
+Clear fixed denominators, saturate before reduction and
+implement the resulting isogenies by their graphs, as in
+Proposition~\ref{prop:flagcost}. The unit scalar in the
+rational identification after clearing has no effect on a
+flag. Use all branches for the sampling point. The seed
+chain is invariant under inertia, which acts trivially on
+its output. No short lift of a translated row to a rational
+map is needed. It is an instruction solely on the subband.
+The small-height row used to prove an arrow is evaluation
+in the receiving packet.
+
+Duplicate repeated inputs and carry anchors as constant
+disks. Products of subgroup flags and inverse images of
+subgroups express either diagram as a product followed by
+one residue $V/U$. To check the accuracy of this operation
+use Lemma~\ref{lem:ordercost} for successive residues and
+the product metric for separate factors. A grade $x_J$ reached
+by $J$ kernel gradings and one quotient grading has row cost
+within $2J+6$ self-defects of the single residue $V/U$, by (D4)
+and the identity for opposite defects. The gradings are performed
+on the center state, whose self-defects are at most $z$. Since
+$J<b$, the bound on $z$ in \eqref{eq:jointprecision} keeps this
+error, at most $(2J+6)z/T\le2(b+2)z/T$ in size units, below
+$e/16$. The tree depth and
+the number of copies after duplication are bounded by the
+size of the expanded expressions. All tests at the center
+are thus measurements of lengths on a product of disks.
+There is just one specialization.
+
+\paragraph{Computing in the geometric diagrams.}
+In each packet use a common grid for all seeds. We describe the
+precision requirements on that grid and on the common exponent
+$\beta$, then impose them before selecting the packet embeddings.
+At $|w|=\exp(-C_0k)$
+use Lemma~\ref{lem:cuspcost}, with $C_0$ fixed from the
+rank and grid range. Write $S_0=k^\beta$, $t=e^{-S_0}$.
+On $|s|=t$ the deformed Hodge filtration in flat coordinates
+differs from its central one by at most a bounded multiple
+of $t$, by Proposition~\ref{prop:betti} and the path
+differential equation. In moving coordinates this is at
+most $t^{1/2}$ after increasing the scale. Replace only the
+dormant slot by the central filtration. The Laurent frames
+of Proposition~\ref{prop:frame} are $t$-tempered on this
+circle, and the dormant frames were bounded in
+Lemma~\ref{lem:spreadcost}. Apply
+Lemmas~\ref{lem:framecost} and~\ref{lem:cuspcost} and
+Proposition~\ref{prop:flagcost} at each operation. This
+identifies the first diagram up to arbitrary prescribed
+distance with the assignment of the Laurent flags with
+constant dormant slots, uniformly in both angles and all
+continuations.
+
+Across zero the flags to be specialized have bounded
+derivatives and reciprocal chart radii by
+Proposition~\ref{prop:frame}. Apply Lemma~\ref{lem:disktime}
+and take the product of its disks. Denote the resulting
+capped disk by $Y(s)$. Its values agree with the first
+diagram on the sampling circle to any prescribed distance,
+and its oscillation on $|s|\le\exp(-C_1 k)$ can be made
+as small, with bounded $C_1$. Its center is close in
+distance to the product of the specialized assignments.
+Let $d_Y$ bound this distance, using the distance units of
+Section~\ref{sec:finitegrading}. A graph residue length changes
+by at most $\sqrt W d_Y$, by nonexpansiveness and the reading
+speed on the product alphabet. Each signed self-defect changes
+by at most $(1+\sqrt2)\sqrt W d_Y$. The product of two equal
+copies moves by $\sqrt2 d_Y$, and the separate target moves
+by $d_Y$ in the two entropy terms of its defect. Require
+\[
+ d_Y\le \min\{eT/(16\sqrt W),\ z/[2(1+\sqrt2)\sqrt W]\}
+\]
+and self-defects at most $z/2$ before this replacement. The
+center then has self-defects at most $z$, and this replacement
+charges at most $e/16$ of the $e/4$ allowance in size units.
+Use the remainder for the center operations and the flag
+replacement, by the backward precision rules. All regular
+active frames after specialization have the bounds in
+Proposition~\ref{prop:frame}. For the extra chain at the
+end first replace the full active flag, then use its
+simultaneous frame from Lemma~\ref{lem:spreadcost}.
+It is $t$-tempered since $\gamma<\beta_-$. This proves
+the identification of the center measurement with $P$
+up to an arbitrary prescribed accuracy and one further
+term. When the subband is a proper subquotient, grading by
+$U$ and taking the graph residue of the row gives
+$P(L_J;x_J)$ only up to the self-defect of the graded
+state, by (D4) for the subband kernel. In size units this
+term is at most $z/T\le e/32$ by \eqref{eq:jointprecision}.
+Take the prescribed accuracy at most $e/32$. The identification
+error is then at most $e/16$ for the replacement, $e/16$ for the
+gradings, $e/32$ for this term and $e/32$ for the remaining
+operations, in all $3e/16<e/4$. The assignments on
+the actual quotient, with the replacement in force,
+give the two size estimates by Corollary~\ref{cor:sizeerrors}.
+Choose the same quotient assignment in all measurements
+in a given packet.
+
+\paragraph{Accuracy and calibration before the grid.}
+Allow $e/4$ on each side for the identification with
+the center measurement. For comparing two center residues
+allow $e/2$ in \eqref{eq:readfinite} and use
+\eqref{eq:jointprecision}. Require both center self-defects
+to be at most $z$. We must realize the distance to the
+time-$u$ reading for each of $X/U,X/V$.
+
+Here are details on the simultaneous realization, since the
+order of choosing the mode count and the grid matters.
+Use an allowance $\xi/100$ for each of the following
+errors in distance, using root mean square distance for
+the sampling comparison.
+\begin{enumerate}
+\item For extraction on the circle use
+Corollary~\ref{cor:extract}. Divide the allowance by the
+number of extractions in the expanded diagram. First choose
+the number of placements there so that $B_1/\sqrt{M_{\rm ext}}$,
+with $B_1\le3T\sqrt{2W}$, costs at most a quarter of the divided
+allowance. Then choose the interpolation parameter $A$ so that
+$2TB_0/A$ costs at most a quarter as well, with $B_0$ computed
+from the input label, including the auxiliary copies. Include
+the reading time $u$ in the recentering interval and enlarge
+it as in that corollary. Now require the two remaining terms
+to satisfy the same inequalities. This bounds the required
+self-defect tolerances and the threshold on $\log k$.
+The recentered reference is the two-template expression of
+\cite[Section~10.2f]{Mon} with the carry error of
+Corollary~\ref{cor:extract}, required separately to be at
+most $\xi/100$. Here the quotient reading at time $u$ has
+caps $[0,u]$ for both laws by the same section calculation
+as the endpoint at time $A$ in that corollary. Recentering preserves interpolation by the
+fixed-scale flow argument of that section (see (MP4)
+and (MP5) of Section~\ref{rd:sec:proofsteps}).
+\item Use the same allowance for the distance from the
+geometric samples to $Y(s)$ and for the inner oscillation
+of $Y$. Clip its recentered realization as in
+Lemma~\ref{lem:capclip} with this allowance. This fixes
+the order bound $L$ in \eqref{eq:realize} before adjoining
+the common passive factors, which preserve the bound.
+\item Distribute products and permutations through the
+geodesics of the extraction expression, giving a bounded
+number $l$ of occurrences of seeds. The placements of
+Corollary~\ref{cor:extract} in item~1 belong to this expression.
+Each extraction multiplies the number of copies of its input by
+the number $M_{\rm ext}$ of placements and adds $M_{\rm ext}+1$
+chords. One residue uses two nested extractions, so
+$l\le\ell_0M_{\rm ext}^2$, and after the recovery below the
+expression has at most $2(\ell_0+1)(M_{\rm ext}+1)^2$ leaves and
+depth at most $h_0+2M_{\rm ext}+3$. Here $M_{\rm ext}$ depends only on
+$\ell_0$, on $W$ and on $\xi$, so these counts are not circular.
+For each use
+Proposition~\ref{prop:recover} at
+$\chi=\xi/(100(1+l))$, adjoining its external reading
+and mode origin on all other leaves as in
+\cite[Section~11.7]{Mon}. The input parameters for this
+proposition are bounded as verified below. Use a common
+$A$ in that proposition for all gates, then choose $\mu$
+by Corollary~\ref{cor:mode}. Impose its energy and
+permutation requirements with half the allowed errors
+before finite realization. Require the squared-distance
+calibration in Proposition~\ref{prop:recover} with the
+same margin. The sum of the recovery errors costs at most
+$\xi/100$ by convexity and the triangle inequality in $L^2$.
+\item For conversion of each of the resulting arithmetic
+expressions to lattice operations use
+Lemma~\ref{lem:ppsize} at accuracy $\xi/100$, that is, with
+$a=100\ell/\xi$ in its proof when the expression has $\ell$
+leaves. Here $\ell$ counts the leaves of the expression of
+item~3, before the placements of Lemma~\ref{lem:ppsize}. Those
+placements are added after $a$ is fixed and only enlarge the
+depth of the tree. Use a further
+$\xi/100$ each for phase approximation and finite realization.
+These last errors can be required arbitrarily small at
+fixed $k$, including at the secondary tolerances of the
+calibration and clipping tests.
+\end{enumerate}
+The counts in these items are fixed in the order
+\[
+ h_0\to\ell_0\to W\to\xi\to M_{\rm ext}\to\ell\to P\to h',
+\]
+where $P$ is the number of placements of Lemma~\ref{lem:ppsize}
+and $h'$ the depth of the enlarged tree. The depth $h_0$ bounds
+the leaf count $\ell_0\le2^{h_0}$ of the flag and center
+expression. Then $W$ bounds the measured labels and fixes $\xi$
+by \eqref{eq:jointprecision}, and $\xi$ and $W$ fix $M_{\rm ext}$.
+The leaf count $\ell$ and the leaf labels of item~3 follow, then
+$a$ and $P$ in item~4, and finally $h'$, which exceeds the depth
+of the expression of item~3 by at most $P$. No step uses a later
+quantity. In particular the bound $2^{h'}$ on the leaves of the
+enlarged tree is not used.
+
+To verify the input bounds for recovery let $R_0$ be the
+integer of Lemma~\ref{lem:circle} for the punctures and the
+base point $1$. Cauchy's root bound bounds the moduli of the
+roots of the puncture polynomial, and Mahler's discriminant
+inequality \cite{Mahler} bounds their reciprocal separations by its
+discriminant, its degree and its Mahler measure, which the
+coefficients bound. The distance of a root from $1$ is at
+least the value at $1$ divided by the leading coefficient and
+the product of the distances of the other roots from $1$,
+which the moduli bound above. The puncture polynomial of a block
+is $\varpi\prod_ig_i(\varpi^N)$, where $N$ is the power
+substitution and $g_i$ is the puncture polynomial $f_i$ of the $i$th
+tensor factor after the change of parameter
+$\lambda\mapsto\lambda/(\lambda+\mu_i(1-\lambda))$, with
+denominators cleared. Its leading coefficient is the product of the
+leading coefficients of the $g_i$, and that of $g_i$ is
+$(1-\mu_i)^{\deg f_i}f_i(1/(1-\mu_i))$ if $\mu_i\ne1$. Its value at
+$1$ is $\prod_if_i(1)$. Its discriminant is a nonzero integer times a
+product of powers of the leading coefficients of the $g_i$, the
+values $f_i(0)$ (note $g_i(0)=\mu_i^{\deg f_i}f_i(0)$), the
+discriminants of the $f_i$ and the resultants of pairs $g_i,g_j$, by the product formula for discriminants, the
+formula for the discriminant of $g(\varpi^N)$, and the invariance of
+the discriminant of a binary form under a change of parameter up to
+a power of its determinant. All of these are seed exclusions of
+Proposition~\ref{prop:seed}, which are factors of the exclusion
+polynomial and so are bounded below on the chart as in the proof of
+Lemma~\ref{lem:spreadcost}. Hence the leading coefficient, the
+discriminant and the value at $1$, which are products of boundedly
+many of them times nonzero integers, are bounded below too. Choose
+$c>0$ rational with $4c<1$ inside the common disk about the
+puncture, with bounded inverse, and at most half the grid
+clearance $\mu$ in the proof of Lemma~\ref{lem:circle} for
+$R_0$. At $w=c$ use the generating paths of
+Lemma~\ref{lem:circle} and their translates, joining from
+$c$ by the segment to a corner of positive abscissa of the
+grid cell containing $0$, and then along the grid to $1$, as
+in that proof. This segment keeps distance at least $c$ from
+$0$ and at least $\mu$ from the other punctures, and the grid
+edges keep distance at least $\mu$ from all punctures. Let
+$\rho=1/(Q+1)$ be a lower bound on the clearance of the paths,
+for example $\rho=c$, and let $R$ bound the moduli of their
+points. Circular arcs may first be
+replaced by chords on a subdivision of arc length at most
+$\rho/4$, taking a smaller clearance bound for the polygon.
+Subdividing a straight segment into $40(R+1)(Q+1)$ equal
+parts gives step length at most $\rho/20$. Insert a movable
+vertex between consecutive prescribed vertices if needed.
+
+Let $n$ be the number of movable vertices and let $f$ count
+the forbidden points. Include the prescribed vertices and
+punctures at $w=c$ and $w=0$. Use common denominator
+$D=100(Q+1)(n+f+2)$. At each movable vertex round the two
+coordinates down to mesh $1/D$. Try the resulting point and
+its first $f'$ positive horizontal translates by mesh units,
+where $f'$ counts the forbidden points and the already chosen
+vertices. Each forbidden point rules out at most one candidate
+at distance less than $1/(3D)$. The chosen point moves by at
+most $(f'+2)/D\le\rho/100$ and has that separation from the
+entire forbidden set. These separations hold at $w=0$ as well.
+In particular the step length after rounding is at most
+$7\rho/100$, and the radius-four disk about its second end
+lies within $29\rho/100$ of the original second end. The affine
+deformation of the segment also lies in its half-clearance
+disk, so the deformed paths have the same homotopy classes.
+
+Shrink the parameter chart using the derivative bounds so
+the displacements of the marked points preserve at least
+half their positive separations at the center. The endpoint
+approaching the cusp has separation $|w|$ from that puncture.
+Consequently on the sampling circles the step lengths and
+clearances have reciprocal at most $\exp(A' k)$ for bounded
+$A'$. The shear indices are bounded by the
+determinants of Proposition~\ref{prop:betti}, giving the
+required $\Delta_{\rm id}$ past a bounded threshold.
+
+Use the rectangular frames and doubled operator $U$ of
+\cite[(11.1)--(11.2)]{Mon}. The Taylor multiplier for the
+short step can be chosen as in Corollary~\ref{cor:gridband}.
+At a moving endpoint a Cauchy disk of radius a bounded
+constant times $|w|$ is available. At a fixed vertex the
+disk has bounded inverse radius. In normalized coordinates
+the Taylor coefficient bounds for the two frames therefore
+have the form $B_0 A_w^j$ and $B_1 A_w^j$ at order $j$,
+where $A_w\ge1$ is at most a bounded constant times $|w|^{-1}$.
+For intermediate cutoff $L$, the two truncated convolutions
+and the binomial translations in (11.1) give the step norm
+bound $B_0 B_1(32A_w)^{D+L}$. The block operator norm estimate
+sums over the modes and uses the operator norm on each
+label block. Thus its mode factor is independent of the size
+of the label spaces.
+
+Let $N$ bound the number of factors in either path, set
+$L=C_1D$, and let $B_w\ge1$ bound $B_0B_1$ for all steps.
+The shear factors in (11.2), also in reverse order for the
+inverse, give
+\[
+  \log^+\|U^{\pm1}\|\le \log 8+3N\log B_w
+      +3N(1+C_1)D\log(32A_w).
+\]
+The fixed poles on the root chart give
+$\log B_w\le C_k(1+\log|w|^{-1})$ independently of $D$
+by \cite[Section~11.1]{Mon}. After multiplication by
+$\sqrt2\lambda_0/R_0$ the term with $C_k$ disappears
+as $B$ tends to infinity at fixed $k,n_0$. The remaining
+bound is a bounded multiple of $\mu$ on the sampling
+circle and of $\mu/k$ on the outer circle. The same
+calculation gives the gate bound for Lemma~\ref{lem:ppsize}.
+At $c$ work in a common flat determination of each short
+step. The identity $FF'=1$ makes the crop at the starting
+point recover the input jet exactly before the arrival
+truncation. The arrival Taylor tail is bounded on the
+disk of radius two by the Cauchy majorant on the disk of
+radius four, times $2\cdot 2^{-L}$. Reading the first $D$
+coefficients at the starting point uses a unit Cauchy
+circle inside that disk of radius two. The resulting
+operator error is at most $2B_0B_1\,80^D2^{-L}$, where
+at $c$ the two frame bounds refer to these fixed Cauchy
+circles. Thus $L\ge8D$ suffices for error at most
+$2B_0B_1\,2^{-D}$, independently of the sizes of the
+frames. Changing to the prescribed labels on either
+end preserves this estimate. The annular continuation
+and subharmonicity used in
+Proposition~\ref{prop:recover} are those of
+\cite[Sections~11.1 and 11.6]{Mon}. The scalar mode
+costs follow from Lemma~\ref{lem:twodisks}. This verifies
+that a common $A$ can be chosen before $\mu$.
+
+The preceding prescriptions now impose only bounded accuracy
+requirements on the grids and the splitting. Indeed the
+hole energies divided by $k\log k$ have the bound of
+Section~\ref{sec:grid} and Lemma~\ref{lem:twodisks}, with
+area bounded by $2\pi$ times the number of punctures by
+Gauss--Bonnet. Use Lemma~\ref{lem:calibratesize} for the
+permutation and squared-distance conditions, with the
+central translation fixed by the recentering interval.
+The lattice and order operations, disk estimates and finite
+band calculations have the precision costs of
+Sections~\ref{sec:rules}--\ref{sec:diskcost}. Propagate the
+requested accuracies backwards using Section~\ref{sec:rules}.
+The orbit exponent for $C_0$ and the stability exponent for
+$C_1$ use only ranks and index ranges. The exponents in the
+$t$-tempered calculations use pole orders and the triangular
+elimination in Lemma~\ref{lem:framecost}. They do not
+depend on the number of candidate values of $\beta$.
+Use Lemma~\ref{lem:splitcost} for at most $q+1$ grids
+to prescribe the finite list of candidates. Only one
+candidate will be needed. The precision requirements apply
+to each candidate separately and do not have to be divided
+by the length of this list.
+
+\paragraph{Arithmetic tests and choice of embeddings.}
+Make a prescription for every candidate and every required
+quotient reading. Lemma~\ref{lem:ppsize} bounds the clipping
+level $M$, numbers of row blocks and dimension ratios.
+For the volume tests the unscored coefficients satisfy
+\eqref{eq:tensorslope} by Proposition~\ref{prop:levelheight}.
+The other bounds defining $J$ in Lemma~\ref{lem:test}
+follow from the presentations of \cite[Section~13.3]{Mon}.
+In detail, one flag per cloud point uses the column count
+as its dimension. The vertical positions are given by
+the bounded template temperatures times $\lambda_0 k$.
+The normalized logarithmic dimension is bounded by the
+wire rates of Lemma~\ref{lem:ppsize}. The extra sample,
+mode and branch dimensions contribute zero in the cloud
+limit at fixed $k,n_0$. The score at a leaf has modulus
+at most $(2h+3)M$ with $h$ the tree depth: it collects at
+most $2M$ for each chord above the occurrence and a final
+threshold in $[-2M,2M]$ (proof of Lemma~\ref{lem:ppsize}). This bounds $J$ before choosing
+the mesh spacing $\tau$. Fourier conjugation of the samples
+uses only permutations of the modes in the coefficients.
+The root orders, frame data and finite label maps at fixed
+$k$ therefore use a single finite data field independent
+of $n_0,B$. The series at the packet places represent the
+selected continuations by the common charts and the root
+cover construction. Use the same lifts of the embeddings
+in every test. The presentations are chosen with a cutoff in
+$B$ that is uniform over the phase square, as required by
+(PH2) in Section~\ref{sec:transport}, and every menu test is the
+test of a nonempty row system. The presentations also satisfy
+(PH1). They are lattice expressions in the leaves of
+\cite[Lemma~11.1]{Mon} on the two sampling circles, with the
+phase-independent passive products of boundedly many wires of
+bounded temperature allowed there, so
+\cite[Lemma~11.3, p.~94]{Mon} applies to them at fixed $k,n_0$.
+The reference expressions are constant in the phases, and the
+expressions $A$ have the sequential continuity of
+\cite[Section~11.3]{Mon} by the lattice contraction inequalities
+\cite[Section~13.1, p.~113]{Mon}. Fix $k,n_0$ and let the initial phases tend to a limit along
+the cloud ultrafilter. At cloud index $B$ use the same rotation of
+the sampling circle for the given and the limiting initial phases.
+For every sequence of sample indices $j_B$ the two rotated phases
+therefore have the same ultralimit on the compact phase cover, with
+compatible branch labels. Sequential continuity of the leaves and
+the lattice contractions give equal limiting blocks along this
+sequence. This holds for every $j_B$, including a choice maximizing
+the block discrepancy at each $B$. The array criterion of
+\cite[Lemma~12.1 and Section~13.2]{Mon} now identifies the two
+cloud arrays, even though their sample counts grow with $B$.
+At each $B$ use the same unitary Fourier change on both arrays.
+The repetitions of the reference and the padded presentations
+in \cite[(13.1)]{Mon} then give the same window comparisons and
+normalized row masses in the limit, as in that section. This is (PH1).
+
+Choose $H_0,\theta,\tau$ as in Section~\ref{sec:transport}.
+For $D_\beta$ candidate entries a bound for the menu is
+\[
+ N_1\ \le\ 16qbD_\beta\left\lceil 2+4M/\tau\right\rceil.
+\]
+Indeed each pair of packets uses two quotient readings and
+each reading uses at most four signed volume terms per mesh
+point, at each of the two embeddings. Counting repeated tests
+with multiplicity is harmless. Let $Q_0$ be an integer
+majorant of the right side of \eqref{eq:transportscale} plus
+$2(q+1)C''$, which covers the loss of packet mass in the
+allocation above. Since $2\beta_--1-\alpha=\epsilon/4$, it
+suffices that $k^{\epsilon/4}\ge Q_0+1$, that is, $k\ge(Q_0+1)^{m_\epsilon}$
+with $m_\epsilon=4/\epsilon=64r16^{F+1}$. For example
+$b_*\ge 2m_\epsilon(Q_0+1)$ implies this inequality for
+$K\ge 2^{C(F)b_*^2}$ since $k\ge K^{1/2}$. Thus this part
+requires only a primitive-recursive increase of the outer
+threshold once the menu bounds have been obtained.
+Proposition~\ref{prop:volumetest} supplies the embeddings and
+thermal data. Construct the grids there by Proposition~\ref{prop:fullgrid}
+and use the common candidate of Lemma~\ref{lem:splitcost}. Their
+precision thresholds apply uniformly to the admissible thermal data.
+Use Lemma~\ref{lem:activecost} for the source and receiving slopes
+and Corollary~\ref{cor:sizeerrors} for the two size bounds.
+
+\paragraph{Realization at the late dyadic counts.}
+Fix the scale, the chosen embeddings and thermal data, and the
+common menu entry. Suppose the geometric estimates for that entry
+hold with the preceding allowances. Put $a=\xi/100$ and choose
+the tolerances in the calibration inequalities with positive
+slack. Work with all the recentered geometric diagrams in one
+application of the finite comparison construction in
+\cite[Section~11.4, Realizing a finite list of comparisons]{Mon}
+as in (MP6).
+The pre-transport data consist of the following finite list.
+\begin{enumerate}
+\item In each packet include the two quotient references, the
+same center used for those two readings, the recentered sample
+expression from residue extraction, and the recentered specializing
+disks. For each disk choose a boundary polygon along a mesh of
+its continuous boundary values. Disk comparison bounds the distance
+between its interpolation and the disk uniformly by $a$, by
+uniform continuity of the boundary data. Retain both cap tests
+at each vertex for clipping. Include the uniform inner oscillation
+bound and the comparison of the center to the time-$u$ reference.
+\item Include a finite net on the common phase cover for the
+geometric samples and disk values, the transport endpoint
+expressions and the recovery squared diagonals. Take the net
+fine enough that the geometric disk varies by at most $a$ and
+the arithmetic expression varies by at most $a$ in distance
+from a phase to its nearest net point. The modulus for the
+arithmetic expression after the cloud limit is uniform in the
+replica count: by \cite[Lemma~11.3, p.~94]{Mon}, at fixed $k$,
+embeddings and thermal data, ``after taking the cloud limit at a
+given $n$, the states depend continuously on the phases, with a
+modulus uniform in $n$ for bounded prescriptions''. Use the same lemma to
+make the squared diagonal moduli small enough for
+Proposition~\ref{prop:recover}. All these choices are at fixed
+$k$ before choosing the replica count.
+\item At each net point include the main and external factors
+of every seed occurrence, its common anchors, and the permutation
+steps at the auxiliary sections. Include the tuples of boundary
+values on the lifted holes for each forward and reverse step and
+for both comparison vertices. The hole centers and covers are
+fixed at this step. A tuple uses finitely many lifts and applies
+the same monodromy permutations to shared factors. Its transport
+energy varies continuously with these boundary values by
+\cite[Section~C6]{Adelic}. Thus one finite list of pre-transport
+tests includes all the required energy-per-degree bounds.
+\end{enumerate}
+Use a common finite ray time and approximate this list in the
+centered completion by finitely many spectator blocks at one
+dyadic count $n_1$. Doubling these centered data preserves the
+distances and energies after normalization, by
+\cite[Theorem~B.12 and Section~C6]{Adelic}. Geodesics, products
+and the repeated permutations are compatible with this doubling.
+Consequently the same error allowances apply at every dyadic
+$n_0\ge n_1$. At the chosen count take fresh finite-bottom
+representatives for the shared factors with the exact template
+coordinates. Make their errors smaller than $a$ and smaller than
+the reserved slack in each calibration test. Uniform disk
+comparison for the fixed boundary mesh gives uniform realization
+of its interpolation, including at the inner evaluations. This
+argument concerns the geometric data before the transport gates.
+It uses doubling only in the centered space, where the center
+term in the product metric vanishes.
+
+Now adjoin the mode origins and the exact external readings at
+that count. Construct the transport matrices there. The realized
+hole and permutation tests give the first-moment estimates of
+Corollary~\ref{cor:mode}, and the squared-distance tests give
+the other hypotheses of Proposition~\ref{prop:recover}.
+Distributed through the geodesic expression, the leaf replacements
+cost at most $a$ in $L^2$ under the net image of the phase law.
+The bound uses the triangle inequality over leaf occurrences and
+the product metric with the same passive factors for the two
+operands. At the net points the realized extraction expression
+is within $4a$ of the uncut cloud disk by extraction, the
+geometric sample comparison, boundary approximation and the
+geometric-to-cloud tolerance. Replacing
+the nearest net point by the actual phase costs at most $a$ on
+the arithmetic expression and at most $5a$ on the uncut disk,
+using its uniform comparison to the original disk. Conversion
+to the lattice expression costs at most $a$. Clip the boundary
+of the uncut cloud disk, interpolate again, and adjoin the same
+passive factors on both sides. By Lemma~\ref{lem:capclip} and
+disk comparison the new disk is everywhere within $a$ of the
+uncut one and satisfies the order bounds for the chosen $L$.
+These errors total less than $\xi$ for the first line of
+\eqref{eq:realize}. The original oscillation, the uniform disk
+comparison and clipping give at most $7a$ for the second line.
+For the third line, use the prepared reference, the center
+comparison in the pre-transport list and clipping, which again
+cost less than $\xi$. All three estimates hold at every dyadic
+count above the common cutoff. The cutoff may depend on the
+phase nets and on the selected data at fixed $k$.
+
+\paragraph{The outer threshold.}
+The choices producing it can be ordered as follows.
+\begin{enumerate}
+\item From $F,r$ and the dimension budgets fix the flag expression,
+seed charts and exclusion in Lemma~\ref{lem:spreadcost}. The
+avoidance change has a bounded description. Use its chart bounds
+for the geometric lemmas. The weight and index ranges fix the
+grid range and the common band radius, which fix the number of
+subbands and the depth of the markings. Take the grid radius
+$N\ge\max\{2d,n\}$, so that the grid contains the dormant index
+$2d$ of the receiving line in Corollary~\ref{cor:sizeerrors}
+and the jet orders, and take the band radius $R\ge5+12N+2d$.
+\item With the requested $e$, bound the diagram sizes and fix the
+times and allowances in \eqref{eq:jointprecision}. Choose the
+extraction and clipping parameters, the cusp and small-disk radius
+coefficients, the loop bounds, and the single mode parameter for
+all tests in the order above. Backward propagation through the
+finite operations fixes the precision of the grid, frame and
+splitting tests. Lemma~\ref{lem:compacttheta} and
+Proposition~\ref{prop:fullgrid} then give a threshold on $\log k$
+for those precisions. The height of the truncated modular curve
+is chosen for the heat tolerance before $\log k$ is increased.
+The finite list of exponents is chosen from the splitting
+tolerance and the known ranges, before any grid.
+\item Use the restored endpoint and pivot construction of
+Proposition~\ref{prop:levelheight} on that menu. Choose the clipping
+level and the dimension and slope bounds before the mesh for
+Lemma~\ref{lem:test}. Apply the bound on the number of tests and
+the positive exponent margin to impose \eqref{eq:transportscale}.
+All thresholds on $\log k$ are thus bounded primitive recursively
+in $(F,r,\lceil1/e\rceil)$. Take an integer majorant $L_*$ for their
+maximum. Imposing also $b_*\ge 2+4L_*$ gives $\log k\ge L_*$
+throughout $K\ge2^{C(F)b_*^2}$, since $\lambda>1/2$ and
+$C(F)\ge10$. Include the lower bounds on $b_*$ used by
+Lemma~\ref{lem:spreadcost} in the same maximum.
+\end{enumerate}
+In detail, each threshold on $\log k$ is a composition, in the
+order of items 1--3, of the following functions. Each is primitive
+recursive in its arguments and in finitely many absolute constants
+in the sense of Remark~\ref{rd:rem:effective}.
+\begin{itemize}
+\item Lemma~\ref{lem:spreadcost} and
+Proposition~\ref{prop:scales}: the ranges, band radius, number of
+subbands, orbit index exponent $A$ and $C(F)$, in $F$ and $r$.
+\item \eqref{eq:jointprecision} and the order
+$h_0\to\dots\to h'$ above: $u,z,\xi,M_{\rm ext},\ell,P,h'$, in
+$e$, $b$ and $W$.
+\item Lemmas~\ref{lem:disktime}, \ref{lem:calibratesize}
+and~\ref{lem:ppsize}, Proposition~\ref{prop:recover} and
+Corollary~\ref{cor:mode}: the precisions of the grid, frame and
+splitting tests, in the allowances of the previous item and the
+bounded constants $A$, $c$, $B_0$ there.
+\item Proposition~\ref{prop:fullgrid}, Lemma~\ref{lem:compacttheta},
+Lemma~\ref{lem:activecost}, Proposition~\ref{prop:flagcost} and
+Corollary~\ref{cor:sizeerrors}: thresholds of the form
+$\max\{k_{\rm abs},f\}$, with $f$ primitive recursive in the
+precision, the grid radius $N$ and the number of heat layers, and
+with the absolute constants $C_5$, $C_m$ and the constant $C_2(N)$
+of the sweep entering $f$.
+\item Lemma~\ref{lem:test} and \eqref{eq:transportscale}: the
+menu bound $N_1$, the integer $Q_0$ and the condition
+$k\ge(Q_0+1)^{m_\epsilon}$ with $m_\epsilon=4/\epsilon$.
+\end{itemize}
+A composition of finitely many such functions is again of this
+kind. By Remark~\ref{rd:rem:effective} it is a primitive-recursive
+function of $(F,r,\lceil1/e\rceil)$ for the actual values of the
+absolute constants, which are not computed.
+The split, grid and specialization estimates therefore hold at
+the required precisions for the selected embeddings. The center
+bounds and both size estimates follow there, and all the disk
+realizations for one menu entry are available at every sufficiently
+late dyadic count. The cutoffs at this last step and the sizes of
+high-level frame coefficients occur inside the fixed-$k$ limit.
+This gives the two finite comparison hypotheses throughout the
+claimed outer range.
+\end{proof}
+
+\subsection{From a common comparison to the row threshold}
+
+\begin{theorem}[Uniform row threshold]\label{th:uniformrow}
+The function $U(F,r)$ of Section~\ref{sec:threshold} has a
+primitive-recursive majorant.
+\end{theorem}
+\begin{proof}
+Let $b_0$ be the primitive-recursive function in the second
+assertion of Proposition~\ref{prop:joint}.
+Use Lemma~\ref{lem:spreadcost}, taking upper bounds for
+$b,A$ there uniformly over all formats up to $F$ at the
+chosen $r$. Take
+\[
+ e=\min\{1,\eta_*d/(2b)\},\qquad
+ b_*\ge\max\{C(F)/\eta,8bA/(\eta_*d)\},
+ \qquad\eta_*=(1-\beta_+)/256 .
+\]
+Increase the lower bound on $b_*$ to include
+$b_0(F,r,\lceil1/e\rceil)$. The first assertion of
+Proposition~\ref{prop:joint} now applies at this precision.
+The source and mean receiving errors are at most $e$
+each, $E_{\rm tr}\le be$, and the index contribution
+is at most $4bA/b_*$. Their sum is at most $2\eta_*d$.
+Proposition~\ref{prop:budget} gives \eqref{eq:finitetest}
+at the selected embedding of the original packet. Undo
+the coordinate change as in the proof of
+Proposition~\ref{prop:threshold}: the plane on the new component
+is $\mathcal L H$, and the affine automorphism $\mathcal L$ fixes
+the identity, preserves polynomial degrees and identifies the two
+filtrations by \eqref{eq:induced}. This step is algebraic. It does
+not use Lemma~\ref{lem:open}, and the coordinate change itself was
+chosen by Proposition~\ref{prop:avoid} in the proof of
+Lemma~\ref{lem:spreadcost}.
+The bounds just imposed are primitive recursive in $F,r$.
+The chosen point, arithmetic field extensions, embeddings
+and thermal data are used only to prove the inequality.
+None has to be found by the decision algorithm.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:uniform}]
+By Theorem~\ref{th:uniformrow} and Proposition~\ref{prop:short},
+$A$ has a primitive-recursive majorant. Apply
+Corollary~\ref{cor:formatexp} with this majorant to obtain the
+claimed bound on $C$. For the decision procedures let $c$
+denote this primitive-recursive majorant and put
+\[
+  C_*(s)=\max_{1\le m\le s+1,\ 0\le D\le s+1} c(m,D,2).
+\]
+In the encoding of \cite[Section~1]{Bounds}, a system and test
+of total length $s$ have dimension and degree in these ranges
+and coefficient height at most $2^{s+1}$. Thus the precision
+\[
+                     b(s)=2^{1+(s+1)C_*(s)}
+\]
+suffices in bits, since $b(s)\log 2\ge H^{C(m,D,2)}$.
+Both $C_*$ and $b$ are primitive recursive. Hence $b$ is a
+primitive-recursive majorant of the precision function $\lambda$
+of \cite[Section~1]{Bounds}. Apply \cite[Theorem~6.5]{Bounds}
+for the restricted theories and \cite[Theorem~7.1(1)]{Bounds}
+for the expansion by global real exponentiation.
+\end{proof}
+
+\begin{corollary}[Certified complex systems]\label{cor:certall}
+The certified point problem of \cite[Section~1]{Bounds} has a primitive-recursive
+bit-time algorithm with no supplied relations. This remains
+true if the bound on the arguments and all monomial exponents
+are given in binary. With the number of variables, degrees
+and numerical argument bound fixed, the time is singly
+exponential in the coefficient and box bit length.
+\end{corollary}
+\begin{proof}
+The promised box contains exactly one root. It suffices to
+express the existence of a root there satisfying the additional
+test. For an argument $z=x+\ii y$ with $|x|,|y|\le R$ take
+$h=\lceil\log_2 R\rceil$ for $R\ge1$. Start with
+\[
+  \exp_I(x/2^h)
+             \bigl(\cos_I(y/2^h)+\ii\sin_I(y/2^h)\bigr)
+\]
+and square $h$ times, using a fresh pair of real coordinates
+and two quadratic equations each time. This gives $e^z$
+even at the endpoints. Use a complex inverse variable with
+product one for negative powers of the exponential. Repeated
+squaring and binary multiplication handle all monomials.
+This gives an existential sentence of polynomial length in
+$\calB$, to which Theorem~\ref{th:uniform} applies. For fixed format collect like terms first, at
+polynomial bit cost and with at most linear growth in total
+coefficient bit length, and use \cite[Theorem~8.1]{Bounds} with
+the resulting fixed formula. Neither reduction calls an
+algorithm for finding integer relations.
+\end{proof}
+
+\subsection{A distance inequality without regularity}
+
+The local correction result of Theorem~\ref{th:descent} loses
+a power in the logarithm of the accuracy. After deriving
+separation one can instead lose a fixed factor in that
+logarithm, at a cost depending on the coefficient height.
+
+\begin{corollary}[Uniform distance inequality]\label{cor:loja}
+For rational polynomial lists $g$ of format at most $f$
+and height at most $H\ge2$ put
+\[
+  Z_g=\{x\in[-1,1]^m:g(E(x))=0\},\qquad
+  d_g(x)=\min\{1,\operatorname{dist}_\infty(x,Z_g)\},
+\]
+with $d_g=1$ if $Z_g$ is empty. There are positive integers
+$N(f),C(f)$ bounded primitive recursively such that throughout
+the cube
+\begin{equation}\label{eq:loja}
+      \|g(E(x))\|_\infty\ \ge\
+                 \exp\big(-H^{C(f)}\big)d_g(x)^{N(f)} .
+\end{equation}
+In particular the exponent of distance is independent
+of the rational heights. For fixed format alone the same
+conclusion with unspecified constants already follows
+from Theorem~\ref{th:sep} and base preparation.
+\end{corollary}
+\begin{proof}
+Fix the monomial supports and use the coefficients as free
+real parameters $c$. For $0<u\le1$ let
+\[
+    m(c,u)=\min\big(\{1\}\cup
+     \{\|g_c(E(x))\|_\infty:x\in[-1,1]^m,\ d_{g_c}(x)\ge u\}\big).
+\]
+This is a positive nondecreasing function of $u$ by compactness
+and continuity. Its graph has a base formula of bounded format.
+Use \cite[Lemma~7.3]{Bounds} for this function, with $u$
+the last variable. In each parameter fiber the first open
+interval to the right of zero has center zero. Indeed that
+lemma gives $0<|u-c|\le u$ on each interval cylinder, with
+center $c$ either zero or satisfying $|u-c|<u/2$; on an interval
+with left end zero the latter would give $|c|<3u/2$ for all
+small $u>0$, hence $c=0$. On that interval
+$m(c,u)$ is a positive multiple of a rational power of $u$
+times a unit bounded away from zero. The exponent is
+nonnegative because $m\le1$, and its numerator is bounded
+primitive recursively in the original format. Choose an
+integer $N$ at least one and at least this bound. Hence
+\[
+           b(c)=\inf_{0<u\le1}\frac{m(c,u)}{u^N}
+\]
+is positive. Indeed on the first interval this follows
+from the power expression and away from zero it follows
+from monotonicity. Also $b(c)\le1$. This argument needs
+no numerical bound for the unit or the first interval.
+
+The graph of $b$ has a parameter-free base description of
+primitive-recursively bounded length. To make the dependence
+in \cite[Corollary~8.3]{Bounds} explicit, apply the symbolic
+conversion of \cite[Theorem~6.5]{Bounds} to this graph
+with the coefficient variables still free. Compactify those
+variables with a piecewise rational bijection to $(-1,1)$,
+for example $z\mapsto z/(1+|z|)$, and keep $b$ itself in
+$[0,1]$. At rational $c$ the new parameters have height at
+most $2H$. Substitution gives rational coefficient heights
+at most $H^{J(f)}$ by polynomial expansion, with $J$ primitive
+recursive. The regular witness construction of
+\cite[Lemma~6.4]{Bounds} likewise admits this estimate
+with an enlarged $J$. Indeed one may leave the parameters
+symbolic during tangential differentiation and expand the
+resulting polynomials only at the end. Dimensions and degrees
+are bounded by $J$ independently of $H$. Now apply regular
+separation to the coordinate $b$, which is nonzero at this
+witness, using the primitive-recursive majorant of
+Theorem~\ref{th:uniform}. We obtain $b(c)\ge\exp(-H^{C(f)})$ as asserted.
+The number of possible supports within the format is
+primitive-recursively bounded. Taking common upper bounds and
+using $u=d_g(x)>0$ gives \eqref{eq:loja}. At $d_g(x)=0$
+the inequality is automatic.
+\end{proof}

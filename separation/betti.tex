@@ -1,0 +1,217 @@
+% !TEX root = separation.tex
+\section{Integral coordinates on the initial systems}\label{sec:betti}
+
+There are two changes of basis in the use of
+Lemma~\ref{lem:cuspcost}. One needs a lattice basis with
+controlled Hodge metric on an initial circle. In that same
+basis one needs control of the rational maps defining the
+subquotient. The second requirement involves the actual
+identification of the output, including the extensions
+between weight grades.
+
+\begin{lemma}\label{lem:chains}
+Consider a finite list of semialgebraic pairs $(P,Q)$
+with $Q$ relatively closed in $P$, maps of pairs, and
+products of pairs. Suppose the dimensions, list size and
+semialgebraic description sizes, including those of the
+graphs, are bounded by $l$, counting a real coefficient
+as one symbol. On integral homology and cohomology modulo
+torsion there are bases in which all the induced maps,
+cup and external products have entries bounded primitive
+recursively in $l$. One can include fundamental classes
+of compact oriented manifolds and maps from simplices
+relative to their boundaries.
+\end{lemma}
+\begin{proof}
+We use compatible semialgebraic triangulation on a closed
+box, with primitive-recursive bounds on the number of faces
+and on the formats of the homeomorphisms. Here we count
+operations over the real coefficients. See \cite[Theorem~4.5]{BasuTri}
+and the refinement algorithm in \cite[Theorem~3.1]{BPRTri}.
+For compatibility one may successively refine for the closed
+weak inequalities of a quantifier-free description, including
+the current triangulation in the input at each refinement.
+Compactify each real coordinate first by $x/(1+|x|)$.
+For a union of open faces use the subcomplex of the barycentric
+subdivision on the vertices corresponding to retained faces.
+Deleting all other barycentric weights and normalizing gives
+a retraction. The denominator is positive since the maximal
+face in the supporting chain is retained. The straight
+homotopy stays in the same open face and the construction
+respects the relatively closed subset. All these operations
+have primitive-recursive format bounds.
+
+Fix one such finite model for each pair. Compose a given map
+with inclusion and retraction to get a map between models.
+Triangulate the source again, respecting the preimages of
+the open target simplices, the old open source simplices and
+the subpair. At each new vertex choose a vertex of the open
+target simplex carrying its image. On every closed simplex
+all chosen vertices belong to the closure of the carrier of
+its interior, by continuity. This gives a simplicial map
+homotopic as a map of pairs to the given one by straight
+segments. Do this also for the identity to the old source
+model and invert the latter homology isomorphism. Thus
+different arrows need no common simplicial presentation.
+Use the ordered simplicial cup formula and the shuffle
+triangulation for products, comparing with the fixed models
+by the same procedure. The fundamental chain of an oriented
+triangulated closed manifold has coefficients of absolute
+value one on top simplices. Integer row and column reduction
+of the boundary matrices now gives the assertion. For example
+one may use Euclidean elimination, restarting a pivot only
+when its positive absolute value decreases, and bound the
+entry growth recursively after each pivot. All changes of
+basis and inverses on the free groups have the same kind
+of bound.
+\end{proof}
+
+\begin{proposition}\label{prop:betti}
+In the geometric presentations of Section~\ref{sec:generate}
+constructed using Proposition~\ref{prop:seed}, the lattice
+heights required in Lemma~\ref{lem:cuspcost} have
+primitive-recursive bounds in the formats and the bounds of
+Lemma~\ref{lem:circle}. For the comparison between path
+coordinates and de Rham coordinates include also bounds
+for the endpoint moduli, reciprocal distances to the
+punctures and the chosen logarithms. These bounds suffice
+for the comparison matrices and their inverses.
+\end{proposition}
+\begin{proof}
+We give the calculation for the maps in
+\cite[Proposition~8.2]{Mon}, using the specialization
+and compatibility assertions there. Write $A=X\setminus D$
+for the affine variety in that proof and $Y_0$ for the
+central divisor. Work with the underlying reduced spaces.
+Compute $H_c^m(A)$ as $H^m(X,D)$. As recalled from
+\cite[proof of Proposition~8.2]{Mon}, the reduced central member
+is $Y_0=(D\times\mathbb P^1)\cup X_+\cup X_-$ with
+$X_\pm=X\times\{\pm1\}$ disjoint and
+$X_\pm\cap(D\times\mathbb P^1)=D_\pm=D\times\{\pm1\}$. So the
+inclusion $(X_+\sqcup X_-,D_+\sqcup D_-)\to(Y_0,D\times\mathbb P^1)$
+induces a continuous bijection of the quotient spaces: it is
+onto since every point of $Y_0\setminus(D\times\mathbb P^1)$ lies
+in some $X_\pm\setminus D_\pm$, and one-to-one since the
+preimage of $D\times\mathbb P^1$ is $D_+\sqcup D_-$. The source
+quotient is compact and the target Hausdorff, so this is a
+homeomorphism, and the source quotient is the wedge
+$X_+/D_+\vee X_-/D_-$. These are finite CW pairs by
+Lemma~\ref{lem:chains}, so restriction to the two copies of
+$(X,D)$ is an isomorphism from $H^*(Y_0,D\times\mathbb P^1)$ to
+their direct sum, integrally. Invert it on $(v,-v)$ and forget
+supports. The involution $\tau$ induced by $z\mapsto-z$ on
+$\mathbb P^1$ exchanges the copies, so it acts by $-1$ on the
+class $c$ of $(v,-v)$. It acts trivially on the cohomology of
+$D\times\mathbb P^1$, being homotopic to the identity there
+through the rotations $z\mapsto e^{\pi\ii t}z$, $0\le t\le1$,
+which preserve $D\times\mathbb P^1$. If $n$ times the image of
+$c$ in $H^m(Y_0)$ vanishes, then $nc=\delta e$ for the
+coboundary $\delta$ from $H^{m-1}(D\times\mathbb P^1)$, and
+$\tau$-equivariance gives $-nc=\delta\tau^*e=nc$, so $2nc=0$.
+Hence the image
+of $(v,-v)$ in $H^m(Y_0)$ is torsion only if $v$ is, and
+rationally, where taking eigenspaces is exact, these images
+form the minus eigenspace.
+This computes the injection into central cohomology.
+For the duality pairing with $H^m(A)$ one may work in a
+triangulation of $X$ with $D$ a full subcomplex after
+subdivision. The sum of the barycentric coordinates off $D$
+is a function $h$ with zero set $D$. Replace $D$ by
+$\{h\le 1/2\}$, which retracts to it by normalizing the
+coordinates on $D$. Restrict to $\{h\ge 1/2\}$ relative to
+$\{h=1/2\}$ and cup there with the ordinary class.
+The latter region retracts from $A$ by pushing $h$ up to
+$1/2$ wherever necessary. Evaluate on the image of the
+fundamental class under relative excision, using a subdivision
+along the cut. This gives compact-support duality using
+only the operations of Lemma~\ref{lem:chains}.
+
+Specialization itself admits an equally small description.
+Restrict the proper family to a closed radial segment starting
+at zero inside the puncture-free disk, with the origin included.
+For a sufficiently short segment restriction of its total
+space cohomology to the central fiber is an isomorphism.
+Indeed the real parameter on this compact semialgebraic
+space admits a triangulation as a function. Below the first
+positive vertex value the sublevel retracts to the zero
+subcomplex by normalizing the coordinates at zero.
+Equivalently one can use a semialgebraic trivialization on
+the positive interval and continuity of cohomology on compact
+neighborhoods of the central fiber. Invert restriction and
+restrict to the other endpoint. This is the restriction
+of neighborhood classes defining specialization in
+\cite[Section~8.1]{Mon}. The length of the segment is one
+real parameter in Lemma~\ref{lem:chains}, so no quantitative
+triangulation of the function or lower bound on this length
+is needed. Continue to the initial circle along the ray.
+Transport along a smooth path is given by the two endpoint
+restrictions from the pullback family over an interval,
+inverting the first. Here and on the mesh of
+Lemma~\ref{lem:circle} the paths are polygonal or circular
+arcs with bounded semialgebraic descriptions.
+
+The ambient image, orthogonal projector, polarization and
+cycle classes at $1$ are obtained by restriction, cup product,
+fundamental classes and rational linear algebra. Use the
+saturated vanishing lattice. The independent translates
+in Lemma~\ref{lem:circle} have bounded coordinates in the
+topological bases just constructed, since the words have
+length at most the rank. Their inverse on their span is
+bounded by minors. Thus the Hermite basis used for the metric
+estimate and the topological basis are related by matrices
+bounded in both directions. This bounds the specialized
+maps in the required basis, also after dualizing.
+
+For clarity, we describe the remaining identification with
+the path coordinates. The suspension isomorphism in
+\cite[Lemma~3.3]{MZV} uses the product of the projectors
+$1-e_i^*$ setting one torus coordinate to one in the
+retraction $e_i$, the two restrictions from the relative
+group, and external product with the torus generators.
+All have the required format, including on the open torus
+chart. Invert the restrictions on the indicated images.
+The additional torus factors used to adjust parity are
+handled by the same product calculation.
+
+Choose a path $\rho$ between the endpoints and based
+meridians $g_a$ about the punctures of the affine line.
+One can take polygonal paths of bounded format and length
+with bounded reciprocal clearance by the mesh construction
+of Lemma~\ref{lem:circle}, putting the endpoints on the
+mesh by short joining paths. For words of length $i\le j$
+use the formal paths which traverse
+\[
+                (g_{a_1}-1)\cdots(g_{a_i}-1)
+                    \quad\text{and then }\rho
+\]
+in the written order. Each term in the expansion gives the
+map of the ordered $j$-simplex evaluating the path at its
+$j$ coordinates, relative to the endpoint and diagonal
+divisor. By Beilinson's construction
+\cite[Proposition~3.2]{MZV} these represent the path vectors.
+The comparison with iterated integrals is triangular by
+concatenation. Shorter words vanish on the displayed
+difference and at equal length the matrix is $(2\pi\ii)^i$
+times the identity in residue coordinates. Hence the vectors
+form a rational basis by the length dimensions. Their lattice
+coordinates are bounded by Lemma~\ref{lem:chains}, and
+the reverse change is bounded by minors. Each integral of
+length $h$ on a path of length $L$ and clearance $c$ is at
+most $(L/c)^h/h!$ in absolute value for the standard
+logarithmic forms. This and the diagonal give the bounds
+on complex comparison in both directions.
+
+For the Kummer quotient it suffices to keep the boundary
+and the winding about zero. The difference between the
+transported path and a prescribed branch is an integral
+multiple of the loop, bounded by the two logarithmic
+integrals divided in difference by $2\pi\ii$. At a torsion
+center of order $b$ the zero-integral path is obtained by
+subtracting the winding after the $b$-power map divided by
+$b$. These are the rational splittings of
+\cite[Lemma~8.9]{Mon}. The rest of the diagram uses tensor
+operations, rational linear combinations, intersections,
+saturation and quotients. The bounds of
+Theorem~\ref{th:generate} and integer elimination finish
+the proof.
+\end{proof}

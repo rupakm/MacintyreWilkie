@@ -1,0 +1,508 @@
+% !TEX root = separation.tex
+\section{Propagation across the Hodge grid}\label{sec:grid}
+
+In this section the precision convention of
+Section~\ref{sec:rules} includes the grid radius $N$ in
+the parameters. A grid can be chosen afresh for a requested
+precision. We use caps $[1/4,3/4]$ of width $T=1/2$,
+with energies $h=kH/r_0$ as in Section~\ref{sec:path}.
+We follow the construction of \cite[Sections~G7--G9]{Adelic}.
+
+\subsection{Propagation of squares}
+
+For $p\preceq q$ put
+\[
+     G_{p,q}(z)=
+          \begin{pmatrix}1&z\\0&1\end{pmatrix}(p,q)
+\]
+in wire coordinates. The positive sign on an edge means
+that for any holomorphic map of a disk into $|z|\le R$,
+continuous on the closure, the center of the interpolated
+boundary agrees in distance with the assigned value at
+the center up to $\doteq$. Use antiholomorphic maps for
+the negative sign. Here the precision cost may also
+depend on the integer $R$.
+
+\begin{lemma}\label{lem:signcost}
+All nodes in the lemma are localized complex Maxwell states
+on the pad of \cite[Definition~E.1 and Section~E8]{Adelic}.
+If a pair $a,b$ with Lipschitz orbit
+satisfies $H(a,b)\le1$ in unnormalized units, the edges from the meet to
+$b$ and from $a$ to the join have positive sign. The
+other two have negative sign. Suppose two saturated
+edges with opposite signs have a common lower endpoint
+$a$ and upper endpoints $b,c$, with bounded gains.
+Then $b\wedge c\simeq a$. For edges with a common upper
+endpoint one has $b\vee c\simeq a$. If both edge lengths
+are preserved on one band, the length difference of
+the entire diamond is preserved on enlargement by
+$\lceil5r_0/\log 2\rceil$ digits on each side.
+For the comparison of two opposite signs and its restriction to a
+band assume orbit speeds at most $\exp(Ck)$ for bounded $C$.
+This bound controls replacing coefficients by nearby dyadic
+ones in the boundary comparison below.
+\end{lemma}
+\begin{proof}
+For the signs, \cite[Lemma~G.2]{Adelic} bounds the
+relevant unnormalized shear density by
+$C_{\mathrm{G2}}(H(a,b)+8T^2)$, where $C_{\mathrm{G2}}$ is the
+constant of that lemma. Here the dilation speed satisfies
+$p^2\le8T^2$ by the Maxwell formula
+(Lemma~\ref{go:lem:speed}). The normalized comparator differs
+from the ordinary one by fixed dilations, with normalized
+defect $O(1/r_0)$ by (E3). In
+\cite[Corollary~C.26]{Adelic} on the shear torus the
+disk constant can be taken $4\sqrt2R$: the $W$ interpolation
+on $\{|z|<R\}$ of a homogeneous field of energy density $E$
+is within $4\sqrt2R\sqrt E$ of the field, and the center of
+a holomorphic disk is within $8\sqrt2R\sqrt E$ of the
+assigned value (Lemma~\ref{go:lem:disk}). Indeed the expected
+exit time on the plane disk is at most $R^2/4$ in the
+heat normalization there, so time $R^2$ gives
+survival probability at most $1/4$ in that proof.
+The normalized error is consequently at most
+\[
+     \sigma(R;a,b)=\frac{8\sqrt2\,R\sqrt{C_{\mathrm{G2}}(H(a,b)+8T^2)}
+     +2T\sqrt{2\log\frac32}}{\sqrt{r_0}},
+\]
+including the comparator replacement, which costs at most
+$T\sqrt{2\log(3/2)}$ in unnormalized distance at each of the
+two entries by isometry and the dilation bound
+(Theorem~\ref{go:thm:signs}). This bound holds for every
+value of $H(a,b)$; the lemma assumes $H(a,b)\le1$ in
+unnormalized units. On the grid this follows
+from the energy clause of Proposition~\ref{prop:fullgrid}. With
+$T=\frac12$ and $2T\sqrt{2\log(3/2)}\le1$ it gives
+$\sigma(R;a,b)\le(8\sqrt6\sqrt{C_{\mathrm{G2}}}\,R+1)/\sqrt{r_0}$,
+which is at most $1/m$ once
+$r_0\ge m^2(8\sqrt6\sqrt{C_{\mathrm{G2}}}\,R+1)^2$.
+Interchanging the two wires and conjugate reversal give
+the four signs as in \cite[Section~G7]{Adelic}.
+
+We give a quantitative choice for the comparison disk
+in \cite[Lemma~G.8]{Adelic}. Choose $p_0$ with
+$k^4/2\le 2^{p_0}\le k^4$. At the dyadic points on
+$\Re z=1/2$, $|\Im z|\le1/2$ of mesh $2^{-p_0}$ remove
+holes of radius $\exp(-k^{3/2})/2$ in a disk of radius
+$R>3$ about zero. The average of $\log|z-\zeta|$
+over the centers $\zeta$ is at most zero at zero and
+at least $-C_0$ on every hole boundary, with
+$C_0=2+2\log2$ (Lemma~\ref{go:lem:harm}). Indeed the nearest center contributes at worst
+$-(k^{3/2}+\log 2)/(2^{p_0}+1)$ and the rest are
+bounded below by the sum of logarithms of successive
+half mesh distances, using $\log(n!)\ge n\log n-n$.
+On the outer circle the average is at least $\log(R-1)$.
+The probability of outer exit is therefore at most
+$C_0/\log(R-1)$. For prescribed exceptional fraction
+$\epsilon$ take $R\ge2+\exp(2C_0/\epsilon)$.
+By the covering disk argument of the cited proof,
+shrinking the parameter disk sufficiently little at
+fixed $k$ gives a holomorphic function $z$ with center
+zero and boundary within $\exp(-k^{3/2})$ of the dyadic
+set except on a fraction $\epsilon$.
+
+Compare the two graphs with parameters $z$ and
+$1-\bar z$. At the center change basis to the two
+second lines, using the integral unimodular matrix
+with columns $(0,1)$ and $(1,1)$. A triangular correction
+on each side is a shear from the hotter label to the
+colder one. Its displacement is bounded by the signed
+shear estimate (D3). Thus the squared center distance
+is $d(a,b)^2+d(a,c)^2$ up to the stated errors, also
+for the incoming orientation after interchanging the
+roles as in that proof. On the good boundary replace
+both shears by the same dyadic one. The distance error
+is at most $2\exp(Ck-k^{3/2})$ by integrating the orbit speed
+along each coefficient change. For example, $k\ge4C^2$ makes
+this at most $2\exp(-k^{3/2}/2)$. This is where the orbit bound
+is needed, independently of the energy estimate for the signs.
+The remaining distance is $d(b,c)$. On the rest compare
+to $(a,a)$, using that a shear of size at most $R+1$
+moves this pair by at most
+$C'\sqrt{\log(2+R)/r_0}$ by \cite[Lemma~E.12]{Adelic}.
+Thus one first makes the exceptional contribution
+small using the bounded edge distances, then increases
+$r_0$ to absorb the shear, orbit and interpolation
+errors for the chosen $R$. These choices have
+primitive-recursive costs. Disk comparison gives
+\[
+                 d(a,b)^2+d(a,c)^2\le d(b,c)^2
+\]
+up to $\doteq$. Apply Lemma~\ref{lem:d7rate} and
+saturation to conclude as in (G4) there.
+
+For the restricted version each graph lies in its
+product interval between the two constant assignments
+up to the same order errors. Indeed the shear at either
+constant assignment has both order defects bounded by
+the sum of the component arrow costs. For coefficients
+of modulus at most $R+1$ these are $O(\log(2+R)/r_0)$
+by conjugating the unit shear by scalar dilations
+and using (E3). To avoid small divisors write the
+coefficient as $(R+2)+(z-R-2)$, with the corresponding
+choice for the second graph. Thus
+Corollary~\ref{cor:fullinterval} applies. Localization
+at fixed $k$ follows from the uniform bounds for compact
+sets of frame changes in \cite[Section~E3]{Adelic}.
+The integral center calculation persists by equivariance.
+On the good boundary the dyadic shear and its inverse
+have denominators dividing $2^{p_0}$. The proof of
+\cite[Lemma~E.14]{Adelic} uses two integral unimodular
+changes and individual digit shifts by at most $p_0$,
+so the distance is bounded by that on the larger band
+using Lemma~\ref{lem:ordercost} for nesting. We obtain
+the same squared distance inequality with the right
+side on the larger band. There the sum of the two
+directed defects cannot exceed the full sum by (D4),
+and must attain it by the metric bound and saturation.
+This sum is the length difference from the meet to
+the join. The restrictions of the original extremes
+bracket these two points, proving the assertion.
+\end{proof}
+
+\begin{proposition}[Grid before restriction]\label{prop:fullgrid}
+The conclusion of \cite[Theorem~G.9]{Adelic} on full
+bands holds with the error convention of this paper for
+the order, distances, purity, signs, conjugation and
+energy estimates. One can bound the orbit speeds for
+products of $m$ nodes by $\exp(C(N,m)k)$ with
+primitive-recursively bounded $C(N,m)$.
+\end{proposition}
+\begin{proof}
+Start on $i+j=1$ with the path of
+Proposition~\ref{prop:central}, oriented toward increasing
+$i$. One can take $4N+4$ extra positions on each end.
+On the next lower line use the meet of the two neighbors
+above and on the next higher line the join of the two
+neighbors below. Continue until the index square is
+covered. Use the actual comparator throughout.
+Comparison in parallel increases the maximum energy
+on a line by at most a factor two by
+\cite[Lemma~G.1]{Adelic}: two consecutive nodes of the
+next line are the outputs of the parallel comparison of
+two consecutive edges (Lemma~\ref{er:lem:grid}). With the
+ladder count of Lemma~\ref{er:lem:ladder} this gives the
+explicit energy clause of Theorem~\ref{er:thm:main}: for an
+initial path with at most $Q$ layers of $\mathcal R$, every
+antidiagonal edge has
+$h\le300\cdot4^N6^Q(\log k)^{-3/5}$ for all $k\ge k_\Theta$
+(Theorem~\ref{er:thm:main}; the per-output bound
+$410\cdot2^Q$ of Lemma~\ref{er:lem:output} and the ladder factor
+$3^{Q-1}$ give $3^{Q-1}\cdot410\cdot2^Q\le137\cdot6^Q$),
+where $k_\Theta$ is absolute but not computed. The order,
+purity and sign clauses hold with the primitive-recursive
+threshold of Theorem~\ref{go:thm:order} and the explicit
+error of Theorem~\ref{go:thm:signs}. The initial product speed
+bound follows from the two fixed stops of
+\cite[Section~G5]{Adelic}. For a comparison the
+triangular shear bounds of its Section~G2 use the
+sum of at most two input speeds per changed wire.
+Apply them to each wire of a pair in turn and add
+the diagonal and phase bounds. A constant factor
+per layer suffices for individual matrix entries.
+Adding the bounds for $m^2$ entries proves the speed
+assertion. Localization at each $k$ is preserved by
+\cite[Lemma~E.9]{Adelic}.
+
+On the first line the diamonds have directed defects
+$T$ in both directions and squared distances $2T^2$.
+By splitting and the chord bound each of their sides
+is saturated. Lemma~\ref{lem:signcost} gives the signs.
+On each succeeding line two known opposite signs
+identify the existing vertex as the required join
+or meet, and the other vertex is the comparator
+output. By Lemma~\ref{lem:d7rate} opposite sides
+have equal length and distance. Apply the sign
+lemma again. Iterate at most $2N+2$ times on either
+side. The order clause holds exactly by construction, since
+meets lie below and joins above. For the lengths, let $\varepsilon$
+bound the errors of the comparator identity, of modularity and
+of the first-line defects, and of the identification of the
+existing vertex, all after division by $T$. By induction on
+$d\ge0$, each edge from line $-d$ to line $1-d$ inside the index
+square has length gain $T$ up to $2(d+1)T\varepsilon$: the base is
+the comparator identity on the first diamonds, and the step is
+modularity of length on the square below the identified vertex.
+So the edges through $W_{-N,-N}$ have gain $T$ up to
+$(4N+2)T\varepsilon$, and dually for joins above line one.
+Purity propagates from the marker by
+Lemma~\ref{lem:purecost}. Unit squares paste to give
+rectangles by lattice associativity and order as
+in \cite[proof of Theorem~G.9]{Adelic}. For conjugation
+of the initial path, compare it with its conjugate
+reversal. The elliptic energy is unchanged under this
+operation. The directed zero-shift sweep estimate on
+the sliced clamped pairs propagates both defects from
+the two distinguished positions. Conjugation of the
+remaining grid follows by the recursion.
+
+All order and metric rules here are used on bounded
+length intervals. For example along a path of $j$
+edges with individual gains and errors at most two,
+the defects are bounded by $4j$ by composition.
+One can first require errors at most one throughout
+the construction for these crude bounds. The local
+rules have the common precision costs of
+Section~\ref{sec:rules} and Lemma~\ref{lem:signcost}
+with the displayed speed bound. The number of
+vertices, steps to paste rectangles and comparisons
+of signs is bounded by a fixed polynomial in $N+1$.
+Thus backward iteration of these costs and selection
+of the initial path give a primitive-recursive
+threshold.
+\end{proof}
+
+\subsection{Transport to an anchor}
+
+We need a finite version of the short-loop comparison
+in \cite[Section~H5]{Adelic}. There is no annulus in this
+argument. The lower bound is measured at the very point
+where the loop is short.
+
+\begin{lemma}[Short loops]\label{lem:shortloop}
+Use the main and external registers in
+\cite[Section~H3c]{Adelic} on a band of bounded normalized
+size, with a product $P=(y,x)$ of a recentered input
+and an external step reading. Use coordinates in which
+the cold and hot temperatures after translation are zero
+and $T$ respectively. Let $b=(b_m,b_e)$ be the common
+cold or common hot baseline, and $E=(b_m,x)$. Suppose
+there is a loop as in \cite[Sections~H4a--H4d]{Adelic}
+with the following bounds.
+\begin{enumerate}
+\item The loop length in steps, register ranks and
+Taylor truncation multiplier are bounded. Each forward
+and reverse step satisfies the short-path condition of
+\cite[Lemma~H.8]{Adelic}. The ideal integral change
+of basis has a full-rank block as in
+\cite[Proposition~H.7]{Adelic}, with bounded logarithm
+of the absolute nonzero determinant for both directions.
+\item The scalar mode changes have the norm bound of
+Corollary~\ref{cor:mode} with bounded $A$. At the
+specified vertex data the transport energies per
+cover degree divided by $kr_0$ in raw units and the
+permutation errors in distance are zero up to $\doteq$,
+for both $P$ and $b$.
+\end{enumerate}
+Then up to the precision convention,
+\[
+                    d(y,b_m)^2\ \ge\ d(x,b_e)^2 .
+\]
+One can replace $P$ in the hypotheses by a product
+at distance zero from it up to $\doteq$.
+\end{lemma}
+\begin{proof}
+Fix the desired precision. By the leak calculation in
+Corollary~\ref{cor:mode} one can make both first moments
+for $b,P$ as small as prescribed by first taking a small
+mode parameter and then requiring sufficiently small
+energy and permutation errors. The last assertion uses
+the tail triangle inequality and isometry, which change
+each directed gap at zero by at most twice the distance
+error. All these operations have primitive-recursive
+precision costs.
+
+At the short vertex the operator $U$ is exponentially
+close in mode count to the ideal unitary. By the
+robustness argument following \cite[Corollary~H.5]{Adelic}
+it fixes the origin and has exactly the ideal action
+in the tangent cone there at fixed $k,n_0$. Thus the
+excess of $X_{v,Uv}$ at $2b'$ is at most twice that of
+$X_{v,o}$ at $b'$, for $v=b,P$. Here $o$ is the
+origin on the active registers. Use
+Lemma~\ref{lem:capclip} for the main input and its
+anchor bound on the step factors, splitting the cutoff
+between factors. As in Proposition~\ref{prop:recover}
+choose $b'$ first and use the bound by $2b'$ times
+the first moment for the truncated second moment.
+Consequently one can impose $d(v,Uv)\doteq0$ for both
+vertices, with arbitrary internal realization accuracy.
+
+Put $a=d(x,b_e)$. The tangent entropy estimate
+\cite[(H3)]{Adelic} gives
+\[
+                d(E,UE)^2\ge 2a^2-2T^2 B_3/r_0
+\]
+where $B_3$ bounds the log kernel sizes of the required
+off-diagonal blocks on the level groups. Indeed for
+the cold baseline the conditional entropy of the new
+external upper digits given the old external labels
+loses at most $B_3$ from the full upper entropy. For
+the hot baseline the reading includes all main labels.
+Given the old reading, the new main labels determine
+the missing external digits up to this kernel. The
+conditional entropy is then at least the missing
+entropy minus $B_3$. The two conditional entropies
+are equal. Smith normal form bounds $B_3$ by the
+specified log determinant bound on real coordinates.
+Apply the argument on both sectors as in the proof
+of \cite[Proposition~H.7]{Adelic}. The factor $T^2$
+comes from the common amplitude. Finally in the
+quadrilateral $b,E,P,UE$ the four sides have lengths
+$a,d(y,b_m),d(y,b_m),a$ up to the chosen errors.
+The other diagonal square is $a^2+d(y,b_m)^2$ by
+the product metric. The CAT(0) quadrilateral inequality
+proves the result.
+\end{proof}
+
+\begin{lemma}[Energy at two holes]\label{lem:twodisks}
+Consider a field on a punctured line with raw energy
+per degree $J$ and raw Lipschitz bound $\exp(Ak)$ in
+the hyperbolic metric, where $A\ge1$ is bounded.
+Suppose each marked center admits an embedded affine
+coordinate disk of radius $\exp(-Ak)$ on the base,
+with the two disks disjoint. With holes of radius
+$\exp(-10Ak)$ the energy of the two constant boundary
+data per degree is at most $J+C\exp(-10Ak)$.
+The scalar conversions of \cite[Lemma~H.9]{Adelic}
+and the normalized steps of \cite[Section~11.1]{Mon}
+have the bound of Corollary~\ref{cor:mode} when
+the positive logs of the affine coordinates are at
+most $Ak$ and the truncation multiplier is bounded.
+\end{lemma}
+\begin{proof}
+On the concentric disks of half the given radius the
+hyperbolic density is at most $4\exp(Ak)$ by comparison
+with the disk. Interpolate to the center on the annulus
+from one to two hole radii with a linear radial cutoff.
+The Euclidean Lipschitz bound there is at most
+$12\exp(2Ak)$ by convexity and the oscillation bound.
+Integrate twice the Dirichlet density on these disks.
+The number of lifts cancels the degree. The cusp
+cutoffs at fixed parameters cost arbitrarily little
+as in \cite[proof of Lemma~H.9]{Adelic}. For the mode
+changes, each diagonal rescaling uses powers of the
+hole radius or the center difference with exponent
+at most a bounded multiple of the mode count $D$.
+The log moduli of the bases are at most $O(Ak)$
+in absolute value. Polynomial translation through
+degree $qD$ costs at most $qD(\log 2+O(Ak))+
+\log(qD+1)$ in positive log norm by the binomial
+formula. The fixed number of changes and the dimension
+ratios are bounded by polynomials in the truncation
+multiplier $q$. This gives the claimed cost.
+\end{proof}
+
+\begin{corollary}[Finite bands]\label{cor:gridband}
+On a common band $I$ in units of $r_0/\log 2$ digits
+with bounded endpoints, the weight-zero and weight-two
+nodes respectively have lengths above cold
+\[
+              2T|I\cap[0,\infty)|,\qquad
+              2T|I\cap[-1,\infty)|
+\]
+up to $\doteq$, and are pure there. On a symmetric band
+of radius $2+12N$ or larger the whole interval between
+$W_{-N,-N}$ and $W_{N,N}$ retains its length difference.
+\end{corollary}
+\begin{proof}
+First consider two adjacent nodes on an antidiagonal
+when one restricted node agrees in order with an
+anchor. Use their homogeneous field on the modular
+curve of level four. As in \cite[proof of Lemma~G.10]{Adelic}
+this is a line with six punctures, the monodromy is
+integral in the Cayley basis, and a fixed loop for a
+nonidentity unipotent has both off-diagonal blocks
+of full rank, also for the inverse. The fixed short
+subdivision has absolute size. Canonical restriction
+preserves the energy upper bound by
+\cite[Theorem~E.15]{Adelic}. The raw energy divided
+by $kr_0$ is bounded by an absolute multiple of $h$
+since the raw conversion factor is $k^2/2$ and the
+area is fixed. The speed estimate in
+Proposition~\ref{prop:fullgrid} and
+Lemma~\ref{lem:twodisks} supply the remaining
+hypotheses of Lemma~\ref{lem:shortloop}. In the
+normalized step coordinate the short-path Taylor
+multiplier can be absolute. Indeed Cauchy estimates
+on the disk of radius four at the second point and
+a disk of radius one at the first give a bound
+$C_k\exp(CD)$ with absolute $C$ for the extension
+of a unit input jet on the former disk. Truncation
+through $qD$ at the second point costs a further
+factor $2^{-qD}$ on radius two. Recovering the
+first $D$ coefficients at the first point costs
+at most $2^D$ using radius $1/2$. The prefactor
+$C_k$ disappears for exponential accuracy as $D$
+increases at fixed $k$.
+
+Recenter after moving the lower cap to zero. Use the
+known node as external register and the opposite
+anchor as baseline. Order equality implies negligible
+distance by Lemma~\ref{lem:ordercost}. The right side
+of the short-loop inequality is the full squared
+anchor distance. By Lemma~\ref{lem:d7rate} the other
+node must have the same extreme length, hence agree
+with the same anchor in order. This replaces the
+rank-two implication of \cite[Lemma~G.10]{Adelic}
+with a uniform precision rule.
+
+At $W_{00}$ the two real markers have the first
+profile. The gain at $W_{11}$ is entirely visible
+on $[-1,0)$ by Proposition~\ref{prop:central}.
+Off that band the gain is zero up to the same error
+by grading and order. The endpoint rounding costs
+at most a fixed multiple of $1/r_0$. On a band
+on either side of the threshold propagate equality
+with the appropriate anchor along the antidiagonal
+by the preceding implication. Grade at the threshold
+on a crossing band and use the purity argument for
+graded factors in Proposition~\ref{prop:central}.
+
+On a symmetric band of radius at least two the
+length gains of any two steps from weight zero via
+weight one to weight two sum to $2T$. Neither can
+increase by (D4), so both are preserved. Apply
+Lemma~\ref{lem:signcost} to the two known edges of
+each next square as in \cite[Corollary~G.11]{Adelic}.
+Enlargement by six units on either side suffices for
+one layer, and there are at most $2N$ layers in
+each direction starting from the same band. Sum on
+an increasing path between the extremes. All uses
+of the rank-two and interval rules have bounded
+parameters with a common primitive-recursive cost.
+The number of successive applications is bounded
+by a polynomial in $N+1$, so Section~\ref{sec:rules}
+applies.
+\end{proof}
+
+\paragraph{Energy in growing rank.}
+For positive rank $m$ the constant in \cite[Lemma~S of Section~G9]{Adelic}
+can be taken to be $3m^{3/2}$. To see this, order an orthonormal Hodge
+basis by increasing first index. The horizontal matrix $R$ is strictly
+upper triangular, including when a grade has multiplicity greater than one.
+For $D=\operatorname{diag}(1,\ldots,m)$,
+\[
+  \operatorname{tr}\bigl(D(R^*R-RR^*)\bigr)
+   = \sum_{i<j}(j-i)|R_{ij}|^2 \ge \|R\|_{\rm HS}^2 .
+\]
+Since $\|D\|_{\rm HS}^2\le m^3$, Cauchy--Schwarz gives
+$\|[R,R^*]\|_{\rm HS}^2\ge m^{-3}\|R\|_{\rm HS}^4$.
+In a disk coordinate with $\theta=R\,dz$, the curvature calculation of
+that lemma consequently gives $\partial_{\bar z}\partial_z\log u
+\ge u/m^3$ where $u=\|R\|_{\rm HS}^2>0$. On $|z|<a<1$, compare
+$u$ with $\rho_a^2$, where $\rho_a=2a/(a^2-|z|^2)$. At a positive
+maximum of $u/\rho_a^2$, the logarithmic derivative inequality gives
+$u/m^3\le \partial_{\bar z}\partial_z\log\rho_a^2=\rho_a^2/2$.
+The ratio vanishes at the boundary, so $u\le m^3\rho_a^2/2$ throughout.
+Taking $a\uparrow1$ bounds $\theta$ on a hyperbolic unit tangent, and
+$\|\theta+\theta^*\|_{\rm HS}\le2\|\theta\|_{\rm HS}$ gives the stated constant.
+Thus the raw energy
+of the field of a rank $m$ polarized variation on
+a hyperbolic curve $Y$ satisfies
+\[
+         \frac{J_{\rm raw}}{k r_0}\le
+          \frac{m^3}{4}\operatorname{area}(Y)
+              \max_{i,j} h(W_{i-1,j+1},W_{ij})
+\]
+by the entrywise computation in the proof of
+\cite[Theorem~G.12, p.~176]{Adelic}, carried out in
+Proposition~\ref{go:prop:G12}. The density has no cross
+terms between entries by torus averaging, and each entry
+contributes $|R_a|^2H$ of the corresponding edge. This remains true on
+any common band. The speed bound for the field is
+$\exp(C(N,m)k)$ after enlarging the bounded exponent
+in Proposition~\ref{prop:fullgrid}. In particular
+the energy test in Corollary~\ref{cor:mode} can be
+met at primitive-recursive cost once the ranks,
+types, areas, chart and loop bounds there are given.

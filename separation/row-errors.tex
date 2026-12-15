@@ -1,0 +1,223 @@
+% !TEX root = separation.tex
+\section{An error tolerance for the mean order test}\label{sec:error}
+
+We give a finite-scale version of the row argument
+in \cite[Section~7]{Mon}. It removes two passages to the limit
+in the summation of measurement errors. We use the capped states
+and the entropies of \cite[Sections~D3--D6]{Adelic}, after the
+internal limits defining those states at a fixed $k$. We do
+not take the limit $k\to\infty$ in this section.
+
+\paragraph{Scope of the estimates.}
+The calculation here takes size and transport inequalities as
+inputs. To obtain them for the jets, we first bound the error
+in measuring a volume by (MP8) and the error in transporting a
+disk by (MP7) of Section~\ref{rd:sec:proofsteps}.
+Proposition~\ref{prop:joint} specifies how to use a common
+replica count for all the measurements and which additional
+estimates suffice to construct the required diagrams uniformly.
+
+\paragraph{The quantities being compared.}
+Consider first a subgroup $A'$ of a finite abelian group $A$
+and homomorphisms $f_i:A\to B_i$. Counting elements gives
+\[
+        \log |A'|\le \log\left|\bigcap_i\ker f_i\right|
+                          +\sum_i\log |f_i(A')|.
+\]
+One would like to bound the right side by estimating just one
+row, evaluation at the identity, at several embeddings. An
+arithmetic translate can agree with this row on a short block
+of binary digits even when it fails to agree on the whole group.
+This accounts for the two operations below, measuring a row
+image and passing to the graded pieces of a filtration.
+The states of \cite[Section~5.1]{Mon} extend these operations
+to the setting where the input comes from two complex flags.
+
+We recall the conventions needed for the calculation. A wire
+is a finite abelian $2$-group $A$. Its labels are the characters
+$X=\operatorname{Hom}(A,\Q/\Z)$, so a row acts in the reverse
+direction on labels. A band of $m$ digits on a lattice $\Lambda$
+uses $\Lambda/2^m\Lambda$, with two copies for a complex
+coordinate. Subgroups and quotients on the wires correspond
+respectively to quotients and subgroups on the labels.
+A state belongs to the metric space of
+\cite[Sections~D1--D2]{Adelic}. Products of states have the
+product metric and permutations of labels act by isometries.
+The distinguished states $c_t$, called anchors, satisfy
+$d(c_t,c_u)^2=(t-u)^2\log |X|$. Lower and upper caps $l,u$
+mean that adding the state's label to a fresh label at $c_l$
+or adding a fresh label at $c_u$ to the state's label
+preserves the respective product state.
+
+For a statistic $V$ of the uniform label, let $H(V)$ be its
+Shannon entropy in natural units. The corresponding reading
+ray $r_V$ starts at $c_0$ with speed $\sqrt{H(V)}$. In the
+case of a projection onto a direct factor it puts that factor
+at $c_t$ at time $t$ and leaves the rest at $c_0$. The entropy
+of a state at the reading is the signed quantity
+\[
+ h_x(V)=\lim_{t\to\infty}
+             \frac{d(x,r_V(t))^2-t^2H(V)}{2t}
+\]
+of \cite[Section~D3]{Adelic}. In particular $h_{c_u}(V)=-uH(V)$.
+Reading the restriction of characters to $A'$ at time $T$
+gives length $T\log|A'|$, by the equal sizes of the fibers.
+The general formula for length below has the same normalization.
+
+\subsection{Rows as increases of entropy}
+
+Take the lower cap to be zero by translation and the upper
+cap to be $T>0$. For a state $x$ on a finite dyadic label
+group $X$ denote its entropy at a reading $V$ by $h_x(V)$.
+It depends only on the partition defined by $V$. Put
+$\ell(x)=-h_x(X)$ and $S(x)=\ell(x)/(T\log k)$ for $k>1$.
+For a label homomorphism $L:Z\to X$ put
+\[
+  \mathcal D(L;y,x)=
+       \frac{h_{x\otimes y}(X-LZ)-h_x(X)}{T\log k},
+       \qquad
+  P(L;x)=\mathcal D(L;c_0,x),
+\]
+where $c_0$ is the cold state on $Z$. We use the group letters
+also for their full label readings. Here $L$ runs in the
+direction on labels, dual to the direction of a row on the
+wire modules in \cite[Section~5.1]{Mon}. In particular $P$ is
+the size of the row image used there. Indeed on the label
+product $X\oplus Z$ the subgroup is the graph $(L,1)$ and
+the quotient reads $X-LZ$. The length of the kernel equals
+the total length plus the entropy of this quotient reading,
+by the grading formula of \cite[Section~D6]{Adelic}.
+
+\begin{lemma}[Finite row inequalities]\label{lem:finite-row}
+Let $L_i:Z_i\to X$ be homomorphisms, $I=\sum_i L_i Z_i$.
+For a single map $L:Z\to X$ let $J$ range over the grades
+of compatible subgroup flags, so that $L$ induces $L_J$
+on each grade. With $x$ having caps $[0,T]$, $x_J$ obtained by
+grading $x$ and $y$ any state on $Z$ with lower cap zero,
+\[
+ \begin{split}
+ S(x)&\le\sum_i P(L_i;x)+\frac{\log[X:I]}{\log k},\\
+ \sum_J P(L_J;x_J)&\le S(y)+\mathcal D(L;y,x).
+ \end{split}
+\]
+Neither assertion requires a small defect for the identity
+of $x$.
+\end{lemma}
+\begin{proof}
+First use independent cold registers $Z_i$ and put
+$V=X-\sum L_i Z_i$. For two registers the readings
+$(V,Z_2)$ and $(V,Z_1)$ have entropies $h(X-L_1 Z_1)$ and
+$h(X-L_2 Z_2)$, since the omitted translation is known and
+the extra cold register contributes zero. The triple
+$(V,Z_1,Z_2)$ has entropy $h(X)$. The entropy inequality
+for two readings with a common coordinate
+\cite[Section~D3]{Adelic} gives
+\[
+        h(V)-h(X)\le \sum_{i=1}^2\big(h(X-L_i Z_i)-h(X)\big).
+\]
+Induct by grouping cold registers. The coordinates here are
+taken after invertible relabeling, which fixes the reference
+cold anchor.
+
+Choose representatives of $X/I$. Conditional on $X$, translate
+the cold product by a lift of the difference between $X$ and
+its representative under the surjection $\bigoplus_i Z_i\to I$.
+This preserves the state by lower-cap control
+\cite[Section~D4]{Adelic}. The resulting reading is equivalent
+to the pair consisting of the coset of $X$ and a separate
+reading of the cold product. Hence $h(V)=h(X\bmod I)$.
+This last entropy is at least $-T\log[X:I]$ by grading along
+$I$ and using the upper cap of the quotient
+\cite[Theorem~D.9]{Adelic}. This proves the first inequality.
+
+For the second, subadditivity of defects under composition
+\cite[Lemma~D.4]{Adelic} gives
+\[
+       P(L_J;x_J)
+          \le P(1;y_J)+\mathcal D(L_J;y_J,x_J)
+          = S(y_J)+\mathcal D(L_J;y_J,x_J).
+\]
+The equality uses the preceding cold translation with a
+surjective identity map. Sum over the grades. Length is
+conserved and the sum of defects cannot increase by
+\cite[Theorem~D.9, inequality (D4)]{Adelic}.
+\end{proof}
+
+\subsection{The required accuracy}
+
+Use the numerical choices of Section~\ref{sec:threshold},
+put $\eta_*=(1-\beta_+)/256$, and write
+$H_p=\sum_{j=1}^n\dim(F'_p)^j$. Consider the full band
+with endpoints $-R,R$ and a subdivision into $b$ shorter
+bands as in \cite[Section~7]{Mon}. At a common choice in
+the original packet let $x_0$ be the state on the quotient
+of rank $q$. In packet $i$ let $x_i$ be the corresponding
+state and $y_i$ a capped state on one complex wire. Use the
+label maps $L_i$ dual to the $q$ translated rows in the
+original packet and $L$ dual to evaluation in each receiving
+packet. The short bands are chosen so the transport identifies
+$L_{i,J}$ with $L_J$. Define
+\[
+     E_{\rm tr}=\frac1q\sum_{i,J}
+       \big(P(L_{i,J};x_{0,J})-P(L_J;x_{i,J})\big)_+,
+       \qquad t_+=\max(t,0).
+\]
+This measures only the losses in the direction required
+for the proof.
+
+\begin{proposition}[A sufficient one-sided estimate]\label{prop:budget}
+Suppose the translated rows span a submodule of dyadic
+index $s_k$ in the dual lattice. Assume for some
+$\eta'\ge\eta_*$ and nonnegative errors $E_0,E_i$ that
+\[
+ \begin{split}
+ S(x_0)&\ge 2Rq+\eta'(2H_p-2dq)-qE_0,\\
+ S(y_i)+\mathcal D(L;y_i,x_i)
+       &\le 2R+(3-2\eta_*)2d+E_i .
+ \end{split}
+\]
+If
+\begin{equation}\label{eq:errorbudget}
+ E_0+\frac1q\sum_i E_i+E_{\rm tr}
+             +\frac{2b\log s_k}{q\log k}\le 2\eta_*d ,
+\end{equation}
+then \eqref{eq:finitetest} holds at $p$.
+\end{proposition}
+\begin{proof}
+The grades $J$ here are the $b$ digit subbands, each of the form
+$L_Q/2^jL_Q$ as in \cite[Proposition~7.1]{Mon}, and not the grades
+of a filtration. On each short band, reduction modulo a power of
+two gives index at most $s_k$ on each of the two real copies, by
+Smith normal form. This gives the index term $2b\log s_k$, one
+$\log s_k$ per subband and real copy. Apply the first inequality of
+Lemma~\ref{lem:finite-row} on the grades at $x_0$ and use
+length conservation. Then use the definition of $E_{\rm tr}$
+and the second inequality of the lemma on the receiving side.
+Together these give
+\[
+ S(x_0)\le \frac{2b\log s_k}{\log k}+q E_{\rm tr}
+             +\sum_i\big(S(y_i)+\mathcal D(L;y_i,x_i)\big).
+\]
+If $H_p\le dq$ we are done. Otherwise subtract $2Rq$ and
+use \eqref{eq:errorbudget} to obtain
+\[
+     2\eta_*(H_p/q-d)\le (6-2\eta_*)d,\qquad
+                   H_p/q\le 3d/\eta_*.
+\]
+Our choice of $C$ in Section~\ref{sec:threshold} suffices.
+\end{proof}
+
+For instance it suffices to bound the source error, the mean
+receiving error, the one-sided transfer loss and the index
+term each by $\eta_*d/2$. For the transfer this allows error
+$\eta_*d/(2b)$ per measurement. In the case
+$s_k\le K^{A/b_*}$ and $k\ge K^{1/2}$ the index term is at
+most $4bA/(qb_*)$. Thus for a given band count this part is
+controlled by increasing $b_*$, using Lemma~\ref{lem:orbit}.
+The remaining estimates involve the accuracy of the flag size
+formula, the row into the comparison flag, and transport of
+the measurements. The limiting statements of
+\cite[Theorems~5.2 and 5.5]{Mon} give these for fixed data
+along the sequences used in Proposition~\ref{prop:threshold}.
+They do not give a primitive-recursive scale for
+\eqref{eq:errorbudget}.

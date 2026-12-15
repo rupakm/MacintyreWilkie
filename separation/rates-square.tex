@@ -1,0 +1,1687 @@
+% !TEX root = separation.tex
+\section{The first square at a rate}\label{sec:rates-square}
+
+This section proves the first square of
+Proposition~\ref{prop:central} with explicit unnormalized
+errors. The result is Corollary~\ref{fs:cor:claimD}: for
+$\eta\in(0,1]$ and $k\ge\kappa_F(\lceil1/\eta\rceil)$, with
+$\kappa_F$ elementary and an absolute constant $C_F$,
+\begin{itemize}
+\item[(SQ1)] on $I_0=[\frac14,\frac34]$ (width $T'=\frac12$):
+$m_2'\preceq_\eta A^{\pm\prime}\preceq_\eta R_2'$; the four
+edges are saturated with increment $T'$ up to $\eta$;
+$A^{+\prime}\wedge A^{-\prime}\simeq_\eta m_2'$ and
+$A^{+\prime}\vee A^{-\prime}\simeq_\eta R_2'$; all four nodes
+are pure up to $\eta$; and $\hD_s(A^{-\prime},A^{+\prime})$,
+$\hD_s(A^{+\prime},A^{-\prime})$ agree with their chords up
+to $\eta$;
+\item[(SQ2)] on $[0,1]$: $A^\pm$ are pure up to $\eta$, and
+$D(S_0,A^-),D(A^-,S_0),D(S_1,A^+),D(A^+,S_1)\le C_F$.
+\end{itemize}
+The main step is a quantitative form of the proof of
+\cite[Theorem~F.8, p.~140]{Adelic} (Theorem~\ref{fs:thm:F8}).
+Every step of that proof is exact except the uses of
+\cite[Lemma~F.5, p.~139]{Adelic}, whose constant is that of
+a stated non-asymptotic result. The crossing step is taken
+from the proof of Theorem~F.8 with the crossing bound (U) of
+Section~\ref{sec:readings}; together with the cancellation of
+the quantum translation it costs twice the displacement of the
+tests. With
+\cite[Proposition~F.12, p.~144]{Adelic} this gives
+$d(a,m)\ge T\sqrt r-(2\CP+2\CS+2\Cm)$. The metric formula
+(D7) and Lemmas~\ref{lem:ordercost}, \ref{lem:d7rate}
+and~\ref{lem:purecost} are not used. The passage to $I_0$
+uses the ghost geodesic of Section~\ref{sec:rates-ghost},
+under the convention (GC). The constants of
+Section~\ref{fs:sec:abs} are absolute in the sense of
+Remark~\ref{rd:rem:effective}: they exist by stated
+non-asymptotic results of \cite{Adelic}, or by stated $O(1)$
+results by (RC) and
+Lemma~\ref{rd:lem:btransfer}, and their values are not
+computed. The tail constants are absolute by (T).
+
+\subsection{Setting}\label{fs:sec:setting}
+
+We use the units of \cite[Section~D2]{Adelic}. Here $k\ge3$,
+$r=\log k$ (written $r_0$ in Section~\ref{sec:rules}), and $K$
+is the power of two in $[k,2k)$. Put
+\[
+ \lambda=\sqrt{\log K},\qquad r\le\lambda^2<r+\log2<r+1 .
+\]
+Normalized quantities are $\hd=d/\sqrt r$, $\hD=D/r$ and
+$\hl=\ell/r$. We write $x\preceq_\eta y$ for $\hD(x,y)\le\eta$,
+and $x\simeq_\eta y$ when both directions hold. For a cap
+interval $[l,u]$ we put $T=u-l$, and $c_t$ is the anchor at
+temperature $t$. Write $\sigma=\log2$. An assertion at
+precision $\eta=1/j$ past a threshold primitive recursive in
+$j$ is an assertion up to $\doteq$ in the sense of
+Section~\ref{sec:rules}.
+
+\paragraph{Objects.} All objects are pad points on real
+wires. The caps are $[0,1]$ unless stated otherwise.
+\begin{itemize}
+\item $m$ is the real Maxwell marker \cite[p.~128]{Adelic},
+and $m_2=m\otimes m$ is the complex marker.
+\item $R$ is the real activation (query $x$, one wire), and
+$R_2=R\otimes R$.
+\item $A^+$ is the complex activation (query $x+\ii y$, two
+wires), and $A^-=\varsigma A^+$. Here $\varsigma$ negates the
+label of the second wire \cite[Section~F8, p.~146]{Adelic}.
+\item $p$ is the step (cold below position $0$, hot at and
+above $0$) on the relevant wires.
+\item $M=A^+\wedge A^-$ and $J=A^+\vee A^-$ are the ordinary
+comparator outputs.
+\item $L_{\rm st}$ and $U_{\rm st}$ are the stops of
+\cite[Section~G5, p.~167]{Adelic}: barycenters of $g_sm_2$ for
+$s$ uniform on $[Ck,(C+1)k]$ and on $[-(C+1)k,-Ck]$,
+respectively. $S=(S_0,S_1)$ is the clamped pair obtained from
+$(A^-,A^+)$.
+\end{itemize}
+The frequency list $\Lambda$ consists of $2\pi\ii m/k$ for
+$-K/2<m<K/2$, each taken twice, together with $m=\pm K/2$, each
+taken once \cite[p.~141]{Adelic}. It is symmetric, and
+$|w|\le\pi K/k<2\pi$ for every entry. The lists $\Lambda/2$ and
+$\Lambda/(2\ii)$ are also symmetric and bounded by $2\pi$. For a
+state $x$ with a quantum ghost $g$ at the upper test
+temperature $u$, put
+$\disp_x(z;\mu)=d(x\otimes g,\Phi_z(\mu)(x\otimes g))$, where
+$\Phi_z(\mu)=\exp(kwz)$ \cite[Section~F3]{Adelic}. We write
+$\frc$ for the fractional part.
+
+\begin{convention}[Finite bands and inner limits]\label{fs:conv:FB}
+Fix $k$. For a base object $x$ (marker, activations, step,
+stops) and a band radius $n$, let $x_n=\rho_nx$ be its
+canonical restriction \cite[Section~E1]{Adelic}. Derived
+objects at band $n$ (comparator outputs, slices with band
+anchors $c_t$, products, central shifts) are computed by the
+finite operations of \cite[Sections~D6 and~E4]{Adelic} from
+these restrictions. Every inequality below is proved at each
+large $n$. Its constants do not depend on $n$, and it may
+contain terms $o_n(1)$ coming only from the inputs
+(FS\ref{fs:P:F11}), (FS\ref{fs:P:F12}) and from the
+convergence of pad lengths. It therefore holds for inner upper
+limits $n\to\infty$. Lengths of finite states are
+\emph{absolute}, with $\ell(c_t)=tL$. Pad lengths are
+$\ell(x)=\lim_n(\ell(x_n)-\ell(p_n))$ \cite[p.~115]{Adelic}.
+Differences of lengths are the same in both conventions. By
+\cite[Section~E8, full band convention, item~2, p.~129]{Adelic}
+(circuit outputs and canonical representatives have the same
+defects, distances and length differences in the inner limit),
+the inner limits are those of the pad objects $M,J$, of the
+slices $m_2',A^{\pm\prime},R_2'$, and so on. This is the
+convention of Section~\ref{sec:rules}.
+\end{convention}
+
+\begin{definition}[Purity error]\label{fs:def:pe}
+For a finite state $x$ with caps $[l,u]$ on a register of log
+cardinality $L$, put
+\[
+ \pe(x)=\sup_{0\le\theta\le1}\bigl|D(x,c_{l+\theta T})-(1-\theta)\,
+ (\ell(x)-lL)\bigr| .
+\]
+For pad objects, $\pe$ denotes the inner upper limit. Then
+``$x$ pure up to $\eta$'' in the sense of
+Section~\ref{sec:rules} (``Saturation and clipping'') means
+$\pe(x)/r\le\eta$.
+\end{definition}
+
+\subsection{Statements cited}\label{fs:sec:cited}
+``Text'' means a displayed assertion in running prose of
+\cite{Adelic} that is not a step of a proof. Items marked
+[exact] are non-asymptotic identities or inequalities at
+fixed $k$ on finite registers or on the pad.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(FS\arabic{enumi})}
+\item\label{fs:P:D23} [exact] \emph{Sections~D2--D4},
+pp.~101--106. The anchor line satisfies
+$d(c_s,c_t)^2=L(t-s)^2$, and label permutations act by
+isometries fixing it (p.~101). The relation (D2) holds:
+$d(a+s,b)^2=d(a,b)^2+2s(\ell(a)-\ell(b))+Ls^2$. Readings depend
+only on the partition into fibers (p.~102). The entropy
+$h_x(S)$ is convex and $\sqrt{L_S}$-Lipschitz,
+$h_{c_t}(S)=-tH(S)$, entropies of separate readings add on
+products, and $h(S)+h(T)\ge h(S,T)$ for disjoint coordinates
+(p.~103). For \emph{Definition~D.3} (p.~104),
+$D(y,x)=e_1(x\to y)\ge0$ is convex on pairs and
+$D(y,x)-D(x,y)=\ell(y)-\ell(x)$. \emph{Lemma~D.4} (p.~104)
+gives composition, rows and columns. Further:
+\emph{Definition~D.5} and control rule~1 (pp.~104--105);
+\emph{Proposition~D.6}, (D3): $d_{\rm disp}^2\le2(u-l)e_f(x\to
+y)$ for $(X,Y)\mapsto(X,Y-fX)$; the text after it,
+$D(c_l,x)=D(x,c_u)=0$ and $lL\le\ell(x)\le uL$ (p.~106); and
+\emph{Example~D.7}, $D(c_t,c_s)=L\max\{t-s,0\}$ (p.~106).
+\item\label{fs:P:D6} [exact] \emph{Section~D6}, pp.~106--109.
+The flow $F_s$ toward a reading is nonexpansive. Grading is
+nonexpansive, conserves total length, and satisfies
+$\ell(x_Q)=-h_x(Q)$ (p.~107). \emph{Theorem~D.9} (p.~108), (D4):
+graded factors inherit the caps, and $e_{f_Q}+e_{f_K}\le e_f$.
+The comparator paragraph (p.~109), (D5):
+$\ell(\text{lower})=\ell(a)-D(a,b)$ and
+$\ell(\text{higher})=\ell(b)+D(a,b)$; a tighter lower cap
+passes to the higher output and a tighter upper cap to the
+lower output. Grading fixes products already split in its
+coordinates (Section~E1, p.~115).
+\item\label{fs:P:D7} [exact] \emph{Section~D7} text (p.~109):
+simultaneous central shifts preserve defects. ``Averaging''
+(p.~110): Jensen's inequality for barycenters.
+\item\label{fs:P:E1} \emph{Section~E1} text (pp.~115--116).
+The pad length is defined relative to the step $p$. High tails
+above $j$ give $\ell(x)\ge\ell(p_j)-O(1)$; low tails below $j$
+give $\ell(x)\le\ell(p_j)+O(1)$; both tails at $j$ give
+$d(x,p_j)=O(1)$. ``With fixed cap and tail bounds all
+constants here are independent of $j$.''
+\item\label{fs:P:E8slice} \emph{Proposition~E.8} (p.~122):
+temperature slicing is comparison with $c_h$ on canonical
+restrictions, is nonexpansive into the product of the two
+pads, and tensorizes. \emph{Lemma~E.9} (p.~123): tails pass
+through comparator outputs, and the last paragraph of its
+proof includes temperature slices.
+\item\label{fs:P:E10} [exact] \emph{Proposition~E.10} (p.~124).
+$D_s(a,b)=\lim_nD(\rho_na-s,\rho_nb)$ is a supremum over bands.
+(E2): $D_0(a,b)=\ell(a)-\ell(a_-)=\ell(a_+)-\ell(b)$. For fixed
+$s$, $D_s$ is convex in the pair, additive
+on tensor products, and satisfies $D_{s+t}(a,c)\le
+D_s(a,b)+D_t(b,c)$. Through temperature slicing the sum of the
+output defects is at most the input defect.
+The proof (p.~125) also gives convexity and monotonicity in $s$.
+Each finite defect is convex along the shift geodesic,
+nonnegative and zero beyond the cap width. It is therefore
+nonincreasing for $s\ge0$. The supremum preserves both
+convexity and this order inequality.
+\item\label{fs:P:E12} \emph{Section~E6} text (p.~125):
+comparison and slicing preserve the Maxwell condition.
+\emph{Lemma~E.12} (p.~125), (E3): a localized Maxwell state of
+real dimension $m$ and width $T$ has self-defect
+$\frac m2T\log2$. Its proof (p.~126) identifies the two
+outputs on $(a,a)$ as $g_{\pm\log\sqrt2}a$ and gives the estimate
+\[
+ 2d(a,g_ta)^2\le mT^2\log(1+4\sinh^2t).
+\]
+Sign invariance gives $(-1)\cdot a=a$.
+\item\label{fs:P:E13} \emph{Theorem~E.13} (p.~126): the
+activation has high tails above $0$ and low tails below $-2R$,
+$R=\lceil4k\rceil$, ``with uniform constants''. Marker
+(p.~128): both tails at $0$, $d(m,p)=O(1)$ and $\ell(m)=O(1)$
+uniformly in $k$.
+\item\label{fs:P:E8} \emph{Section~E8} (pp.~129--130): the full
+band convention (item~2). ``Comparison with steps'': for a
+Maxwell marker, $g_tm$ has both tails at
+$\lfloor t/\log2\rfloor$ uniformly in real $t$. ``Triangular
+changes'' (p.~130).
+\item\label{fs:P:F2} \emph{Lemma~F.2} (p.~134) and the text
+after it: at a reference state with all labels read at the
+ghost temperature, displacement is at most the drift. Text in
+Section~F3 (p.~137): the drift of $\Phi_z$ is at most
+$\sqrt2\|wz\|_2$.
+\item\label{fs:P:F5} \emph{Lemma~F.5} (p.~139). For a state
+with lower cap $l$, ghost at $u\ge l$, bounded symmetric
+frequencies, bounded $z$ determined by a statistic $T$, and
+bounded $l,u$, the displacement at replica level one is at
+most $C+C\sqrt{H(T)}$.
+After flowing toward the reading of $T$ for time $u-l$ it is
+at most $C$. The text after the lemma (p.~139) adds two
+variants: flow toward a coordinate reading with the ghost fixed
+does not increase phase displacement and preserves lower
+control, and a refinement of $T$ works equally well.
+\item\label{fs:P:F6} \emph{Lemma~F.6} (p.~139): the cyclic
+crossing geodesics.
+\item\label{fs:P:F11} \emph{Proposition~F.11} (p.~143) and the
+display after it (p.~144): $\ell(a)\le Tr+O(1)$ and
+$d(a,p)\le T\sqrt r+O(1)$ for the activation.
+\item\label{fs:P:F12} \emph{Proposition~F.12} (p.~144): for
+uniformly bounded symmetric frequencies, the displacement of
+the activation by $\Phi_z$ is $O(1)$ in the upper limit over
+the band radius, uniformly in $k$.
+\item\label{fs:P:B12} \emph{Theorem~B.12} (p.~39): squared
+distances of centered tensor factors add.
+\item\label{fs:P:G5} \emph{Section~G5} text (p.~167): the stops,
+and the choice of $C$.
+\item\label{fs:P:ghost} A quantum register at temperature $t$
+is $Q(kt)$ (Section~F1, p.~133), and for states $y_0,y_1$ the
+path $t\mapsto\chd(y_0,y_1)(t)\otimes g_{(1-t)u_0+tu_1}$ is the
+geodesic of products from $y_0\otimes g_{u_0}$ to $y_1\otimes
+g_{u_1}$. This is Theorem~\ref{gg:thm:main}, proved from
+\cite[Theorem~B.13(1), p.~41]{Adelic} and the text of
+Sections~D1, D2 and F1 under the convention (GC). The proof of
+\cite[Theorem~F.14]{Adelic} (p.~147, clipping paragraph) uses
+it in the form ``interpolate the ghost \dots; displacement is
+convex during the interpolation''.
+\end{enumerate}
+Two passages of the proof of \cite[Theorem~F.8]{Adelic}
+(p.~141) are also used: the Fourier relabeling, which is an
+elementary fact re-proved in Step~3 below, and the crossing
+paragraph (Step~4), which is the crossing bound (U).
+
+\subsection{Absolute constants}\label{fs:sec:abs}
+Apply Lemma~\ref{rd:lem:btransfer} to the quantities in
+(RC)(2). For (K1)--(K3) this gives the following absolute bounds
+beyond a common threshold.
+\begin{itemize}
+\item[(K1)] $\CP$ (FS\ref{fs:P:F12}):
+$\limsup_n\disp_{a_n}(z;\mu)\le\CP$ for $a\in\{R,A^+\}$ with
+their queries and $\mu\in\{\Lambda,\Lambda/2,\Lambda/(2\ii)\}$.
+\item[(K2)] $\CL,\CDi$ (FS\ref{fs:P:F11}): for $a\in\{R,A^+\}$
+on $[0,1]$, $\ell(a)-\ell(p)\le r+\CL$ and
+$d(a,p)\le\sqrt r+\CDi$.
+\item[(K3)] $\Cm$ (FS\ref{fs:P:E13}): $d(m,p)\le\Cm$ and
+$|\ell(m)-\ell(p)|\le\Cm$.
+\item[(K4)] Tail constants (FS\ref{fs:P:E13}, FS\ref{fs:P:E8})
+of the activations, of the marker and its dilates, and of their
+images under at most three comparisons and slices
+(FS\ref{fs:P:E8slice}). Through (FS\ref{fs:P:E1}) they give
+$\Ct$, $\Ct'$ and $\Cm'$, defined in Lemma~\ref{fs:lem:tails}.
+By (T) the tail constants are absolute without
+transfer.
+\item[(K5)] $\CS$ and $\CSo$: the constants of
+\cite[Lemma~F.5]{Adelic} for $|w|\le2\pi$, $|z|\le2$ and
+$0\le l\le u\le1$. $\CS$ is the constant after the flow; $\CSo$
+is the constant $C$ in $C+C\sqrt{H(T)}$. The lemma is
+non-asymptotic, so these are uniform constants.
+\end{itemize}
+$k_{\rm abs}\ge3$ is the largest of the transfer thresholds.
+Explicit constants are $\sigma=\log2$ (FS\ref{fs:P:E12}),
+$\Cdr=4\sqrt2\,\pi$ (FS\ref{fs:P:F2}, with $|w|<2\pi$ and
+$|z|\le2$), $\varepsilon=\sqrt{6\log2}$ and
+$\varepsilon'=\sqrt{\tfrac32\log2}$. We write
+\[
+ c_{\rm ref}=\CSo(1+\sqrt{\log2}),\quad
+ c_{\rm car}=\CSo(1+\sqrt{2\log2}),\quad
+ \Delta_1=2(\CP+\CS) .
+\]
+The factor $2$ in $\Delta_1$ is the cost of the crossing step in
+Theorem~\ref{fs:thm:F8}(a).
+
+\begin{lemma}[Tail constants]\label{fs:lem:tails}
+There are absolute $\Ct,\Ct',\Cm'$, functions of the constants
+in (K4) (absolute by (T)), with the following properties for $k\ge k_{\rm abs}$.
+\begin{enumerate}
+\item If $x,y$ are localized with caps $[0,1]$, $x$ has low
+tails below $j$ and $y$ has high tails above $j$, all with
+constants from (K4), then $D(x,y)\le\Ct$. In particular
+$D(p,a),D(m_0,a)\le\Ct$ for $a\in\{R,A^\pm\}$ and the
+corresponding marker $m_0\in\{m,m_2\}$. Moreover
+$D(g_sm_2,a)\le\Ct$ for $s\ge0$, and $D(a,g_sm_2)\le\Ct$ for
+$s\le-(2R+1)\log2$.
+\item The same holds on $I_0$ with $\Ct'$ for the slices
+$x',y'$. Also $d(m',p')\le\Cm'$, where $p'$ is the step on
+$I_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In each case one of $x,y$ is of marker type and has both tails
+at $j$, by Lemma~E.9. If it is $x$, use
+$D(x,y)=\ell(x)-\ell(x\wedge y)$ from (E2). The lower output
+$x\wedge y$ has high tails above $j$, since both inputs do.
+Hence $\ell(x\wedge y)\ge\ell(p_j)-C_1$ by (FS\ref{fs:P:E1}),
+while $\ell(x)\le\ell(p_j)+C_1$. If it is $y$, as in
+$D(a,g_sm_2)$ with $s\le-(2R+1)\log2$, where $a$ has high tails
+only above $0>j$, use the dual form $D(x,y)=\ell(x\vee
+y)-\ell(y)$ of (E2). The higher output $x\vee y$ has low tails
+below $j$, since both inputs do, so $\ell(x\vee y)\le
+\ell(p_j)+C_1$, while $\ell(y)\ge\ell(p_j)-C_1$. Put
+$\Ct=2C_1$. For the dilates use the uniform tails of
+(FS\ref{fs:P:E8}) at $j=\lfloor s/\log2\rfloor$. High tails
+above $0$ imply high tails above $j\ge0$. Low tails below $-2R$
+imply low tails below $j\le-2R$. On $I_0$ the slices keep their
+tails by Lemma~E.9 applied to slices. The anchor $c_{1/4}$
+(resp.\ $c_{3/4}$) is the cold (resp.\ hot) extreme anchor of
+the narrower pad, so it splits off at every position. The last
+assertion is ``both tails at $j$ give $d(x,p_j)=O(1)$'' of
+(FS\ref{fs:P:E1}).
+\end{proof}
+
+\subsection{Exact rules on a finite band}\label{fs:sec:rules}
+
+Throughout this subsection $a,b,c$ are states in the anchor
+parallel set on like label groups, with caps in $[l,u]$ and
+$T=u-l$. A state is \emph{sign-invariant} if $(-1)\cdot x=x$.
+Restrictions of Maxwell pad points are sign-invariant. Label
+negation is integral and commutes with restriction, and
+$(-1)\cdot x=x$ for Maxwell $x$ by (FS\ref{fs:P:E12}). The
+finite comparator is equivariant under simultaneous integral
+changes, so outputs of sign-invariant inputs are
+sign-invariant. Anchors are sign-invariant.
+
+\begin{lemma}[Lattice rules]\label{fs:lem:rules}
+For sign-invariant $a,b,c$:
+\begin{enumerate}
+\item (join and meet rules) $D(a\vee b,c)\le D(a,c)+D(b,c)$ and
+$D(c,a\wedge b)\le D(c,a)+D(c,b)$;
+\item (arrows into joins, out of meets) $D(a,a\vee b)\le
+2D(a,a)+D(b,b)$ and $D(a\wedge b,a)\le2D(a,a)+D(b,b)$, and
+likewise with the roles of $a$ and $b$ exchanged;
+\item (identities) $D(a,b)-D(b,a)=\ell(a)-\ell(b)$,
+$\ell(a\wedge b)=\ell(a)-D(a,b)$, $\ell(a\vee b)=\ell(b)+D(a,b)$,
+and $\ell(a\wedge b)+\ell(a\vee b)=\ell(a)+\ell(b)$;
+\item (triangle and shifts) $D(a,c)\le D(a,b)+D(b,c)$;
+$D(a-s,b)=D(a,b+s)$; $s\mapsto D(a-s,b)$ is convex and
+nonincreasing on $s\ge0$;
+\item (caps) if $a$ has caps $[l,u]$ then $D(c_l,a)=D(a,c_u)=0$,
+$D(a,c_l)=\ell(a)-lL$, and $D(a,c_t)\le\frac{u-t}{T}(\ell(a)-lL)$
+for $t\in[l,u]$;
+\item (self-defects) $D(a\vee b,a\vee b),D(a\wedge b,a\wedge
+b)\le3(D(a,a)+D(b,b))$;
+\item (comparators) for states $a,b,a',b'$ with caps in a common
+interval, $D(a'\vee b',a\vee b)+D(a'\wedge b',a\wedge b)\le
+D(a',a)+D(b',b)$; no sign invariance is needed.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The higher output is the kernel graded factor for the
+diagonal $K\subset X\times X$ (FS\ref{fs:P:D6}). The column map
+$c\to a\otimes b$, $w\mapsto(w,w)$, has defect at most
+$D(a,c)+D(b,c)$ by Lemma~D.4. It carries $c$, graded entirely
+in kernel degree, into $K$. So (D4) gives $e(c\to a\vee b)\le
+e(c\to a\otimes b)$, and $e_1(c\to a\vee b)=D(a\vee b,c)$. For
+the meet, the row map $(u,v)\mapsto u-v$ factors through the
+difference quotient. By Lemma~D.4 its defect is at most
+$D(c,a)+D(c,(-1)b)=D(c,a)+D(c,b)$, and (D4) with the target
+entirely in quotient degree descends it to $a\wedge b$.
+
+(2) Apply (D4) to the identity of $y=a\otimes b$, with source
+flag the diagonal and target flag trivial (everything in kernel
+degree). This gives $e(y_K\to y)\le D(y,y)=D(a,a)+D(b,b)$, using
+additivity on products. The projection $y\to a$ has defect
+$D(a,a)$, since the entropies of separate readings add and $b$
+is a spectator. Compose with Lemma~D.4. For the meet, compose
+the inclusion $u\mapsto(u,0)$ (defect $D(a,a)$) with the
+quotient arrow $y\to y_Q$. Its defect is at most $D(y,y)$ by
+(D4) with the source entirely in quotient degree. For $b$ the
+composite is $-1$; use sign invariance.
+
+(3) The first identity is the text after Definition~D.3. The
+others are (D5) and its sum. (4) Lemma~D.4; simultaneous shifts
+preserve defects (FS\ref{fs:P:D7}); convexity of $D$ on pairs
+along the geodesic $s\mapsto(a-s,b)$; and nonnegativity with
+vanishing at $s\ge T'$ for the relevant cap widths. (5) The
+text after Proposition~D.6. The lower output of $(a,c_l)$ has
+caps $[l,l]$, so its length is $lL$. The last inequality is
+convexity in $t$ along the anchor line, between the values at
+$t=l$ and $t=u$. (6) Apply (1) with $c=a\vee b$ and then (2);
+dually for the meet.
+
+(7) The identity of $X\times X$ from $a\otimes b$ to
+$a'\otimes b'$ is the column of the two coordinate projections.
+Each projection is a row with components the identity and the
+zero map, and the zero map has defect zero. So Lemma~D.4 bounds
+the defect of the identity by $D(a',a)+D(b',b)$. Grade both pairs
+by the diagonal kernel $K$ (FS\ref{fs:P:D6}). The identity
+preserves the flag and induces the identity on the kernel, whose
+graded factors are the higher outputs, and on the difference
+quotient, whose graded factors are the lower outputs. Since all
+states have caps in a common interval, (D4) bounds the sum of the
+two induced defects by the defect of the identity. With $a=a'$,
+$b=b'$ this improves (6) to $D(a\vee b,a\vee b)+D(a\wedge
+b,a\wedge b)\le D(a,a)+D(b,b)$.
+\end{proof}
+
+\begin{lemma}[One step]\label{fs:lem:onestep}
+$2s\,(D(a-s,b)-D(b,b))\le d(a,b)^2$ for $s>0$.
+\end{lemma}
+
+\begin{proof}
+This is Lemma~\ref{go:lem:cond1}. Compare $(a,b+s)$ with
+$(b,b)$ in parallel and let $w,b'$ be the higher outputs. Joint
+contraction (grading is nonexpansive) and (D2) give
+$d(w,b')^2\le d(a,b)^2+Ls^2$ and
+$d(w,b')^2=d(w-s,b')^2+2s(\ell(w-s)-\ell(b'))+Ls^2$. By (D5),
+$\ell(w-s)-\ell(b')=D(a-s,b)-D(b,b)$.
+\end{proof}
+
+\begin{lemma}[Signed swap]\label{fs:lem:swap}
+For sign-invariant $x,y$ with caps in an interval of width $T$,
+\[
+ d(x,y)\le2\sqrt{T\,D(y,x)}+\sqrt{T\,D(x,y)}\le
+ 3\sqrt{T\max\{D(x,y),D(y,x)\}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf A:(X,Y)\mapsto(X,Y-X)$ and $\mathsf
+B:(X,Y)\mapsto(X+Y,Y)$ on $z=x\otimes y$. Then $\mathsf
+{ABA}(X,Y)=(Y,-X)$. By (D3), $d(z,\mathsf Az)\le\sqrt{2TD(y,x)}$
+and $d(z,\mathsf Bz)\le\sqrt{2TD(x,(-1)y)}=\sqrt{2TD(x,y)}$.
+Since the maps are isometries, $d(z,\mathsf{ABA}z)\le
+2d(z,\mathsf Az)+d(z,\mathsf Bz)$. Finally $\mathsf{ABA}z=
+y\otimes(-1)x=y\otimes x$, and $d(x\otimes y,y\otimes
+x)^2=2d(x,y)^2$ by (FS\ref{fs:P:B12}); the states are
+sign-invariant, hence centered.
+\end{proof}
+
+\begin{lemma}[Monge with errors]\label{fs:lem:monge}
+Let $a,b,u,v$ be sign-invariant with caps in a common interval.
+Put $\delta_1=d(a\wedge b,a)$, $\delta_2=d(a\vee b,b)$,
+$\delta_3=d(v\wedge u,u)$, $\delta_4=d(v\vee u,v)$ and
+$D_{\max}=\sqrt{d(a,v)^2+d(b,u)^2}$. Then
+\[
+ d(a,u)^2+d(b,v)^2\le d(a,v)^2+d(b,u)^2
+ +2(\delta_1+\delta_2+\delta_3+\delta_4)D_{\max}
+ +(\delta_1+\delta_3)^2+(\delta_2+\delta_4)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+The comparator is a linear change followed by grading
+(Section~E4a), so it is nonexpansive on pairs:
+$d(a\wedge b,v\wedge u)^2+d(a\vee b,v\vee u)^2\le D_{\max}^2$.
+Then $d(a,u)\le d(a\wedge b,v\wedge u)+\delta_1+\delta_3$, and
+likewise for $(b,v)$. Square and add.
+\end{proof}
+
+\begin{lemma}[Chord from purity]\label{fs:lem:chord}
+Let $x,y$ have caps $[l,u]$ and $0\le s\le T$. Then
+\[
+ \bigl(1-\tfrac sT\bigr)(\ell(x)-\ell(y))-\pe(x)-\pe(y)\ \le\
+ D(x-s,y)\ \le\ \bigl(1-\tfrac sT\bigr)D(x,y).
+\]
+No order between $x$ and $y$ is assumed.
+\end{lemma}
+
+\begin{proof}
+Upper bound: convexity in $s$, and $D(x-T,y)\le
+D(x-T,c_l)+D(c_l,y)=0$ by the caps. Lower bound: put
+$z=(x-s)\vee c_l$. It has caps $[l,u-s]$, because the higher
+output inherits the tighter lower cap and the common upper cap
+is $u-s$. By the join rule with $D(c_l,y)=0$, $D(x-s,y)\ge
+D(z,y)$. By the meet rule with $D(z,c_{u-s})=0$, $D(z,y)\ge
+D(z,y\wedge c_{u-s})$. This is at least $\ell(z)-\ell(y\wedge
+c_{u-s})$ by Lemma~\ref{fs:lem:rules}(3) and nonnegativity. Now
+$\ell(z)=lL+D(x-s,c_l)=lL+D(x,c_{l+s})\ge lL+(1-\frac
+sT)(\ell(x)-lL)-\pe(x)$, and $\ell(y\wedge c_{u-s})=\ell(y)-
+D(y,c_{u-s})\le lL+(1-\frac sT)(\ell(y)-lL)+\pe(y)$.
+\end{proof}
+
+\begin{lemma}[Transfer of purity]\label{fs:lem:puretransfer}
+$\pe(y)\le\pe(x)+2\max\{D(x,y),D(y,x)\}$.
+\end{lemma}
+
+\begin{proof}
+By the triangle inequality in both directions,
+$|D(y,c_t)-D(x,c_t)|\le\max\{D(x,y),D(y,x)\}$, and
+$|\ell(y)-\ell(x)|\le\max\{D(x,y),D(y,x)\}$ by the identity.
+\end{proof}
+
+\subsection{A quantitative Theorem F.8}\label{fs:sec:F8}
+
+Let $x$ be a state on a finite band, in the limit of
+\cite[Section~D2]{Adelic}, with lower cap $l$ and $W\le2$ real
+wires. Let there be $s\le W$ tests on distinct wires $w_i$.
+Test $i$ uses the query $z_i=\frc(X_{w_i})+\tau_i\frc(X_{w'_i})$,
+where either $\tau_i=0$ or $w'_i$ is an untested wire, and
+$|\tau_i|\le1$. Its ghost is at $u>l$, and its list is
+$\Lambda$. Put $\delta_i=\disp_x(z_i;\Lambda)$, $L=s\log K$,
+$T=u-l$ and
+\[
+ \Delta=\sum_{i=1}^s(\delta_i+\CS).
+\]
+$J_0$ is the block of positions $-\log_2K,\dots,-1$ on the
+tested wires, and $q$ is the reading of all lower positions on
+the tested wires and of all positions on untested wires. $p$ is
+the step with $l$ and $u$.
+
+\begin{theorem}[Quantitative Theorem~F.8 and Corollary~F.9]\label{fs:thm:F8}
+\begin{enumerate}
+\item[(a)] $d(x,p)\ge T\sqrt L-2\Delta$.
+\item[(b)] If $x,y$ both have lower cap $l$, with displacements
+$\delta_i^x,\delta_i^y$, put $\Delta_{\rm mid}=\sum_i(\frac12
+(\delta_i^x+\delta_i^y)+\CS)$. Then
+\[
+ d(x,y)^2\le2d(x,p)^2+2d(y,p)^2-4\bigl(T\sqrt L-2\Delta_{\rm
+ mid}\bigr)_+^2 .
+\]
+\item[(c)] Suppose $x$ also has upper cap $u$. Grade $x$ with
+quotient $q$ and keep the kernel; in that kernel take the
+quotient $J_0$. The resulting residue $x_J$ satisfies
+$uL-2\sqrt L\,\Delta\le\ell(x_J)\le uL$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (flow).} Let $x_t$ and $p_t$ be the flows toward
+$q$ for time $t\ge T$. Flow is nonexpansive (FS\ref{fs:P:D6}),
+so $d(x_t,p_t)\le d(x,p)$. In $p_t$ the block $J_0$ stays at $l$
+because $p$ is split, so $h_{p_t}(J_0)=-lL$
+(FS\ref{fs:P:D23}). The flow preserves lower control
+(FS\ref{fs:P:F5}, variant).
+
+\emph{Step 2 (removing $z-j/K$).} Let $j_i\in[0,K)$ be the
+integer read by the block on wire $w_i$. Then $z_i-j_i/K$ is a
+function of $q$ with $|z_i-j_i/K|\le1/K+1\le2$. By Lemma~F.5
+(second assertion, with the refinement variant),
+$\disp_{x_T}(-(z_i-j_i/K);\Lambda)\le\CS$. By the monotonicity
+variant this persists for $t\ge T$. Likewise
+$\disp_{x_t}(z_i;\Lambda)\le\delta_i$. Since
+$\Phi_{j_i/K}=\Phi_{z_i}\Phi_{-(z_i-j_i/K)}$ and the gates are
+isometries, $\disp_{x_t}(j_i/K;\Lambda)\le\delta_i+\CS$.
+
+\emph{Step 3 (Fourier).} Index the positions of $\Lambda$ by
+$(m\bmod K,\beta)\in\Z/K\times\{0,1\}$. Each residue occurs
+exactly twice, with the endpoints $\pm K/2$ giving the two
+copies of $K/2$. Since $j_i$ is an integer,
+$\exp(k\cdot\frac{2\pi\ii m}k\cdot\frac{j_i}K)=\chi_{j_i}(m)$
+depends only on $m\bmod K$. The discrete Fourier transform
+$\mathcal F$ on $\C^K$ satisfies $\mathcal
+F\operatorname{diag}(\chi_j)\mathcal F^{-1}=(\text{cyclic shift
+by }j)$. The relabeling and $\mathcal F$ are unitaries on the
+ghost. They fix the quantum ghost \cite[p.~141]{Adelic} and act
+isometrically. So the translation by $j_i$ on a cyclic quantum
+register of size $K$ has displacement at most $\delta_i+\CS$.
+With $s$ separate ghosts and the product metric, the joint
+translation by $J_0$ has displacement at most $\Delta$.
+
+\emph{Step 4 (crossing to a classical anchor).} This is the
+crossing paragraph of the proof of \cite[Theorem~F.8,
+p.~141]{Adelic}, used under the crossing bound (U). Tensor with fresh
+classical anchors at $l$, and translate them by the same digits.
+By control rule~1 (lower cap) this has zero displacement.
+Lemma~F.6(1), with $X$ the fresh register, $Y$ the ghost and
+$b=c=u$, gives a ray of products on which the displacement of
+the simultaneous translation is convex and bounded. Hence it is
+nonincreasing, so at $h=u$ the simultaneous translation has
+displacement at most $\Delta$. At $h=u$ cancel the quantum
+translation. This costs its displacement on the current state,
+which is again at most $\Delta$ by Step~3, since the ghost and the
+gates on it are untouched by the ray. Result:
+on $y=x_t\otimes(\text{fresh classical anchor at }u\text{ with
+label }T_0)$, the translation $\tau:T_0\mapsto T_0+J_0$ has
+$d(y,\tau y)\le2\Delta$. The crossing adds no constant; the
+cancellation doubles $\Delta$, as in the crossing bound (U) and in
+Lemma~\ref{lem:thetaunique}.
+
+\emph{Step 5 (entropy).} On $y$: $h(J_0)+h(T_0)=h(J_0,T_0)\le
+h(J_0+T_0)+h(T_0)$, by additivity on the product and
+subadditivity after the invertible change
+$(J_0,T_0)\mapsto(J_0+T_0,T_0)$ (FS\ref{fs:P:D23}). Since $\tau$
+is a label permutation, $h_y(J_0+T_0)=h_{\tau y}(T_0)\le
+h_y(T_0)+\sqrt L\,d(y,\tau y)$. Here $L=H(T_0)=H(J_0+T_0)$, and
+$h_y(T_0)=h_{c_u}(T_0)=-uL$. Hence
+\begin{equation}\label{fs:eq:hJ}
+ h_{x_t}(J_0)\le-uL+2\sqrt L\,\Delta\qquad(t\ge T).
+\end{equation}
+Since $h$ is $\sqrt L$-Lipschitz, $\sqrt L\,d(x,p)\ge\sqrt
+L\,d(x_t,p_t)\ge h_{p_t}(J_0)-h_{x_t}(J_0)\ge TL-2\sqrt
+L\Delta$. This proves (a).
+
+(b) The midpoint $\mu$ of $x,y$ has lower cap $l$, because the
+cap condition is convex. For an isometry $\Phi$,
+$d(\gamma(\theta),\Phi\gamma(\theta))$ is convex along a
+geodesic $\gamma$. So the displacements of $\mu$ are at most
+$\frac12(\delta_i^x+\delta_i^y)$, and (a) gives
+$d(\mu,p)\ge(T\sqrt L-2\Delta_{\rm mid})_+$. The CAT(0)
+inequality is $d(\mu,p)^2\le\frac12d(x,p)^2+\frac12d(y,p)^2-
+\frac14d(x,y)^2$.
+
+(c) Follow the proof of \cite[Corollary~F.9, p.~142]{Adelic}
+with \eqref{fs:eq:hJ}. Let $p_t$ now denote the split projection
+of $x_t$, with its $q$ factor translated back, as in the
+construction of grading (FS\ref{fs:P:D6}). The $J_0$ reading
+ray lies in the closed convex set of split states, so metric
+projection onto that set does not increase $h(J_0)$. Translating
+the $q$ factor does not change $h(J_0)$, because the reading
+involves only the kernel factor. Let $t\to\infty$; $h$ is
+Lipschitz. This gives $h_{x_K}(J_0)\le-uL+2\sqrt L\Delta$. By
+Section~D6, $\ell(x_J)=-h_{x_K}(J_0)$. The upper bound is the
+upper cap of the graded factor (Theorem~D.9).
+\end{proof}
+
+\begin{remark}[What was $o(r)$]\label{fs:rem:F8}
+In \cite[Theorem~F.8]{Adelic} the hypothesis ``passes'' means
+$\delta_i=o(\sqrt r)$, and the conclusion
+$d^2\ge sT^2r-o(r)$ follows from (a), since $L=sr+O(1)$. The
+proof has no other non-quantitative step. The Fourier
+relabeling is exact. The crossing is a monotonicity statement,
+and the cancellation of the quantum translation costs its
+displacement once more, which gives the factor $2$ in (a).
+The entropy inequalities are exact. The only constant is that
+of Lemma~F.5 in Step~2. So the rate is that of the hypothesis.
+With (K1), $\delta_i\le\CP$ for the activations, and the error
+is $O(1)$ unnormalized. This is the bound
+$T-O(1/\sqrt{r_0})$ used in Proposition~\ref{prop:central}. The
+two-wire form with a general $\tau$ is
+Lemma~\ref{lem:thetaunique}.
+\end{remark}
+
+\subsection{Purity from a hot residue; transfer of tests}
+
+\begin{lemma}[Purity from a hot residue]\label{fs:lem:P}
+Let $x$ be a finite state with caps $[l,u]$, and let $p$ be the
+step for $[l,u]$. Grade $x$ and $p$ successively by digit flags
+into residues $x_1,\dots,x_N$ and $p_1,\dots,p_N$, of log
+cardinalities $L_i$. Let $\mathcal H$ be the set of residues on
+which $p$ is hot, together with one further residue $J$ on which
+$p$ is cold, and suppose $\ell(x_J)\ge uL_J-\alpha$. Put
+$\gamma=\ell(x)-\ell(p)-TL_J$. Then
+\[
+ \ell(x)-\ell(p)\ge TL_J-\alpha-D(p,x),\qquad
+ \pe(x)\le\alpha+D(p,x)+\gamma_+ .
+\]
+With $J=\emptyset$ and $\alpha=0$ (flag at $0$ only):
+$\pe(x)\le D(p,x)+|\ell(x)-\ell(p)|$.
+\end{lemma}
+
+\begin{proof}
+Conservation of length gives $\ell(x)=\sum_i\ell(x_i)$ and
+$\ell(p)=\sum_i\ell(p_i)$. The $p_i$ are anchors ($c_u$ or
+$c_l$), since grading fixes split products. Iterated (D4) gives
+$\sum_iD(p_i,x_i)\le D(p,x)$. For each $i$,
+$\ell(x_i)-\ell(p_i)=D(x_i,p_i)-D(p_i,x_i)\ge-D(p_i,x_i)$. So
+$\ell(x)-\ell(p)\ge\ell(x_J)-lL_J-D(p,x)$, which gives the first
+claim. For purity, put $t=l+\theta T$. By (D4) applied to the
+identity arrow from $c_t$ (whose residues are $c_t$),
+$D(x,c_t)\ge\sum_iD(x_i,c_t)$. Each term is nonnegative, and
+$D(x_i,c_t)=\ell(x_i)-\ell(x_i\wedge c_t)\ge\ell(x_i)-tL_i$,
+because the lower output has upper cap $t$. Put
+$\mathrm{def}=\sum_{i\in\mathcal H}(uL_i-\ell(x_i))\ge0$ and
+$\mathrm{exc}=\sum_{i\notin\mathcal H}(\ell(x_i)-lL_i)\ge0$.
+Then $D(x,c_t)\ge(1-\theta)TL_{\mathcal H}-\mathrm{def}$ and
+$(1-\theta)(\ell(x)-lL)=(1-\theta)(TL_{\mathcal H}-\mathrm{def}
++\mathrm{exc})$. The difference is at least
+$-\theta\,\mathrm{def}-(1-\theta)\mathrm{exc}$. The reverse
+inequality is Lemma~\ref{fs:lem:rules}(5). Finally
+$\mathrm{def}\le\alpha+\sum_{i\ne J}D(p_i,x_i)\le\alpha+D(p,x)$,
+and $\mathrm{exc}=\ell(x)-\ell(p)-TL_J+\mathrm{def}\le
+\gamma+\mathrm{def}$.
+\end{proof}
+
+\begin{lemma}[Tests move up the order]\label{fs:lem:transfer}
+Let $a,b$ be sign-invariant with caps $[l,u]$. Let
+$z=\sum_jc_j\frc(X_j)$ on $W$ wires, with $\sum|c_j|\le2$, and
+let $\mu$ be a symmetric list bounded by $2\pi$. Then
+\[
+ \disp_b(z;\mu)\le2\disp_a(z;\mu)+2\sqrt{2T\,D(a,b)}+
+ \CSo\bigl(1+\sqrt{W\log2}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf S:(X_a,X_b)\mapsto(X_a+X_b,X_b)$ on $y=a\otimes b$.
+By (D3) with $f=-1$ and sign invariance of $b$,
+$\epsilon:=d(y,\mathsf Sy)\le\sqrt{2TD(a,b)}$. Since $\mathsf
+S^{-1}\Phi_{z(X_a)}\mathsf S=\Phi_{z(X_a+X_b)}$, we get
+$\disp_y(\Phi_{z(X_a+X_b)})\le\disp_a+2\epsilon$; $b$ is a
+spectator. The fractional parts satisfy
+$\frc(X_a+X_b)=\frc X_a+\frc X_b-\kappa$ with carry
+$\kappa\in\{0,1\}^W$. Hence $\Phi_{z(X_b)}=\Phi_{z(X_a+X_b)}
+\Phi_{z(X_a)}^{-1}\Phi_{\sum c_j\kappa_j}$. The last gate is
+bounded by $2$, is determined by $\kappa$ (entropy at most
+$W\log2$), and acts on a state with lower cap $l$. Lemma~F.5
+bounds it by $\CSo(1+\sqrt{W\log2})$. Add the three
+displacements. The displacement of $a$ enters twice: once in
+the conjugated gate and once in cancelling the original phase.
+\end{proof}
+
+\begin{lemma}[Reflection]\label{fs:lem:refl}
+$\disp_{A^-}(x-\ii y;\mu)\le\disp_{A^+}(x+\ii y;\mu)+c_{\rm ref}$
+for every symmetric list $\mu$ bounded by $2\pi$. On finite
+bands this holds for $A^\pm_n$, and after clipping
+(Section~\ref{fs:sec:I0}) as well.
+\end{lemma}
+
+\begin{proof}
+$\varsigma^{-1}\Phi_{x-\ii y}\varsigma=\Phi_{z}$ with
+$z=\frc X_1-\ii\,\frc(-X_2)=\frc X_1+\ii\,\frc X_2-\ii\,
+\mathbf 1[\frc X_2\ne0]$, so $\Phi_z=\Phi_{x+\ii y}
+\Phi_{-\ii\kappa}$ with $\kappa=\mathbf1[\frc X_2\ne0]$. The
+factor is bounded by $1$ and has entropy at most $\log2$; apply
+Lemma~F.5. $\varsigma$ is integral, so it commutes with
+restriction, with comparison with anchors and with clipping. It
+fixes anchors.
+\end{proof}
+
+\subsection{The first square on $[0,1]$}\label{fs:sec:unit}
+
+Put $\Delta_{R_2}=4\CP+4\CS$, $\beta_J=4\CP+2c_{\rm ref}+
+4\varepsilon+2c_{\rm car}$, $\Delta_J=4\beta_J+4\CS$, and
+\[
+ a_J=\sqrt2\,\CDi+4\Cm+1,\quad a_R=\sqrt2\,\CDi,\quad
+ U=4\bigl(a_J+a_R+\Delta_J+\Delta_{R_2}\bigr),\quad
+ U'=2(a_J^2+a_R^2).
+\]
+
+\begin{theorem}[First square on $\lbrack0,1\rbrack$]\label{fs:thm:unit}
+For $k\ge k_{\rm abs}$, in the full band
+convention, the following hold with $T=1$. Here $(m_0,a)$ ranges
+over $(m,R)$, $(m_2,A^+)$ and $(m_2,A^-)$.
+\begin{enumerate}
+\item[(i)] \emph{Edges from the markers.} $D(m_0,a)\le\Ct$ and
+\[
+ |\ell(a)-\ell(m_0)-r|\le\lambda\Delta_1+\Ct+\CL+2\Cm=:E_\ell,
+ \qquad |D(a,m_0)-r|\le E_\ell+\Ct,
+\]
+\[
+ |d(a,m_0)^2-r|\le2\sqrt r\,B_1+B_1^2,
+\]
+where $B_1=\Delta_1+\CDi+2\Cm$. In particular
+$d(a,m_0)\ge\sqrt r-(2\CP+2\CS+2\Cm)$.
+\item[(ii)] \emph{Purity.} $\pe(m)\le\Cm+\Ct$ and
+$\pe(m_2)\le2(\Cm+\Ct)$; $\pe(R),\pe(A^\pm)\le
+\lambda\Delta_1+\Ct+\CL$ and $\pe(R_2)\le2\pe(R)$.
+\item[(iii)] \emph{Meet.} $D(m_2,M)\le2\Ct$ and
+$D(M,m_2)\le\sqrt2\lambda\Delta_J+2\CL+3\Ct+3\sigma+2\Cm=:E_M$.
+\item[(iv)] \emph{Join.} With $h=r^{-1/4}$, $D(J,R_2)$ and
+$D(R_2,J)$ are at most
+\[
+ E_{JR}:=h\,(2r+2\CL+4\Cm+2\Ct)+\pe_J+2(\Cm+\Ct)+2\sigma+3\Ct+
+ 3\sigma+\frac{U\sqrt{2r+2}+U'}{2h},
+\]
+where $\pe_J=\sqrt2\lambda\Delta_J+3\Ct+3\sigma+2\CL+2\Cm\ge
+\pe(J),\pe(R_2)$. Thus $E_{JR}=O(r^{3/4})$ with explicit
+coefficients.
+\item[(v)] \emph{Edges to $R_2$.} $D(A^\pm,R_2)\le3\sigma+E_{JR}$;
+$|\ell(R_2)-\ell(A^\pm)-r|\le2\lambda\Delta_1+2\Ct+2\CL$;
+$|D(R_2,A^\pm)-r|\le2\lambda\Delta_1+2\Ct+2\CL+3\sigma+E_{JR}$;
+and
+\[
+ r-2\sqrt{r+1}\,\bigl(\Delta_1+\Cm+\tfrac{1+e_M}{\sqrt2}\bigr)\le
+ d(A^\pm,R_2)^2\le r+2\sqrt r\,(2\CDi+4\Cm+\Delta_1)+
+ 2(\CDi+\Cm)^2+E_{\rm Mo},
+\]
+where $e_M=2\sqrt{2\Ct}+\sqrt{E_M}\ge d(M,m_2)$ and
+$E_{\rm Mo}=2(\delta_1+\dots+\delta_4)\sqrt2(\sqrt r+\CDi+\Cm)+
+(\delta_1+\delta_3)^2+(\delta_2+\delta_4)^2$, with
+$\delta_1,\delta_2\le3\sqrt{3\sigma+\Ct}$ and
+$\delta_3,\delta_4\le3\sqrt{6\sigma+E_{JR}}$. So
+$E_{\rm Mo}=O(r^{7/8})$.
+\item[(vi)] \emph{Chords.} For $0\le s\le1$ and both orders of
+$A^\pm$,
+\[
+ (1-s)D(A^\mp,A^\pm)-E_{\rm ch}\le D_s(A^\mp,A^\pm)\le
+ (1-s)D(A^\mp,A^\pm),\qquad |D(A^\mp,A^\pm)-r|\le E_\ell+E_M,
+\]
+with $E_{\rm ch}=\pe(A^\pm)+\pe(m_2)+2E_M+\sigma$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Work at band $n$ (Convention~\ref{fs:conv:FB}). Self-defects of
+all objects are at most $\sigma$ in the inner limit, by (E3),
+Maxwell closure and Section~E8(2). Using instead the exact bound
+of Lemma~\ref{fs:lem:rules}(6) would only change $\sigma$ to
+$6\sigma$ for $J,M$.
+
+(i) Lemma~\ref{fs:lem:tails} gives $D(m_0,a)\le\Ct$ and
+$D(p,a)\le\Ct$. Apply Theorem~\ref{fs:thm:F8}(c) with $s=1$
+($L=\lambda^2\ge r$) to $a_n$. Its displacement is at most
+$\CP+o_n(1)$ for $R,A^+$ by (K1), and for $A^-$ it is at most
+$\CP+c_{\rm ref}$ by Lemma~\ref{fs:lem:refl}; but for $A^-$
+everything follows from $A^+$ by $\varsigma$-symmetry.
+Lemma~\ref{fs:lem:P} gives $\ell(a)-\ell(p)\ge\lambda^2-
+\lambda\Delta_1-\Ct\ge r-\lambda\Delta_1-\Ct$. For the complex
+activation, $q$ contains wire~2; grade it once more at $0$. The
+residues where $p$ is hot are the integer parts of both wires.
+With (K2), (K3) and $|\ell(m_0)-\ell(p)|\le2\Cm$ this gives
+$E_\ell$. Then $D(a,m_0)=D(m_0,a)+\ell(a)-\ell(m_0)$. For
+distances, $d(a,m_0)\ge d(a,p)-d(m_0,p)\ge\lambda-\Delta_1-2\Cm$
+by Theorem~\ref{fs:thm:F8}(a) and $d(m_2,p)=\sqrt2\,d(m,p)$.
+Also $d(a,m_0)\le\sqrt r+\CDi+2\Cm$. Square, using that
+$d\ge(\sqrt r-B_1)_+$ implies $d^2\ge r-2\sqrt rB_1$.
+
+(ii) For the marker, Lemma~\ref{fs:lem:P} with the flag at $0$
+gives $\pe(m)\le D(p,m)+|\ell(m)-\ell(p)|$. Here $D(p,m)\le\Ct$
+by tails, because $p$ has both tails at $0$. For $a$,
+Lemma~\ref{fs:lem:P} with $\alpha=\lambda\Delta_1$,
+$D(p,a)\le\Ct$ and $\gamma\le\CL+r-\lambda^2\le\CL$. Products:
+$D(x\otimes y,c_t)=D(x,c_t)+D(y,c_t)$ and lengths add, so $\pe$
+adds.
+
+(iii) The meet rule gives $D(m_2,M)\le D(m_2,A^+)+D(m_2,A^-)\le
+2\Ct$. Next we bound $J$ from below. By
+Lemma~\ref{fs:lem:rules}(2), $D(A^\pm,J)\le3\sigma$. By
+Lemma~\ref{fs:lem:transfer} ($T=1$, $W=2$) and
+Lemma~\ref{fs:lem:refl}, for $\mu\in\{\Lambda/2,
+\Lambda/(2\ii)\}$,
+\[
+ \disp_J(x+\ii y;\mu)\le2\CP+2\varepsilon+c_{\rm car},\qquad
+ \disp_J(x-\ii y;\mu)\le2(\CP+c_{\rm ref})+2\varepsilon+c_{\rm car}.
+\]
+The two real phases factor as
+\[
+ \begin{aligned}
+ \Phi_x(\Lambda)&=\Phi_{2x}(\Lambda/2)
+   =\Phi_{x+\ii y}(\Lambda/2)\Phi_{x-\ii y}(\Lambda/2),\\
+ \Phi_y(\Lambda)&=\Phi_{2\ii y}(\Lambda/(2\ii))
+   =\Phi_{x+\ii y}(\Lambda/(2\ii))\Phi_{x-\ii y}(\Lambda/(2\ii))^{-1}.
+ \end{aligned}
+\]
+So $J$ passes the two real
+tests (wires 1 and 2, $s=2$, $\tau=0$) with displacements at
+most $\beta_J$ each, so the sum $\Delta$ of
+Theorem~\ref{fs:thm:F8} is at most $2\beta_J+2\CS=\Delta_J/2$.
+Theorem~\ref{fs:thm:F8}(c) and Lemma~\ref{fs:lem:P} (with $J$
+capped $[0,1]$ and $D(p,J)\le D(p,A^+)+D(A^+,J)\le\Ct+3\sigma$)
+give
+\begin{equation}\label{fs:eq:lJ}
+ \ell(J)-\ell(p)\ge2\lambda^2-\sqrt2\lambda\Delta_J-\Ct-3\sigma .
+\end{equation}
+By Lemma~\ref{fs:lem:rules}(3), $\ell(M)=\ell(A^+)+\ell(A^-)-
+\ell(J)$. With (K2) and (K3), $\ell(M)-\ell(m_2)\le\sqrt2
+\lambda\Delta_J+2\CL+\Ct+3\sigma+2\Cm$. Finally
+$D(M,m_2)=D(m_2,M)+\ell(M)-\ell(m_2)$.
+
+(iv) We first bound the distance. Let $m_2^\vee$ be the higher
+output of $(m_2,m_2)$, which is $g_{-\log\sqrt2}m_2$
+(FS\ref{fs:P:E12}), so that $d(m_2^\vee,m_2)^2\le\log\frac32<1$.
+Comparator contraction on $(A^+,A^-)$ versus $(m_2,m_2)$ gives
+$d(J,m_2^\vee)\le\sqrt2\,d(A^+,m_2)$. Hence $d(J,p)\le
+\sqrt2(\sqrt r+\CDi+\sqrt2\Cm)+1+\sqrt2\Cm\le\rho+a_J$, where
+$\rho=\sqrt2\lambda$. Also $d(R_2,p)=\sqrt2d(R,p)\le\rho+a_R$.
+Both $J$ and $R_2$ pass the two real tests, with sums at most
+$\Delta_J/2$ and $\Delta_{R_2}/2$, so $2\Delta_{\rm mid}\le
+\frac12(\Delta_J+\Delta_{R_2})$. Theorem~\ref{fs:thm:F8}(b) then
+gives
+\[
+ d(J,R_2)^2\le2(\rho+a_J)^2+2(\rho+a_R)^2-4(\rho-2\Delta_{\rm
+ mid})_+^2\le U\rho+U'\le U\sqrt{2r+2}+U' .
+\]
+If $\rho<2\Delta_{\rm mid}$ this bound still holds, since
+$U\ge16\Delta_{\rm mid}$.
+
+Next, order. Let $(x,y)$ be $(J,R_2)$ or $(R_2,J)$, and put
+$w=(x-h)\vee m_2$; it has caps $[0,1]$. Then
+\[
+ D(x,y)\le D(x,w)+D(w,y),\qquad D(w,y)\le D(x-h,y)+D(m_2,y),
+\]
+\[
+ D(x,w)=D(w,x)+\ell(x)-\ell(w),\qquad D(w,x)\le D(x,x)+D(m_2,x),
+\]
+using the join rule and $D(x-h,x)\le D(x,x)$. By (D5),
+$\ell(w)=\ell(m_2)+D(x-h,m_2)$. By Lemma~\ref{fs:lem:chord} for
+the pure pair $(x,m_2)$, $\ell(x)-\ell(w)\le h(\ell(x)-
+\ell(m_2))+\pe(x)+\pe(m_2)$. By Lemma~\ref{fs:lem:onestep},
+$D(x-h,y)\le D(y,y)+d(J,R_2)^2/(2h)$. The remaining inputs are as
+follows. $\ell(J)-\ell(m_2)\le2r+2\CL+4\Cm+2\Ct$, from the proof
+of (iii) and the triangle inequality for $D(A^+,A^-)$. Also
+$\ell(R_2)-\ell(m_2)\le2r+2\CL+2\Cm$, $D(m_2,J)\le\Ct+3\sigma$
+and $D(m_2,R_2)\le2\Ct$. Purity of $J$ comes from
+Lemma~\ref{fs:lem:P} with $\alpha=\sqrt2\lambda\Delta_J$,
+$D(p,J)\le\Ct+3\sigma$ and $\gamma_J\le2\CL+2\Cm+2\Ct$.
+Collecting terms gives $E_{JR}$.
+
+(v) $D(A^\pm,R_2)\le D(A^\pm,J)+D(J,R_2)$. Lengths follow from
+(i), and from $\ell(R_2)-\ell(p)\in[2\lambda^2-2\lambda\Delta_1-
+2\Ct,\,2r+2\CL]$, with $r\le\lambda^2<r+1$. \emph{Lower bound on
+the distance.} Comparator contraction on $(A^+,A^-)$ versus
+$(R_2,R_2)$, together with $d(A^+,R_2)=d(A^-,R_2)$ (since
+$\varsigma A^+=A^-$ and $\varsigma R_2=R_2$), gives
+$2d(A^+,R_2)^2\ge d(M,R_2^\wedge)^2$, where
+$d(R_2^\wedge,R_2)<1$. Then $d(M,R_2)\ge d(m_2,R_2)-d(M,m_2)$.
+Here $d(M,m_2)\le e_M$ by Lemma~\ref{fs:lem:swap}, and
+$d(m_2,R_2)\ge\sqrt2(\lambda-\Delta_1)-\sqrt2\Cm$. \emph{Upper
+bound.} Apply Lemma~\ref{fs:lem:monge} with $a=m_2$, $b=u=A^+$,
+$v=R_2$. This gives $d(A^+,R_2)^2\le d(m_2,R_2)^2-d(m_2,A^+)^2+
+E_{\rm Mo}$, with $D_{\max}=d(m_2,R_2)\le\sqrt2(\sqrt r+\CDi+
+\Cm)$. The $\delta_i$ follow from Lemma~\ref{fs:lem:swap}, with
+defects from Lemma~\ref{fs:lem:rules}(1),(2). For example,
+$D(A^+,R_2\wedge A^+)\le D(A^+,R_2)+\sigma$ and
+$D(R_2\wedge A^+,A^+)\le3\sigma$.
+
+(vi) The upper bound is Lemma~\ref{fs:lem:chord}. For the lower
+bound, the meet rule gives $D(A^\mp-s,M)\le D(A^\mp-s,A^\mp)+
+D(A^\mp-s,A^\pm)$, so $D_s(A^\mp,A^\pm)\ge D(A^\mp-s,M)-\sigma$.
+Lemma~\ref{fs:lem:chord} for $(A^\mp,M)$ and
+$\ell(A^\mp)-\ell(M)=D(A^\mp,A^\pm)$ (identity~(3); the meet is
+symmetric for sign-invariant inputs) finish the bound. For the
+meet, $\pe(M)\le\pe(m_2)+2E_M$ by
+Lemma~\ref{fs:lem:puretransfer}. Finally
+$D(A^\mp,A^\pm)=\ell(A^\mp)-\ell(m_2)-(\ell(M)-\ell(m_2))$, and
+$\ell(M)-\ell(m_2)\in[-2\Ct,E_M]$.
+\end{proof}
+
+\begin{remark}[Use of the stated results]\label{fs:rem:unituse}
+The proof uses \cite[Theorem~F.14, p.~146]{Adelic} only as a
+guide. Its conclusions are re-derived, except the definition of
+$A^-$. The metric formula (D7) and its chord inequality,
+Lemmas~\ref{lem:ordercost}, \ref{lem:d7rate}
+and~\ref{lem:purecost}, and \cite[Corollary~F.13]{Adelic} are
+not used. Corollary~F.13 states only that $Ga$ ``passes'';
+Lemma~\ref{fs:lem:refl} gives the needed $O(1)$ for $A^-$
+directly from Lemma~F.5. The meet $M\simeq m_2$ needs no
+uniqueness argument. The join needs Theorem~\ref{fs:thm:F8}(b)
+and costs a rate $r^{-1/4}$.
+\end{remark}
+
+\subsection{Slicing to $I_0$}\label{fs:sec:I0}
+
+For a state $x$ with caps $[0,1]$ put $x^\flat=x\wedge c_{3/4}$
+and $x'=x^\flat\vee c_{1/4}$. These are the two temperature
+slices of (FS\ref{fs:P:E8slice}): keep $[0,3/4]$, then keep
+$[1/4,3/4]$. Doing the slices in the other order gives
+$x''=(x\vee c_{1/4})\wedge c_{3/4}$. This is the clip
+$[x]_{1/4,3/4}$ of Lemma~\ref{lem:purecost}, and the slice of
+Construction~\ref{er:con:grid}. In order $x'=x''$ by modularity
+\cite[Section~D9]{Adelic}. Lemma~\ref{fs:lem:sliceorder} gives
+the finite errors, without purity. We use $x'$ throughout. Put $p'$ for the step on $I_0$,
+$T'=\frac12$, and $\sigma'=\frac12\log2$ for the self-defect of
+a slice of width $\frac12$. The self-defects satisfy
+$D(x,x)\le\sigma$ for the Maxwell objects on $[0,1]$ and for
+their flats $x^\flat$, and $D(x,x)\le\sigma'$ for the slices on
+$I_0$. Both follow from (E3) \cite[Lemma~E.12, p.~125]{Adelic}
+and \cite[Section~E6]{Adelic}: slicing and comparison preserve
+the Maxwell condition, and $x^\flat$ is a localized Maxwell
+state of width $\frac34$, so $D(x^\flat,x^\flat)=\frac34\sigma$.
+
+The register spaces are complete CAT(0) spaces
+\cite[Section~D1, ``Register spaces'', p.~99]{Adelic}. Write
+$g(a,b;t)$ for the point at fraction $t\in[0,1]$ of the geodesic
+from $a$ to $b$. We use the following facts.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(FI\arabic{enumi})}
+\item\label{fi:G:D} \emph{Convexity of $D$ on pairs}
+\cite[Definition~D.3 and the text after it, p.~104]{Adelic}.
+Along the pair geodesics $t\mapsto(g(a,b;t),b)$ from $(a,b)$ to
+$(b,b)$ and $t\mapsto(a,g(a,b;t))$ from $(a,a)$ to $(a,b)$,
+\[
+ D(g(a,b;t),b)\le(1-t)D(a,b)+tD(b,b),\qquad
+ D(a,g(a,b;t))\le(1-t)D(a,a)+tD(a,b).
+\]
+\item\label{fi:G:len} \emph{Length is affine on geodesics}:
+``this longitudinal coordinate is affine''
+\cite[Section~D2, p.~103]{Adelic}; for pad lengths, see
+\cite[Section~E1, p.~115]{Adelic}.
+\item\label{fi:G:caps} \emph{Caps are convex with affine
+temperature} \cite[Definition~D.5 and the text after it,
+pp.~104--105]{Adelic}. If $a$ has caps $[l_1,u_1]$ and $b$ has caps
+$[l_2,u_2]$, then $g(a,b;t)$ has caps
+$[(1-t)l_1+tl_2,(1-t)u_1+tu_2]$.
+\item\label{fi:G:sign} \emph{Sign invariance.} Label negation is
+an isometry (FS\ref{fs:P:D23}) that fixes sign-invariant
+endpoints, and geodesics are unique. So $g(a,b;t)$ is
+sign-invariant if $a$ and $b$ are.
+\item\label{fi:G:cat} \emph{Convexity of the distance}
+\cite[Proposition~II.2.2]{BH}:
+$d(g(a,b;t),g(a',b';t))\le(1-t)d(a,a')+td(b,b')$.
+\end{enumerate}
+
+For $x$ with caps $[0,1]$ put $\gamma_x(t)=g(c_0,x;t)$ and
+$\beta_x(\theta)=g(x^\flat,c_{3/4};\theta)$, and
+\[
+ e_\gamma(x)=d\bigl(x^\flat,\gamma_x(\tfrac34)\bigr),\qquad
+ e_\beta(x)=d\bigl(x',\beta_x(\tfrac13)\bigr).
+\]
+For $\pe\ge0$ put $g(\pe)=3\sqrt{\sigma+\pe}$ and
+$b(\pe)=3\sqrt{2\sigma+3\pe}$, and
+$\Ecl(\pe_x,\pe_y)=\frac23(g(\pe_x)+g(\pe_y))+b(\pe_x)+b(\pe_y)$.
+
+\begin{lemma}[Clips of nearly pure states]\label{fs:lem:clip}\label{fi:lem:clip}
+Let $x$ be sign-invariant with caps $[0,1]$ and self-defect at
+most $\sigma$, and assume that $x^\flat$ is sign-invariant with
+$D(x^\flat,x^\flat)\le\sigma$. (Lemma~\ref{fs:lem:rules}(6) gives
+only $3\sigma$; for the Maxwell objects the bound holds by (E3)
+at width $\frac34$.) Then:
+\begin{enumerate}
+\item $\pe_{[0,3/4]}(x^\flat)\le3\pe(x)+\sigma$ and
+$\pe_{I_0}(x')\le2\pe(x^\flat)+2\sigma\le6\pe(x)+4\sigma$;
+\item $|\ell(x')-\tfrac14L-\tfrac12\ell(x)|\le
+e(x):=\pe(x^\flat)+\tfrac23\pe(x)\le4\pe(x)+\sigma$;
+\item $D_s(x',y')\le D_s(x,y)$ and $d(x',y')\le d(x,y)$;
+\item $e_\gamma(x)\le g(\pe(x))$ and $e_\beta(x)\le b(\pe(x))$;
+\item if $y$ satisfies the same hypotheses, then
+$d(x',y')\le\frac12d(x,y)+\frac23\bigl(e_\gamma(x)+
+e_\gamma(y)\bigr)+e_\beta(x)+e_\beta(y)\le\frac12d(x,y)+
+\Ecl(\pe(x),\pe(y))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The upper bounds are Lemma~\ref{fs:lem:rules}(5). For the
+lower bound, the triangle inequality gives $D(x^\flat,c_s)\ge
+D(x,c_s)-D(x,x^\flat)$. The meet rule gives $D(x,x^\flat)\le
+\sigma+D(x,c_{3/4})\le\sigma+\frac14\ell(x)+\pe(x)$. Also
+$\ell(x^\flat)=\ell(x)-D(x,c_{3/4})\in\frac34\ell(x)\pm\pe(x)$.
+Compare with $(1-\frac43s)\ell(x^\flat)$. For $x'$, the
+triangle inequality gives $D(x',c_s)\ge D(x^\flat,c_s)-
+D(x^\flat,x')$, and $D(x^\flat,x')\le2\sigma$ (arrow into a join;
+$D(c,c)=0$; this uses $D(x^\flat,x^\flat)\le\sigma$). Moreover
+$\ell(x')-\frac14L=D(x^\flat,c_{1/4})\le\frac23\ell(x^\flat)+
+\pe(x^\flat)$, and $2(\frac34-s)\cdot\frac23=1-\frac43s$.
+(2) Follows from the same identities.
+(3) (FS\ref{fs:P:E10}), last sentence, and
+(FS\ref{fs:P:E8slice}).
+
+(4) \emph{$e_\gamma$.} By (FI\ref{fi:G:caps}) with $c_0$ (caps
+$[0,0]$) and $x$, the point $\gamma:=\gamma_x(\frac34)$ has caps
+$[0,\frac34]$. It is sign-invariant by (FI\ref{fi:G:sign}), and
+$\ell(\gamma)=\frac34\ell(x)$ by (FI\ref{fi:G:len}), since
+$\ell(c_0)=0$. By (FI\ref{fi:G:D}) and $D(c_0,x)=0$,
+$D(\gamma,x)\le\frac34D(x,x)\le\frac34\sigma$. The caps give
+$D(\gamma,c_{3/4})=0$. The meet rule
+(Lemma~\ref{fs:lem:rules}(1)) gives $D(\gamma,x^\flat)\le
+D(\gamma,x)+D(\gamma,c_{3/4})\le\frac34\sigma$. By the identity
+(Lemma~\ref{fs:lem:rules}(3)) and $\ell(x^\flat)\le
+\frac34\ell(x)+\pe(x)$ from (1),
+$D(x^\flat,\gamma)=D(\gamma,x^\flat)+\ell(x^\flat)-\ell(\gamma)
+\le\frac34\sigma+\pe(x)$. Both states have caps $[0,\frac34]$,
+so Lemma~\ref{fs:lem:swap} with $T=\frac34$ gives
+$e_\gamma\le3\sqrt{\frac34(\frac34\sigma+\pe)}\le
+3\sqrt{\sigma+\pe}$.
+
+\emph{$e_\beta$.} $x^\flat$ has caps $[0,\frac34]$ and is pure
+on $[0,\frac34]$ up to $3\pe+\sigma$ by (1). By
+(FI\ref{fi:G:caps}), $\beta:=\beta_x(\frac13)$ has caps
+$[\frac14,\frac34]$, so $D(c_{1/4},\beta)=0$. By
+(FI\ref{fi:G:D}) and $D(x^\flat,c_{3/4})=0$,
+$D(x^\flat,\beta)\le\frac23D(x^\flat,x^\flat)\le\frac23\sigma$.
+The join rule gives $D(x',\beta)\le D(x^\flat,\beta)+
+D(c_{1/4},\beta)\le\frac23\sigma$. By (FI\ref{fi:G:len}),
+$\ell(\beta)=\frac23\ell(x^\flat)+\frac14L$. By (D5),
+$\ell(x')=\frac14L+D(x^\flat,c_{1/4})$, and purity of $x^\flat$
+at $\theta=\frac13$ gives $D(x^\flat,c_{1/4})\ge\frac23
+\ell(x^\flat)-(3\pe+\sigma)$. So $D(\beta,x')=D(x',\beta)+
+\ell(\beta)-\ell(x')\le\frac53\sigma+3\pe$. Both states have caps
+$I_0$, so $T=\frac12$, and Lemma~\ref{fs:lem:swap} gives
+$e_\beta\le3\sqrt{\frac12(\frac53\sigma+3\pe)}\le
+3\sqrt{2\sigma+3\pe}$.
+
+(5) By (FI\ref{fi:G:cat}) for the geodesics from the common point
+$c_0$, $d(\gamma_x(\frac34),\gamma_y(\frac34))\le\frac34d(x,y)$.
+For the geodesics to the common endpoint $c_{3/4}$,
+$d(\beta_x(\frac13),\beta_y(\frac13))\le\frac23
+d(x^\flat,y^\flat)$. Two triangle inequalities give the first
+bound, and (4) gives the second.
+\end{proof}
+
+\begin{lemma}[Slice orders]\label{fs:lem:sliceorder}
+Let $x$ be sign-invariant with caps $[0,1]$ and $D(x,x)\le\sigma$,
+and let $x''=(x\vee c_{1/4})\wedge c_{3/4}$. Then
+\[
+ D(x',x'')\le4\sigma,\qquad D(x'',x')\le7\sigma,\qquad
+ -4\sigma\le\ell(x'')-\ell(x')\le3\sigma,
+\]
+and $d(x',x'')\le(4+\sqrt7)\sqrt{\sigma/2}$. No purity of $x$ and
+no bound on $D(x^\flat,x^\flat)$ is assumed.
+\end{lemma}
+
+\begin{proof}
+Put $y=x\vee c_{1/4}$. The lower output $x^\flat$ has caps
+$[0,\frac34]$ and the higher output $y$ has caps $[\frac14,1]$
+\cite[text after (D5)]{Adelic}, so $x'$ and $x''$ have caps
+$I_0$. All these states are sign-invariant. By
+Lemma~\ref{fs:lem:rules}(5), $D(c_{1/4},y)=0$ and
+$D(x',c_{3/4})=0$. By Lemma~\ref{fs:lem:rules}(2) and
+$D(c_t,c_t)=0$, $D(x^\flat,x)\le2\sigma$ and $D(x,y)\le2\sigma$.
+By the meet rule, $D(x,x^\flat)\le\sigma+D(x,c_{3/4})$.
+
+The meet rule, then the join rule, then the triangle inequality
+give
+\[
+ \begin{aligned}
+ D(x',x'')&\le D(x',y)+D(x',c_{3/4})=D(x',y)\\
+ &\le D(x^\flat,y)+D(c_{1/4},y)=D(x^\flat,y)\\
+ &\le D(x^\flat,x)+D(x,y)\le4\sigma .
+ \end{aligned}
+\]
+By Lemma~\ref{fs:lem:rules}(3), $\ell(x')=\ell(c_{1/4})+
+D(x^\flat,c_{1/4})$, $\ell(y)=\ell(c_{1/4})+D(x,c_{1/4})$ and
+$\ell(x'')=\ell(y)-D(y,c_{3/4})$, so
+\[
+ \ell(x'')-\ell(x')=D(x,c_{1/4})-D(x^\flat,c_{1/4})-D(y,c_{3/4}).
+\]
+The triangle inequalities $D(x,c_{1/4})\le D(x,x^\flat)+
+D(x^\flat,c_{1/4})\le\sigma+D(x,c_{3/4})+D(x^\flat,c_{1/4})$ and
+$D(x,c_{3/4})\le D(x,y)+D(y,c_{3/4})\le2\sigma+D(y,c_{3/4})$
+bound this by $3\sigma$. The identity
+$D(x'',x')=D(x',x'')+\ell(x'')-\ell(x')$ gives $D(x'',x')\le
+7\sigma$ and the lower length bound. Lemma~\ref{fs:lem:swap} with
+$T=\frac12$ and the roles $(x'',x')$ gives $d(x',x'')\le
+2\sqrt{\frac12\cdot4\sigma}+\sqrt{\frac12\cdot7\sigma}=
+(4+\sqrt7)\sqrt{\sigma/2}$.
+\end{proof}
+
+\begin{lemma}[Tests on $I_0$]\label{fs:lem:I0tests}
+For $x\in\{R,A^\pm,R_2\}$ with its query and a list
+$\mu$ bounded by $2\pi$, with the ghost at $\frac34$:
+\[
+ \disp_{x'}(z;\mu)\le\delta'(x):=\tfrac12\disp_x(z;\mu)+
+ \tfrac12\Cdr+\tfrac43e_\gamma(x)+2e_\beta(x).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $g_t$ be the ghost at temperature $t$. By
+Theorem~\ref{gg:thm:main}(a) the path $t\mapsto\gamma(t)\otimes
+g_t$ is the geodesic of products from $c_0\otimes g_0$ to
+$x\otimes g_1$, and by Theorem~\ref{gg:thm:main}(b) the
+displacement under the fixed isometry $\Phi_z(\mu)$ is convex
+along it. At $c_0\otimes g_0$ all labels are read at the ghost
+temperature, so Lemma~F.2 and the drift bound give at most
+$\sqrt2\cdot2\pi\cdot2=\Cdr$. Hence at $t=\frac34$ the
+displacement is at most $\frac14\Cdr+\frac34\disp_x$
+(Corollary~\ref{gg:cor:N}). Replacing $\gamma(\frac34)$ by
+$x^\flat$ costs $2e_\gamma$. Next, along $\theta\mapsto
+\beta(\theta)\otimes g_{3/4}$ (ghost fixed), the endpoint
+$c_{3/4}\otimes g_{3/4}$ again has displacement at most $\Cdr$.
+Evaluate at $\theta=\frac13$, and replace $\beta(\frac13)$ by
+$x'$ at cost $2e_\beta$. The proof uses only the product
+geodesic and convexity of displacement, so it applies to the
+two-wire register of $R_2$ as well.
+\end{proof}
+
+Write
+\[
+ \pe(A^\pm),\pe(R)\le\pe_A:=\lambda\Delta_1+\Ct+\CL,\qquad
+ \pe(m_2)\le\pe_m:=2(\Cm+\Ct),\qquad \pe(R_2)\le\pe_R:=2\pe_A
+\]
+for the purity bounds of Theorem~\ref{fs:thm:unit}(ii). By
+Lemmas~\ref{fs:lem:I0tests} and~\ref{fs:lem:clip}(4), for
+$x\in\{A^+,R_2\}$ with its query and with (K1),
+\begin{equation}\label{fi:eq:dprime}
+ \disp_{x'}\le\tfrac12\CP+\tfrac12\Cdr+\tfrac43e_\gamma(x)+
+ 2e_\beta(x)\le\delta'(\pe(x)),\qquad
+ \delta'(\pe):=\tfrac12\CP+\tfrac12\Cdr+\tfrac43g(\pe)+2b(\pe).
+\end{equation}
+Put $\Delta'_1=2(\delta'(\pe_A)+\CS)$ and
+$\Delta'_{R_2}=4(\delta'(\pe_R)+\CS)$, with the factor $2$ of
+Theorem~\ref{fs:thm:F8}(a). The two real tests of
+$J'$ have displacements at most $\beta'_J:=4\delta'(\pe_A)+
+2c_{\rm ref}+4\varepsilon'+2c_{\rm car}$, by
+Lemmas~\ref{fs:lem:transfer} and~\ref{fs:lem:refl} on $I_0$
+(there $T=\frac12$ and $D(A^{\pm\prime},J')\le3\sigma'$, so the
+shear term is $2\sqrt{2T\cdot3\sigma'}=2\varepsilon'$). Put
+$\Delta'_J=4\beta'_J+4\CS$. Thus $\Delta'_1,\Delta'_J,
+\Delta'_{R_2}=O(r^{1/4})$, explicitly. Put
+\[
+ \Blo:=\Delta'_1+\sqrt2\,\Cm',\qquad
+ \Bhi:=\tfrac12(\CDi+2\Cm)+\Ecl(\pe_A,\pe_m).
+\]
+
+\begin{theorem}[First square on $I_0$]\label{fs:thm:I0}
+Let $k\ge k_{\rm abs}$. Put
+$M'=A^{+\prime}\wedge A^{-\prime}$ and
+$J'=A^{+\prime}\vee A^{-\prime}$. With $T'=\frac12$:
+\begin{enumerate}
+\item[(i)] $D(m_2',A^{\pm\prime})\le\Ct$;
+$|\ell(A^{\pm\prime})-\ell(m_2')-\frac r2|\le\frac12E_\ell+
+e(A^+)+e(m_2)$; and
+\[
+ \tfrac12\lambda-\Blo\le d(A^{\pm\prime},m_2')\le
+ \tfrac12\sqrt r+\Bhi,\qquad
+ \tfrac r4-\sqrt r\,\Blo\le d(A^{\pm\prime},m_2')^2\le
+ \tfrac r4+\sqrt r\,\Bhi+{\Bhi}^2 .
+\]
+\item[(ii)] $\pe(x')\le6\pe(x)+4\sigma$ for $x\in\{m,R,A^\pm\}$,
+and $\pe(m_2'),\pe(R_2')$ are at most twice the corresponding
+factor bounds.
+\item[(iii)] $D(m_2',M')\le2\Ct$, and
+\[
+ D(M',m_2')\le\sqrt2\lambda\Delta'_J+2\Ct+\Ct'+3\sigma'+\CL+\Cm+
+ 2e(A^+)+e(m_2)=:E'_M .
+\]
+\item[(iv)] $D(J',R_2')\le2D(A^+,R_2)$, and
+$D(R_2',J')\le2D(A^+,R_2)+\CL+e(R_2)+\sqrt2\lambda\Delta'_J+
+\Ct'+3\sigma'$.
+\item[(v)] $D(A^{\pm\prime},R_2')\le D(A^\pm,R_2)$;
+$|\ell(R_2')-\ell(A^{\pm\prime})-\frac r2|\le\frac12(2\lambda
+\Delta_1+2\Ct+2\CL)+e(R_2)+e(A^+)$; and
+\[
+ \tfrac r4-\sqrt{r+1}\,X'\ \le\ d(A^{\pm\prime},R_2')^2\ \le\
+ \tfrac r4+\sqrt r\,\bigl(\sqrt2\,a_m+\Blo\bigr)+a_m^2+\EMo ,
+\]
+with $X',a_m,\EMo$ as in \eqref{fi:eq:vconst}.
+\item[(vi)] For $0\le s\le\frac12$: $(1-2s)D(A^{\mp\prime},
+A^{\pm\prime})-E'_{\rm ch}\le D_s(A^{\mp\prime},A^{\pm\prime})
+\le(1-2s)D(A^{\mp\prime},A^{\pm\prime})$, with
+$E'_{\rm ch}=\pe(A^{\pm\prime})+\pe(m_2')+2E'_M+\sigma'$. Also
+$|D(A^{\mp\prime},A^{\pm\prime})-\frac r2|\le\frac12E_\ell+
+e(A^+)+e(m_2)+E'_M$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Monotonicity (Lemma~\ref{fs:lem:clip}(3)) gives the order
+bound. Lengths come from Lemma~\ref{fs:lem:clip}(2) and
+Theorem~\ref{fs:thm:unit}(i). The distance clauses are
+Proposition~\ref{fi:thm:i}.
+(ii) Lemma~\ref{fs:lem:clip}(1), and additivity on products.
+Slicing tensorizes, so $m_2'=m'\otimes m'$ and
+$R_2'=R'\otimes R'$.
+(iii) The meet rule and monotonicity give $D(m_2',M')\le2\Ct$.
+The argument of Theorem~\ref{fs:thm:unit}(iii) on $I_0$ goes as
+follows. $D(A^{\pm\prime},J')\le3\sigma'$. $J'$ passes the two
+real tests with displacement sum at most $\Delta'_J/2$, by
+Lemmas~\ref{fs:lem:transfer}, \ref{fs:lem:refl}
+and~\ref{fs:lem:I0tests}. We have $D(p',J')\le D(p',A^{+\prime})
++3\sigma'\le\Ct'+3\sigma'$. Theorem~\ref{fs:thm:F8}(c) and
+Lemma~\ref{fs:lem:P} on $I_0$ give $\ell(J')-\ell(p')\ge
+\lambda^2-\sqrt2\lambda\Delta'_J-\Ct'-3\sigma'$. With
+Lemma~\ref{fs:lem:clip}(2), $\ell(x')-\ell(p')=\frac12(\ell(x)-
+\ell(p))\pm e(x)$, because $\ell(p')=\frac14L+\frac12\ell(p)$
+exactly ($p$ is split). Then use $\ell(M')=\ell(A^{+\prime})+
+\ell(A^{-\prime})-\ell(J')$.
+(iv) The join rule and monotonicity give $J'\preceq R_2'$.
+Lengths: $\ell(R_2')-\ell(p')\le r+\CL+e(R_2)$, and $\ell(J')$ is
+bounded below as in (iii). This uses no uniqueness.
+(v) The order bounds come from monotonicity, and lengths from
+(iii). The distance clauses are Proposition~\ref{fi:thm:v}.
+(vi) As in Theorem~\ref{fs:thm:unit}(vi), with
+$\pe(M')\le\pe(m_2')+2E'_M$.
+\end{proof}
+
+\begin{proposition}[Distance from the marker on $I_0$]\label{fi:thm:i}
+For $k\ge k_{\rm abs}$ the
+two distance clauses of Theorem~\ref{fs:thm:I0}(i) hold.
+\end{proposition}
+
+\begin{proof}
+\emph{Lower bound.} Apply Theorem~\ref{fs:thm:F8}(a) to
+$A^{+\prime}$ on $I_0$, with $l=\frac14$, $u=\frac34$,
+$T=\frac12$, one test with query $x+\ii y$ and $L=\lambda^2$.
+By \eqref{fi:eq:dprime} and (K1), $\Delta\le\delta'(\pe_A)+\CS$.
+So $d(A^{+\prime},p')\ge\frac12\lambda-2\delta'(\pe_A)-2\CS=
+\frac12\lambda-\Delta'_1$. Also
+$d(m_2',p')=\sqrt2\,d(m',p_1')\le\sqrt2\,\Cm'$ by
+Lemma~\ref{fs:lem:tails}(2) and (FS\ref{fs:P:B12}). The triangle
+inequality gives the bound for $A^{+\prime}$. For $A^{-\prime}$,
+note that $\varsigma$ commutes with clipping
+(Lemma~\ref{fs:lem:refl}) and fixes $m_2$ by sign invariance of
+the marker. Hence $A^{-\prime}=\varsigma
+A^{+\prime}$ and $m_2'=\varsigma m_2'$, and $\varsigma$ is an
+isometry.
+
+\emph{Upper bound.} Apply Lemma~\ref{fs:lem:clip}(5) with
+$x=A^+$, $y=m_2$, and use $d(A^+,m_2)\le d(A^+,p)+d(m_2,p)\le
+\sqrt r+\CDi+2\Cm$ by (K2) and (K3). For $A^-$ use $\varsigma$
+again.
+
+\emph{Squares.} Since $\lambda\ge\sqrt r$, we have
+$d\ge\frac12\sqrt r-\Blo$. If $\Blo\le\frac12\sqrt r$, squaring
+gives $d^2\ge\frac r4-\sqrt r\,\Blo$; otherwise the right side
+is negative. The upper bound is squared directly.
+\end{proof}
+
+\begin{remark}\label{fi:rem:b}
+Explicitly,
+\[
+ d(m_2',A^{\pm\prime})\ge\tfrac12\lambda-\Bigl(\CP+
+ \Cdr+8\sqrt{\sigma+\pe_A}+12\sqrt{2\sigma+3\pe_A}+2\CS+
+ \sqrt2\,\Cm'\Bigr),\qquad \pe_A=\lambda\Delta_1+\Ct+\CL .
+\]
+No reflection constant $c_{\rm ref}$ enters, because the
+reflection is an isometry that commutes with clipping.
+\end{remark}
+
+For the distance to $R_2'$ put
+\begin{equation}\label{fi:eq:vconst}
+\begin{gathered}
+ e'_M:=2\sqrt{\Ct}+\sqrt{E'_M/2},\qquad
+ X':=\frac{\Delta'_{R_2}+\sqrt2\,\Cm'+e'_M+1}{\sqrt2},\qquad
+ a_m:=\tfrac{\sqrt2}2(\CDi+\Cm)+\Ecl(\pe_m,\pe_R),\\
+ \delta'_{12}:=3\sqrt{\tfrac{3\sigma'+\Ct}2},\qquad
+ \delta'_{34}:=3\sqrt{\tfrac{3\sigma'+3\sigma+E_{JR}}2},\qquad
+ \EMo:=4\bigl(\delta'_{12}+\delta'_{34}\bigr)
+ \Bigl(\tfrac{\sqrt2}2\sqrt r+a_m\Bigr)+2\bigl(\delta'_{12}+
+ \delta'_{34}\bigr)^2 .
+\end{gathered}
+\end{equation}
+
+\begin{proposition}[Distance to $R_2'$]\label{fi:thm:v}
+For $k\ge k_{\rm abs}$ the
+distance clause of Theorem~\ref{fs:thm:I0}(v) holds.
+\end{proposition}
+
+\begin{proof}
+The reflection $\varsigma$ fixes $R_2$ and commutes with
+clipping, so $d(A^{-\prime},R_2')=d(A^{+\prime},R_2')$. It
+suffices to treat $A^{+\prime}$.
+
+\emph{Lower bound.} The comparator is jointly nonexpansive, so
+comparing $(A^{+\prime},A^{-\prime})$ with $(R_2',R_2')$ gives
+$d(M',R_2'\wedge R_2')\le\sqrt2\,d(A^{+\prime},R_2')$. By
+(FS\ref{fs:P:E12}) on $I_0$, $d(R_2'\wedge R_2',R_2')^2\le
+\frac14\log\frac32<1$: here $R_2'$ is a localized Maxwell state
+of dimension $2$ and width $\frac12$, and $R_2'\wedge R_2'=
+g_{\log\sqrt2}R_2'$. By Lemma~\ref{fs:lem:swap} with $T=\frac12$
+and by Theorem~\ref{fs:thm:I0}(iii), $d(M',m_2')\le
+2\sqrt{\frac12\cdot2\Ct}+\sqrt{\frac12E'_M}=e'_M$. Apply
+Theorem~\ref{fs:thm:F8}(a) to the two real tests of $R_2'$ on
+$I_0$, with $L=2\lambda^2$ and $T=\frac12$. With
+\eqref{fi:eq:dprime} this gives $d(R_2',p')\ge
+\frac{\lambda}{\sqrt2}-\Delta'_{R_2}$, so $d(m_2',R_2')\ge
+\frac\lambda{\sqrt2}-\Delta'_{R_2}-\sqrt2\Cm'$. Hence
+\[
+ \sqrt2\,d(A^{+\prime},R_2')\ge d(M',R_2')-1\ge
+ d(m_2',R_2')-e'_M-1\ge\tfrac\lambda{\sqrt2}-\Delta'_{R_2}-
+ \sqrt2\Cm'-e'_M-1,
+\]
+that is, $d(A^{+\prime},R_2')\ge\frac\lambda2-X'$. Squaring as in
+Proposition~\ref{fi:thm:i} gives $d^2\ge\frac{\lambda^2}4-
+\lambda X'\ge\frac r4-\sqrt{r+1}X'$.
+
+\emph{Upper bound.} Apply Lemma~\ref{fs:lem:monge} with
+$a=m_2'$, $b=u=A^{+\prime}$ and $v=R_2'$:
+\[
+ d(m_2',A^{+\prime})^2+d(A^{+\prime},R_2')^2\le
+ d(m_2',R_2')^2+2(\delta_1+\delta_2+\delta_3+\delta_4)\,
+ d(m_2',R_2')+(\delta_1+\delta_3)^2+(\delta_2+\delta_4)^2 .
+\]
+Here $A'=A^{+\prime}$, $\delta_1=d(m_2'\wedge A',m_2')$,
+$\delta_2=d(m_2'\vee A',A')$, $\delta_3=d(R_2'\wedge A',A')$ and
+$\delta_4=d(R_2'\vee A',R_2')$. Each $\delta_i$ is bounded by
+Lemma~\ref{fs:lem:swap} on $I_0$, $d\le3\sqrt{\frac12\max(D(x,y),
+D(y,x))}$. The defects come from Lemma~\ref{fs:lem:rules}(1),(2),
+with self-defects at most $\sigma'$, $D(m_2',A')\le\Ct$ and
+$D(A',R_2')\le D(A^+,R_2)\le3\sigma+E_{JR}$
+(Theorems~\ref{fs:thm:unit}(v) and~\ref{fs:thm:I0}(v)):
+\begin{itemize}
+\item $\delta_1$: $D(m_2'\wedge A',m_2')\le3\sigma'$ and
+$D(m_2',m_2'\wedge A')\le\sigma'+\Ct$;
+\item $\delta_2$: $D(m_2'\vee A',A')\le\Ct+\sigma'$ and
+$D(A',m_2'\vee A')\le3\sigma'$;
+\item $\delta_3$: $D(R_2'\wedge A',A')\le3\sigma'$ and
+$D(A',R_2'\wedge A')\le\sigma'+3\sigma+E_{JR}$;
+\item $\delta_4$: $D(R_2'\vee A',R_2')\le\sigma'+3\sigma+E_{JR}$
+and $D(R_2',R_2'\vee A')\le3\sigma'$.
+\end{itemize}
+So $\delta_1,\delta_2\le\delta'_{12}$ and $\delta_3,\delta_4\le
+\delta'_{34}$. By Lemma~\ref{fs:lem:clip}(5) and
+$d(m_2,R_2)=\sqrt2\,d(m,R)\le\sqrt2(\sqrt r+\CDi+\Cm)$,
+\[
+ d(m_2',R_2')\le\tfrac{\sqrt2}2\sqrt r+a_m,\qquad
+ d(m_2',R_2')^2\le\tfrac r2+\sqrt r\,\sqrt2\,a_m+a_m^2 .
+\]
+So the error terms of Lemma~\ref{fs:lem:monge} are at most
+$\EMo$. Together with $d(m_2',A^{+\prime})^2\ge\frac r4-\sqrt
+r\,\Blo$ (Proposition~\ref{fi:thm:i}), this gives the upper
+bound.
+\end{proof}
+
+\begin{remark}\label{fi:rem:v}
+The lower bound needs $d(R_2'\wedge R_2',R_2')<1$ on $I_0$, which
+is (FS\ref{fs:P:E12}) at width $\frac12$. One may take
+$D_{\max}\le d(m_2,R_2)$ from Lemma~\ref{fs:lem:clip}(3) instead
+of the bound used above; either choice works. The rate of the
+lower bound needs $E'_M=O(r^{3/4})$, not merely $O(r^{7/8})$,
+because $\sqrt{r+1}\cdot\sqrt{E'_M}$ must be $O(r^{7/8})$.
+\end{remark}
+
+\subsection{The clamping discrepancy}\label{fs:sec:clamp}
+
+\begin{proposition}\label{fs:prop:clamp}
+Let the stop constant of
+\cite[Section~G5]{Adelic} satisfy $C\ge7$. Then, for
+$k\ge k_{\rm abs}$ and $a\in\{A^-,A^+\}$ with clamp
+$\bar a=(a\vee L_{\rm st})\wedge U_{\rm st}$, if the
+intermediate output satisfies
+$D(a\vee L_{\rm st},a\vee L_{\rm st})\le\sigma$, then
+\[
+ D(a,\bar a)\le4\sigma+\Ct+e^{-2Ck},\qquad
+ D(\bar a,a)\le6\sigma+\Ct ,
+\]
+and (SQ2) holds with $C_F=6\log2+\Ct+1$. Without the bound on
+$D(a\vee L_{\rm st},a\vee L_{\rm st})$, both defects are at most
+$9\log2+\Ct+1$, and (SQ2) holds with this value of $C_F$.
+\end{proposition}
+
+\begin{proof}
+Put $x=a\vee L_{\rm st}$. By Lemma~\ref{fs:lem:rules}:
+$D(a,x)\le3\sigma$; $D(x,a)=D(a,x)+D(L_{\rm st},a)$, using (D5)
+and the identity; $D(\bar a,x)\le3\sigma$; and $D(x,\bar a)\le
+\sigma+D(a,U_{\rm st})+D(L_{\rm st},U_{\rm st})$. The stops are
+barycenters, and $D$ is convex and lower semicontinuous on pairs
+(Jensen, FS\ref{fs:P:D7}). So $D(L_{\rm st},a)\le\sup_{s\ge Ck}
+D(g_sm_2,a)\le\Ct$ by Lemma~\ref{fs:lem:tails}(1). For the
+second stop the dual tail argument of Lemma~\ref{fs:lem:tails}(1)
+applies: $a$ has high tails only above $0$, so one uses the
+higher output, and $D(a,U_{\rm st})\le\sup_{s\le-Ck}D(a,g_sm_2)
+\le\Ct$ (Lemma~\ref{ce:lem:dilates}(2)). This needs
+$Ck\ge(2\lceil4k\rceil+1)\log2$, which holds for $C\ge7$ and
+$k\ge3$. With the product coupling, (E3) gives
+$D(L_{\rm st},U_{\rm st})\le\sup\log(1+e^{2(s'-s)})\le e^{-2Ck}$;
+the sharp bound is $e^{-4Ck}$. The self-defects of
+$L_{\rm st},U_{\rm st}$ are at most $\sigma$, by Jensen with the
+diagonal coupling, and $D(x,x)\le\sigma$ is the hypothesis.
+Compose, and use $e^{-2Ck}\le1$. The hypothesis holds by (E3)
+when $x$ is a localized Maxwell state: the comparator preserves
+the Maxwell condition (Section~E6, p.~125) and localization
+(Lemma~E.9); see Remark~\ref{ce:rem:sharp}(a). Without it, the
+exact rule $D(x,x)\le3(D(a,a)+D(L_{\rm st},L_{\rm st}))\le6\sigma$
+and the sharp bound $D(L_{\rm st},U_{\rm st})\le e^{-4Ck}\le1$ give
+the second assertion (Proposition~\ref{ce:prop:finite}).
+\end{proof}
+
+\begin{remark}\label{fs:rem:clampC}
+\cite[Section~G5, p.~167]{Adelic} chooses $C$ ``sufficiently
+large'' and states only macroscopic order. The $O(1)$ bound
+needs exactly the relation between $C$ and the low-tail
+threshold $-2R$ of Theorem~E.13. The ``$O(1)$ for a $D_s$
+comparison'' of Section~G5 concerns two clamped inputs. It is
+not the bound needed here. The distance form of the same
+estimate is Theorem~\ref{ce:thm:K}.
+\end{remark}
+
+\subsection{Rates and the explicit constant}\label{fs:sec:claimD}
+
+Put $\rho=r^{1/8}\ge1$, so that $\sqrt r=\rho^4$,
+$r^{1/4}=\rho^2$, $r^{3/4}=\rho^6$ and $r^{7/8}=\rho^7$. Also
+$\lambda\le\sqrt2\rho^4$, so $\pe_A\le c_\pe\rho^4$ with
+$c_\pe:=\sqrt2\Delta_1+\Ct+\CL$, and $\pe_R\le2c_\pe\rho^4$.
+
+\begin{lemma}\label{fi:lem:rho}
+If $\pe\le c\rho^4$ with $c\ge0$, then $g(\pe)\le g(c)\rho^2$,
+$b(\pe)\le b(c)\rho^2$ and $\delta'(\pe)\le\delta'(c)\rho^2$. If
+$\pe_x\le c_x\rho^4$ and $\pe_y\le c_y\rho^4$, then
+$\Ecl(\pe_x,\pe_y)\le\Ecl(c_x,c_y)\rho^2$. If $x\le c\rho^{2k}$
+with $c\ge0$, then $\sqrt x\le\sqrt c\,\rho^k$.
+\end{lemma}
+
+\begin{proof}
+$\sigma+\pe\le(\sigma+c)\rho^4$, so $\sqrt{\sigma+\pe}\le
+\sqrt{\sigma+c}\,\rho^2$, and likewise for $b$. A constant is at
+most itself times $\rho^2$.
+\end{proof}
+
+\paragraph{The constants.} The budget of $J'$ satisfies
+$\Delta'_J\le c_J\rho^2$ with
+$c_J:=4\bigl(4\delta'(c_\pe)+2c_{\rm ref}+4\varepsilon'+
+2c_{\rm car}\bigr)+4\CS$. Put $e_m:=4\pe_m+\sigma\ge e(m_2)$ and
+\[
+ c_{JR}:=2+(2\CL+4\Cm+2\Ct)+2\Delta_J+(3\Ct+3\sigma+2\CL+2\Cm)+
+ (2(\Cm+\Ct)+5\sigma+3\Ct)+U+\tfrac12U',
+\]
+so that $E_{JR}\le c_{JR}r^{3/4}$. Then put
+\begin{align*}
+ c_{M}&:=2c_J+2\Ct+\Ct'+3\sigma'+\CL+\Cm+2(4\sqrt2\Delta_1+4\Ct+
+   4\CL+\sigma)+e_m &&(E'_M\le c_M\rho^6),\\
+ c_{\rm lo}&:=2\delta'(c_\pe)+2\CS+\sqrt2\Cm' &&(\Blo\le c_{\rm lo}
+   \rho^2),\\
+ c_{\rm hi}&:=\tfrac12(\CDi+2\Cm)+\Ecl(c_\pe,\pe_m) &&(\Bhi\le
+   c_{\rm hi}\rho^2),\\
+ c_{\Delta R}&:=4(\delta'(2c_\pe)+\CS) &&(\Delta'_{R_2}\le
+   c_{\Delta R}\rho^2),\\
+ c_{eM}&:=2\sqrt{\Ct}+\sqrt{c_M/2} &&(e'_M\le c_{eM}\rho^3),\\
+ c_X&:=(c_{\Delta R}+\sqrt2\Cm'+c_{eM}+1)/\sqrt2 &&(X'\le c_X
+   \rho^3),\\
+ c_a&:=\tfrac{\sqrt2}2(\CDi+\Cm)+\Ecl(\pe_m,2c_\pe) &&(a_m\le c_a
+   \rho^2),\\
+ c_{34}&:=3\sqrt{(3\sigma'+3\sigma+c_{JR})/2} &&(\delta'_{34}\le
+   c_{34}\rho^3),\\
+ c_{\rm Mo}&:=4(\delta'_{12}+c_{34})(1+c_a)+2(\delta'_{12}+
+   c_{34})^2 &&(\EMo\le c_{\rm Mo}\rho^7).
+\end{align*}
+For $E'_M$: $\sqrt2\lambda\Delta'_J\le2\rho^4\cdot c_J\rho^2$ and
+$e(A^+)\le4\pe_A+\sigma\le(4\sqrt2\Delta_1+4\Ct+4\CL+\sigma)
+\rho^4$. For $\EMo$: $\frac{\sqrt2}2\sqrt r+a_m\le(1+c_a)\rho^4$
+and $\delta'_{12}+\delta'_{34}\le(\delta'_{12}+c_{34})\rho^3$.
+
+\paragraph{The clauses.} For each clause of (SQ1) the unnormalized
+error is at most $c_i\rho^7=c_ir^{7/8}$, where:
+\begin{itemize}
+\item edge $m_2'\to A^{\pm\prime}$, lengths and reverse defect:
+$|\ell(A')-\ell(m_2')-\frac r2|\le\frac12E_\ell+e(A^+)+e(m_2)$,
+and $D(A',m_2')=D(m_2',A')+\ell(A')-\ell(m_2')$ with
+$0\le D(m_2',A')\le\Ct$; the constant is
+$c_{Dm}:=\frac12(\sqrt2\Delta_1+\Ct+\CL+2\Cm)+(4\sqrt2\Delta_1+
+4\Ct+4\CL+\sigma)+e_m+\Ct$;
+\item edge $A^{\pm\prime}\to R_2'$, lengths and reverse defect:
+$c_{DR}:=(\sqrt2\Delta_1+\Ct+\CL)+(8\sqrt2\Delta_1+8\Ct+8\CL+
+\sigma)+(4\sqrt2\Delta_1+4\Ct+4\CL+\sigma)+3\sigma+c_{JR}$;
+\item distance $m_2'\to A^{\pm\prime}$
+(Proposition~\ref{fi:thm:i}): $c_{dm}:=c_{\rm lo}+c_{\rm hi}+
+c_{\rm hi}^2$;
+\item distance $A^{\pm\prime}\to R_2'$
+(Proposition~\ref{fi:thm:v}), using $\sqrt{r+1}\le\sqrt2\rho^4$:
+$c_{dR}:=\sqrt2c_X+\sqrt2c_a+c_{\rm lo}+c_a^2+c_{\rm Mo}$;
+\item the chord values (Theorem~\ref{fs:thm:I0}(vi)):
+$c_{\rm ch}:=c_{Dm}+c_M$;
+\item order, meet, join, purity and chords: the sum
+\begin{multline*}
+ c_{F1}:=\Ct+(3\sigma+c_{JR})+2\Ct+c_M+2(3\sigma+c_{JR})\\
+ +\bigl(2(3\sigma+c_{JR})+\CL+(8\sqrt2\Delta_1+8\Ct+8\CL+\sigma)+
+ 2c_J+\Ct'+3\sigma'\bigr)\\
+ +(6\sqrt2\Delta_1+6\Ct+6\CL+4\sigma)+(12(\Cm+\Ct)+4\sigma)
+ +(12\sqrt2\Delta_1+12\Ct+12\CL+4\sigma)\\
+ +\bigl((6\sqrt2\Delta_1+6\Ct+6\CL+4\sigma)+(12(\Cm+\Ct)+4\sigma)
+ +2c_M+\sigma'\bigr),
+\end{multline*}
+whose summands are, in order: $m_2'\preceq A'$; $A'\preceq R_2'$;
+the meet (two directions); the join (two directions); the purity
+of $A^{\pm\prime}$, $m_2'$ and $R_2'$; and the chords.
+\end{itemize}
+
+\begin{corollary}[The first square at a rate]\label{fs:cor:claimD}\label{fi:cor:cF}
+Let the stop constant satisfy $C\ge7$. Put
+\[
+ c_F:=c_{F1}+c_{Dm}+c_{DR}+c_{dm}+c_{dR}+c_{\rm ch},
+\]
+and let $c=\lceil c_F\rceil$. For $j\ge1$ and
+\[
+ k\ge\kappa_F(j):=\max\bigl\{k_{\rm abs},\ 3^{(cj)^8}\bigr\},
+\]
+every clause of (SQ1) and (SQ2) holds at precision $\eta=1/j$. In
+particular the four edges on $I_0$ are saturated with increment
+$T'=\frac12$: $|\hl(q)-\hl(p)-\frac12|$, $|\hD(q,p)-\frac12|$ and
+$|\hd(p,q)^2-\frac14|$ are at most $1/j$. The clamping
+discrepancy is at most $C_F=6\log2+\Ct+1$ under the self-defect
+bound of Proposition~\ref{fs:prop:clamp}, and at most
+$9\log2+\Ct+1$ without it. The function
+$\kappa_F$ is elementary, hence primitive recursive, and
+$c_F,C_F,k_{\rm abs}$ are absolute.
+\end{corollary}
+
+\begin{proof}
+$k\ge3^{(cj)^8}$ and $\log3\ge1$ give $r\ge(cj)^8$, so $c_F\rho^7=
+c_Fr^{-1/8}\cdot r\le r/j$. Each clause of (SQ1) is bounded by
+$c_i\rho^7$ with $c_i\le c_F$, by Theorem~\ref{fs:thm:I0},
+Propositions~\ref{fi:thm:i} and~\ref{fi:thm:v} and
+Lemma~\ref{fi:lem:rho}. Normalize: divide lengths and defects by
+$r$ and squared distances by $r$. Saturation with increment $T'$
+in the sense of clause (O2) of Definition~\ref{go:def:clauses}
+follows from the length, defect and distance bounds of each
+edge. Chord agreement is Theorem~\ref{fs:thm:I0}(vi).
+``$\simeq_\eta$'' for the meet and the join is
+Theorem~\ref{fs:thm:I0}(iii) and (iv). The purity of $A^\pm$ in
+(SQ2) is Theorem~\ref{fs:thm:unit}(ii), with normalized error at
+most $c_Fr^{-1/2}$. The defect bounds of (SQ2) are
+Proposition~\ref{fs:prop:clamp}.
+\end{proof}
+
+\begin{remark}[Rates and use]\label{fs:rem:cFdist}
+Every clause except the two distances to $R_2$ and to $R_2'$ has
+normalized error $O(r^{-1/4})$; those two have $O(r^{-1/8})$.
+Proposition~\ref{go:prop:firstline} and
+Theorem~\ref{go:thm:order} use: purity of $m_2'$ and $A^{\pm}$,
+and of $A^{\pm\prime}$ for the sandwich; the chords and the
+values $\hD(A^{\mp\prime},A^{\pm\prime})\approx T'$; the central
+identities; and $C_F$. All of these have rate $r^{-1/4}$. The
+constant $c_F$ is a finite expression (sums, products and square
+roots) in $\CP,\CS,\CSo,\CL,\CDi,\Cm,\Ct,\Ct',\Cm'$,
+$\sigma=\log2$, $\sigma'=\frac12\log2$ and $\pi$. If all of these
+constants are at most $N\ge1$, then $c_F=O(N^2)$.
+\end{remark}
+
+\begin{remark}[Absolute constants]\label{fs:rem:constants}
+The constants entering $c_F$ and $C_F$ are of two kinds. $\CS$
+and $\CSo$ are the constants of the non-asymptotic
+\cite[Lemma~F.5]{Adelic} for $|w|\le2\pi$, $|z|\le2$ and
+temperatures in $[0,1]$; they depend on the constant of
+Lemma~F.2 for the two fixed diagonals with log entries $\pm Ck$.
+$\CP$ (Proposition~F.12), $\CL,\CDi$ (Proposition~F.11 and
+Theorem~E.13), $\Cm$ (the marker, Section~E7) and the tail
+constants (K4), from which $\Ct,\Ct',\Cm'$ come through the
+$O(1)$ of Section~E1 and Lemma~E.9, are absolute: the first
+four by (RC) and Lemma~\ref{rd:lem:btransfer}, the tail
+constants by (T);
+$k_{\rm abs}$ is the largest of the transfer thresholds. None of
+these values is computed (Remark~\ref{rd:rem:effective}). Explicit:
+$\sigma=\log2$, $\sigma'=\frac12\log2$, $\Cdr=4\sqrt2\pi$,
+$\varepsilon=\sqrt{6\log2}$, $\varepsilon'=\sqrt{1.5\log2}$,
+$c_{\rm ref}$, $c_{\rm car}$, the stop constant $C\ge7$, and all
+derived quantities displayed above.
+\end{remark}
+
+\subsection{Arrow directions}\label{fs:sec:arrows}
+
+\begin{proposition}\label{fs:prop:arrows}
+The arrow conventions of (D3), Section~E8 and Section~G7 of
+\cite{Adelic} agree. In each of the following, adding a bounded
+multiple of the \emph{hotter} label into the \emph{colder} label
+is free (zero macroscopic, resp.\
+$O(\sqrt{T\cdot\text{defect}})$ unnormalized, displacement):
+\begin{itemize}
+\item (D3) with Definition~D.3 ($D(y,x)=e_1(x\to y)$): the
+displacement of $x\otimes y$ under $Y\mapsto Y-fX$ is at most
+$\sqrt{2T\,e_f(x\to y)}$, and $e_1(x\to y)=D(y,x)$ vanishes iff
+the target satisfies $y\le x$;
+\item Example~D.7: a hotter source controls addition on a colder
+target, and $D(c_t,c_s)=0$ for $t\le s$;
+\item Section~E8 ``Triangular changes'' (p.~130): if $a\ge b$ on
+labels $X,Y$, then $(X,Y)\mapsto(X,Y+zX)$ preserves $a\otimes b$
+in order;
+\item proof of Theorem~F.14 (p.~146): if $b\ge a$, add the label
+of $b$ into that of $a$.
+\end{itemize}
+Section~G7 ``Comparing the centers'' (p.~172) speaks of
+\emph{lines}. Wire lines are lines of linear forms: the periods
+form the rows $(1,\tau)$ (Section~F, p.~132), and Section~G5
+(p.~168) says ``moves the second wire line to $\C(1,\tau)$''. In
+the state with $a$ on the row $\lambda_1$ and $b$ on the row
+$\lambda_2$, replace the colder row $\lambda_1$ by
+$\lambda_1+c\lambda_2$. In labels this is $(X_a,X_b)\mapsto
+(X_a-cX_b,X_b)$: the hotter label is added into the colder
+coordinate, which is the free direction above. So ``a bounded
+triangular change from colder to hotter'' (change the colder line
+by the hotter line) is consistent with Section~E8, and the
+two centers can therefore be expressed in a common basis.
+\end{proposition}
+
+\begin{proof}
+The first four identities follow from the cited formulas
+using $D(y,x)=e_1(x\to y)$; for (D3) with $f=-z$, use
+sign invariance. For Section~G7: with forms
+$\lambda_1,\lambda_2$ and labels $v$, the state has
+$\lambda_1(v)\sim a$ and $\lambda_2(v)\sim b$. The new row
+$\lambda_1+c\lambda_2$ carries $a$ exactly when
+$\lambda_1(v)=X_a-cX_b$ and $\lambda_2(v)=X_b$ for independent
+$X_a\sim a$ and $X_b\sim b$. At the two centers the colder rows
+are $(1,0)$ and the hotter rows are $(0,1)$ and $(1,1)$.
+Changing $(1,0)$ to $(1,1)$ in the first graph, and to
+$(0,1)=-(1,0)+(1,1)$ in the second (with a sign absorbed by
+Maxwell symmetry), gives the common basis. In it the two centers
+are $(b,a)$ and $(a,c)$, so their squared distance is
+$d(a,b)^2+d(a,c)^2$, as stated in Section~G7. Under the column
+reading, $G_{p,q}(z)$ would add $z$ times $X_q$ (hotter) into
+$X_p$. By Section~E8 that is order-trivial for bounded $z$. Order
+equality implies vanishing macroscopic distance (Section~D7,
+p.~109). The interpolation property defining the signs would then
+hold trivially for both holomorphic and antiholomorphic maps.
+\end{proof}
+
+\begin{remark}[Bearing on the first square]\label{fs:rem:arrowuse}
+The first square uses only the label-level shear of
+Lemma~\ref{fs:lem:transfer} (the hotter $J$ added into the colder
+$A^\pm$). That is the (D3) direction, so it is independent of how
+Section~G7 is read. It also gives an explicit $\tau$ in
+Proposition~\ref{go:prop:transverse}. Both changes have
+coefficient $\pm1$, and the sign is absorbed by Maxwell symmetry.
+So (D3) gives, at the points $G_{a,b}(0)$ and $G_{a,c}(1)$,
+$\tau\le\sqrt{2T\,D(a,b)}+\sqrt{2T\,D(a,c)}$ for edges out of
+$a$, and $\tau\le\sqrt{2T\,D(b,a)}+\sqrt{2T\,D(c,a)}$ for edges
+into $a$. In each case the defect is that of the edge in its
+increasing direction. At the $W$ centers themselves, add
+$2(\sigma_++\sigma_-)$, because the changes are isometries.
+Normalized, $\hat\tau\le2\sqrt{2T\eta}+2(\hat\sigma_++
+\hat\sigma_-)$ when both edges satisfy $\preceq_\eta$. The
+``(D3)'' in Proposition~\ref{prop:central} is applied in the same
+direction.
+\end{remark}

@@ -1,0 +1,196 @@
+% !TEX root = separation.tex
+\subsection{An effective orbit bound for the logarithm systems}
+\label{sec:kummer}
+
+For this particular representation we can obtain the orbit index
+by a finite Kummer calculation. We adapt the Kummer index
+estimate of \cite[Lemma~3.1]{Mon}, combining its two lattice
+calculations by a specialization and using the cocycle argument
+of \cite[Lemma~3.1]{SC} at finite level. Interpolation gives the
+index for the polynomial representation. We give the dependence
+on dimension and degree so that this step does not require the
+general orbit theorem of \cite[Section~6]{Mon}.
+
+Let $F$ be a field of degree at most $U$ over
+$\Q(A_1,\ldots,A_l)$ with the $A_i$ independent, and let
+$y_1,\ldots,y_s\in F^\times$. Suppose $U\ge2$ and each $y_i$
+satisfies a nonzero equation $P_i(A,y_i)=0$ of total degree and
+logarithmic coefficient norm at most $U$ over $\Z$. Assume the
+leading and constant coefficients in the last variable are
+nonzero polynomials, as one can arrange by removing zero terms.
+Use a marking by logarithms $\ell_i$ at a complex point of the
+unit locus, with $|\ell_i|\le U$. Put
+\[
+  \Lambda=\{\mu\in\Z^s:y^\mu\text{ is a root of unity}\},
+     \qquad r_\mu=\mu\ell/\theta\quad (\mu\in\Lambda).
+\]
+Here the marking includes the embedding of the constant field.
+Use the affine action on the marked roots and the corresponding
+group $H$ of Section~\ref{sec:jets}. Allow a further field extension
+$F'/F$ of degree at most $U$ in taking the arithmetic image.
+
+\begin{lemma}[Finite orbit estimate]\label{lem:orbit}
+For $d\ge1$ there is an integer $C=C(l,s,d)$ bounded primitive
+recursively with the following properties.
+\begin{enumerate}
+\item $H$ has defining linear equations $\mu b=r_\mu(a-1)$
+with integral $\mu$ and rational $r_\mu$ of heights at most
+$U^C$.
+\item On polynomials of degree at most $d$ restricted to $H$,
+use the quotient of the integral monomial lattice. The
+$\Z_2$-span of the translates of evaluation at the identity
+under the arithmetic image over $F'$ has index at most $U^C$
+in the dyadic dual of this lattice.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Throughout, a polynomial bound means $U$ raised to an exponent
+bounded primitive recursively in $l,s,d$. We keep track of the
+sources of these exponents.
+
+\paragraph{The relation lattice.}
+Let $\mathcal R$ be the group of elements of $F^\times$ some
+positive power of which is a product of the $y_i$ with integral
+exponents. Modulo torsion we embed $\mathcal R$ into a normed
+real vector space so that distinct elements are at least
+$\delta=1/(100U^3)$ apart and the images of $y_i$ have
+polynomially bounded norms.
+
+For the first coordinates take normalized integer orders at
+the extensions to $F$ of all prime divisors of projective
+$l$-space over $\Q$. Omit these if $l=0$. Each order of $y_i$
+has absolute value at most $2U^2$. Indeed each nonzero coefficient
+of its equation has order at most $U$ in absolute value on the
+base, ramification is at most $U$, and two terms must attain the
+least order. Only finitely many of the coordinates can be nonzero
+on $\mathcal R$. If all the orders of an element vanish, its
+characteristic polynomial over $\Q(A)$ has coefficients with no
+poles on projective space, so the element is algebraic over $\Q$.
+
+For the other coordinates specialize to a number field of degree
+at most $U$, keeping all $y_i$ finite and nonzero. Choose integers
+$0\le A_i\le 2sU$ where the product of the leading and constant
+coefficients is nonzero, using the elementary polynomial grid
+bound. Extend the successive coordinate places $A_i$ equal to
+these integers through the finite extension, at each step taking
+residues. The residue degree is at most the field degree at the
+preceding step by the fundamental inequality for valuations.
+The two coefficient conditions force every $y_i$ to be a unit at
+each step, hence also every element of $\mathcal R$. This gives
+a homomorphism on $\mathcal R$, injective on the constants. The
+absolute logarithmic heights of the specialized $y_i$ are
+polynomially bounded by the root bound for the specialized
+polynomials. Explicitly their log coefficient norms are at most
+$U+U\log(2sU+1)+(l+1)\log(U+1)$, and the Mahler measure bound
+adds at most $\log(U+1)$ to this estimate.
+
+Take the normalized logarithmic absolute values at all places
+of the residue field, with norm half their weighted $\ell^1$
+norm, so the norm is the absolute logarithmic height. Combine
+this with the maximum norm of the orders above by taking the
+maximum of the two norms. The vectors have finite support.
+If two vectors have identical orders and correspond to
+distinct classes modulo torsion, their ratio specializes to a
+non-torsion constant of degree $D\le U$. Use the bound of
+\cite[Lemma~3.2]{Mon}, a one-prime variant of the Cantor--Straus
+argument for Dobrowolski's height bound. To check the constant,
+for an algebraic integer the determinant inequality there gives
+\[
+  h(\alpha)\ge
+  \frac{\log(p/(2D))}{(2D-1)(1+p)},\qquad 4D^2<p<8D^2 ,
+\]
+and otherwise $h(\alpha)\ge(\log 2)/D$. Both exceed $\delta$.
+This proves separation and injectivity modulo torsion.
+
+Let $M$ bound the norms of the $s$ vectors. Their real span
+has dimension $t\le s$. Every element of $\mathcal R$ maps
+into that span. By separation the image is a lattice.
+Choose any $t$ independent vectors from the list, indexed by
+$J$. Their sublattice has index $I$ bounded by
+\[
+                        I\le(1+2tM/\delta)^t.
+\]
+Indeed representatives in the fundamental parallelepiped are
+in the ball of radius $tM$, and the open balls of radius
+$\delta/2$ about them are disjoint. The same estimate applies
+to every replacement of one selected vector by another
+generator when the determinant is nonzero. Taking determinants
+in a basis of the lattice and using Cramer's rule gives $s-t$
+independent rows of $\Lambda$ with this same bound on their
+entries. The order $n$ of a torsion product in $F$ satisfies
+$\varphi(n)\le U$, hence $n\le2U^2$ by the product formula for
+Euler's function. Thus $r_\mu$ has denominator at most $2U^2$
+and absolute value at most $sU\|\mu\|_\infty$ for every such
+row. This proves the first assertion.
+
+\paragraph{The translation subgroup.}
+Let $\chi$ be the dyadic cyclotomic character over $F$ and
+$b$ the translation cocycle for the chosen roots. We use
+the formula, with $\zeta_n=\exp(\theta/2^n)$,
+\[
+   \frac{g(\rho_{i,n})}{\rho_{i,n}}=\zeta_n^{b_i(g)},\qquad
+                   \rho_{i,n}^{2^n}=y_i ,
+\]
+from \cite[Section~3.2]{SC}. The cyclotomic image has index
+at most $U$ in $\Z_2^\times$ since $F$ has degree at most $U$
+over a rational function field. Choose $g_0$ with
+$2^e\le 4U$, where $e=\operatorname{ord}_2(\chi(g_0)-1)$.
+Indeed the subgroup of units congruent to one modulo $2^h$
+has index $2^{h-1}$ for $h\ge1$.
+
+Let $T\subseteq\Z_2^t$ be the projection to $J$ of the
+translations on $\ker\chi$. It is a closed additive subgroup.
+If an integral row $v$ kills $T$ modulo $2^n$, then
+$v b_J$ modulo $2^n$ factors through the abelian cyclotomic
+image. Computing its cocycle identity in both orders gives
+\[
+   (\chi(g_0)-1)v b_J(g)\equiv
+       (\chi(g)-1)v b_J(g_0)\pmod {2^n}.
+\]
+Take an integer $c$ representing $\chi(g_0)-1$ modulo $2^n$.
+The product of the $\rho_{i,n}$ for $i\in J$ with exponents
+$c v_i$, divided by $\zeta_n^{v b_J(g_0)}$, is fixed by
+Galois. Hence $y_J^{c v}$ has a $2^n$th root in $F$, necessarily
+in $\mathcal R$. In the lattice above the vector with selected
+coordinates $c v$ is divisible by $2^n$. Since multiplication
+by $I$ puts the whole lattice in the selected sublattice, we
+get $I c v\equiv0\bmod 2^n$. Duality on the finite module
+$(\Z/2^n)^t$, followed by passage to the limit, gives
+\[
+                     T\supseteq 2^{e+\operatorname{ord}_2 I}\Z_2^t .
+\]
+This also holds for $t=0$ with $I=1$.
+
+Passing to $F'$ increases the indices of the translation image
+and the cyclotomic image by factors at most $U$ each, by the
+subgroup index inequality. Consequently for some power of two
+$B$ polynomially bounded in $U$, the new translation image
+contains $B\Z_2^t$ and the new cyclotomic image contains
+$1+B\Z_2$. For the latter use the procyclic group
+$1+4\Z_2$ with generator $5$ and index at most $U^2$ for the
+intersection in this group. One may take $B$ to be the least
+power of two at least $4U^2 I$.
+
+\paragraph{Interpolation.}
+The scalar $a$ and the coordinates $b_J$ are affine coordinates
+on the plane containing $H$. For each of the $d+1$ scalar
+values $1+Bj$, $0\le j\le d$, the projected orbit contains a
+grid in $b_J$ of the form
+\[
+                        \beta_j+B\{0,\ldots,d\}^t ,
+            \qquad \beta_j\in\Z_2^t .
+\]
+Indeed the projection contains the entire corresponding
+translation coset. Inverses give the same set of group elements.
+In these coordinates the monomials of total degree at most $d$
+generate a sublattice of the quotient lattice of full rank $q$.
+If a polynomial over $\Q_2$ of this degree is integral on the
+orbit, interpolate first in each translation variable and then
+in $a$. The one-variable denominators divide $B^d d!$ in
+$\Z_2$, by the Lagrange formula, regardless of the shift.
+Thus multiplication by $(B^d d!)^{t+1}$ puts it in the
+monomial sublattice. Taking duals, the desired index is at
+most $(B^d d!)^{(t+1)q}$. Since $q=\binom{d+t+1}{t+1}$,
+all the exponent bounds used above are primitive recursive.
+\end{proof}

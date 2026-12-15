@@ -1,0 +1,681 @@
+% !TEX root = separation.tex
+\section{Flag sizes at finite precision}\label{sec:flagcost}
+
+We apply the preceding estimates to the part of
+\cite[Theorem~5.2]{Mon} needed for the two size tests
+of Proposition~\ref{prop:budget}. We use the notation
+of \cite[Sections~5.2 and 9.1--9.2]{Mon}. As there, a
+matrix acts on wires and hence by inverse transpose on
+labels. In this section divide lengths and defects by
+the additional factor $T$ so they give sizes on a band.
+Use $|\cdot|$ for length relative to the bottom of an
+interval in these units.
+
+A positive bound $M_k\ge1$ is called subpower here when
+$\log M_k/r_0\doteq0$. The scale requirements in this
+section may include an additional lower threshold on
+$b_*$ of Section~\ref{sec:threshold}. In particular
+$K^{C/b_*}$ is subpower for bounded $C$ and
+$k\ge K^{1/2}$. Products of boundedly many subpower
+bounds and determinants in bounded dimension are
+subpower. For rational matrices we use heights of
+numerators and denominators, clearing them together
+before taking minors. For complex frames tempered
+means subpower bounds on the operator norms of the
+frame and its inverse. A $t$-tempered frame has those
+norms at most $t^{-J}$ for a bounded positive $J$,
+where $t=\exp(-k^\beta)$.
+
+\subsection{Splitting at one of finitely many exponents}
+
+Take the grid of Section~\ref{sec:grid}, and write
+$A=W_{-N,-N}, B=W_{N,N}$, using the same letters for
+constant assignments on several wires. Let
+$I_u=A\vee u B$, $K_u=u^{-1}A\wedge B$ for $0<u\le1$.
+For clarity, $K_u$ denotes a node, independently of
+the arithmetic scale $K$.
+
+\begin{lemma}\label{lem:splitcost}
+Take all pad intervals in the lattice of localized complex
+Maxwell states modulo order equality as in
+\cite[Section~9.1a]{Mon}, using the precision convention of
+Section~\ref{sec:rules}.
+Given a bounded number of grids, one can prescribe a
+finite list of rational exponents in $(\beta_-,\beta_+)$
+before seeing the grids. For a common choice from this
+list, put $I=I_t$, $K'=K_t$. To any requested precision
+the assignments
+\[
+    x\longmapsto(x_a,x_d)=(x\wedge I,x\wedge K'),
+         \qquad (z,w)\longmapsto z\vee w
+\]
+give inverse lattice maps between $[A,B]$ and
+$[A,I]\times[A,K']$, adding relative lengths. Moreover,
+for prescribed $1/J\le c\le J$,
+\[
+           x_a\simeq A\vee t^c x,\qquad
+           D(ty,x)\doteq |y_a|-|x_a|
+                         \quad(x\preceq y).
+\]
+The list size, denominators and scale thresholds admit
+primitive-recursive bounds in the given parameters,
+including the reciprocal exponent gap, the denominators
+of the rational endpoints and the desired precision.
+\end{lemma}
+\begin{proof}
+Scalar multiplication by $0<u\le1$ sends every
+localized complex Maxwell state of the pad interval, not
+only the grid nodes, below itself with error at most
+$\log 2/r_0$ per complex coordinate by (E3); this is used
+below for arbitrary $x\in[A,B]$. These states are closed under comparison
+and linear changes by \cite[Sections~E6--E8]{Adelic}.
+Use Lemma~\ref{lem:selectexp} with range
+$[1/(2J),2J]$ enlarged to contain $1,2$ and with a
+precision to be set by the order rules. On one wire
+$D(B,A)$ is at most $4N+1$ for sufficiently accurate
+grids. The images $I_{t^c}$ are ordered up to the
+scalar contraction error, and their lengths agree up
+to the prescribed error. Thus they agree in order.
+The rank formula of \cite[(9.1)]{Mon} reads
+\[
+     |A\vee u x|\doteq |x|-|x\wedge K_u|.
+\]
+It follows by intersecting $ux$ with $A$ and applying
+the inverse scalar to both terms of the length
+difference. At $x=B$ it proves agreement of the
+ordered kernels. Products multiply the error by at
+most their number of factors.
+
+Now $A\vee tI\simeq I_{t^2}\simeq I$, so
+$I\wedge K'\simeq A$ by the rank formula and the lower
+bound $A$ on both inputs. Since
+$A\vee t^c x\preceq x\wedge I$, valuation gives
+\[
+ |x|\doteq |A\vee t^c x|+|x_d|
+           \le |x_a|+|x_d|\doteq |x_a\vee x_d|\le |x|
+\]
+up to the same convention. Hence $x_a\vee x_d\simeq x$
+and $A\vee t^c x\simeq x_a$. Modularity gives the two
+coordinates of the reverse composite. The two maps
+preserve order, so preserve lattice operations. Finally
+$x\vee ty\simeq x\vee y_a$ has coordinates $(y_a,x_d)$.
+The precision costs now follow from
+Lemma~\ref{lem:ordercost}. In particular one fixes the
+allowed oscillation in Lemma~\ref{lem:selectexp} by
+backward propagation before making the list.
+
+Explicitly, let $\varepsilon$ bound the error of length as a
+valuation (Lemma~\ref{lem:ordercost}\,(2)), of the comparator
+identity $D(a,b)\doteq|a|-|a\wedge b|$
+(Lemma~\ref{lem:ordercost}), of the change of length differences
+under a scalar, and the oscillation of $c\mapsto D(t^cB,A)$ on
+$[1/J,J]$, $J\ge2$, given by Lemma~\ref{lem:selectexp}, and put
+$\kappa=\log2/r_0$, the scalar contraction error. Then the
+rank formula holds with error $2\varepsilon$, the lengths of
+$I_t$ and $I_{t^2}$ differ by at most $5\varepsilon$, and
+$I\wedge K'\simeq A$ with error $7\varepsilon$. The relation
+$A\preceq I$ is exact, $A\preceq K'$ costs $\kappa$, and
+$A\vee tx\preceq x\wedge I$ costs $\kappa+2\varepsilon$. For
+$x\in[A,B]$,
+$x_a\vee x_d\simeq x$ and $x_a\simeq A\vee tx$ with error
+$12\varepsilon+\kappa$.
+
+Relative lengths add under the join $z\vee w$ of $z\in[A,I]$ and
+$w\in[A,K']$ with error $8\varepsilon$: valuation costs
+$\varepsilon$, and $A\preceq z\wedge w\preceq I\wedge K'$, whose
+relative length is at most $7\varepsilon$. For $z=x_a$, $w=x_d$
+this gives $|x_a|+|x_d|\le|x|+8\varepsilon$, since
+$x_a\vee x_d\preceq x$. Conversely the rank formula at $u=t$ and
+$A\vee tx\preceq x\wedge I$ give
+$|x|\le|A\vee tx|+|x_d|+2\varepsilon\le|x_a|+|x_d|+4\varepsilon+\kappa$.
+So the splitting $|x|\doteq|x_a|+|x_d|$ holds with error
+$8\varepsilon+\kappa$.
+
+For $A\preceq x\preceq y\preceq B$ put $u=A\vee ty$, so that
+$x\vee ty=x\vee u$. The comparator identity and valuation give
+$D(ty,x)\doteq|x\vee u|-|x|\doteq|u|-|x\wedge u|$ with error
+$3\varepsilon$. Here $|u|$ is within $12\varepsilon+\kappa$ of
+$|y_a|$. Moreover $A\vee tx\preceq x\wedge u\preceq x_a$: the
+second relation is exact since $u\preceq A\vee tB=I$, and the first
+costs $\kappa+2\varepsilon$, since $A\vee tx\preceq u$ is exact.
+So $|x\wedge u|$ is within $14\varepsilon+2\kappa$ of $|x_a|$, and
+the identity $D(ty,x)\doteq|y_a|-|x_a|$ holds with error
+$29\varepsilon+3\kappa$.
+\end{proof}
+
+\begin{lemma}[Uniform active increment]\label{lem:activecost}
+The active length gains on all increasing edges of
+one grid agree up to $\doteq$ with a common number
+$\eta'\in[\eta_*,1]$, where $\eta_*=(1-\beta_+)/256$.
+The full length gain on each increasing edge is one up
+to $\doteq$, so the dormant gains agree with $1-\eta'$.
+The precision costs are those of the grid and the splitting,
+and additional primitive-recursive thresholds on $\log k$
+for the central square and for the sweep on the grid.
+\end{lemma}
+\begin{proof}
+Opposite gains agree by valuation on the active
+projection of a square, using that the top of each square
+below line one is $\simeq$ the join of its middle nodes
+(Proposition~\ref{prop:fullgrid} via Lemma~\ref{lem:signcost})
+and that $x_a\vee x_d\simeq x$ on the middle nodes
+(Lemma~\ref{lem:splitcost}). On the boundary row, compare
+consecutive edges through a square above the row followed by a
+$(1,-1)$ displacement. Compare two parallel edges
+displaced by $(1,-1)$ as in \cite[Lemma~9.2]{Mon}.
+By Lemma~\ref{lem:splitcost} each gain is a directed
+defect from the dilated upper endpoint relative to the
+lower one. Apply the zero-shift directed estimate in
+the proof of Lemma~\ref{lem:sweeprate} along the two
+antidiagonals. The scalar is common on one antidiagonal
+edge, so it leaves its energy and distance unchanged.
+No distance between the two antidiagonals occurs.
+
+The nodes compared here are grid nodes and their dilates by $t$.
+They are not derived nodes in the sense of
+Definition~\ref{go:def:adm}, so we use
+Theorem~\ref{go:thm:gridsweep} in place of
+Theorem~\ref{go:thm:sweep}. Since $\log(1/t)=k^{\beta}\le k$, the
+pairs $(x,x')$ on one antidiagonal and $(ty,ty')$ on the next are of
+the form required there, with a common scalar on the second pair.
+Their normalized distances are at most $2$, by the order clause
+(O2) of Definition~\ref{go:def:clauses} at precision at most
+$\frac12$ and the triangle inequality through the common neighbour.
+So their unnormalized distances are at most $2\sqrt{r_0}\le\sqrt k/2$
+for $k\ge k_2(N)$, since $k_2(N)\ge i_{d_*}+2>1000$; this is the
+distance hypothesis of Theorem~\ref{go:thm:gridsweep}. It gives the
+zero-shift estimate with constant $C_2(N)=2(2C_3(N)+4\log2)$, where
+$C_3(N)=8(A+1)(56C_{\mathrm{G2}}+2c_1(N)+2C_8)$ is a polynomial in
+$2^N$ and the absolute constants, for $k$ above a threshold $k_2(N)$
+that is elementary in $N$ (Remark~\ref{go:rem:gridsize}). The
+localization behind it is Lemma~\ref{go:lem:layerloc}, under the
+estimates (RC), (T) and (TE) of Section~\ref{sec:readings}. Each comparator
+keeps the tail threshold, doubles the tail exponent and the offset,
+and multiplies the prefactor by at most $50$ times the exponent.
+Dilations move onto the clamp outputs. The nodes needed are at most
+$2N+3$ comparators from clamp outputs. With
+$h\le300\cdot4^N6^{Q_0}r_0^{-3/5}$ on antidiagonal edges
+(Theorem~\ref{er:thm:main}) and bounded normalized distances
+between neighbours, the error is $\doteq0$ above a
+primitive-recursive threshold on $r_0$ in $(N,Q_0)$ and the
+precision.
+
+There are at most a polynomial number of edge
+comparisons, and conjugation interchanges the two
+directions. Because the active projection preserves order,
+the gain is nonnegative up to $\doteq$. It is at most one
+because the dormant projection also preserves order and the
+full gain is one up to $\doteq$.
+For the lower bound let $m,R$ be the canonical real marker and
+activation in Proposition~\ref{prop:central}. By the two-step
+calculation in \cite[Lemma~9.2]{Mon} and the rank formula in
+Lemma~\ref{lem:splitcost}, twice the common gain agrees with
+$D(tW_{11},W_{00})$ up to $\doteq$. Here $W_{00}=W_{01}\wedge W_{10}$
+and $W_{11}=W_{01}\vee W_{10}$, as in the proof of
+Theorem~\ref{go:thm:order}; these nodes are Maxwell and sliced to
+$I_0$. Proposition~\ref{prop:central}, whose first square holds at
+the rate of Corollary~\ref{fs:cor:claimD}, and
+Lemma~\ref{lem:ordercost}\,(2) for sign-invariant nodes therefore
+bound the directed defects $D(W_{00},m^{\otimes2})$ and
+$D(R^{\otimes2},W_{11})$ by the requested precision.
+Proposition~\ref{prop:central} concerns the slices $m',R'$, while
+Lemma~\ref{lem:increment} uses $m,R$ constructed directly on
+$[\frac14,\frac34]$. By Lemma~\ref{lem:ordercost}\,(3) the two pairs are
+within an unnormalized distance $\delta\le\sqrt{r_0}/m$ for any
+integer $m\ge1$, past a threshold on $\log k$ primitive recursive
+in $m$. Since displacements change by at most $2d(x,y)$ this
+replaces the constant $C_4$ of that lemma by $C_4+16\delta$. The
+condition $(C_4+16\delta)/(T\sqrt{r_0})\le16\sigma$ of its proof
+holds once $C_4/(T\sqrt{r_0})\le8\sigma$ and $m\ge2/(T\sigma)$,
+since then $16\delta/(T\sqrt{r_0})\le16/(Tm)\le8\sigma$. Thus the
+extra error is inside $\sigma$, at a threshold primitive recursive
+in $\lceil1/\sigma\rceil$.
+Multiplication of both inputs by $t$ preserves their defect on full
+bands, so $D(tR^{\otimes2},tW_{11})=D(R^{\otimes2},W_{11})$.
+Additivity of defects on products and the defect triangle
+inequality $D(z,x)\le D(y,x)+D(z,y)$, applied twice, give
+\[
+ 2D(tR,m)=D(tR^{\otimes2},m^{\otimes2})
+   \le D(W_{00},m^{\otimes2})+D(tW_{11},W_{00})
+        +D(R^{\otimes2},W_{11}).
+\]
+Only this direction is needed for the lower bound.
+
+Here $tR$ denotes the image of $R$ under multiplication of the
+labels by $t^{-1}$; with the push-forward convention the conjugate
+shear would have coefficient $1/t$. The unit shear on $m\otimes tR$
+is then conjugate by the scalar on the second wire to the shear
+tested on $m\otimes R$. Its squared
+displacement in signal units is at most $2D(tR,m)$ by (D3).
+Lemma~\ref{lem:increment} thus bounds the common gain below by
+$\eta_*$ up to $\doteq$. Clipping it to the stated interval costs
+at most that error.
+
+The errors are explicit. Let $\varepsilon$ bound the errors of the
+inputs of Lemma~\ref{lem:splitcost} and
+Proposition~\ref{prop:fullgrid}, of the displaced-edge and
+conjugation comparisons, and of the three central estimates above
+(the two-step identity and the two directed defects), all in size
+units, let $\varepsilon_{\rm sp}$ bound the error of the splitting
+$|x|\doteq|x_a|+|x_d|$ of Lemma~\ref{lem:splitcost} at the grid
+nodes, let $\kappa=\log2/r_0$, and let $\sigma$ be as in
+Lemma~\ref{lem:increment}. By valuation, if $u\preceq v$ then
+replacing $u$ by $v$ in a join or a meet with a fixed element
+changes its length by at most $|v|-|u|+2\varepsilon$. The
+size formula uses only the edges of the two boundary lines
+$W_{n,-N}$ and $W_{-N,n}$ through $A$. Take the gain of the first
+edge $W_{-N,-N}\to W_{-N+1,-N}$ as the common gain. Each
+comparison of consecutive edges on the boundary row costs at most
+$101\varepsilon+8\kappa$. The square costs at most $28\varepsilon+2\kappa$:
+compare the active part $x_a$ of each middle node with $A\vee tx$
+(Lemma~\ref{lem:splitcost}), using valuation on the active projection
+and the relation between the top and the join of the middle nodes.
+Routing this through the dormant parts instead would need
+$A\preceq x_d$, which costs a further $\kappa$. The displacement costs the identity
+$D(ty,x)\doteq|y_a|-|x_a|$ at both edges, $2(29\varepsilon+3\kappa)$,
+and $\varepsilon$ for the directed estimate, so one comparison costs at
+most $87\varepsilon+8\kappa\le101\varepsilon+8\kappa$. So all active gains on
+the two boundary lines lie within $(202N+1)\varepsilon+16N\kappa$ of
+the common gain, conjugation costing the last $\varepsilon$. If the
+edge lengths are one up to $\varepsilon$, the active and dormant
+gains of an edge add to one up to $7\varepsilon+2\varepsilon_{\rm sp}$,
+so the common gain is at most
+$1+8\varepsilon+2\varepsilon_{\rm sp}$. The central square gives the
+lower bound $\eta_*-\sigma/2-3\varepsilon/2$. Clipping to
+$[\eta_*,1]$ therefore moves the common gain by at most
+$\sigma/2+8\varepsilon+2\varepsilon_{\rm sp}$. Hence, if the
+uniformity, edge and central errors are all at most
+$\varepsilon'$ and the splitting error is at most
+$\varepsilon_{\rm sp}'$, every active gain on the two boundary lines
+is within $9\varepsilon'+2\varepsilon_{\rm sp}'+\sigma/2$ of $\eta'$.
+\end{proof}
+
+\subsection{Changing coordinates}
+
+Write $P=W_{N,-N}$ and $Q=W_{-N,N}$ in this subsection.
+Joining a pair of elements of $[A,P]$ and $[A,Q]$ embeds
+their product into $[A,B]$ up to the precision convention.
+Indeed $P\wedge Q\simeq A$ so relative lengths add. The
+map preserves joins, and hence meets by valuation and
+order. Meeting with $P,Q$ recovers the factors by
+modularity. These two projections commute with the
+active and dormant projections because they are all
+meets with fixed elements. Quantitatively, if the inputs, including
+$P\wedge Q\simeq A$, hold with error $\varepsilon$, relative lengths
+add under the join of an element of $[A,P]$ and an element of
+$[A,Q]$ with error $2\varepsilon$: valuation costs $\varepsilon$, and
+their meet lies between $A$ and $P\wedge Q$, whose relative length is
+at most $\varepsilon$. If the two elements lie in $[A,P]$ and $[A,Q]$
+only up to the frame displacements, three of size $\varepsilon$ at each
+of $P$ and $Q$, the error is $10\varepsilon$. The join of an element of $[A,I]$ and an
+element of $[A,K']$ is the inverse map of Lemma~\ref{lem:splitcost},
+and its error is given at the end of that proof.
+
+For a descending flag $F$ use a unitary adapted frame,
+assign $W_{i,-N}$ to an index $i$ and return to the
+original coordinates. Denote the result by $p(F)$ and
+the analogous construction with $W_{-N,i}$ by $n(F)$.
+
+\begin{lemma}\label{lem:framecost}
+For flags with a common tempered adapted frame, the
+assignments $p,n$ preserve stepwise sums and intersections
+up to $\simeq$. The active assignments have this property
+for a common $t$-tempered adapted frame. On the dormant
+assignments a perturbation of the step projections by
+at most $t^\gamma$ has negligible effect in order for
+$\gamma>0$ with bounded reciprocal. The full assignments
+are stable in order at perturbations $\exp(-C_0 k)$
+for sufficiently large bounded $C_0$.
+\end{lemma}
+\begin{proof}
+We track the frame argument of \cite[Lemma~9.3]{Mon}
+(see (MP10) of Section~\ref{rd:sec:proofsteps}).
+A tempered matrix fixes every constant assignment up
+to order equality by singular value decomposition and
+(E3), with cost bounded by the real dimension times
+$\log(2+\|g\|+\|g^{-1}\|)/r_0$. An elementary shear
+from a lower index to a higher one with subpower
+coefficient preserves the assignment. On the two label
+coordinates this follows from the block arrow rule
+and scalar contraction with the same logarithmic cost.
+Equivalently one can conjugate the unit shear by the
+scalar on the appropriate wire, using the order
+comparison for that scalar multiple. A zero coefficient
+is trivial. A tempered matrix preserving a coordinate
+flag has block triangular form with both diagonal
+blocks and their inverses tempered. Remove the diagonal
+blocks, then eliminate the strictly triangular entries.
+At most the square of the dimension many row additions
+are needed and each step bounds a new entry by
+$2\max(1,M)^2$ from the current bound $M$. Hence
+the coefficients remain subpower with uniform precision
+cost. This proves independence of tempered frames,
+and in such a frame the identities reduce to the
+coordinate identities of the grid. Quantitatively,
+suppose a unitary frame $\varphi$ moves each constant
+assignment by lattice distance at most $\varepsilon$ and
+changes length differences by at most $\varepsilon$, and
+length is additive on separate wires up to $\varepsilon$.
+Then for one-wire states $y_i$ and a constant node
+$z\succeq A$,
+\[
+ |\varphi(\textstyle\bigoplus_i y_i)\wedge z|
+   \doteq\sum_i|y_i\wedge z|
+\]
+with error $5\varepsilon$, lengths relative to $A$. If
+$I\wedge K'\simeq A$ holds on one wire with error
+$\varepsilon_1$, it holds on $V$ with error
+$\varepsilon+\dim V\,\varepsilon_1$. The dormant parts
+$x\wedge K'$ satisfy the same additivity with error
+$6\varepsilon+\dim V\,\kappa$, where $\kappa=\log2/r_0$, since
+$A\preceq K'$ costs $\kappa$ on each coordinate
+(Lemma~\ref{lem:splitcost}).
+
+On $[A,I]$ let $g*x=A\vee t^jgx$, where $j$ is a
+nonnegative integer with $\|t^jg\|\le1$. This lies in
+the interval by singular value decomposition at both
+endpoints. Increasing $j$ by $l$ amounts to rescaling
+the result by $t^l$ and rejoining with $A$, which
+preserves it by Lemma~\ref{lem:splitcost}. Taking the
+sum of the exponents on a composite proves the action
+law. Using the inverse gives order automorphisms to
+the same precision. On tempered matrices the ordinary
+action agrees since one may use $j=0$ up to the
+subpower error. For a $t$-tempered diagonal matrix,
+after rescaling the modulus in each coordinate is
+between $t^{j'}$ and one for bounded $j'$. The two
+extremes fix the active assignment after joining with
+$A$ and the intermediate actions are ordered between
+them by contraction. Use singular value decomposition
+on each diagonal block. A triangular shear of size at
+most $t^{-l}$ is conjugate by a diagonal scaling of
+exponent $l$ to a bounded one. Thus the active action
+transports the flag as claimed, reducing common frame
+computations to coordinate identities. All exponents
+needed for the splitting lemma can be fixed in advance.
+For example in a triangular elimination update an
+exponent bound $b$ by $2b+2$ on each row addition,
+then allow the sum for all factors and their inverses.
+
+For projection error $e$ and at most $m$ distinct
+successive quotients of a flag, the orthogonal
+projectors $P_j,P'_j$ of the successive orthogonal
+summands differ by at most $2e$. The map
+$\sum_j P'_j P_j$ differs from the identity by at
+most $2me$. When $2me\le1/4$ this is an invertible
+change carrying the first flag to the second. Elimination
+near the identity into diagonals and elementary
+shears uses at most $2m^2$ steps if $m$ also bounds
+dimension. If the current maximum entry error is
+$u\le1/4$, a pivot division or clearing step increases
+it to at most $4u$. Thus the shear coefficients are
+at most $t^{\gamma/2}$ when $e\le t^\gamma$ past a
+primitive-recursive threshold. In coordinates adapted
+to the first flag both dormant coordinates lie between
+$A$ and $K'$. For a coefficient $\lambda$ as above
+$\lambda K'\preceq t^{\gamma/2}K'\preceq A$, using
+the range of Lemma~\ref{lem:splitcost} enlarged to
+include $\gamma/2$ (one may decrease $\gamma$ to one).
+This allows either orientation of the shear. Finally
+at scale $\exp(-C_0 k)$ the orbit bound of
+Proposition~\ref{prop:fullgrid} gives negligible
+distance for the full assignment. Restrict to the
+band of Corollary~\ref{cor:gridband}. On it, distance
+error $u$ changes a defect by at most a constant
+times $\sqrt{L_X}u$ by the reading speeds and the
+product metric. Restriction reflects defects on the
+interval by Corollary~\ref{cor:fullinterval}, giving
+the required order statement.
+\end{proof}
+
+\subsection{The two size estimates}
+
+Let $\Lambda$ have a weight-adapted integral basis
+and write $V=\Lambda\otimes\Q$. Let $D$ be diagonal
+with entry $2^{d_m}$ at weight $m$, with
+$|d_m+(m/2)\log_2 k|\le1$. For the two flags $F,G$
+use moving coordinates $D^{-1}$. In these coordinates
+take the join
+\[
+     p(F)_a\vee n(\overline F)_a\vee
+     p(G)_d\vee n(\overline G)_d .
+\]
+Return by $D$ and restrict to the chosen band. Denote
+the result by $\mathcal L(V,F;G)$ as in
+\cite[Section~9.2c]{Mon}. Put
+$h(F)=\sum i\dim\operatorname{gr}_F^i$ and
+$\operatorname{wt}(V)=\sum m\dim\operatorname{gr}^W_m$.
+
+\begin{proposition}\label{prop:flagcost}
+For bounded dimensions, weights and index ranges there
+is a bounded integer $R_1$ such that on $[-R,R]$,
+$R\ge R_1$, the size is
+\begin{equation}\label{eq:sizecost}
+   S(\mathcal L(V,F;G))\doteq
+     2R\dim V-\operatorname{wt}(V)
+                    +2\eta'h(F)+2(1-\eta')h(G).
+\end{equation}
+Assume $R$ bounded. Integral maps with subpower entries
+respecting weights and both flags give wire arrows.
+For a chain of rational subspaces of subpower height,
+the residues give the assignments of the induced flags
+provided there are frames adapted to the chain and,
+separately, to each flag, $t$-tempered for $F$ and
+tempered in moving coordinates for $G$. Subspace
+and quotient lattices are the saturated ones.
+\end{proposition}
+\begin{proof}
+Take $R_1=5+12N+\max|m|$. For $k\ge2$ the pullback of
+the common label band under the weight shifts contains
+the resolving band of radius $2+12N$ on every coordinate. Thus restriction
+preserves length differences on the transformed
+interval by nesting and Corollary~\ref{cor:fullinterval}, also at
+points that lie in the interval only up to the frames (see the count
+below).
+Before returning by $D$, the two active contributions
+to relative length total $2\eta'(h(F)+N\dim V)$ by
+Lemma~\ref{lem:activecost}, and the dormant ones total
+$2(1-\eta')(h(G)+N\dim V)$. For the additive constant
+take both flags concentrated at index zero. Their
+relative length is $2N\dim V$ and on each wire the
+state is the marker pair. After shifting, the marker
+threshold $-d_m\log2/r_0$ is within $\log2/r_0$ of $m/2$,
+by digit rounding. Its size there is $2R-m$ up to $\doteq$ by the
+marker profile, so the reference has size
+$2R\dim V-\operatorname{wt}(V)$ up to $2\dim V\log2/r_0$ and the
+profile error. Subtraction gives \eqref{eq:sizecost}.
+
+The error in \eqref{eq:sizecost} is explicit. Let $\varepsilon$
+bound the errors of all inputs of Lemmas~\ref{lem:splitcost}
+to~\ref{lem:framecost} and Proposition~\ref{prop:fullgrid} used
+above, of $P\wedge Q\simeq A$, of the interval rule and of the
+marker profile, and let $\sigma$ be as in Lemma~\ref{lem:increment}.
+The inputs of the interval rule are those of
+Corollary~\ref{cor:fullinterval} on the transformed interval:
+additivity of length under grading to the band, order of the band
+residue and of the complementary grades, preservation of length
+differences by return by $D$, and retention of the endpoint length
+difference (Corollary~\ref{cor:gridband}). Let
+$\varepsilon_{\rm P}\le\varepsilon$ bound their errors.
+Put $\kappa=\log2/r_0$. Then all identities of the proof hold at
+precision
+\[
+ \varepsilon'=(202N+7\dim V+13)\varepsilon+(16N+\dim V+1)\kappa,
+\]
+and the splitting $|x|\doteq|x_a|+|x_d|$ holds with error
+\[
+ \varepsilon_{\rm sp}'=(8+7\dim V)\varepsilon+(\dim V+1)\kappa .
+\]
+Indeed the count at the end of the proof of
+Lemma~\ref{lem:splitcost} applies on $V$ with $I\wedge K'\simeq A$
+at error $\varepsilon+7\dim V\,\varepsilon$
+(Lemma~\ref{lem:framecost}) and with $\dim V$ scalar contractions.
+It bounds the two sides of the splitting by $(2+7\dim V)\varepsilon$
+and $4\varepsilon+\dim V\,\kappa$, and it shows that the join of an
+element of $[A,I]$ and an element of $[A,K']$ on $V$ adds relative
+lengths with error
+$\max\{(2+7\dim V)\varepsilon,\ 6\varepsilon+\dim V\,\kappa\}\le\varepsilon_{\rm sp}'$.
+
+The relative length of $\mathcal L$ before returning by $D$ is the
+sum of the relative lengths of its four parts up to three joins:
+the joins $p(F)_a\vee p(G)_d$ in $[A,P]$ and
+$n(\overline F)_a\vee n(\overline G)_d$ in $[A,Q]$ of an active and
+a dormant part, which cost at most $2\varepsilon_{\rm sp}'$, and the
+join of these two across $P,Q$, which costs $10\varepsilon$ because the
+frames place the parts in $[A,P]$ and $[A,Q]$ only up to
+displacement (Changing coordinates). The frame
+identities of Lemma~\ref{lem:framecost} write the two active parts
+as sums over wires with error $5\varepsilon$ each and the two dormant
+parts with error $6\varepsilon+\dim V\,\kappa$ each. This gives
+$32\varepsilon+2\dim V\,\kappa+2\varepsilon_{\rm sp}'$. For the reference
+the parts lie in $[A,P]$ and $[A,Q]$, so its join across $P,Q$ costs
+$2\varepsilon$ and its count is $24\varepsilon+2\dim V\,\kappa
++2\varepsilon_{\rm sp}'$. The interval rule is applied to the
+reference, which lies in $[A,B]$, and to $\mathcal L$, which lies in
+$[A,B]$ only up to the frames. Each frame moves $A$ and $B$ by lattice
+distance at most $\varepsilon$. So $|A|\le|A\wedge\mathcal L|+\varepsilon$,
+and $|\mathcal L\vee B|\le|B|+7\varepsilon$, since each of the four
+parts exceeds $B$ by at most $\varepsilon$ and each of the three joins
+adds at most $\varepsilon$ by valuation. Grade on
+$[A\wedge\mathcal L,A]$ and on $[B,\mathcal L\vee B]$ as in the proof of
+Corollary~\ref{cor:fullinterval}. The loss at $\mathcal L$ then lies in
+$[-(\varepsilon+6\varepsilon_{\rm P}),\,7\varepsilon+9\varepsilon_{\rm P}]$
+and the loss at the reference in
+$[-3\varepsilon_{\rm P},\,6\varepsilon_{\rm P}]$, so the interval rule
+costs at most $7\varepsilon+12\varepsilon_{\rm P}\le19\varepsilon$ in
+all. So the additivity of relative lengths costs at most
+$75\varepsilon+4\dim V\,\kappa+4\varepsilon_{\rm sp}'
+\le4\varepsilon'+4\varepsilon_{\rm sp}'$, since $\dim V\ge1$ gives
+$4\varepsilon'\ge80\varepsilon+4\dim V\,\kappa$. The reference costs
+$\varepsilon'+2\dim V\kappa$, and the increments of the grid
+readings, each within $9\varepsilon'+2\varepsilon_{\rm sp}'+\sigma/2$
+of $\eta'$ by Lemma~\ref{lem:activecost}, cost
+$6N\dim V(9\varepsilon'+2\varepsilon_{\rm sp}'+\sigma/2)$. Thus for
+$k\ge2$, indices in $[-N,N]$ and $R\ge R_1$, the two sides of
+\eqref{eq:sizecost} differ by at most
+\[
+  5\varepsilon'+4\varepsilon_{\rm sp}'+2\dim V\,\frac{\log2}{r_0}
+     +6N\dim V\Big(9\varepsilon'+2\varepsilon_{\rm sp}'+\frac\sigma2\Big),
+\]
+at the clipped slope $\eta'$ of Lemma~\ref{lem:activecost}.
+
+On the direct sum, the shear of a filtered integral
+map and its inverse are tempered in moving coordinates.
+An entry from weight $m$ to $m'\le m$ is multiplied
+by at most $4k^{(m'-m)/2}$. The frame calculation
+fixes the assignment in order. The lattice shear
+is integral unimodular, so restriction commutes with
+it by \cite[Theorem~E.6]{Adelic}. Projecting to its
+off-diagonal block gives the required arrow.
+
+For residues first take a coordinate subspace $V'$.
+Use the flag $H'$ equal to $V'_\C$ on all intermediate
+steps $-N<i\le N$ and put
+$Z=\mathcal L(V,H';H')$. The assignments on the two
+blocks of $Z$ are the respective top and bottom
+endpoints. Lemma~\ref{lem:framecost} and the two
+splittings give the two identities
+\[
+ \begin{split}
+     \mathcal L\wedge Z
+       &\simeq\mathcal L(V,F\cap H';G\cap H'),\\
+     \mathcal L\vee Z
+       &\simeq\mathcal L(V,F+H';G+H').
+ \end{split}
+\]
+Restriction to the band preserves both by the interval
+rule. In wire coordinates the subgroup residue preserves
+meets and the quotient residue preserves joins, by the
+dual rules on labels. In the first identity take the
+subgroup on $V'$, where $Z$ is the upper endpoint,
+and in the second take the quotient where $Z$ is the
+lower endpoint. The right sides give precisely the
+induced flags since adding $V'_\C$ takes the inverse
+image of the projected step.
+
+For a general chain take an integral basis of a
+sublattice adapted to both weights and the chain,
+of subpower height and index. Use bases of the
+intersections and clear denominators as in
+\cite[Section~5.2b]{Mon}. On either graded lattice,
+passing to the saturated lattice preserves the
+subpower bounds: in coordinates of the chosen basis
+an enlargement of index $b$ lies in $b^{-1}\Z^m$.
+Choose successive positive generators in weight order
+and reduce earlier entries modulo one. A rational
+lift on a quotient can be made integral by reducing
+the difference from an integral lift modulo the
+chosen subspace basis. Determinant estimates in
+bounded dimension show that all these operations
+have primitive-recursive precision costs. Simultaneous
+frames pass to the grades by taking diagonal blocks
+of a block triangular matrix and of its inverse.
+
+For clarity, the isogeny argument in
+\cite[Sections~5.1 and 9.2d]{Mon} has the same
+precision property. For an inclusion of lattices of
+index $b$ the kernel on a common band has size at
+most $b^2$ on the two copies. Its pushforward loses
+at most $2\log b/r_0$ in size by the first inequality
+of Lemma~\ref{lem:finite-row} on the dual labels,
+and cannot increase size by the cold-register
+formula. The pushforward is the graph residue and
+is below any wire target of an arrow by the
+universal properties in Lemma~\ref{lem:ordercost}.
+The filtered inclusion is an arrow with equal total
+sizes by \eqref{eq:sizecost}. On grading it still
+gives arrows, and the product of the graded indices
+is $b$. Thus no grade can lose more than the total
+index allowance, and equality of the total sizes
+forces equality to the same precision on each
+grade. Apply the same comparison to the induced
+flags there. In both cases the pushforward of the
+coordinate assignment is below the target with
+equal size and hence agrees with it in order.
+The costs are sums over the chain and the matrix
+operations already bounded above.
+\end{proof}
+
+\begin{corollary}\label{cor:sizeerrors}
+For the assignments used in \cite[proof of Proposition~7.1]{Mon}
+as specified in (MP10)
+the two bounds on $S(x_0)$ and
+$S(y_i)+\mathcal D(L;y_i,x_i)$ of
+Proposition~\ref{prop:budget} hold with $E_0,E_i\doteq0$
+provided the frame, height and range bounds of
+Proposition~\ref{prop:flagcost} hold with the stated
+precision costs in every packet.
+\end{corollary}
+\begin{proof}
+On the source quotient of rank $q$, $F'$ is the filtration
+by orders of vanishing truncated at $n$ \cite[Section~7]{Mon},
+so its indices lie in $[0,n]$ and $h(F)=H_p$. (The range is
+needed: in general $h(F)-H_p=\sum_{j>n}\dim F^j-\sum_{j\le0}
+\operatorname{codim}F^j$, which can be negative.) Also
+$2h(G)=\operatorname{wt}(V)\le2dq$ by Hodge symmetry
+on the weight quotients and the weight range.
+Substitute $h(F)=H_p$ in \eqref{eq:sizecost}. On the
+receiving side use the line of weight $-2d$ with active
+index zero and dormant index $2d$. It is not of Hodge
+type, and only \eqref{eq:sizecost} and the two flag
+conditions are used for it. The grid must contain its
+dormant index, so its radius is at least $2d$, and the
+band radius must be at least $5+12N+2d$. The evaluation row
+respects both flags since it kills the first positive
+active step and its target has the largest dormant
+index. It respects weights by the lower weight bound.
+The arrow estimate bounds the defect by the arrow error
+plus the self-defects $\rho(y_i)+\rho(x_i)$ that the
+projection to the off-diagonal block costs; these are
+$\doteq0$ because the receiving line and the state are
+objects in the sense of Section~\ref{sec:rules}. So the
+defect is negligible, and
+the size formula gives $2R+(3-2\eta')2d$. Apply
+$\eta'\ge\eta_*$ in that packet.
+
+Explicitly, let $E(V)$ be the error of \eqref{eq:sizecost} given
+at the end of the proof of Proposition~\ref{prop:flagcost}, let
+$\delta_0$ be the arrow error and let $\rho$ bound $\rho(y_i)$ and
+$\rho(x_i)$. Then one may take $E_0=E(Q)/q$ and
+$E_i=E(V_1)+\delta_0+2\rho$, where $V_1$ is the receiving line.
+\end{proof}

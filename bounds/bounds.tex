@@ -1,0 +1,2215 @@
+\documentclass[acmsmall,screen,nonacm]{acmart}
+\setcopyright{none}
+\settopmatter{printacmref=false,printfolios=true}
+\usepackage{placeins}
+\usepackage[T1]{fontenc}
+
+\input{macros}
+
+% Set \boundsreviewfalse to typeset the clean reading copy.
+\newif\ifboundsreview
+\boundsreviewfalse
+\definecolor{boundsedit}{RGB}{20,66,133}
+\definecolor{boundscut}{RGB}{133,57,10}
+\newcommand{\revision}[1]{{\ifboundsreview\color{boundsedit}\fi #1}}
+\newcommand{\cutcandidate}[1]{\ifboundsreview\par\noindent
+  {\color{boundscut}\small\textbf{Possible cut.} #1\par}\fi}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\renewcommand{\N}{\mathbb N}
+\newcommand{\Qa}{\overline{\mathbb Q}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\Span}{\operatorname{span}_{\Q}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cnt}{\operatorname{ht}}
+\newcommand{\rc}{\operatorname{rc}}
+
+\title{The complexity of deciding ${\mathbb R}_{\mathrm{exp}}$, Part I: Reductions}
+
+ \author{Toghrul Karimov}
+ \affiliation{%
+   \institution{Max Planck Institute for Software Systems}
+   \country{Germany}}
+ \email{toghrul@mpi-sws.org}
+
+ \author{Rupak Majumdar}
+ \affiliation{%
+   \institution{Max Planck Institute for Software Systems}
+   \country{Germany}}
+ \email{rupak@mpi-sws.org}
+
+ \author{Jo\"el Ouaknine}
+ \affiliation{%
+ \institution{Max Planck Institute for Software Systems}
+ \country{Germany}}
+ \email{joel@mpi-sws.org}
+
+ \author{James B. Worrell}
+ \affiliation{%
+ \institution{Oxford University}
+ \country{United Kingdom}}
+ \email{james.worrell@ox.ac.uk}
+
+\renewcommand{\shortauthors}{Karimov et al.}
+\authorsaddresses{}
+
+
+\def\RM#1{\textcolor{red}{\textbf{RM:} #1}}
+\def\LLM#1{\textcolor{blue}{\textbf{LLM:} #1}}
+
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+\revision{How much precision suffices to decide a first-order formula over a field
+with exponential and restricted trigonometric functions? We reduce this
+question to the size of a nonzero test value at a regular root of a bounded
+system. For fixed dimension and degree, the companion paper bounds
+the number of bits needed by a power of the coefficient height.
+It also bounds the exponent primitive recursively in the dimension
+and degree. We use these bounds to give primitive-recursive bit-time
+decision procedures for the real field with restricted exponential, sine
+and cosine, its expansion by global real exponentiation, and the complex
+field with exponential restricted to the unit disk. In all three
+languages we can also convert a formula to existential form, preserving its free
+variables, in primitive-recursive time.
+
+The same separation bound decides whether an expression vanishes at a
+certified complex exponential root. The certificate lets us express the
+test as a polynomial-length existential sentence over the restricted real
+field. For certified inputs with a supplied basis of rational relations,
+the complex Schanuel inequality also gives polynomial-time reductions of
+both equality and its complement to real algebraic feasibility. When the
+formula is fixed, a height-dependent separation estimate gives singly
+exponential time in the rational data length for restricted functions and
+elementary time with global exponentiation.}
+
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $I=[-1,1]$ and let $\mathbb D$ be the closed unit disk in $\C$.
+We study two expansions of the ordered real field and one of the
+complex field,
+\[
+  \mathcal B=(\R,{<},{+},{\cdot},\exp_I,\sin_I,\cos_I),\qquad
+  \mathcal G=(\R,{<},{+},{\cdot},\exp,\sin_I,\cos_I),\qquad
+  \mathcal C=(\C,{+},{\cdot},\exp_{\mathbb D}).
+\]
+A subscript restricts the function to the indicated set and
+extends it by zero elsewhere. Variables range over the entire
+field. In $\mathcal G$ the real exponential is global. We may
+also use $\exp_I$ there, since its graph is defined by cases.
+
+All three structures are decidable
+\cite[Theorem~1.2]{KarimovMajumdarOuaknineWorrell2026},
+following Macintyre and Wilkie on real exponentiation \cite{MW96}.
+Macintyre states the extensions with restricted trigonometric
+functions and attributes them to joint work with Wilkie
+\cite[Theorem~3.1(3)--(4)]{MacintyreTuringSchanuel}.
+However, no complexity bound was known.
+
+The decision procedures reduce a sentence to searches for witnesses.
+A witness can be specified by a system of equations and a rational box on which a
+contraction certifies a unique regular root. A root is regular if the
+Jacobian of the square system at that root is invertible.
+Checking a witness then requires deciding whether an additional equation holds there, the
+problem we denote by $\mathsf Z$, following Richardson's work on zero recognition \cite{Richardson1997}.
+
+The precision needed to recognize a nonzero value controls the
+cost of this search. For a fixed formula, the dimensions and
+degrees of the witness systems are bounded in advance. For an
+arbitrary input sentence, we must also account for the growth of
+these two parameters with the sentence length.
+
+\subsection{Sentences and the separation bound}
+
+\revision{A sentence does not specify a witness. To find one we will need to bound
+two quantities at regular roots: the inverse of the Jacobian, which
+controls how finely to search, and the precision that determines whether
+a test value is zero. The determinant and the test value are both
+polynomials in the coordinates and the analytic evaluations, so one
+separation estimate can control both. Even algebraic systems can require
+high precision. Starting from $x_0=1/2$, the $m$ equations
+$x_{i+1}=x_i^2$ give $x_m=2^{-2^m}$.}
+
+Let $g=(g_1,\ldots,g_l)$ be a system in $l$ real variables and let $h$
+be one more function. The $g_i$ and $h$ are rational polynomials in the coordinates
+and their coordinatewise exponential, sine and cosine. Here we
+evaluate the analytic functions themselves, even outside $I$.
+Encode these polynomials
+by explicit monomial lists with binary rational coefficients and
+unary exponents. For $s\in\N$, let $\lambda(s)$ be the least
+nonnegative integer $b$ such that
+\begin{equation}\label{lambda}
+ h(a)\ne0\quad\Longrightarrow\quad |h(a)|\ge 2^{-b}
+\end{equation}
+whenever $(g,h)$ has combined length at most $s$ and $a\in[-2,2]^l$
+is a regular root of $g$. Regular means that the Jacobian of
+the evaluated system is invertible at $a$. The length counts
+the equations and the test, with no root or isolating cube in
+the input. Thus a bound on $\lambda$ provides a precision
+schedule before the search for witnesses begins. \revision{There are
+finitely many encoded systems of bounded length. Each has finitely many
+regular roots in the box: these roots are isolated, and in the restricted
+analytic structure a definable set of isolated points is finite
+\cite{vdDries}. Thus $\lambda(s)$ exists for every $s$. The arithmetic question is how fast it grows. Primitive-recursive functions on the natural numbers
+are those obtained from zero, successor and projections by composition
+and primitive recursion.}
+
+\revision{The companion paper bounds this precision in terms of the
+coefficient height, with a uniform bound on the exponent
+\cite[Theorems~1.1 and~1.3]{separation-paper}.}
+
+\begin{theorem}[Separation at regular zeros]\label{th:separation}
+For each dimension $l$, degree bound $D$ and positive integer box radius
+$B$, there is a positive integer $C=C(l,D,B)$ with the following property.
+Suppose the polynomials defining $g_1,\ldots,g_l,h$
+have degree at most $D$ and rational coefficients of height at most $H\ge2$,
+where the height of a reduced fraction $u/v$ is $\max(|u|,|v|)$.
+At every regular zero $a\in[-B,B]^l$ of $g$,
+\[
+             h(a)\ne0\quad\Longrightarrow\quad |h(a)|\ge\exp(-H^C).
+\]
+The exponent $C$ can be bounded by a primitive-recursive
+function of $(l,D,B)$.
+\end{theorem}
+
+\revision{Let $C_2(l,D)$ denote the least positive integer $C$ for
+which Theorem~\ref{th:separation} holds on $[-2,2]^l$ for degree
+bound $D$. Only this box is needed for the uniform algorithms.
+For any integer-valued function $c$ majorizing $C_2$, put
+\[
+ \bar c(s)=\max\{c(l,D):1\le l\le s+1,\ 0\le D\le s+1\}.
+\]
+The encoding lists all equations and writes exponents in unary,
+so these ranges include every system of length at most $s$.
+The coefficient height satisfies $H\le 2^{s+1}$. Hence
+\begin{equation}\label{eq:height-budget}
+       \lambda(s)\le b(s):=2^{1+(s+1)\bar c(s)},
+\end{equation}
+since $b(s)\log 2\ge H^{C_2(l,D)}$. If $c$ is primitive recursive,
+so is $b$.}
+
+\revision{To obtain the uniform bound, the companion paper shows that
+a rank defect near the exponential graph forces a short approximate
+integer relation. The scale at which this holds is bounded
+primitive recursively in the format and the required accuracy
+\cite[Theorem~1.3]{separation-paper}. Its proof establishes the
+existence of finitely many absolute constants without computing
+their numerical values. This suffices for the existence of a
+primitive-recursive bound since each fixed integer defines a
+primitive-recursive constant function.
+The decision and conversion algorithms need only the bit
+budget in \eqref{eq:height-budget}.}
+
+\begin{theorem}[Complexity of decision]\label{th:bounded-lambda}
+\revision{The first-order theories of
+$\B$, $\mathcal C$ and $\mathcal G$, and the certified zero problem
+$\mathsf Z$, have deterministic decision procedures with primitive-recursive
+bit-time bounds in input length. For $\mathsf Z$ no rational relations
+among the exponential arguments need be supplied.}
+\end{theorem}
+\begin{theorem}[Quantitative model completeness]\label{th:quant-mc}
+In each of the languages of $\B,\mathcal C,\mathcal G$,
+an algorithm converts any formula to an equivalent existential formula in the same language with the same
+free variables. The running time and output length are bounded
+primitive recursively in the input length. Equivalence holds in
+every model of the complete theory of the chosen structure.
+\end{theorem}
+
+\revision{For a sentence, a decision procedure returns one bit. For a formula
+$\varphi(x)$, existential conversion returns a description of its entire
+solution set. The algorithm must preserve the coordinates $x$ throughout.
+In the restricted languages the construction bounds the length of this
+description from the syntax alone.
+
+Projection and complement reduce a restricted formula to feasibility
+questions on compact cubes. Every feasible sign condition has a witness
+that is a regular root of one of a bounded list of square systems.
+Applying $\lambda$ to the Jacobian determinant tells us how fine a mesh
+will certify that root. Applying it to the tests tells us how many bits
+will determine their signs. The same feasibility test answers a certified point query once it is
+written as an existential sentence of $\B$.
+
+For global exponentiation a quantified argument can range arbitrarily far
+outside the cube. We use logarithmic--exponential preparation to eliminate
+one such variable at a time. Preparation describes the function on pieces
+with a common form of dependence on that variable. The numerical decisions
+that select the pieces are queries in the restricted real structure.
+
+Separation also has a geometric interpretation. Adjoining the equation $u(u-h(x))=0$
+replaces a nonzero value at $a$ by two regular roots over $a$, at distance
+$|h(a)|$ from one another. Conversely, a coordinate difference tests
+whether two roots coincide. We express the precision problem using a fixed
+list of equations, and then in terms of distance between disjoint compact
+sets.}
+
+\paragraph{When only the data vary.}
+\revision{Fix a formula and substitute binary rationals for its parameters. The
+dimensions and degrees of its witness systems are now fixed. In
+Theorem~\ref{th:separation} the exponent $C$ is therefore fixed as the
+coefficient height $H$ varies. The bit time is then singly exponential in the
+data length for $\B,\mathcal C$, and elementary (a tower of exponentials
+of fixed height) for $\mathcal G$. For a scalar observation of a linear
+flow on $[0,T]$, the estimate depends on the spectral width $W$, the time
+horizon $T$ times the difference between the largest and smallest real parts
+of the eigenvalues. A common real growth rate factors out as a positive
+scalar and costs nothing in a zero or sign test.}
+
+\subsection{Equality at a certified point}
+
+\revision{Several bounds for the point problem use the complex Schanuel inequality
+\cite[Theorem~1.1]{OpenAISchanuel2026}
+\begin{equation}\label{sc}
+ \td_{\Q}\Q(z,e^z)\ \ge\ \dim_{\Q}\Span\{z_j\}.
+\end{equation}
+Here $z$ is a finite complex tuple, $e^z$ is taken coordinatewise, and the
+left side is the transcendence degree of the field generated by these
+numbers. The right side counts the maximum number of rationally linearly
+independent arguments.}
+
+Suppose the specified solution is $a=(a_1,\ldots,a_n)$ and the system
+uses exponentials of its first $k$ coordinates. A rational relation
+among these arguments is a row $v\in\Q^k$ with
+$\sum_{j=1}^k v_j a_j=0$. A basis is a list of independent rows
+from which every such relation is a rational linear combination.
+We clear denominators and supply the rows as integers. For example,
+$(\log 2,\log 4)$ has the single basis row $(-2,1)$, which also
+gives the identity $(e^{\log 2})^2=e^{\log 4}$.
+
+To use a relation, replace the exponential values by separate
+variables $Y_j$ and impose both $v x_*=0$ and
+$\prod_j Y_j^{v_j}=1$, where $x_*=(x_1,\ldots,x_k)$.
+Taylor polynomials keep $Y$ near the exponential graph. The
+contraction certificate lets us describe points in this neighborhood
+as solutions of a small analytic perturbation of the original
+system. With a full basis of relations imposed, regularity bounds
+the dimension of the local family from above, and the Schanuel
+inequality gives a matching lower bound on the dimension of the
+algebraic locus of the specified solution. Thus an exact polynomial
+equality at the solution holds throughout the relevant neighborhood.
+This turns the question into one about polynomial equations and
+inequalities over the reals.
+
+\revision{With a full basis, both equality and its complement belong to $\exists\R$
+under \eqref{sc}. This class consists of problems reducible in polynomial
+bit time to feasibility of polynomial equations and inequalities over the
+reals. For a single query one need only find enough relations to force
+that particular equality. We recognize such a list by a dimension test.
+A bound on the bit length of its entries therefore gives a finite search,
+even when the full basis has large entries.
+
+One hidden independent relation admits a certificate of polynomial bit
+length under \eqref{sc}. Algebraic arguments admit such certificates
+unconditionally. For arbitrary arguments the certificate gives another
+route: ask whether there exists a root in the specified box that also
+satisfies the query. Uniqueness makes this an exact test. Bounded complex
+exponential values have short descriptions using the restricted real
+functions, so a running-time bound for restricted sentences also applies
+to $\mathsf Z$.}
+
+\subsection{Summary of results}
+
+\revision{For the uniform bound, start with the certified input in
+Section~\ref{sec:certified} and its translation to restricted feasibility in
+Section~\ref{sec:z-reduction}. Sections~\ref{sec:witness}--\ref{sec:globalpr}
+bound decision and existential conversion. The semialgebraic tests in
+Sections~\ref{sec:certified} and~\ref{sec:dimension} give the point bounds
+in existential real feasibility. Appendix~\ref{sec:two} gives the
+deterministic running time for at most two arguments. Sections~\ref{sec:data} and~\ref{sec:flows} specialize the
+bounds to fixed formulas with rational data and to linear flows.}
+
+In Table~\ref{tab:bounds-summary}, $L$ is the length of the certified point
+input (with unary degrees and a unary bound on the box coordinates in the
+two-argument row), and $n$ in that row counts the complex unknowns.
+Schanuel refers to \eqref{sc}. The first two rows use the uniform
+bound in Theorem~\ref{th:separation} for all $l,D$.
+The fixed-formula results use Theorem~\ref{th:separation} at
+finitely many pairs $(l,D)$.
+
+\ifboundsreview
+\noindent{\small\color{boundsedit}Blue marks substantive revisions.}
+{\small\color{boundscut}Brown notes identify candidates for shortening or removal.}\par
+\fi
+
+\begin{table}[htbp]
+\caption{Complexity bounds and the arithmetic results used to obtain them.}
+\label{tab:bounds-summary}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{.25\linewidth}p{.35\linewidth}p{.23\linewidth}r@{}}
+\hline
+Input & Bound & Arithmetic input & Result \\
+\hline
+\multicolumn{4}{@{}l}{\emph{Uniform bounds}} \\
+$\B,\mathcal C,\mathcal G$ and $\mathsf Z$
+  & Primitive-recursive bit time & Theorem~\ref{th:separation} & \ref{th:bounded-lambda}, \ref{th:z-real} \\
+Formulas in all three languages
+  & Existential conversion in primitive-recursive time and length
+  & Theorem~\ref{th:separation} & \ref{th:quant-mc} \\
+\hline
+\multicolumn{4}{@{}l}{\emph{Equality at a certified point}} \\
+Full relation basis supplied
+  & $\exists\R\cap\mathrm{co}\text{-}\exists\R$
+  & Schanuel & \ref{known}, \ref{cap} \\
+At most one independent relation
+  & $\exists\R$ & Schanuel & \ref{onehidden} \\
+Algebraic arguments
+  & $\exists\R$ & Unconditional & \ref{algargs} \\
+At most two arguments
+  & $\exists\R$ and $L^{O(n)}$ bit time & Schanuel & \ref{two} \\
+\hline
+\multicolumn{4}{@{}l}{\emph{Data complexity and bounded flows}} \\
+Fixed formula, rational data
+  & Singly exponential for $\B,\mathcal C$, elementary for $\mathcal G$
+  & Theorem~\ref{th:separation}, fixed format & \ref{th:data}, \ref{th:global} \\
+Bounded flow, fixed dimension and algebraic degree
+  & $2^{O(n+1+W)}$ bit time for input length $n$ and spectral width $W$
+  & Theorem~\ref{th:separation}, fixed format & \ref{cor:flow} \\
+\hline
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Certified roots and the semialgebraic test}\label{sec:certified}
+
+\paragraph{The certified input.}
+
+Fix $0\le k\le n$ and write $x_*=(x_1,\ldots,x_k)$ for the exponential
+arguments among the $n$ complex coordinates $x$. We consider a system
+of $n$ equations and an additional test
+\[
+ F(x)=p(x,e^{x_*})=0,\qquad h(a,e^{a_*})=0 ,
+\]
+where $p,h$ are polynomials over $\Q(i)$, Laurent in the exponential
+variables. This allows ordinary algebraic variables as well as the
+format $k=n$ in the companion point problem
+\cite[Theorem~1.2 and Lemma~2.1]{KarimovMajumdarOuaknineWorrell2026}.
+A closed cube $B$ in $\C^n=\R^{2n}$ with rational center $c$ and
+rational radius $\rho>0$ comes with an invertible rational
+$2n\times 2n$ matrix $A$ approximating the inverse real Jacobian and a rational
+$0<q<1$ satisfying
+\begin{equation}\label{contraction}
+ \sup_{x\in B}\|I-A\,DF(x)\|_\infty<q,\qquad
+ \|AF(c)\|_\infty\le(1-q)\rho/2 .
+\end{equation}
+Here $DF$ is the real Jacobian and the norm is the maximum norm
+with the induced matrix norm. Thus $x\mapsto x-AF(x)$ is a contraction
+of $B$ into its interior, with a unique regular root $a$ there.
+The factor $1/2$ can be replaced by an explicitly supplied positive
+rational margin in the strict self-mapping inequality. The time
+bounds concern the promise that the certificate is valid.
+
+The size $L$ counts the rational data in binary, the explicit monomials
+with unary exponents, and a unary integer $R\ge1$ bounding the absolute
+values of the real and imaginary parts of coordinates on $B$.
+Rational relation matrices, when supplied, are encoded in binary.
+A polynomial bound in $L$ thus includes polynomial dependence on
+the numerical argument bound and the degrees. There is no promise
+on the size of a nonzero test value.
+
+\revision{The query asks about the root selected by the certificate. Introduce
+independent coordinates for the exponential values and allow small errors
+in the exponential equations. The contraction identifies each nearby
+solution with a perturbation of the selected root. After imposing the true
+relations, the resulting family has precisely the dimension allowed by
+\eqref{sc}. This is what allows a test on the family to answer a question
+about one point.}
+
+\begin{theorem}[Nonvanishing with a supplied basis]\label{known}
+Suppose an integer matrix $D$ whose rows form a rational basis of
+the relations $\{v\in\Q^k:v a_*=0\}$ is supplied. Under \eqref{sc},
+nonvanishing reduces in polynomial time to one existential sentence
+over the ordered real field. Consequently equality is in
+$\mathrm{co}\text{-}\exists\R$ and in $\mathrm{PSPACE}$ on this promise.
+If $D$ is empty, the bit time is $L^{O(n)}$. The same time bound
+holds when the entries of $D$ are given in unary.
+\end{theorem}
+
+\subsection{An effective neighborhood}
+
+For $b\in\C^k$ put $F_b(x)=p(x,e^{x_*+b})$. We use $|v|_\infty$
+for the maximum of the complex moduli. In polynomial time one can
+choose a positive dyadic $\epsilon\le1$ with polynomial bit length
+so that for $|b|_\infty<\epsilon$, the equation $F_b(x)=0$ has exactly
+one solution $x(b)$ in $B$. It is interior and holomorphic in $b$.
+
+Indeed one can compute a power of two $M\ge1$ of polynomial bit length
+such that for $|b|_\infty\le1$ the changes in both $AF_b(c)$ and
+$A\,DF_b$ on $B$ are at most $M|b|_\infty$. Bound the
+first $b$-derivatives and mixed $x,b$-derivatives termwise, multiply
+by the row-sum norm of $A$ and the dimensions when passing to real
+matrix norms. A monomial $a_0x^\alpha Y^\beta$ of total absolute
+degree at most $d\ge1$ contributes at most
+\[
+ |a_0|(2d+2)^2(2R+2)^d\, 3^{d(R+1)}
+\]
+to each such partial derivative bound before the matrix and dimension
+factors. This follows by the product rule and
+$|\exp(\beta\cdot(x_*+b))|\le e^{d(R+1)}$.
+Take $M\epsilon<(1-q)\min(1,\rho)/8$. The perturbed contraction
+still maps $B$ strictly inside itself, and the holomorphic implicit
+function theorem and uniqueness give the assertion. This argument
+allows a real preconditioner $A$.
+
+Set $H$ to the maximum of one and all absolute row sums of $D$.
+Take a positive dyadic $\eta$ with
+$16 H\,3^R\eta<\epsilon$ and polynomial bit length. Choose a Taylor
+polynomial $P$ for $\exp$ with error less than $\eta/2$ on $|z|\le2R$.
+Writing $m$ for the first omitted degree, it suffices to take
+$m\ge 12R$ and $2^{-m}3^{2R}<\eta/2$, by $m!\ge(m/e)^m$.
+Thus $m=O(R+\log(1/\eta))$. Consider the semialgebraic set
+\begin{equation}\label{tube}
+ \mathcal T=\{(x,Y): x\in B,\quad p(x,Y)=0,\quad
+                       |Y_i-P(x_i)|<\eta\ (1\le i\le k)\}.
+\end{equation}
+All $Y_i$ are nonzero. After clearing Laurent denominators and
+splitting complex coordinates, these conditions have polynomial-size
+real arithmetic circuits. They contain $(a,e^{a_*})$.
+
+Every point of $\mathcal T$ is on the analytic graph
+\[
+       \Psi(b)=(x(b),e^{x_*(b)+b}).
+\]
+In fact $b_i=\log(Y_i e^{-x_i})$ on the branch near $1$ satisfies
+$|b|_\infty<4\eta\,3^R<\epsilon/(4H)$ by the power series for $\log$.
+The contraction gives $x=x(b)$. If also
+\begin{equation}\label{relations}
+                 D x_*=0,\qquad Y^{D_j}=1\quad\text{for every row }D_j ,
+\end{equation}
+then $Db\in(2\pi i\Z)^{\rk D}$ and the size bound forces $Db=0$.
+This last observation holds for any candidate integer matrix whose
+row norms are at most $H$, irrespective of its validity at $a$.
+
+\subsection{Why the neighborhood preserves zero queries}
+
+\begin{lemma}\label{propagation}
+Suppose $D$ is as in Theorem~\ref{known}, and write $S=\ker_{\C}D$,
+$r=\dim S$. On $S\cap\{|b|_\infty<\epsilon\}$, $\Psi(b)$ satisfies
+\eqref{relations}. If the query vanishes at the certified root, it
+vanishes on this whole graph.
+\end{lemma}
+\begin{proof}
+Near $(a,e^{a_*})$, the equations \eqref{relations} cut out a smooth
+algebraic manifold of complex dimension $n-k+2r$. The additive and
+multiplicative equations have independent differentials in their
+respective coordinates. Local analytic coordinates consist of $x$
+with $x_*\in S$ and $b\in S$, using $Y=e^{x_*+b}$.
+At fixed $b=0$ the derivative of $p$ in these $x$ directions has rank
+$n-k+r$, since $F'(a)$ is invertible. Select that many rows with an
+invertible restricted minor. Their zero set on the manifold is smooth
+of dimension $r$ at the point, locally a graph over $b\in S$.
+
+By \eqref{sc} the point has transcendence degree at least $r$ over
+$\Qa$. Its algebraic locus over $\Qa$ therefore has dimension at least
+$r$ and lies in the selected intersection. A smooth point lies on a
+unique local component. The dimension bound makes the locus that
+component. In particular all remaining rows and any vanishing $h$
+hold identically on the graph near zero. Uniqueness identifies this
+graph with $\Psi$ restricted to $S$. The holomorphic identity theorem
+on the connected parameter domain extends the equations throughout it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{known}]
+Nonvanishing is equivalent to existence of a point in $\mathcal T$
+satisfying \eqref{relations} and $h(x,Y)\ne0$. One direction uses the
+certified root itself. The other follows from Lemma~\ref{propagation}
+and the bound on $b$ in \eqref{tube}. Repeated squaring implements
+binary exponents in \eqref{relations} with polynomially many auxiliary
+variables. The space bound follows from the real feasibility theorem
+of Canny \cite{Canny}. For unary exponents one can use just $2(n+k)$
+real variables. The number and degrees of the real polynomials are
+polynomial in $L$, their integer coefficients after clearing
+denominators have polynomial bit length, and the dense lists can be
+formed in $L^{O(n)}$ time. The singly exponential existential bound of
+Renegar \cite{Renegar} gives the claimed bit time.
+\end{proof}
+
+\subsection{Separation can require exponentially many bits}
+
+Even with independent arguments and a fixed contraction margin,
+absolute separation can cost exponentially many bits in the dimension.
+The following family also explains the role of the neighborhood in
+Theorem~\ref{known}.
+
+\begin{corollary}\label{precision}
+There are systems with $n$ coordinates, linear polynomials in the
+coordinates and their exponentials, and constant-size coefficients
+for which the matrix $D$ is empty under \eqref{sc}, yet a nonzero
+query has modulus at most $2^{-7\cdot 2^n}$.
+\end{corollary}
+\begin{proof}
+Write $g(z)=e^z-1-z$. Use the equations
+$x_1=1/128$ and $x_{j+1}=g(x_j)$ for $1\le j<n$, with query
+$g(x_n)$. Take $c=0$, $\rho=1/16$, $A=I$ and $q=1/2$, writing
+the equations with positive diagonal coefficients. On the cube,
+the real row norm of multiplication by $g'(z)$ is at most
+$\sqrt2(e^{\sqrt2/16}-1)<1/2$, and the residual at zero is $1/128$.
+Thus \eqref{contraction} holds. Since $0<g(x)<x^2$ for
+$0<x\le1/128$, iteration gives the bound.
+
+The first entry is rational and nonzero. If $a_1,\ldots,a_j$ are
+rationally independent, then \eqref{sc} gives transcendence degree at
+least $j$ for the field generated by them and their exponentials.
+This field is $\Q(a_2,\ldots,a_{j+1})$ for $j<n$, so these $j$
+numbers are algebraically independent. This proves the induction.
+\end{proof}
+
+In particular any uniform lower bound $2^{-b}$ for nonzero moduli on
+these inputs must have $b\ge 7\cdot2^n$. This is a lower bound for
+absolute separation. A symbolic algorithm can establish positivity
+directly from the recurrence.
+
+\section{Testing a proposed space of relations}\label{sec:dimension}
+
+Section~\ref{sec:certified} assumes that a full basis of relations is given.
+Here we ask how much relation data a particular query actually needs.
+A candidate matrix $D$ is sufficient when adding the query still
+leaves a local family through the selected point of the expected dimension. The dimension test below
+recognizes this condition semialgebraically, which lets us search over
+bounded candidate matrices using existential real feasibility.
+
+Write $P_0=(a,e^{a_*})$, $r=\dim_\Q\Span\{a_1,\ldots,a_k\}$ and
+$\nu=k-r$. We allow $h$ to be a list of simultaneous zero queries.
+For a full row rank $j\times k$ integer matrix $D$, including the
+empty matrix, put
+\[
+  V_D=\{(x,Y)\in\C^n\times(\C^\times)^k:
+       p=h=0,\ D x_*=0,\ Y^{D_i}=1\ (1\le i\le j)\}.
+\]
+Call $D$ sufficient if $P_0\in V_D$ and $\dim_{P_0} V_D=k-j$.
+Here local algebraic dimension is complex dimension. In the real dimension
+test we give the empty set dimension $-1$.
+This definition allows some of the true rational relations to be
+omitted. A basis of all of them is sufficient for every true query
+by Lemma~\ref{propagation}.
+
+\begin{lemma}[Dimension test]\label{dimtest}
+Use the tube \eqref{tube} with an upper bound $H$ on the absolute
+row sums of $D$. Then
+\begin{equation}\label{dimension}
+ D\text{ is sufficient}\quad\Longleftrightarrow\quad
+ \dim_\R(\mathcal T\cap V_D)\ge 2(k-j).
+\end{equation}
+This equivalence does not require \eqref{sc}.
+\end{lemma}
+\begin{proof}
+Put $S=\ker_\C D$. Near $P_0$, the map $(x,Y)\mapsto
+b=\log(Y e^{-x_*})$ is a holomorphic coordinate system on $p=0$,
+with inverse $\Psi$. The same holds at each point of the tube by
+the perturbed contraction. On $\mathcal T\cap V_D$ we have $b\in S$.
+The tube inequalities and the box condition are strict at $P_0$.
+Thus a germ of dimension $k-j$ there fills an open neighborhood
+in $S$, which gives the lower bound on real dimension.
+
+Conversely, a semialgebraic set of the stated dimension contains
+a smooth real manifold of dimension at least $2(k-j)$. Its image
+in $S$ under the coordinate map contains a nonempty open subset by
+the inverse function theorem. All the defining equations of $V_D$
+composed with $\Psi$ therefore vanish on an open subset of $S$,
+hence on the entire connected intersection of $S$ with the
+parameter polydisk. In particular $P_0\in V_D$ and the local
+dimension is $k-j$. For $j=k$ the criterion is nonemptiness and
+every witness has $b=0$.
+\end{proof}
+
+\begin{corollary}[Cost of a bounded search]\label{cap}
+Given a bit budget $b_0\ge1$ in unary, existence of a sufficient
+matrix with entries of absolute value below $2^{b_0}$ reduces in
+time polynomial in $L+b_0$ to one existential real feasibility query.
+With the full relation basis supplied, equality belongs to
+$\exists\R\cap\mathrm{co}\text{-}\exists\R$ under \eqref{sc}.
+\end{corollary}
+\begin{proof}
+For each $0\le j\le k$ take $H=\max(1,k)2^{b_0}$. Encode the signs
+and binary digits of $D$ by real variables in $\{0,1\}$. Test full
+row rank by $\det(DD^{\mathsf T})\ne0$ and use a division-free
+determinant circuit. Use repeated squaring and conditional
+multiplication on each side of a cleared binomial. All circuit
+variables are uniquely determined by the inputs. The resulting
+quantifier-free semialgebraic set is a finite union of graphs over
+the sections in \eqref{dimension}, one for each permitted encoding.
+Its dimension is the maximum of the section dimensions. To match
+the integer-coefficient encoding, introduce a real
+variable for each arithmetic gate, impose its defining equation
+and clear rational denominators. This creates a graph over the
+original set and preserves dimension. The resulting sign tests
+have bounded degree and polynomial description length. The
+bit-model reduction of Koiran \cite[Theorem~6]{Koiran}
+maps this integer dimension instance to feasibility of a
+quartic integer equation. Its proof retains the large
+integer projection parameters as variables constrained by
+arithmetic equations, so their binary expansions are never
+part of the output length. Take the
+disjunction over $j$. For a supplied basis keep $D$ fixed and use
+Lemma~\ref{propagation} and Theorem~\ref{known}.
+\end{proof}
+
+\subsection{Small characters on an algebraic component}
+
+For an irreducible variety $W$ with designated nonzero coordinate
+functions $Y_1,\ldots,Y_k$, let
+\[
+ M(W)=\{v\in\Q^k:\ Y^{mv}=1\text{ on } W
+                 \text{ for some }m\ge1\text{ with }mv\in\Z^k\}.
+\]
+These are the characters constant at roots of unity, with rational
+exponents understood by clearing denominators. A basis below always
+means a rational basis consisting of integer vectors.
+
+\begin{lemma}\label{smallchars}
+Suppose $W$ is an irreducible component of a system of integer
+polynomial equations of total description length $s$ with unary
+exponents and binary coefficients. One may require selected
+coordinates to be nonzero. Then $M(W)$ has a basis whose rows have one-norm (sum of absolute entries)
+at most $2^{s^{O(1)}}$ on which the monomials equal one.
+The same estimate holds for Gaussian rational coefficients.
+\end{lemma}
+
+\begin{proof}
+Introduce inverse coordinates as necessary and clear denominators.
+A Gaussian coefficient can use a common coordinate $I$ with
+$I^2+1=0$, taking the component over $I=i$. All these changes have
+polynomial cost. Write $\Delta$ for a bound on the sum of the
+degrees of the components, at most $2^{s^{O(1)}}$ by B\'ezout's
+inequality.
+
+First consider the integer vectors for which $Y^v$ is constant.
+On the normalization of the projective closure of $W$, take orders
+of each $Y_i$ at prime divisors. Each order has absolute value at
+most $\Delta$. Indeed the numerator and denominator are hyperplane
+sections, and each pulled-back section has degree $\deg W$ against
+the appropriate power of the pulled-back hyperplane class by the
+projection formula. Each prime in it contributes positive integral
+degree since normalization is finite. A rational function with
+zero divisor on this normal projective variety is constant.
+Consequently the kernel of this integer matrix of orders gives
+exactly the constant characters. At most $k$ rows determine the
+kernel. Minors give a basis $v_1,\ldots,v_m$ with entries bounded
+by $k!\max(1,\Delta)^k$. In dimension zero all characters are
+constant to begin with.
+
+We record why one can evaluate those constants at a point $w$ of
+degree and logarithmic height at most $2^{s^{O(1)}}$. Intersect
+the projective closure of $W$ with $\dim W$ hyperplanes. At each
+step choose an integral hyperplane avoiding containment of every
+current component and of every component of the current bad set.
+Initially the bad set consists of the boundary at infinity and the
+intersections with other components of the original system.
+Its degree sum is at most $\Delta+\Delta^2$ by B\'ezout and cannot
+increase under proper hyperplane cuts. Each avoidance excludes a
+proper linear subspace of coefficients, so a grid of side
+$2\Delta+\Delta^2+2$ suffices by the polynomial grid bound.
+The final section is nonempty, finite and misses the bad set.
+Its points are isolated in the entire sliced system.
+
+For an explicit size estimate, the set of isolated points of the
+sliced system has a real formula with a fixed number of quantifier
+blocks. Ask for a positive radius containing no other solution.
+It is finite. Project to each real coordinate and apply real
+quantifier elimination \cite[Theorem~2.27]{Basu}. Every value is a
+root of a nonzero output polynomial of degree and coefficient bit
+size at most $2^{s^{O(1)}}$. Taking the product of the coordinate
+degrees and using the height bound by the coefficient one-norm gives
+the asserted joint degree and height estimates.
+
+Now $\gamma_i=Y(w)^{v_i}$ lie in a field of degree $D_0\le
+2^{s^{O(1)}}$ and have absolute logarithmic heights at most
+$H_0\le 2^{s^{O(1)}}$, with $H_0\ge1$. We include the short
+geometry-of-numbers argument for relations modulo torsion
+(cf.\ \cite{AV}). On the group generated by the $\gamma_i$ use the
+vectors of weighted local logarithms, normalized so the one-norm
+is twice the height. Only finitely many places occur. The kernel
+is torsion, and every nonzero vector has norm at least
+$\lambda=10^{-6}D_0^{-4}$ by Voutier \cite{Voutier}.
+For degree at least three this follows from
+$d\,\cnt(\gamma)>\frac14(\log\log d/\log d)^3$.
+For degrees one and two a nonunit has Mahler measure at least two,
+and a nontorsion quadratic unit has a conjugate of modulus at least
+the golden ratio.
+
+The image is a discrete subgroup, hence a lattice in its real span,
+say of dimension $t$. Choose $t$ independent generating vectors
+from the list and express one further vector in their span, if any remain.
+All sums of these $t+1$ vectors with coefficients in $\{0,\ldots,N\}$
+lie in a ball of radius $2(t+1)NH_0$. Packing disjoint balls of
+radius $\lambda/2$ bounds the number of distinct sums by
+$(1+4(t+1)NH_0/\lambda)^t$. For
+$N> (1+4(t+1)H_0/\lambda)^t$ two sums coincide.
+The difference involves the further vector. Repeating for each
+remaining generator gives independent relations spanning the kernel
+over $\Q$. Each corresponding root of unity has order at most
+$2D_0^2$, since $\varphi(b)\ge\sqrt{b/2}$. Multiplying each row
+by its own order and substituting the $v_i$ proves the bound.
+\end{proof}
+
+At the exponential point let $M_{\rm per}$ be the space of $v\in\Q^k$
+with $v a_*\in 2\pi i\Q$. Then
+\begin{equation}\label{period}
+ \dim M_{\rm per}=\nu+e,\qquad e\in\{0,1\}.
+\end{equation}
+Suppose $P_0$ lies on $W$ and $m$ independent integer rows $v_i$
+of norm at most $U$ satisfy $Y^{v_i}=1$ there. Write
+$v_i a_*=2\pi i b_i$. The integers $b_i$ have absolute value at
+most $2RU$. The kernel of this single column of integers gives
+at least $m-e$ independent true additive relations of norm at most
+$4RU^2$. If some $b_j\ne0$, use $b_jv_i-b_iv_j$ for $i\ne j$.
+Otherwise retain all rows. These integers are used only to prove
+existence of small relations.
+
+\begin{theorem}[One hidden relation]\label{onehidden}
+Under \eqref{sc}, for arbitrary $k,n$ the certified equality problem
+belongs to $\exists\R$ and hence to $\mathrm{PSPACE}$ on the promise
+$\nu\le1$. The same holds for any $\nu$ if, on a yes instance,
+either $\dim_{P_0} V_\varnothing=k$ or
+$\dim_{P_0} V_\varnothing=r$. The latter assertion allows a list of
+queries.
+\end{theorem}
+\begin{proof}
+On a yes instance the algebraic locus $C$ of $P_0$ over $\Qa$ has
+dimension $r$. Indeed \eqref{sc} gives the lower bound and the
+full relation basis gives the upper bound by the local coordinates
+of Lemma~\ref{dimtest}. Thus the local dimension of
+$V_\varnothing$ lies between $r$ and $k$. At the upper endpoint
+the empty matrix suffices. At the lower endpoint $C$ is an
+irreducible component, so Lemma~\ref{smallchars} applies and
+$M(C)=M_{\rm per}$ by definition of the locus. Removing the possible
+period as in \eqref{period} gives a full basis of polynomial bit
+length. Apply Corollary~\ref{cap}. When $\nu\le1$ the two endpoint
+cases exhaust the possibilities.
+\end{proof}
+
+\paragraph{Remark (at most two exponential arguments).}
+\revision{Under \eqref{sc}, certified equality with $k\le2$ belongs to
+$\exists\R$ without a supplied relation basis. If $k\le1$, there is at
+most one independent relation. For $k=2$, the same holds whenever
+$(a_1,a_2)\ne(0,0)$, since the rational span of the two arguments then
+has dimension at least one. Theorem~\ref{onehidden} covers these cases.
+If both arguments vanish, the $2\times2$ identity matrix is a full
+relation basis and is sufficient for every true equality. Thus the
+bounded search of Corollary~\ref{cap} works in all cases with a single
+polynomial bit budget, without first deciding which arguments vanish.
+Appendix~\ref{sec:two} proves the sharper deterministic time bound
+$L^{O(n)}$.}
+
+\subsection{Maximum transcendence degree of the exponential values}
+
+There is a second way to obtain polynomial bit length. It allows
+arbitrarily many independent relations, even when every full basis
+has exponentially many bits. The key is to count the regular
+solutions violating one of the proposed equations.
+
+\begin{lemma}[Counting simple affine solutions]\label{count}
+Let $G_1,\ldots,G_N$ be polynomials in $X\in\C^N$ with parameters
+$Y$, of total degree less than $d\ge2$ and coefficients in $\Qa$.
+Suppose that, for every parameter under consideration, all affine
+solutions are simple. The number of affine solutions is determined
+by the zero pattern of a finite list of polynomials in $Y$ over
+$\Qa$ of degrees at most $d^{O(N)}$.
+\end{lemma}
+\begin{proof}
+Add $\tau X_i^d$ to $G_i$. Over $\C(\tau)$, for each fixed $Y$,
+the leading monomials in graded order are pairwise coprime.
+The standard monomials $X^\alpha$, $0\le\alpha_i<d$, form a basis
+of size $d^N$ of the quotient. Form the determinant of multiplication
+by $U_0+\sum_i U_i X_i$ in that basis. Its entries are obtained by
+the rules $X_i^d\mapsto-\tau^{-1}G_i$. Total degree in $X$ drops
+at each substitution, so a branch of a reduction has length at most
+$N(d-1)+1$. The determinant is Laurent in $\tau$, with coefficients
+in $\Qa[Y,U]$ of $Y$-degree at most $d^N d(Nd+1)$.
+Use all the coefficients in $\tau,U$ as the list.
+
+To see what the list detects, specialize $Y$ and take the lowest
+nonzero power of $\tau$ in the determinant. Over the algebraically
+closed field of complex Puiseux series the determinant is the product
+of the linear forms $U_0+\sum_i U_i X_i(\tau)$ at the solutions,
+counted with local lengths. This follows by decomposing the finite
+algebra into local factors, where multiplication is scalar plus
+nilpotent. A branch with finite limit contributes a leading form
+monic of degree one in $U_0$. An escaping branch contributes a
+nonzero leading form independent of $U_0$. The finite limits satisfy
+the original equations and each simple solution lifts uniquely with
+length one by the implicit function theorem, also after replacing
+$\tau$ by a fractional power parameter. Thus the $U_0$-degree of the
+lowest coefficient is precisely the desired number. The determinant
+cannot vanish identically since it is monic in $U_0$.
+\end{proof}
+
+\begin{theorem}[Exponentials of maximal transcendence degree]\label{maximal}
+Suppose $\td_\Q\Q(e^{a_*})=r$. Then for arbitrary $k,n$ and
+without relation data, certified equality belongs to $\exists\R$.
+No use of \eqref{sc} or of an unlikely-intersection bound is needed
+under this promise.
+\end{theorem}
+\begin{proof}
+Consider a true equality. Write $Y^0=e^{a_*}$ and let $D_*$ be a
+full relation basis. The algebraic locus $C$ of $P_0$ has dimension
+at most $r$ by the local coordinates used in Lemma~\ref{dimtest},
+and at least $r$ by hypothesis. Its projection to $Y$ is dense in
+the connected subtorus $H_*$ defined by the saturated lattice of
+additive relations. Indeed $Y^0$ belongs to this $r$-dimensional
+torus and is generic there over $\Qa$. The projection from $C$ is
+generically finite and separable, so its differential is injective
+at the generic point $P_0$.
+
+After clearing Laurent denominators let $g$ consist of $p$ and
+$D_*x_*$. Some $n$ rows $f$ of $g$ have invertible $x$-Jacobian
+at $P_0$. To verify this, work first on the smooth ambient variety
+$D_*x_*=0$, $Y\in H_*$. As in Lemma~\ref{propagation}, a subset
+of the rows of $p$ cuts out a smooth germ of dimension $r$ there,
+which coincides with $C$ by dimension. Any vertical tangent vector
+annihilated by $d_xg$ is tangent to this germ and is therefore zero.
+
+Let $J=\det(\partial f/\partial x)$. For every remaining equation
+$w$ of $g,h$ count the bad roots of $f$ at fixed $Y$ by
+\[
+              f(x,Y)=0,\qquad zJ(x,Y)w(x,Y)=1.
+\]
+All solutions are simple, with a unique $z$ over each bad root.
+Lemma~\ref{count} gives lists of degree at most $B=L^{O(n)}$.
+Crucially the large coefficients of $D_*$ do not affect that degree.
+
+Let $D$ be a maximal independent collection of true integer relations
+of one-norm at most $2B$, and put $j=\rk D$. In the connected
+subtorus $H$ cut out by the saturation of these rows, every list
+polynomial vanishing at $Y^0$ vanishes identically. Indeed it
+vanishes on $H_*$. Group its monomials by equal characters on
+$H_*$. In each group the coefficients sum to zero by linear
+independence of distinct characters. Each exponent difference
+has one-norm at most $2B$, so the characters in a group still
+agree on $H$. Thus on a relative neighborhood of $Y^0$ in $H$
+the zero patterns, and hence all bad-root counts, are constant.
+
+Each bad root present at $Y^0$ persists on a small neighborhood,
+by the implicit function theorem and the strict inequation $Jw\ne0$.
+The branch through $a$ is disjoint from all these branches locally.
+If it acquired $w\ne0$ on $H$, the count would increase. Therefore
+this branch satisfies all equations $g,h$ on $H$ near $Y^0$.
+Its graph lies in $V_D$ and has dimension $k-j$, so $D$ is
+sufficient. Corollary~\ref{cap} now applies with a polynomial bit
+budget. The list polynomials never have to be computed.
+\end{proof}
+
+\begin{corollary}\label{algargs}
+If every exponential argument at the certified root is algebraic, the
+equality problem belongs to $\exists\R$. The algorithm needs no algebraic
+descriptions of the arguments.
+\end{corollary}
+\begin{proof}
+Choose $r$ independent arguments. Distinct monomials in their
+exponentials are exponentials of distinct algebraic numbers.
+Lindemann--Weierstrass gives their linear independence over $\Qa$,
+so the $r$ exponential values are algebraically independent.
+All remaining values are algebraic over these by clearing denominators.
+\end{proof}
+
+\paragraph{Why a partial basis matters.}
+For $m\ge2$ take $k=n=m+1$ and
+\[
+ x_1=1/128,\qquad x_{i+1}=x_i^2\ (i<m),\qquad
+ x_{m+1}=x_m,\qquad h=Y_{m+1}-Y_m .
+\]
+Use the cube and $q$ of Corollary~\ref{precision}, with the
+preconditioner adding the penultimate equation to the last in both
+real coordinates. The nonlinear row norms of the fixed-point
+derivative are at most $4\rho=1/4$, and the residual is $1/128$.
+All arguments are rational. In a full basis at least one row $v$
+has $v_m+v_{m+1}\ne0$. All earlier coordinates are integral
+multiples of $a_{m-1}$, so this sum is divisible by
+$a_{m-1}/a_m=2^{7\cdot2^{m-2}}$. That row requires exponentially
+many bits in $m$. The single row expressing $x_{m+1}=x_m$
+suffices for the query. Without it $h$ is nonzero as a germ on
+$p=0$, since the $Y$ coordinates there are free.
+
+\section{Reducing a certified zero test to a restricted sentence}\label{sec:z-reduction}
+
+\revision{The preceding point tests exploit relations among the exponential
+arguments. For the general decision bound we use only the promise that the
+box selects a unique root. This is the reverse reduction in the companion
+decision theorem \cite[Theorem~1.2]{KarimovMajumdarOuaknineWorrell2026}.
+The accounting below allows binary argument bounds.}
+
+\begin{proposition}[Certified equality as restricted feasibility]\label{th:z-real}
+A certified instance of $\mathsf Z$ reduces in polynomial bit time to a
+single existential sentence of $\B$. This holds also when the argument
+bound and monomial exponents are written in binary.
+\end{proposition}
+\begin{proof}
+\revision{Let $B$ be the promised box, $F$ the square system, and $h$ the
+additional test. Ask whether some $z\in B$ satisfies $F(z)=0$ and
+$h(z,e^{z_*})=0$. Any such $z$ is the certified root, and that root
+is a witness whenever the test vanishes. The box constraints are rational
+linear inequalities on the real and imaginary coordinates.
+
+For an exponential argument $z_j=x+iy$, let $R\ge1$ bound $|x|,|y|$ on
+the box and put $m=\lceil\log_2 R\rceil$. Introduce real variables for
+the two parts of
+\[
+    \exp_I(x/2^m)\big(\cos_I(y/2^m)+i\sin_I(y/2^m)\big).
+\]
+The scaled arguments lie in $I$, including at the endpoints. The expression
+therefore equals $\exp(z_j/2^m)$. Square $m$ times to obtain $\exp(z_j)$.
+For each squaring of $u+iv$, use two real variables with defining
+expressions $u^2-v^2$ and $2uv$. Retain each intermediate value as an existential
+variable so that its defining equation appears only once.
+
+Encode the monomials and their sums by the same real arithmetic gates.
+Use an inverse variable with product one for a negative power, and compute
+an integer power by binary powering. These graph equations specify each
+output uniquely on its domain. There are $O(1+\log R)$ scaling and
+squaring steps per argument and $O(1+\log(1+|e|))$ multiplications per
+written exponent $e$. The dyadic factor has $O(1+\log R)$ bits. With all
+gate variables bound existentially, the resulting sentence has polynomial
+length and can be written in polynomial time.}
+\end{proof}
+
+\section{From singular equations to regular witnesses}\label{sec:witness}
+
+\revision{To search for witnesses we need square systems with nonsingular
+Jacobian, even when the input equations have singular solutions. On a
+smooth graph cut out by the equations already chosen, a further equation
+may vanish to high order. A derivative of the right order then has a
+nonzero gradient and supplies a new independent equation. We first bound
+how far one must differentiate.}
+
+Consider the implicit graph test of the companion paper, with $p$
+free and $m$ dependent coordinates. Include formal variables for the
+coordinates and each exponential, sine and cosine used, including the
+paired trigonometric function needed for differentiation. Let $N$ be
+the resulting number of variables. Write $D_i$ for lifted coordinate
+differentiation, so $D_i E_i=E_i$, $D_i S_i=C_i$, $D_i C_i=-S_i$.
+Let $P(u,v)=0$ specify a connected analytic graph on an open box with
+$J=D_vP$ invertible, and let $H$ be the polynomial to be tested.
+Suppose all degrees are at most $d\ge1$. Define
+\[
+ L_j=\det(J)D_{u_j}-
+       \sum_{\ell=1}^m(\operatorname{adj}(J)D_{u_j}P)_\ell D_{v_\ell}.
+\]
+For $m=0$ take $L_j=D_{u_j}$.
+
+\begin{theorem}[Identity test on a regular graph]\label{jets}
+Let $d_*=\max(d,N)$ and
+\[
+ B_*=2^{N+1}\big(d_*+(N-1)md\big)^N.
+\]
+At a single point of the graph, at most
+$\binom{p+B_*}{p}$ polynomial evaluations suffice for the identity
+test. Their degrees are at most $d+B_*md$. With real coordinates
+one sum of squares of degree at most $2(d+B_*md)$ suffices.
+\end{theorem}
+\begin{proof}
+If $p=0$ use $H$ alone. Otherwise, if the restriction is nonzero,
+let $s$ be its order of vanishing at the chosen point. It is finite by
+analyticity and connectedness. A generic line in the free coordinates
+preserves this order by the first nonzero homogeneous Taylor term.
+The lift of that line lies on the trajectory of the corresponding
+constant linear combination of the $L_j$, with nonzero speed
+$\det J$. Each lifted field has degree at most $md+1$.
+Binyamini's multiplicity bound for a nonsingular polynomial trajectory
+\cite[Corollary~1]{Binyamini} gives $s\le B_*$. We may take the
+degree parameter to be $d_*$, or multiply $H$ by a power of an affine
+linear factor nonzero at the point to reach that degree.
+
+On the graph each $L_j$ acts as $\det(J)\partial_{u_j}$. For a
+multi-index $\alpha$ the ordered word $L_1^{\alpha_1}\cdots L_p^{\alpha_p}$
+therefore has leading term $(\det J)^{|\alpha|}\partial^\alpha$ and
+only lower order derivatives in the remaining terms. By induction,
+one ordered word per multi-index suffices through order $B_*$.
+Each application raises polynomial degree by at most $md$.
+\end{proof}
+For explicit rational polynomial data the list can be produced in
+singly exponential bit time in the input length with unary degrees.
+Indeed each polynomial has at most $\binom{N+d+B_*md}{N}$ monomials.
+Clear denominators in the fixed operator coefficients once. At each
+step the coefficient one-norm grows by at most the current degree
+times the sum of those operator norms, so the bit lengths are also
+singly exponential. This bounds the reduction to point tests. The
+calculation presupposes a specified point on the graph.
+
+\section{Bit bounds for arbitrary first-order sentences}\label{sec:fo}
+
+\revision{A sentence supplies neither a witness nor an isolating box. Two operations
+account for its quantifiers: projection expresses existence, and complement
+allows us to express universal quantification by negated existence. We
+first describe their action on a cube. One can evaluate the resulting
+closed-set circuit if one knows how quickly certain distance functions
+converge. The decision and model-completeness bounds use a different
+implementation of projection and complement.
+
+For those bounds the main argument begins with regular witnesses
+(Section~\ref{sec:budget}). A bound on $\lambda$ lets us test a whole
+cube for feasibility at a prescribed precision. We then relate the precision bound to the distance between two
+distinct regular roots and to the distance between disjoint compact sets.
+The curve construction used in these comparisons also explains how to
+count crossings in a bounded cube.}
+
+As a lower bound, all three sentence problems are $\mathrm{PSPACE}$-hard under
+polynomial-time reductions. Relativize the variables in a quantified
+Boolean formula to $x(x-1)=0$ and use $x=1$ for truth. This works
+even in the complex field. The lower bound is the classical
+completeness of quantified Boolean formulas \cite{SM}.
+
+Coefficients in this section are rational. Input length
+$n$ counts binary constants. We work on cubes with the maximum
+metric. For a closed subset $F$ of a cube $Q$ write
+\[
+ d_F(x)=\min(1,\operatorname{dist}(x,F)),\qquad d_\varnothing=1 .
+\]
+The zero-dimensional cube is a singleton.
+
+\subsection{Elimination by closed sets}
+
+\revision{Encode a strict condition as a difference of closed sets.
+Projection preserves compactness, but the projection of a difference
+can lose boundary points. The construction retains one layer at a time,
+then repeats on a set of smaller dimension. The dimension drop and the
+numerical cost of evaluating the circuit are proved in Appendix~\ref{app:circuits}.}
+
+Use circuits with shared gates for the following operations on closed
+sets in cubes. We allow finite unions, intersections, coordinate
+projections, cylinders, restriction to a coordinate face, and
+\[
+                      (F,G)\longmapsto\overline{F\setminus G}.
+\]
+We also allow zero sets of nonnegative continuous functions built
+from previously obtained distances, coordinate maps, rational
+arithmetic without division by variables, absolute value, minimum,
+maximum, and the three analytic functions on $I$. Arguments of the
+latter can be clipped to $I$. For $\mathcal G$ add one fixed
+continuous function
+\[
+ L(u)=\frac{1}{1+\exp(-u/(1-|u|))}\quad(-1<u<1),
+ \qquad L(-1)=0,\quad L(1)=1.
+\]
+It is Lipschitz since its derivative is bounded by
+$(1+|x|)^2e^{-|x|}$ for $x=u/(1-|u|)$. At rational $u$ it can be
+evaluated to error $2^{-p}$ in polynomial bit time in $p$ and the
+argument length. For $|x|>p+2$ use the corresponding endpoint and
+otherwise use Taylor approximation of $e^{-|x|}$. In the circuit
+construction all ordinary arithmetic between closed-set operations
+can be taken of bounded degree with polynomial bit coefficients.
+
+\begin{lemma}[Projection of differences]\label{peel}
+Suppose $X\subseteq Q\times Q'$ is a union of $l$ differences of definable
+closed sets $F_i\setminus G_i$. Its projection to $Q=I^d$ is
+a union of at most $d+1$ differences
+\[
+             (A_0\setminus B_0)\cup\cdots\cup(A_d\setminus B_d),
+ \qquad Q\supseteq A_0\supseteq B_0\supseteq A_1\supseteq\cdots
+              \supseteq B_d .
+\]
+All the closed sets are obtained by a polynomial number of the
+preceding operations, uniformly in $l$ and the dimensions. Here
+definability is in a fixed o-minimal expansion of the real field.
+\end{lemma}
+
+
+\begin{theorem}[Uniform reduction for all quantifiers]\label{focircuit}
+A sentence of length $n$ in any of the three languages can be
+transformed in polynomial time into a closed-set circuit of size
+$\operatorname{poly}(n)$ whose final distance on a singleton is zero
+for truth and one for falsity. The function $L$ is needed only for
+$\mathcal G$.
+\end{theorem}
+\begin{proof}
+Split complex variables into pairs of reals, using Euler's formulas
+and the disk test. Put real formulas in prenex form, introducing
+variables for intermediate term values in the matrix. Each real
+variable is coded by $u\in(-1,1)$ for $x=u/(1-|u|)$, with the
+appropriate guard for its quantifier over $I$. Clear the positive
+denominators in each arithmetic gate. Restricted analytic gates
+can use a fresh bounded argument equal to $x$ on the active
+branch, with the zero branch handled separately. The global
+exponential has output code $L(u)$. These transformations preserve
+polynomial size. Guards on the prefix can be moved to the matrix
+because all cubes are nonempty.
+
+Use a final existential block of Boolean variables to select a
+consistent sign for each continuous atomic expression and evaluate
+the Boolean gates. This gives a conjunction of closed equalities
+and strict inequalities, hence one difference of closed sets.
+For example a selected strict test $g>0$ with bit $b$ uses
+$1-b+bg>0$. Keep separate circuit gates for the atomic tests.
+Apply Lemma~\ref{peel} for existential quantification. Complement
+a nested list by using $Q\setminus A_0$, the differences
+$B_i\setminus A_{i+1}$ and $B_d\setminus\varnothing$. This again
+gives a nested list. Thus universal quantification costs two such
+complements and a projection. List lengths stay linear in the
+ambient dimension plus a constant. In dimension zero a union of
+differences gives a Boolean answer, implemented on the zero-one
+distances by minimum, maximum and $x\mapsto1-x$.
+\end{proof}
+
+\subsection{Circuit evaluation with a supplied convergence rate}
+
+\cutcandidate{This convergence bound can be omitted along with the corresponding numerical estimates in Appendix~\ref{app:circuits}. The separation-based procedures use the compact encoding in Theorem~\ref{focircuit}.}
+
+
+
+The circuit has a continuous evaluation by nested uniform limits.
+Only two rules require a convergence rate. For a nonnegative
+continuous $f$ on $Q$ and closed $F,G$ in $Q$ they are
+\begin{align}
+ d_{\{f=0\}}(x)
+ &=\lim_{v\to\infty}\min_{y\in Q}
+     \min(1,\|x-y\|_\infty+v f(y)),\label{zerolimit}\\
+ d_{\overline{F\setminus G}}(x)
+ &=\lim_{u\to\infty}\lim_{v\to\infty}\min_{y\in Q}
+    \min\big(1,\|x-y\|_\infty+v d_F(y)
+                        +(1-u d_G(y))_+\big).\label{difflimit}
+\end{align}
+Here $t_+=\max(t,0)$. For the inner limits take a converging
+subsequence of minimizers if the limiting value is less than one.
+The penalty forces membership in the closed constraint and testing
+feasible points gives the reverse inequality. In \eqref{difflimit}
+the outer limit then charges penalty one on $F\cap G$ and eventually
+zero at each point of $F\setminus G$. All limiting functions are
+one-Lipschitz in $x$. Monotonicity and compactness give uniform
+convergence in $x$ at each limit, with the outer parameter held
+fixed for an inner limit. Projection uses
+$d_{\pi F}(x)=\min_y d_F(x,y)$. Union uses minimum, and intersection
+and restriction to a face use \eqref{zerolimit} on a sum of distances
+or on a restricted distance. In particular restriction of the
+distance itself need not give the distance in the face.
+
+For clarity we specify a single numerical function for each of the
+two real languages. List the compact numerical circuits just
+described, with the following harmless syntax conventions. Each
+function $f$ in \eqref{zerolimit} is clipped to $[0,1]$. Use elementary
+arithmetic gates on bounded intervals, clipping to $[-1,1]$ after
+scaling by powers of two where necessary. Binary constants at size
+$s$ have modulus at most $2^s$. Penalized minimum expressions are
+the two displayed templates, with their parameters occurring only
+in those templates. Dimensions and gate counts are at most $s$.
+Define $M(s)$ as the least integer $b\ge s+2$ such that in every
+circuit of length at most $s$ each of the following errors is less
+than $2^{-s}$ uniformly in the free cube variables, with all earlier
+gates interpreted exactly.
+\begin{itemize}
+\item In \eqref{zerolimit} or the outer limit in \eqref{difflimit},
+replace the parameter tending to infinity by $2^b$, keeping any
+inner limit exact.
+\item In the inner limit of \eqref{difflimit}, with the outer
+parameter fixed at any $2^a$, $0\le a\le s$, replace $v$ by $2^b$.
+\end{itemize}
+These are approximation errors of continuous real functions. No
+decision algorithm occurs in the definition. Finiteness and
+monotonicity follow from the preceding argument. Under \eqref{sc}
+the function is computable by the companion paper's decision theorem.
+Each comparison is a sentence since minima on compact cubes and
+limits are definable by their ordinary first-order formulas. This
+computability argument gives no fast rate.
+
+\begin{theorem}[Bit cost with a convergence bound]\label{fotime}
+Suppose a nondecreasing majorant $m$ of $M$ can be computed in
+time $t(s)$ on unary $s$, with unary output and $t$ nondecreasing.
+There is a fixed polynomial $P$ such that, setting
+\[
+  s_0=P(n),\qquad
+  s_{j+1}=P(s_j+m(s_j)),\qquad q=P(n),
+\]
+truth in the full first-order theory is decidable in bit time
+\[
+             q\,t(s_q)+2^{P(s_q)} .
+\]
+The numerical evaluation after the scale choices uses polynomial
+space in $s_q$. In particular a primitive-recursive majorant suffices
+for a primitive-recursive time bound. No height assertion about
+optimal subvarieties is used for this implication.
+\end{theorem}
+
+
+\subsection{Restricted formulas with a supplied separation bound}\label{sec:budget}
+
+We now use the separation function $\lambda$ from \eqref{lambda}
+in a quantitative version of the regular root approach of
+Macintyre and Wilkie \cite{MW96}. O-minimality gives finitely
+many regular roots in the box for each system. Since the
+length cutoff also gives finitely many input pairs $(g,h)$,
+$\lambda(s)$ is finite. Under \eqref{sc} it is computable by testing
+\eqref{lambda} for successive $b$ with the decision theorem of
+\cite{KarimovMajumdarOuaknineWorrell2026}. Another way to measure
+the same gap is to adjoin $w h=1$ with one ordinary variable
+$w$ and bound $|w|$ at the regular solutions of the enlarged
+system. Its Jacobian is block triangular with final diagonal
+entry $h$.
+
+\revision{The input equations may have a whole set of solutions and may be singular
+at every one of them. Select one feasible point by optimizing coordinates
+in a fixed order. At that point the derivative bound supplies equations
+with independent gradients until their Jacobian is square and invertible.
+The search will enumerate those equations, so only their lengths need to
+be bounded in advance.}
+
+\begin{lemma}[Size of a regular witness]\label{lex}
+For a feasible conjunction of equations and strict inequalities in
+the analytic generators on a closed unit cube, of length $s$, there
+is a witness regular for a square system of length at most
+$D(s)=2^{2^{s^{O(1)}}}$. One extra coordinate in $[0,1]$ is allowed.
+\end{lemma}
+\begin{proof}
+Replace each strict guard $h>0$ by $h\ge t$ for a common
+$t\in[0,1]$. On this compact set maximize $t$, then successively
+minimize each original coordinate. The selected point has $t>0$.
+Include the box inequalities and regard all active inequalities
+as equations at the selected point.
+
+Starting with no equations, suppose we have selected independent
+gradients of functions vanishing there. Their equations locally
+give an analytic graph. If any original equality or active guard
+has a nonzero germ on that graph, let its order there be $a\ge1$.
+By Theorem~\ref{jets}, $a\le B_*$. A word of $a-1$ tangent
+derivatives of the function vanishes at the point and has nonzero
+tangential gradient. Indeed choose a nonzero derivative of order
+$a$ and omit its last differentiation, using the leading term
+calculation in that theorem. Adjoin the resulting equation.
+
+Otherwise the graph is locally feasible for the compact problem,
+since all inactive inequalities are strict. If its dimension is
+positive, take the first nonconstant coordinate germ in the
+optimization order. It has a local extremum, so its order after
+subtracting its value is at least two. The same differentiation
+gives a new independent equation. At least one differentiation
+has been taken, so the unknown constant disappears. The bound
+of Theorem~\ref{jets} applies unchanged to the centered function.
+In either case rank increases and at most $s+1$ steps suffice.
+
+For the length estimate the number of formal variables stays
+$O(s)$. If $d$ bounds the current degrees, the derivative order
+and the next degree are at most $(2+s+d)^{O(s)}$. Clearing rational
+denominators, each determinant has coefficient one-norm at most
+a factorial times the product of the row norm bounds. Each further
+application of a tangent operator multiplies the one-norm by at
+most the current degree times the operator coefficient one-norm.
+Thus if $b$ bounds the current coefficient bit sizes,
+$1+d+b$ increases to at most $(2+s+d+b)^{O(s)}$ in one rank step.
+Iterating $O(s)$ times and allowing dense coefficient lists gives
+the stated double exponential.
+\end{proof}
+
+\begin{theorem}[One separation budget]\label{restrictedFO}
+Let $E$ be a sufficiently large fixed elementary function and let
+$a$ be the number of quantifier blocks after prenexing and flattening
+an input of length $n$, using real coordinates for $\mathcal C$.
+Put $S=E^{\circ (2a+4)}(n+2)$.
+Given any upper bound $b\ge\lambda(S)$, truth in $\B$ or
+$\mathcal C$ is decidable in time $2^{(S+b)^{O(1)}}$ and space
+$(S+b)^{O(1)}$. If the bound has to be computed, its computation
+time and space must be added. In particular, any primitive-recursive
+majorant of $\lambda$ gives primitive-recursive bit complexity for
+both full theories.
+
+For a formula with free variables in either language, the
+construction can instead return an equivalent existential formula
+in that language, with the same free variables. Its length is at
+most $S$ and the bit time for producing it is $2^{(S+b)^{O(1)}}$
+with the same convention on the cost of computing $b$.
+\end{theorem}
+
+\begin{proof}
+First consider one feasibility query on a cube. Split weak
+conditions into equality and strict cases. Use Lemma~\ref{lex}
+and enumerate square systems up to its length bound. Also allow
+the determinant of each Jacobian and the original tests in the
+length budget for \eqref{lambda}, increasing the elementary bound
+as necessary. At a desired regular root the determinant has modulus
+at least $2^{-b}$. By the cofactor formula the inverse Jacobian norm
+is at most $2^p$ for $p$ polynomial in $S+b$. The same bound holds
+for values and first two derivatives throughout the double cube
+by termwise estimates. We may increase $p$ to absorb dimension
+factors and take $p\ge b+10$.
+
+For explicit search take radius $\rho=2^{-4p}$ and enumerate centers
+on a mesh of width $2^{-10p}$ near the unit cube. Enumerate matrices
+on the same mesh with norm at most $2^{p+1}$. A nearest center and
+an approximation to the inverse at the desired root satisfy
+\[
+  \|I-A Dg(c)\|_\infty<1/16,\qquad
+  \|A g(c)\|_\infty<\rho/16 .
+\]
+Testing at the center to absolute errors $1/32$ and $\rho/32$
+respectively and accepting estimates below $1/8$ and $\rho/8$
+works, since the derivative variation after preconditioning is
+at most $2^{2p+1}\rho$. Keep only cubes inside the double cube.
+Contraction yields a genuine regular root. Its original tests,
+including the box guards, are determined by evaluating at the
+center to error $2^{-b-3}$, since variation is at most $2^p\rho$
+and \eqref{lambda} separates zero from the other values. This
+algorithm has the stated single-exponential time and polynomial
+space in the enlarged length and $b$. It never needs a count of
+the regular roots.
+
+\paragraph{Reducing quantifiers to feasibility.}
+\revision{A Pfaffian chain is a finite list of analytic functions in
+which each partial derivative of the $i$th function is a polynomial in
+the coordinates and the first $i$ functions. A semi-Pfaffian set is
+given by Boolean combinations of signs of polynomials in such a chain
+and the coordinates. We use the complement algorithm of Gabrielov and
+Vorobjov \cite[Section~2, main result, and Section~3, construction]{GV}.} Their input
+is a projection of a restricted semi-Pfaffian set in a cube.
+They give a description of its complement in the cube as a finite
+union of such projections, with elementary bounds on arithmetic
+operations, oracle calls and output format. We use only this
+complement operation. The linear changes of coordinates in their
+decomposition need not preserve the quantifier order.
+For our functions a Pfaffian chain on a neighborhood of $I$ uses
+$e^x$, $w=\tan(x/2)$ and $v=1/(1+w^2)$, with
+$w'=(1+w^2)/2$, $v'=-wv$, $\sin x=2wv$ and
+$\cos x=(1-w^2)v$. The input has no arbitrary real constants.
+
+Here are the encoding details for applying this arithmetic bound.
+Compactify ordinary field variables and flatten the restricted
+graphs as in Theorem~\ref{focircuit}. In the complement construction
+store a Pfaffian atom as a polynomial in the current coordinates
+and copies of the original scalar chain. A copied chain is stored
+with its rational affine arguments, and with the action of the
+coordinate changes on its box. Coordinate projection only changes
+which coordinates are kept free. Products, fiber products and
+pullbacks by the linear changes concatenate or substitute the
+argument lists. On differentiating, apply the chain polynomials
+and multiply by the coefficients of these affine forms. This
+also computes the minors testing ranks or critical points in
+\cite[Section~3]{GV}. The closure subroutine uses the Taylor
+polynomials of these same chain expressions. Their formation
+uses exact polynomial differentiation and real algebraic elimination.
+
+
+\paragraph{Closure with parameters.}
+\revision{Gabrielov's Taylor criterion tests membership in the closure of
+a semi-Pfaffian set \cite[Lemmas~2.6 and~3.1]{Closure}. For a parameter
+$\theta$ we need the closure of the set of $x$ with that fixed value of
+$\theta$. Taking the closure in $(x,\theta)$ could add limits from other
+fibers.} Put the formula in disjunctive
+normal form and do the construction for each conjunction
+$f_i(x;\theta)=0$, $g_j(x;\theta)>0$. Add the inequalities of the
+open box to the conjunction if the set is restricted to a box.
+An empty list of strict inequalities may be augmented by $1>0$.
+\revision{Choose one integer $\kappa$ greater than the bound in formula (12)
+of \cite{Closure}, using the degrees in the fiber variables before any
+specialization of $\theta$. Specialization can lower those degrees, so this
+choice works in every fiber.} Write $F_i(x,z)$ and $G_j(x,z)$
+for the Taylor polynomials at $z$ of orders $\kappa^2$ and
+$\kappa$, respectively. For $z$ in the common open analytic
+domain the closure test is
+\[
+ \forall r>0\ \exists x\quad \|x-z\|_\infty\le r,
+ \quad |F_i(x,z)|\le\|x-z\|_\infty^{\kappa^2},
+ \quad G_j(x,z)>\|x-z\|_\infty^\kappa .
+\]
+To see this, apply Lemma~2.6 of \cite{Closure} with
+$\nu=\kappa$ to the actual functions and the maximum of
+the absolute values of the equality functions. Near $z$ the
+actual-function test with constants $1/2$ on the equality
+bounds and $2$ on the strict inequalities implies the
+Taylor test displayed above. Conversely the Taylor test
+implies the actual-function test with constants $2$ and
+$1/2$, respectively. Both implications follow because each
+Taylor remainder is of one order higher. At $x=z$ the
+Taylor values are the actual values. Each neighborhood
+can depend on $\theta,z$, since the formula tests arbitrarily
+small $r$ in that fiber.
+
+During differentiation the symbols $\theta$ are constants. In
+the displayed formula replace every evaluation at $z$ by a
+formal free variable. The Taylor coefficients are then rational
+polynomials in $z$, these free variables and $\theta$, obtained
+by the chain differential equations. The maximum norm is given
+by a finite sign disjunction. Apply real algebraic elimination
+only to $r,x$, then substitute the actual evaluations at $z$.
+For every specialization of the free parameters, this is exactly
+the closure of that fiber, with no closure in parameter space.
+Taking the finite union gives the requested formula with the same
+chain.
+
+The directions and linear complements in \cite[Section~3]{GV}
+can be chosen by its finite integer grid tests. In particular the
+choice in the downward recursion uses consistency of the bad
+locus at each candidate integer direction. For the linear
+projection with finite fibers the test at zero is a closure
+test, so it uses a formula in the added distance variable
+followed by substitution of zero. In the upward recursion
+the fiber size is determined by consistency tests for lists
+of distinct ordered points in a fiber over the current cell.
+The points in those tests remain existential variables in
+the returned cell descriptions. Compatibility allows one
+more consistency test per cell to decide whether to keep it
+for the complement. Thus the only numerical responses to
+these tests are discrete choices. The linear changes themselves
+are built from integer directions by rational elimination.
+
+Represent all arithmetic coefficients exactly by rational
+numbers in binary. With current maximum bit length $b_0$,
+one rational operation gives maximum bit length at most
+$2b_0+O(1)$. The integer candidates in the grids have bit
+length bounded by the logarithm of their format bound.
+For an input of written length $s$, choose an elementary
+bound $T(s)$ for the number of rational operations,
+the candidate bit lengths, and the format bounds of
+\cite[Sections~2--4]{GV}. If the closure computations
+are implemented by the real algebraic elimination
+just described, also charge their polynomial coefficient
+bit-length factors to this recurrence. In a call with
+bounded format the elimination degrees and number of
+coefficients are bounded independently of the input bit
+length, and the output bit lengths are bounded by the
+input bit length times an elementary function of that
+format. Enlarging $T(s)$ bounds the product of all these
+factors and all the per-operation factors by $2^{T(s)}$.
+Expansion into dense lists uses at most $(D+1)^h$ terms
+per atom of degree at most $D$ in $h$ formal variables.
+The degree, variable count and bit bounds therefore give
+an elementary bit cost outside the consistency tests.
+
+In an output or a feasibility query, introduce one variable per
+chain argument and its rational affine defining equation. Carry
+the guards for the domain of each argument through every pullback.
+The analytic chain is available on $(-2,2)$, which contains the
+initial box $I$. For an argument $x$ in that larger interval use
+$x=2y$ with $y\in I$. The exponential at $x$ is the square of
+the exponential at $y$, and the double-angle identities give
+the sine and cosine at $x$. Then replace $v$ by $(1+\cos x)/2$
+and $w$ by $\sin x/(1+\cos x)$, whose denominator is positive
+on that interval. Auxiliary field variables can be compactified
+by $v/(1-v^2)$ with $-1<v<1$. Clearing positive denominators gives
+the bounded sign conjunctions used by the feasibility procedure.
+A projection in one of the consistency tests adds existential
+variables to the same query. In a returned formula pull back
+the rational change of basis in the projected coordinates by
+graph equations, keeping the designated coordinates free. In
+particular a symbolic parameter is an ordinary free coordinate
+for this complement operation on the entire set. It is not
+substituted during the integer grid or consistency tests.
+
+The arithmetic, output-format and oracle-call bounds of
+\cite[Sections~2--3]{GV}, followed by the rational bit bound and
+expansion to polynomial sign tests, give one fixed elementary
+bound for one complement step apart from answering the oracle.
+
+An existential block is a projection. A universal block uses
+complement, projection and complement. Unions can be encoded by
+disjunction and unused coordinates padded by zero. A sufficiently
+large $E$ therefore bounds all oracle formats and their regular
+witness and test lengths by $S$, with the number of queries at
+most $S$ after increasing $E$. Use the same $b$ throughout.
+
+\paragraph{Returning an existential formula.}
+For an input with free variables, retain their coordinates through
+all the projections and complements. Each operation acts on the
+whole set of tuples in these coordinates. At the end the result is
+a finite union of projections of bounded sign conditions. Each
+projection introduces only existential variables. Pull back along
+the compactification by adding its semialgebraic graph equations
+and keeping the original free variables. The chain evaluations
+in the matrix have existential graph descriptions by the scaling
+formulas used above. To combine the projections, take the
+disjunction of their matrices, with separate witness variables,
+then put all witnesses in one existential block. Witnesses in
+unused disjuncts can take arbitrary real values. Thus the output
+is an existential formula in the original language of $\B$.
+
+For $\mathcal C$, first translate to $\B$ using two real
+coordinates per complex variable. To return the output in the
+complex language, choose $j$ with $j^2=-1$. Let $\mathbb D$
+be the closed unit disk and write $D(w)$ for the disk test
+$\exp_{\mathbb D}(w)\ne0$.
+The relation $|v|\le |w|$ has the existential formula
+$\exists q\,(v=wq\wedge D(q))$, also valid when $w=0$.
+Two such comparisons express $|z-j|=|z+j|$ and so define the
+real axis. For each original free variable $z$, existentially
+bind its real coordinates $x,y$ on that axis with $z=x+jy$.
+Require all witnesses of the real formula to lie on the axis
+as well. On the axis, strict and weak order are given by a
+difference being a square of a nonzero real or a square of a
+real, respectively. Reversing the order gives existential
+formulas for their negations. Real restricted exponentiation
+is $\exp_{\mathbb D}$ on the axis. The restricted sine and
+cosine have the usual difference and sum formulas using
+$\exp_{\mathbb D}(jx)$ and $\exp_{\mathbb D}(-jx)$.
+Both terms are zero for $|x|>1$, as required. The construction
+gives the same real functions for either choice of $j$.
+
+In the quantifier-free matrix, replace function values by
+variables with their graph conditions and express negated
+comparisons using the reversed comparisons. Equalities and
+disequalities already have complex field formulas. All the
+introduced conditions are existential, and their variables
+can join the final existential block. This gives a complex
+formula whose only free variables are the original ones.
+
+These output steps have elementary cost in the length of the
+last symbolic description. The same iteration of $E$ bounds
+the final length by $S$ after enlarging $E$. The feasibility
+calls are precisely the consistency tests made along the way.
+Their number and input sizes stay within the budget above,
+giving the asserted bit time.
+\end{proof}
+
+\subsection{Counting regular roots without a separation bound}
+
+The next algorithm does not take $\lambda$ or a majorant as input.
+The key is to count the regular roots before isolating them. We give
+the argument in detail because a search that only finds regular roots
+has no evident stopping rule in the presence of singular zeros.
+
+Use the two functions
+\[
+             w_1(t)=e^t/4,\qquad w_2(t)=\tan(t/2).
+\]
+Both map $I$ into its interior. Their derivatives are $P_i(w_i)$
+where $P_1(Y)=Y$ and $P_2(Y)=(1+Y^2)/2$. The substitutions above,
+with positive denominators cleared, convert a restricted feasibility
+query into polynomial sign conditions in coordinates and these
+functions. We call each distinct pair $(i,j)$ occurring as $w_i(x_j)$
+an evaluation.
+
+Allow coefficients polynomial in real parameters already specified
+as coordinates of regular roots in unit cubes, and in the two functions
+at those coordinates. A new square system over those parameters can
+be appended to their defining systems. The resulting rational system
+has block triangular Jacobian, regular at the combined tuple.
+Independent lists can also be concatenated with separate copies of
+their variables. The \emph{symbolic length} counts the entire list
+of equations and polynomials, with unary degrees. Numerical boxes
+selecting the roots are stored separately. Only evaluations in the
+current unknowns count towards the induction below.
+
+\begin{lemma}[Counting by crossings]\label{crossings}
+Given the following two operations, one can list all regular roots
+of a square system on the closed unit cube, even if its singular
+locus has positive dimension.
+\begin{enumerate}
+\item Test polynomial signs at tuples of already specified roots,
+allowing both functions on their coordinates.
+\item Given the exact number of regular roots of a system with its
+parameters fixed, return that many distinct regular roots with
+isolating boxes.
+\end{enumerate}
+For symbolic length $s$ and $l$ evaluations, the number of operations,
+the other bit costs on symbolic data and the symbolic lengths used
+are bounded by a fixed elementary function of $s$, uniformly for
+$l\le s$.
+\end{lemma}
+
+\begin{proof}
+\revision{With no function evaluations left, the system is algebraic. For the
+induction step, remove one graph equation and keep its value as a
+coordinate. A regular root of the original system lies on a smooth
+curve of the enlarged system and is a transverse crossing of the missing
+graph. Subdivide these curves where their orientation or crossing direction
+can change. The signs at the ends of the resulting arcs determine the
+number of crossings. The auxiliary constructions explain how to find
+the finite sets of cuts and how to test incidence at their endpoints.}
+
+
+
+\paragraph{Finite sets.}
+Whenever listing regular roots is available for $l'$ evaluations,
+we can list any finite set given by a Boolean combination of sign
+conditions with those evaluations. At a point
+in question fix the signs of all atoms, including the cube conditions.
+Apply the rank-increase argument of Lemma~\ref{lex}. On a
+positive-dimensional graph some vanishing atom has nonzero germ,
+since otherwise the same sign condition holds on a neighborhood
+in that graph. Thus only the first case of that argument is needed.
+Enumerate all choices of atoms, nonzero minors and derivative words,
+then list the regular roots of the resulting square systems, filter
+and remove repetitions by operation~1. Differentiation adds no new
+evaluation. In Theorem~\ref{jets} the coordinate derivations now
+have degree at most two, so the tangent fields have degree at most
+$m(d+1)+2$. Replace $md$ in the order and degree bounds there by
+$m(d+1)+1$. This gives elementary bounds for the enumeration by
+the same recurrence as in Lemma~\ref{lex}. Parameters are held
+constant under differentiation.
+
+\paragraph{Cost of closure with parameters.}
+Use the fiberwise Taylor test from the proof of Theorem~\ref{restrictedFO},
+leaving the coordinates of the previously specified roots as parameters.
+For the size bound let $B\ge s+2$ bound the total degree and
+coefficient bit lengths before specialization, including degrees in
+$\theta$. With $n$ point variables and $r$ chain entries, the degree
+factors in \cite[formulas (9), (10) and (12)]{Closure} are at most
+$(n+2)(B+1)$ when the chain differential degree is at most two.
+The product and the $r$th power of the sum in (9) therefore give a
+bound $B^{J_0(s)}$ for $\kappa^2$ with an elementary $J_0$, since
+$n,r=O(s^2)$. The coefficient magnitudes and the values of the
+parameters do not enter this bound.
+
+For an order-$a$ derivative, the point derivations raise the
+total polynomial degree by at most $a$. In coefficient one-norm
+they multiply the bound by at most $\prod_{i<a}C(B+i+1)$,
+where $C$ bounds the chain polynomials and the grouping of
+coordinate derivatives. To form the whole Taylor polynomial
+through order $a$, a common positive denominator for the
+differentiation and factorials divides $2^a a!$ after the
+input denominators are cleared. Expanding the powers of
+$x-z$ multiplies each summand's norm by at most $2^a$.
+The number of Taylor terms is at most $(a+1)^n$. Thus the
+degree and coefficient bit lengths of the formal Taylor
+conditions have bounds $B^{J_1(s)}$ for an elementary $J_1$.
+In the real elimination there are only two quantifier blocks
+and $O(s^2)$ variables including the free symbols. The
+number of sign polynomials, their degrees and their bit
+lengths are again bounded by a power of $B$ with elementary
+exponent in $s$ \cite{Basu,Renegar}. The bound holds for the
+symbolic output, which can be specialized at any real
+$\theta$.
+
+\paragraph{Induction.}
+For $l=0$ use real quantifier elimination with the coefficients as
+free variables. Ask for at least $j$ distinct solutions in the cube
+with nonzero determinant, for $j$ up to the product of the degrees
+(enlarged to at least one), by B\'ezout. Evaluate the resulting
+signs by operation~1 and use operation~2.
+
+For $l>0$ release one evaluation $w_i(x_j)$ into an independent
+variable $y$. Write $F(x,y)=0$ for the resulting $d$ equations in
+$d+1$ variables, and put
+\[
+ \omega=dy-P_i(y)\,dx_j,\qquad
+ \Delta=\det\left(\begin{array}{cc}F_x&F_y\\
+                -P_i(y)e_j^{\mathsf T}&1\end{array}\right).
+\]
+Here $F_x$ differentiates the remaining evaluations as well.
+On the graph of $w_i$ this is the original Jacobian determinant.
+In the open cube $(-3/2,3/2)^{d+1}$ consider
+\[
+ M=\{F=0,\ \Delta\ne0\},\quad K=M\cap I^{d+1},\quad
+ U=M\setminus\overline{M\setminus K}.
+\]
+The set $M$ is a smooth analytic curve, possibly empty or
+disconnected. The cofactor vector of the last row in $\Delta$,
+multiplied by $\Delta$, gives a polynomial tangent field $\tau$
+in the remaining chain with $\omega(\tau)=\Delta^2>0$.
+The set $U$ is the relative interior of $K$ in $M$. This convention
+retains arcs lying in a cube face. Both $K\setminus U$ and
+$D=\overline K\setminus U$ are finite by o-minimal dimension
+\cite{vdDries}. For the first set use the frontier of $M\setminus K$.
+The second is the union of the first and the frontier of $K$.
+We deliberately include isolated points of $K$ in $D$. They have
+no incident arcs. This convention requires only the two separate
+closures of $K$ and $M\setminus K$. The closure construction and
+the finite-set procedure compute both lists by induction for $l-1$.
+
+For $i=1,2$ respectively use the functions
+\[
+          \Phi_1=y e^{-x_j}-1/4,\qquad
+          \Phi_2=\arctan y-x_j/2 .
+\]
+Their differentials are positive multiples of $\omega$ in the
+respective cases. The sign of $\Phi_i$ is that of $y-w_i(x_j)$,
+available at a specified point by operation~1. Each component of
+$U$ is an oriented open arc on which $\Phi_i$ strictly increases.
+Indeed it has no critical point and a circle is impossible.
+Both ends have limits in $D$ by definability and boundedness.
+The limits of $\Phi_i$ at the two ends are strictly ordered.
+
+At $e\in D$ let $o_e$ and $i_e$ count the outgoing and incoming
+ends, respectively. The number of regular roots sought is
+\begin{equation}\label{crosscount}
+ \#\{z\in K\setminus U:\Phi_i(z)=0\}
+ +\sum_{e\in D}\left(o_e\,{\bf1}_{\Phi_i(e)<0}
+                   -i_e\,{\bf1}_{\Phi_i(e)\le0}\right).
+\end{equation}
+An arc contributes one exactly when its starting value is strictly
+negative and its final value strictly positive. In particular neither
+endpoint is counted by the sum. A regular intersection at a missing
+endpoint is counted by the first term. No matching of endpoints
+is needed.
+
+For example, consider $e^x-1-x$ on $I$. Here $F=4y-1-x$
+and $\Delta=4y-1=x$ on the line. The point $(0,1/4)$ is excluded
+from $M$. The two incident arcs both approach it from negative
+values of $\Phi_1$, by strict convexity of the exponential. Each
+contributes $1-1=0$. Replacing the weak inequality in the incoming
+term by a strict one would count the singular zero twice.
+
+\paragraph{Incidences.}
+For fixed $e$ use $h(z)=\sum_j(z_j-e_j)^2$, treating $e$ as
+previously specified parameters. List the critical points of $h$
+on the arcs where $h$ is nonconstant. To do so impose $\tau h=0$
+on $U$ and require some $\tau^j h\ne0$ for $1\le j\le b$.
+Here $b$ is the trajectory bound of \cite[Corollary~1]{Binyamini}
+applied to $h-h(z)$ along the lifted field at $z$. Its degree
+parameters are bounded elementarily as above. The field is
+nonsingular on $U$ and differentiation removes the unknown constant.
+This excludes precisely the locally constant germs among critical
+points. The set left is finite by analyticity on each arc and
+o-minimality, so the finite-set procedure applies.
+
+Take $r$ to be half the minimum of one, the positive critical values
+just obtained and $h(e')$ for $e'\in D\setminus\{e\}$. This is
+a polynomial expression in specified parameters selected by sign
+tests. A constant arc has positive value at an endpoint different
+from $e$, hence cannot meet $h=r$. On every other arc, cut at the
+critical points. Strict monotonicity on each piece shows that the
+level meets exactly one piece per end at $e$, once and transversely.
+All other pieces have both limiting values greater than $r$.
+Thus list the regular roots of $(F,h-r)$ by induction, restrict to
+$U$, and count the positive and negative signs of $\tau h$ for
+$o_e$ and $i_e$. Formula~\eqref{crosscount} now permits operation~2.
+
+\paragraph{Size.}
+An elementary bound at each level on its own would give a tower
+whose height depends on $l$. We track the equations passed to the
+next level more closely. The number of current unknowns is at
+most $2s$, as each release adds one variable. Each returned regular
+root is stored by the system \emph{given to} that call together
+with its input parameters and a box. After operation~2 the certificate
+for a returned root contains the given system with the fixed parameters
+adjoined. The recursively found points used to count roots are discarded.
+
+Here is the invariant on an active call. Its parameter systems are
+stored in dependence order, each referencing only earlier systems.
+Every returned point used at this level has a single defining system
+in at most $2s$ current unknowns. An endpoint is returned by a
+regular-root call with just the inherited parameters. A distance
+critical point used for its radius is returned using the inherited
+parameters and that endpoint. If the minimum comes from another
+endpoint, its system again uses only the inherited parameters.
+The incidence call adds just the endpoint and, when required, the
+one point attaining the selected positive minimum. Their defining
+systems and their inherited lists are the complete transitive
+dependencies added in that call. The minimum is selected by pairwise
+sign tests. Its entire search list need never be used as parameters
+in a system. Thus at each recursive call the inherited list grows by
+at most two systems, each adding at most $2s$ coordinates. It has
+depth at most $s$ along the active recursion. A sign comparison
+between two returned tuples uses the union of two such lists,
+storing common predecessors only once. This gives $O(s^2)$
+coordinates and evaluations for the joint systems and sign tests.
+
+Let $B\ge s+2$ bound degrees and coefficient bit lengths of the
+equations at one level, including the parameter equations.
+There is a fixed elementary function $J$ such that in every child
+system these quantities are bounded by
+\[
+                            B^{J(s)}.
+\]
+To see this, forming the determinant and tangent field has this
+cost by polynomial arithmetic. The two sets to which closure is
+applied have descriptions with $O(s)$ atoms before sign splitting.
+The Taylor orders in \cite[formulas (9), (10), (12) and Section~3]{Closure}
+are polynomial in the degree with exponent elementary in $s$.
+Iterated differentiation satisfies the coefficient norm estimate
+of Lemma~\ref{lex}. The real elimination for these Taylor tests has
+polynomial dependence on the number, degree and bit lengths of
+the input polynomials with exponents elementary in the dimension
+\cite{Basu,Renegar}. This applies with all the earlier parameters
+left as free variables. It gives the same bound on each resulting
+atom. The test for locally constant distance uses a polynomial
+vector field with the same type of bound. Each rank increase in
+the finite-set procedure preserves this form, by the estimates of
+Lemma~\ref{lex}. At most $2s$ increases are used, so one can
+enlarge $J(s)$ by taking an $O(s)$-th power. Only the selected
+equations pass to child systems. Boolean filters and the enumeration
+of choices impose no additional increase on their coefficients.
+The radius expressed by the attaining point has bounded degree.
+
+Starting at $B=s+2$, the bound throughout is consequently at most
+$(s+2)^{J(s)^s}$, still elementary. Dense representations in
+$O(s^2)$ variables have elementary length. At each node the
+number of choices, including derivative words, has an elementary
+bound in $s$. Every list of regular roots has elementary cardinality
+by Khovanskii's bound \cite[Theorem~3.1]{GabrielovVorobjov2004}, valid over arbitrary
+fixed real parameters. Real elimination in the algebraic base
+case has elementary cost as well, even with one tuple per possible
+root. Its outputs are used only for sign tests. Finally the call
+tree has depth at most $s$ and elementary branching, which proves
+the lemma.
+\end{proof}
+
+\subsection{Separation in a fixed finite family of equations}
+
+We can give the precision parameter a geometric interpretation
+which removes the test polynomial and all large coefficients.
+Consider square systems in any number of variables on the unit cube with
+equations drawn from the following fixed list, allowing arbitrary
+indices and repetitions.
+\begin{gather*}
+ x=0,\quad x=1,\quad x=-1,\quad x=y/2,\quad
+ x=(y+z)/2,\quad x=yz,\\
+ x=e^y/4,\quad x=\sin y,\quad x=\cos y,\quad x(x-y)=0 .
+\end{gather*}
+Let $\sigma(s)$ be the least nonnegative integer $b$ such that
+any two distinct regular roots in the cube of the same system
+of length at most $s$ have maximum distance at least $2^{-b}$.
+Here maximum distance means the maximum of the coordinate differences
+in absolute value. Singular roots are allowed.
+
+\begin{lemma}[Encoding a test by two roots]\label{lem:two-lifts}
+From a pair $(g,h)$ of length $s$ in \eqref{lambda} one can construct
+a square system of polynomial length from the displayed list. At each
+regular root $a$ of $g$ with $h(a)\ne0$, this system has two regular
+roots which agree in all but their last coordinate. Their last coordinates
+are $0$ and $y$ with $0<|y|\le |h(a)|$.
+\end{lemma}
+\begin{proof}
+Given $(g,h)$ in \eqref{lambda}, write each original
+coordinate as $2u$, with $u\in I$. Introduce one new variable
+for each arithmetic gate. Represent a quantity by its value
+divided by a known power of two with nonnegative exponent large enough to put
+the result in $I$. Compute $e^{2u}/16$ by squaring $e^u/4$.
+Compute $\sin(2u)/2$ by multiplication and $\cos(2u)/2$
+by averaging $\cos^2u$ and $-\sin^2u$. Clear positive rational
+denominators separately in each polynomial. An integer coefficient
+divided by a sufficiently large power of two is obtained by
+successive averages with zeros and signed units, reading the bits
+from least to most significant. Products add scaling exponents.
+For sums, align the scales by halving, then average. Because the
+input lists monomials with unary degrees, direct evaluation uses
+only polynomially many gates and polynomial scaling exponents.
+Set each scaled equation output equal to zero. At the lifted root
+eliminating the gate variables gives the original Jacobian with
+nonzero row and column scalings, so regularity is preserved.
+
+For the test output, use enough additional halvings that the
+overall power of two is at least the denominator cleared from $h$.
+Thus its scaled value $y$ satisfies $|y|\le |h(a)|$.
+Append just $x(x-y)=0$ for
+one fresh variable $x$. If $h(a)\ne0$, the lifts $x=0$ and $x=y$
+are distinct regular roots, since their last derivatives are
+$-y$ and $y$. They agree in every other coordinate. Their distance
+is $|y|\le |h(a)|$, as required.
+\end{proof}
+
+\begin{theorem}[Pairwise separation and isolation]\label{pairwise}
+For a fixed polynomial $P$,
+\[
+              \sigma(s)\le\lambda(P(s)),\qquad
+              \lambda(s)\le\sigma(P(s)).
+\]
+The following conditions are equivalent.
+\begin{enumerate}
+\item $\lambda$ has a primitive-recursive majorant.
+\item There is a primitive-recursive bit-time algorithm listing
+all regular roots in the unit cube of the displayed systems by pairwise
+disjoint rational boxes, each containing its root in its interior.
+Endpoints are written as ordinary binary fractions.
+\end{enumerate}
+Both conditions hold by Theorem~\ref{th:separation} and
+\eqref{eq:height-budget}.
+\end{theorem}
+\begin{proof}
+For the first inequality take two disjoint copies of a system
+and test the difference of a coordinate in which the roots differ.
+The joint root is regular.
+
+For the second inequality use Lemma~\ref{lem:two-lifts}. For condition~2,
+consider the two roots constructed there, whose last coordinates are $0$
+and $y$. The box containing the first root must have an endpoint in the last
+coordinate strictly between zero and $y$, since the other box is
+disjoint and contains its root in its interior. A nonzero rational
+of bit length $b$ has modulus at least $2^{-b}$. Thus even the
+output length of the listing algorithm in condition~2 majorizes
+the required precision, up to polynomial reindexing.
+
+For the converse use the grid in Theorem~\ref{restrictedFO} with
+a majorant covering the determinant, box tests and paired coordinate
+differences. Include the same system twice in the length budget
+for the latter. Increase $p$ so that $8\rho<2^{-b}$. Filter by
+cube membership as in that proof and retain a box unless it
+intersects a box already retained. Two intersecting boxes can
+only represent the same regular root, and all required roots occur.
+This gives condition~2.
+\end{proof}
+
+The lower bound concerns output
+of isolating boxes. It does not imply a corresponding lower bound
+for the one-bit truth problem. Even the displayed list forces
+exponential precision. Start with $u_0=1/2$ defined by two gates,
+square $m$ times, and use $x(x-u_m)=0$. Both roots are regular
+and their distance is $2^{-2^m}$.
+
+\input{disjoint}
+
+\input{global-reduction}
+
+\begin{proof}[Proof of Theorems~\ref{th:bounded-lambda} and~\ref{th:quant-mc}]
+\revision{Take a primitive-recursive majorant of $C_2$ supplied by
+Theorem~\ref{th:separation} and form the bound
+$b$ in \eqref{eq:height-budget}. Its running maximum
+is again primitive recursive and supplies a budget for every query.
+Apply Theorem~\ref{restrictedFO} in the two restricted languages and
+Theorem~\ref{globalpr}(1) in the global language. For $\mathsf Z$,
+apply Proposition~\ref{th:z-real} and decide the resulting restricted
+sentence. Polynomial growth in translation length preserves the
+primitive-recursive bound. Computing the budgets
+has primitive-recursive bit cost. With free variables, the same two
+constructions return an existential formula and bound its length.
+The universal closure of the equivalence is true in the chosen
+structure and hence belongs to its complete theory.}
+
+\end{proof}
+
+\input{data-complexity}
+
+\appendix
+
+\section{The case of two exponential arguments}\label{sec:two}
+
+With at most two exponential arguments, the possible relation spaces
+are simple enough to control directly. The proof first checks the
+zero argument case and the case detected by the unconstrained tube.
+Any remaining true equality forces one relation; the next lemma gives
+a polynomial bit bound on its slope, so the candidate can be found by
+a finite search.
+
+\begin{theorem}[At most two arguments]\label{two}
+For $k\le2$ and arbitrary $n$, the certified zero test is decidable
+in $L^{O(n)}$ deterministic bit time without the rational relations.
+It also belongs to $\exists\R$ and hence to $\mathrm{PSPACE}$.
+For $k=2$ this uses \eqref{sc} only in ranks two and below.
+For $k\le1$ the Hermite--Lindemann theorem suffices.
+\end{theorem}
+
+We give the details for $k=2$. First test whether $a_*=0$ by asking
+for $x\in B$ satisfying $x_*=0$ and $p(x,1,1)=0$. Uniqueness makes
+this exact, and in this case one can include $h=0$ in the same test.
+Next use \eqref{tube} with no relations and $H=1$. If $h$ vanishes
+everywhere on this set, answer yes. If a true equality has escaped
+these tests, Lemma~\ref{propagation} forces rank one. Write
+\[
+       a_*=(u t,v t),\quad (u,v)\in\Z^2,\quad \gcd(u,v)=1,
+       \quad t\ne0,\quad \beta=e^t,\quad M_0=\max(|u|,|v|).
+\]
+
+\begin{lemma}\label{slopes}
+For every true equality escaping the first two tests, $M_0\le L^{O(n)}$.
+An upper bound of that size can be computed in $L^{O(n)}$ bit time.
+\end{lemma}
+\begin{proof}
+After clearing denominators let $d\ge1$ bound the degrees of the $n$
+equations and $h$. At the point $P_0=(a,e^{a_*})$ the variety $p=0$
+is smooth of dimension two by regularity on the exponential graph.
+The germ of $h$ on this surface is nonzero. Otherwise $h\circ\Psi$
+would vanish near zero and hence on the entire parameter polydisk,
+contradicting the failed neighborhood test. Thus $p=h=0$ has local
+dimension one at $P_0$. The algebraic locus $C$ of $P_0$ over $\Qa$
+is a curve, since its function field contains $t$ and $\beta$ by
+B\'ezout's identity, and $\td_{\Q}\Q(t,\beta)\ge1$.
+It is an irreducible component of $p=h=0$, of degree at most $d^{n+1}$
+by B\'ezout's inequality.
+
+If $\beta$ is transcendental, the projection of $C$ onto the two
+multiplicative coordinates is dense in the curve parametrized by
+$(z^u,z^v)$ for $z\in\C^\times$. Indeed this image satisfies the
+primitive binomial $Y_1^vY_2^{-u}=1$, and the projected point is
+transcendental. The irreducible plane curve obtained by clearing
+denominators has degree at least $M_0$. Linear projection cannot
+increase degree, so $M_0\le d^{n+1}$.
+
+Suppose $\beta$ is algebraic. Both $Y_i$ are constant on $C$.
+The point $P_0$ belongs to no other component of $p=h=0$, since
+any such component is defined over $\Qa$ and must contain its whole
+algebraic locus $C$. Thus $Y$ is locally constant on $p=h=0$ at $P_0$.
+To bound the cost in variable dimension, first project the set
+$\mathcal T\cap\{h=0\}$ for $H=1$ onto just $(x_*,Y)$, eight real
+coordinates. A single block of real quantifier elimination produces
+a description of length, degrees and coefficient bit sizes $L^{O(n)}$
+\cite[Theorem~2.27]{Basu}. Projection here preserves local constancy
+of $Y$ at the image of $P_0$. Indeed the discarded coordinates are
+continuous functions of $(x_*,Y)$ on this set, since we recover
+$b=\log(Y e^{-x_*})$ and then $x=x(b)$.
+
+Consider the set of all values of $Y$ at points of this projected
+set where $Y$ is locally constant. It is semialgebraic
+over $\Q$. One quantifies a point and a positive radius on which
+every point of the set has the same $Y$. It is finite because
+distinct values give disjoint nonempty relatively open subsets of a
+second countable space, and a countable semialgebraic set is finite.
+
+Apply fixed-variable real quantifier elimination \cite{Renegar} to
+each real coordinate of this finite set. Every coordinate is a root
+of a nonzero univariate integer polynomial appearing in the output,
+since away from such roots all signs are locally constant. Let $D_0,B_0$
+bound their degrees and coefficient bit lengths, each at least two.
+They are $L^{O(n)}$ and available from the computed output.
+If the set is empty this case can be discarded. The absolute
+logarithmic Weil heights of the two complex values are at most
+$H_0=4(B_0+D_0+1)$ by the bound on Mahler measure by the coefficient
+one-norm and the height inequality for sums. Their joint field has
+degree at most $D_1=2D_0^4$ over $\Q$. B\'ezout's identity puts
+$\beta$ in that same field.
+
+For nontorsion $\beta$, Voutier's lower bound \cite{Voutier} gives
+$\cnt(\beta)\ge 10^{-6}D_1^{-4}$. This coarse form follows for degree
+$m\ge3$ from $m\cnt(\beta)>\tfrac14(\log\log m/\log m)^3$.
+For degrees one and two, a nonunit has Mahler measure at least two,
+and a nontorsion quadratic unit has a conjugate of modulus at least
+the golden ratio. Thus
+\[
+ M_0\cnt(\beta)=\max_i\cnt(Y_i)\le H_0 .
+\]
+For torsion of order $b$, $\varphi(b)\le D_1$ and
+$b\le2D_1^2$ by the prime-power formula for Euler's totient.
+Since $t\ne0$ and $e^{bt}=1$, we have $|t|\ge2\pi/b$ and
+$M_0|t|\le2R$. These estimates give the required computable
+bound, for example the maximum of $d^{n+1}$, $10^6D_1^4H_0$ and
+$2RD_1^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{two}]
+Enumerate the $L^{O(n)}$ primitive pairs allowed by
+Lemma~\ref{slopes}. Construct \eqref{tube} once with $H$ twice
+the bound on $M_0$. Project its intersection with $h=0$ onto
+$(x_*,Y)$ as before. The new Taylor degree is polynomial in $L$ since
+$\log H=O(n\log L)$. For each pair test whether this projection
+intersected with \eqref{relations} for $D=(v,-u)$ is infinite.
+This takes $L^{O(n)}$ bit time by fixed-variable elimination, since
+an infinite semialgebraic set has a coordinate projection containing a
+nonempty interval. Accept on the first successful test. A true
+rank-one equality passes for its own pair by Lemma~\ref{propagation}.
+A sufficiently small disk in the parameter line maps into the tube.
+
+For soundness the guessed relation need not be known to hold at $a$.
+Infinitely many distinct witnesses yield infinitely many distinct
+parameters $b$ in the complex line $\ker D$ by uniqueness of $x(b)$.
+They lie in the smaller closed disk $|b|_\infty\le\epsilon/4$.
+An accumulation point therefore lies inside the domain of holomorphy.
+The one-variable identity theorem gives $h(\Psi(0))=0$. Rejection
+after exhausting the list is now correct. For $k=1$ the zero-argument
+and unrestricted neighborhood tests exhaust the possibilities. For
+$k=0$ use real algebraic feasibility directly.
+
+The $\exists\R$ assertion follows from the two-argument remark after
+Theorem~\ref{onehidden}.
+\end{proof}
+
+\section{Closed-set circuits and convergence bounds}\label{app:circuits}
+
+\begin{proof}[Proof of Lemma~\ref{peel}]
+Form the compact set $J\subseteq Q\times[0,1]$ given by
+\[
+ (x,t)\in J\ \Longleftrightarrow \exists y\in Q'\ \bigvee_i
+    \big((x,y)\in F_i\ \land\ d_{G_i}(x,y)\ge t\big).
+\]
+The existential quantifier here is compact projection of a closed
+set. Put $S=\{x:(x,t)\in J\text{ for some }t>0\}$. This is exactly
+the desired projection, and the compact sections $J_t$ increase as
+$t$ decreases. Compute
+\[
+ A=\overline S=\pi_Q\big(\overline{J\setminus(Q\times\{0\})}\big),
+ \qquad
+ B=\{x:(x,0)\in\overline{(A\times[0,1])\setminus J}\}.
+\]
+The first equality for the projection uses compactness.
+Then $A\setminus B\subseteq S\subseteq A$. Moreover if $A$ is
+nonempty then $\dim B<\dim A$. Indeed the function on $A$ that
+takes the largest admissible $t$, or zero if none exists, is
+definable and bounded. On a relatively open dense subset of $A$
+it is continuous and positive, by o-minimal cell decomposition
+and the density of $S$. At such points a positive uniform lower
+bound holds on a relative neighborhood, which excludes them
+from $B$. The o-minimal dimension inequality gives the drop.
+
+Record $A\setminus B$ and replace $J$ by $J\cap(B\times[0,1])$.
+The new target is $S\cap B$. The new closure lies in $B$, hence
+after at most $d+1$ rounds no target remains. Empty stages may be
+padded. Sharing the set $J$ from the preceding stage avoids any
+expansion of its description.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fotime}]
+Start with requested error $1/8$ and work backwards through the
+circuit. At a limit gate with requested error $2^{-p}$, allocate
+error at most $2^{-p-3}$ to each limit. Use $m(s)$ for the outer
+exponent with $s$ at least the circuit size and $p+3$. For the
+inner exponent first enlarge $s$ to include the chosen outer
+exponent. At finite scales the minimum operation is nonexpanding
+in the uniform norm. The sum of the input Lipschitz constants
+of a penalty template is bounded by $2+u+v$. Thus the precision
+requested of earlier gates increases by at most a constant plus
+the sum of the two bit exponents. Ordinary arithmetic and the
+fixed analytic gates cost at most a polynomial in the circuit
+size in extra precision bits. For shared gates take the largest
+precision requested by any parent. This uses at most two calls per
+gate and is bounded by the stated schedule on enlarging $P$.
+
+For a finite minimum over $y$ use a dyadic mesh. The exact distance
+inputs are one-Lipschitz. The functions supplied to
+\eqref{zerolimit} have Lipschitz constants of logarithm polynomial
+in the circuit size, by the bounded arithmetic convention and the
+bounds for the fixed functions. Hence polynomially many mesh bits
+in $s_q$ suffice to allocate a further error $2^{-p-3}$ per
+minimum at its requested precision. Round arithmetic to the
+remaining error budget. Depth-first evaluation of the resulting
+nested grids uses a polynomial-size stack and visits at most
+$2^{\operatorname{poly}(s_q)}$ nodes, since both depth and all
+dimensions are polynomial in $n$. Taylor evaluation at dyadic
+arguments has polynomial bit cost in the working precision and
+argument length. Rounding the final value at $1/2$ decides the
+sentence. Enlarging $P$ absorbs the fixed implementation costs.
+\end{proof}
+
+\subsection{Lower bounds on the convergence rate}
+Repeated squaring from $1/2$ gives a constant $f=2^{-2^j}$ in
+$j$ gates. Its zero set is empty, so \eqref{zerolimit} on a singleton
+needs $b\ge 2^j-1$ even for error below $1/2$. For the global
+language put $u_0=1/4$ and $u_{i+1}=L(u_i-1)$. Then
+\[
+              1/u_{i+1}=1+e^{1/u_i-1}\ge 2^{1/u_i}.
+\]
+Taking $f=u_j$ requires $b\ge\log_2(1/u_j)-1$.
+These circuits have length $O(j\log(j+2))$ with binary gate indices.
+Thus $M$ for the global language has no elementary upper bound.
+This concerns the specified approximation procedure. The constants
+in both examples are manifestly positive.
+
+\subsection{A proof-theoretic comparison}
+
+\cutcandidate{This corollary applies to any decision algorithm with a uniform termination proof in the chosen foundation. It adds no estimate specific to exponentiation.}
+
+For comparison we record an absolute, much coarser scale. It
+distinguishes an upper bound on the actual machine from a bound
+that treats numerical precision as given. Fix a sound, recursively
+axiomatized foundation $T$ in which the proofs of the companion
+decision theorem and o-minimality are carried out, for example
+ordinary set theory with \eqref{sc} taken as an external axiom.
+Only soundness for assertions that a specified computation halts
+is needed here. Fix a bit machine and binary proof encoding with a
+decidable proof checker, including enumeration witnesses for axioms
+if necessary. Let $W_T(l)$ be the maximum running time
+over machine--input pairs with a $T$-proof of halting of at most $l$ bits,
+or zero if there is none. This is a total recursive function. Check
+the finite list of proofs and run all machines identified by them
+to completion. This construction is a standard way to majorize
+provably total computations \cite{ProofTheory}.
+
+\begin{corollary}[Proof-theoretic upper bound]\label{coarse}
+For some constant $c$, the ordinary deterministic bit time for each
+of the three full theories, including generation of the scales, is
+bounded by
+\[
+                  W_T(c\lceil\log_2(n+2)\rceil+c).
+\]
+\end{corollary}
+\begin{proof}
+A fixed program on integer input $n$ generates the scale schedule
+of Theorem~\ref{fotime} with $m=M$ by finite enumeration and the
+companion decision algorithm, then runs the numerical evaluation
+on every well-formed sentence of length at most $n$. The proof of
+totality is uniform in $n$. Specialize the fixed proof to a binary
+numeral for $n$, written by iterating doubling and addition of a bit.
+Equivalently use a fixed universal machine with a quoted binary
+input in the halting assertion. This costs $O(\log(n+2))$ symbols
+in a fixed finite alphabet, with only a constant number of copies
+of the numeral. The run includes the entire computation for each
+individual sentence, giving the bound.
+\end{proof}
+
+% Optional appendix; the main text and the circuit appendix are independent of it.
+\input{bounds-shimura}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

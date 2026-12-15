@@ -1,0 +1,694 @@
+% !TEX root = separation.tex
+\section{A finite descent for variable dimension}\label{sec:rank}
+
+We isolate a rate of approximation that would suffice in growing
+dimension. The arithmetic conclusion required at each step is
+only one new approximate additive relation. All other steps in
+the descent have primitive-recursive bounds, including the cost
+of imposing the corresponding multiplicative equation exactly.
+The distinction between the degrees of the equations used for
+the differential calculation and the degrees of those multiplicative
+equations will be important.
+
+\subsection{The rank test and the new row}
+
+We use the short relation bound of Section~\ref{sec:short-relation}
+with $p=(u,x,b,c)\in\mathcal K_m$. Put $w_j=(1+\ii c_j)/(1-\ii c_j)$.
+The equation $D(p)=0$ identifies $b_j$ with $\exp x_j$ and $w_j$
+with $\exp(\ii x_j)$. The differential $\Omega=dD$ has rational
+entries as functions of $p$. For $L=\ker B$ and the matrices
+$M,M^+$ defined there,
+\begin{equation}\label{eq:ranktest}
+          \rk M^+(p)>\rk M(p)
+       \quad\Longleftrightarrow\quad
+          L\not\subseteq\Omega_p(\ker dR_p).
+\end{equation}
+Indeed a column $(0,y)$ lies in the image of $M(p)$ precisely
+when $y=\Omega_p v$ for some $v\in\ker dR_p$. The added columns
+span $\{0\}\times L$. Under the height, minor and approximation
+bounds in the definition of $A(s,j)$, the desired new pure row $v$
+is independent of the rows of $B$ and satisfies
+\begin{equation}\label{eq:onerow}
+         \|v\|_\infty\le K^{1/j},\qquad
+         |vZ(p)|\le \exp(-K^{1-1/j}).
+\end{equation}
+The power of $K$ in the minor bound depends on $j$ alone. Thus the same test
+applies with any upper bound on $A(s,j)$.
+
+\subsection{The numerical threshold in the comparison}\label{sec:threshold}
+
+We now specify one sufficient rate in the mean order theorem.
+The point of the formulation is that the degree and order in
+that theorem can be prescribed in advance. Denote the dimension
+budget of Proposition~\ref{prop:scales} by $F$ and write $b_*$ for
+its parameter $b$, to distinguish it from the real coordinates
+above. For $r\ge10$ put
+\[
+  \kappa=1/r,\quad \eta=\kappa/(2\cdot16^{F+1}),\quad
+  \epsilon=\eta/8,\quad
+  \beta_+=1-\epsilon/16,\quad
+  C=\left\lceil\frac{3\cdot256}{1-\beta_+}\right\rceil .
+\]
+Choose the two integers
+\[
+      d=1+\max_{1\le h\le F+1} h!\,(C+3)^h,\qquad
+      n=(C+3)d.
+\]
+The range of $h$ covers the range $1\le h\le s+1$ of \eqref{eq:choice},
+since a center of length at most $F$ has $s\le F$.
+Use any center of the form \eqref{eq:X} of length at most $F$
+with arguments in the unit cube. The auxiliary coordinate may
+be chosen anew. Use any choice of subtuple and irreducible
+factors in Proposition~\ref{prop:scales} satisfying its hypotheses,
+and the corresponding sheet $S$ and algebraic component. Define
+$H$ by the torsion relations on the component in the original
+coordinates, with the logarithms chosen at the center as in
+Section~\ref{sec:jets}. Allow $y_i=1$ here, using the logarithm
+at $1$ with value zero. Let $V$ be defined by at most $F$
+rational equations of degree at most $F$ and height at most
+$K^{1/b_*}$. Require that the equations vanish on $S$, that
+their differentials be independent there, and that $\Phi|_V$
+have constant rank locally at every point of $S$. Use the
+germs $Y_p=\Phi_p(V,p)$ and the kernels $(F'_p)^j$ of
+\eqref{eq:induced} in the original coordinates.
+
+Define $U(F,r)$ to be the least integer $u\ge C(F)/\eta$
+with the following property, where $C(F)$ denotes the bound of
+Proposition~\ref{prop:scales}, distinct from the numerical $C$
+just chosen. For all $b_*\ge u$ and all powers of two
+$K\ge 2^{C(F)b_*^2}$, the above data satisfy
+\begin{equation}\label{eq:finitetest}
+          \frac1q\sum_{j=1}^n\dim(F'_p)^j\le (C+1)d
+                      \qquad\text{for some }p\in S .
+\end{equation}
+Only this one test with the displayed slack is required.
+The kernels can be computed by truncating the power series
+in \eqref{eq:phi} at order $n$ and using linear algebra.
+Set $U(F,r)=+\infty$ if no integer has the required property.
+
+\begin{proposition}[Comparison threshold]\label{prop:threshold}
+$U(F,r)<\infty$ for every $F,r$.
+\end{proposition}
+\begin{proof}
+The proof uses the localized comparison of Lemma~\ref{lem:open} and
+the limiting slope bound of Lemma~\ref{lem:increment}.
+Fix $F,r$ and hence $d,n$. If the threshold fails to exist, for
+each integer $j$ take a counterexample with $b_*\ge j$. Pass to a
+subsequence on which the centers converge and their length, the
+retained coordinate indices and the ranks of the systems and
+quotients are constant. There are only finitely many such indices
+and ranks. The quantity $K$ tends to infinity, and the root equation
+sizes are $K^{o(1)}$, since their exponents are bounded multiples
+of $1/b_*$. The sheet distance is $\exp(-K^{1-o(1)})$ and the
+cover return ratio is bounded by $D K^{1-\eta/2}$ by
+Proposition~\ref{prop:scales}. For each of the finitely many
+families of jet minors, elimination against these root equations
+and clearing denominators gives size $K^{o(1)}$. Use the fixed
+base gap $G(A,\kappa)$ on the first nonzero coefficient of the
+eliminating polynomial after removing its zero roots. This gives
+the sheet gap for those minors as in Lemma~\ref{lem:sheets},
+also after any fixed spreading. Thus with
+$k=\lceil K^\lambda\rceil$ and $\lambda=\gamma=\alpha_0=1-\epsilon$
+the required gap and height estimates have exponents
+$k^\gamma$ and $D k^{\alpha_0}$, respectively.
+
+Take $\alpha=1-\epsilon/2$, $\beta_-=1-\epsilon/8$.
+These satisfy the requirements of Section~\ref{sec:jets}.
+Use the coordinate change of that section for the prescribed
+$d,n$ and a fixed spreading. The plane on the new component
+is $\mathcal L H$. Indeed a product of the new units is torsion
+if and only if its fixed power, the corresponding product of
+the old units, is torsion. Its logarithmic ratio changes from
+$r_\mu$ to $(r_\mu+\mu m)/N$. The map $\mathcal L$ is affine
+and fixes the identity, so it preserves polynomial degrees
+and identifies the two filtrations by \eqref{eq:induced}.
+Apply the mean order argument in Section~\ref{sec:jets} to the
+specified $d,n$. Its frame proof needs independent equations
+and constant rank on their germs, which are hypotheses in the
+definition of the threshold. The equations vanish on the given
+sheets. This application stops at the mean-order estimate,
+before any use of the contact estimate. In particular it has
+no need of a bound on the order of contact for these varying
+germs. The marked returns use a cover of degree at most
+$k^{\varepsilon_m r_0^2}$ for a fixed
+$\varepsilon_m r_0^2<\alpha-\alpha_0$. Fix a nonprincipal
+ultrafilter on this counterexample subsequence before applying
+the comparison. It supplies one $p$ per original packet and
+\eqref{eq:mean-ultralimit} bounds the ultralimit of the mean by
+$(3-\eta_0)d/\eta_0\le Cd$. Every chosen counterexample has
+mean exceeding $(C+1)d$ at every point of its sheet, so its
+ultralimit is at least $(C+1)d$. This is a contradiction.
+\end{proof}
+
+\begin{proposition}[From comparison to one relation]\label{prop:short}
+Finiteness of $U$ at all formats and exponents gives finiteness
+of $A(s,j)$ for every $s,j$. A primitive-recursive majorant of
+$U$ gives one of $A$.
+\end{proposition}
+\begin{proof}
+We prove the second assertion by giving the choices relative
+to any majorant of $U$. Its finiteness alone then gives the
+first assertion.
+
+Use as center the exact graph point \eqref{eq:X} with real
+argument $x$. The point with
+\[
+        t=\ii u,\quad z=(x,\ii x),\quad
+        y=(b,w),\quad I=\ii,\quad v=v_*
+\]
+differs from it by at most $10\exp(-K^{1-1/a})$ in maximum
+norm, by the bound on $D$. Take the algebraic germ in these
+coordinates defined by $R$ and $I^2+1=0$, $z^-=I z^+$. For
+$R$ substitute $t/I,z^+,y^+$ and $(y^--1)/(I(y^-+1))$,
+clearing denominators. These equations leave the auxiliary
+coordinate free. On this germ
+\[
+        \Phi-\id=(2\pi)^{-1}J D,\qquad
+        J=\operatorname{diag}(1,-\ii\,1_m,1_m),
+\]
+where $1_m$ is the identity matrix and we use the local
+holomorphic extensions.
+
+Choose $F$ primitive recursively in $s$ to bound all dimensions,
+counts and degrees after the substitutions. We detail the size
+margins in using \eqref{eq:finitetest}.
+\begin{enumerate}
+\item Choose subtuples by the finite procedure at the end of
+Section~\ref{sec:finite}. At each proposed $r$ require
+\[
+ b_*\ge\max\{U(F,r),\ C(F)/\eta,\ P(F)(j+1)\},
+\]
+using a majorant for the first term. Here $P$ is an increasing
+primitive-recursive function, taken sufficiently large below.
+Let $B_*$ be the largest of the resulting scale parameters in
+the at most $F+1$ iterations, computed before choosing points.
+Take $a$ at least $(1+B_*)^3(P(F)+C(F))^2$. Thus $K\ge2^a$
+meets every scale requirement. Choose the initial auxiliary
+coordinate at this $K$ by Section~\ref{sec:finite}.
+All transformed equation heights are at most $K^{P(F)/a}$,
+by expansion and clearing rational denominators. They are at
+most $K^{1/b_*}$. Their sizes after clearing are at most
+$K^{1/b_*}$ as well by the same estimates with a larger $P$.
+
+\item Use the chosen sheet at the successful step. All its
+points are within $\exp(-K^{1-6/b_*})$ of the displayed
+approximate point. Thus the cleared equations have absolute
+values at most $\exp(-K^{1-7/b_*})$ there, by differentiating
+on the bounded chart. Since $7/b_*<\kappa/2$ with room to
+absorb constants, the gap of Proposition~\ref{prop:scales}
+makes these equations zero.
+
+The pivots in $dR,M,M^+$ remain nonzero in the corresponding
+original chart. To see the required neighborhood sizes, complete
+$R$ by the complementary coordinates of the pivot in $dR$.
+The first two derivatives on a fixed neighborhood have norms
+at most $K^{P(F)}$, and the inverse differential at the original
+point has norm at most
+$K^{P(F)}\exp(K^{1-1/(2j)})$ by cofactors. The same polynomial
+factor bounds the first derivatives of all the minors there.
+The inverse estimate of Lemma~\ref{lem:real} thus gives a
+connected local graph containing every solution within
+$\exp(-K^{1-1/(3j)})$ of the point. In fact one can take
+an inverse on a ball of radius the reciprocal of a fixed
+multiple of the second derivative bound times the squared
+inverse norm, and pull back a smaller ball in the complementary
+coordinates. This covers the sheet since $6/b_*<1/(4j)$.
+All larger minors of $M$ vanish on the graph by the holomorphic
+identity theorem applied to its real coordinate slice. Thus
+the rank is constant there after shrinking to the pivot chart,
+and $\rk M^+>\rk M$ persists. The changes involving $I$ and
+$z^-$ are invertible on the chosen branch after eliminating
+the extra equations. This verifies the regularity assumptions
+for \eqref{eq:finitetest}.
+
+\item At a point $p_f$ supplied by \eqref{eq:finitetest} one has
+\[
+                    \operatorname{Lie} H
+                       \subseteq J\Omega_{p_f}(\ker dR_{p_f}).
+\]
+Here we identify the point with its chart coordinates and
+omit the free auxiliary coordinate. Left translation contributes
+just a common nonzero scalar to the differential. If the
+inclusion failed, a defining equation of the smooth image
+$Y_{p_f}$ would restrict to a function with nonzero differential
+on $H$. Use it as the first local coordinate on $H$. Then
+\[
+  \dim_\C\OO/(J_H+J_Y+\m^n)
+                \le\binom{n+h-2}{h-1}\le n^{h-1}.
+\]
+The second inequality bounds each monomial exponent separately.
+The mean in \eqref{eq:finitetest} would be at least
+$n-n^h/q>(C+2)d$, by the choice of $d,n$. Thus no general
+bound on contact orders is needed.
+
+\item By \eqref{eq:ranktest} the space $J L_\C$ cannot be
+contained in $\operatorname{Lie} H$. Apply the first part of
+Lemma~\ref{lem:orbit} in the original coordinates. Its field
+degree and equation sizes are at most $K^{(2F+2)/b_*}$ by the
+root construction, so the lemma applies with its degree and size
+bound $U$ equal to $K^{(2F+2)/b_*}$ (this $U$ is not the threshold
+$U(F,r)$). The logarithms are bounded. Hence some
+equation $\mu b=r_\mu(a'-1)$ of the plane, with $a'$ denoting
+the scalar group coordinate, has linear part
+$(-r_\mu,\mu^+,\mu^-)$ nonzero on $J L_\C$ and, after clearing,
+coefficients bounded by $K^{P(F)/b_*}$. This use of the lemma
+only needs degree one. At the point of the sheet
+$\mu\ell=r_\mu\theta$, so the distance to the center gives
+\[
+                |\mu^+x+\ii(\mu^-x-r_\mu u)|
+                       \le \exp(-K^{1-8/b_*})
+\]
+after clearing, using the original real coordinates on the left.
+At least one of the resulting integral rows $(0,\mu^+,0)$ and
+$(-r_\mu,0,\mu^-)$ does not vanish on $L$, by the formula for
+$J$. This proves \eqref{eq:onerow}.
+\end{enumerate}
+All choices of $P$ here concern determinant expansions, the
+rational substitutions on the fixed box and the degree-one
+estimate of Lemma~\ref{lem:orbit}. In particular they are
+independent of $U$. The stated construction of $a$ uses only
+primitive recursion relative to a majorant of $U$.
+\end{proof}
+
+\subsection{Two real algebraic estimates}
+
+For this subsection the \emph{format} of a rational semialgebraic
+description counts the ambient dimension, the number of symbols
+and the degrees, leaving out the bit lengths of the rational
+coefficients. The height is their maximum rational height, taken
+at least two. We state separately which bounds depend on this
+height.
+
+\begin{lemma}[Charts of controlled height]\label{lem:charts}
+Let $W\subset\mathcal K_m$ be compact semialgebraic and let $B$
+be as above. Assume the format and the numbers of rows and
+columns are at most $f$, and the heights in $W,B$ at most $H$.
+There is a partition of $W$ into smooth semialgebraic pieces $C$
+with the following properties.
+\begin{enumerate}
+\item Locally $C$ is an open subset of a smooth graph $R=0$
+with independent differentials. The ranks of $M$ and $M^+$
+are constant on $C$.
+\item A choice of $N$ as above and nonzero minors realizing
+the ranks of $dR,M,M^+$ may be fixed on each piece.
+\item For a primitive-recursive $P(f)$, the descriptions of the
+pieces and their closures, the equations and the cleared minors
+have format at most $P(f)$ and height at most $H^{P(f)}$.
+This also holds for $\overline C\setminus C$ and for
+$\overline C$ intersected with the zero
+set of any one of these minors.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use a sign-invariant cylindrical algebraic decomposition over
+$\Q$. A section in the cylinder construction is locally given
+by a polynomial whose root multiplicity is fixed on the base.
+Differentiate in the last variable one fewer times than that
+multiplicity. The new equation has nonzero last derivative,
+so the section is analytic on the base by implicit inversion.
+Together these equations are triangular in the section variables
+and give the required local graph. One may include all derivatives
+and coefficient tests in the projection to keep the multiplicities
+fixed.
+
+Choose $N$ by rational elimination. The ranks on the tangent
+spaces are tested by adjoining the indicated rows to $dR$,
+clearing the nonvanishing denominators of $\Omega$. Refine by
+the signs of these minors and those of $M^+$. Retain the relative
+interiors of the sign conditions in each smooth piece. The rest
+has smaller dimension, so repeat the graph construction there.
+The number of rounds is bounded by the ambient dimension plus
+one. The closure operation uses real quantifier elimination.
+
+For the height bounds use the determinant projection in real
+algebraic elimination \cite{BPR}. In a fixed number of variables
+each projection takes truncations, derivatives and subresultant
+determinants of polynomially bounded sizes in the former degrees.
+The new degrees and number of polynomials are polynomial in
+the former sizes, and the coefficient bit bound increases by
+a polynomial factor, with an additive polynomial term, by the
+determinant expansion. Iterating over the variables gives
+primitive-recursive format bounds and a linear bound in the
+original coefficient bit length with primitive-recursive factor.
+Cell descriptions can use ordered root indices, expressed by
+quantifiers with the degree as a bound, followed by elimination.
+The finite dimension descent preserves these bounds. This proves
+the lemma.
+\end{proof}
+
+\begin{lemma}[Correction of approximate algebraic equations]\label{lem:clean}
+There is a primitive-recursive $Q(f)$ with the following
+property. Let $K$ be dyadic, $a\ge 4$, $j\ge Q(f)a$, and
+$K\ge 2^{Q(f)j^2}$. Let $S$ be a compact semialgebraic set
+in a fixed box $[-8,8]^d$, $d\le f$, given by a quantifier-free
+formula. Let $P$ be a rational polynomial list. Suppose the
+numbers of defining polynomials, degrees and coefficient bit
+lengths for $S,P$ are at most $K^{1/j}$ each. If $p\in S$
+and
+\[
+                       \|P(p)\|_\infty\le \exp(-K^{1-2/j}),
+\]
+there is $p'\in S$ with $P(p')=0$ and
+$\|p'-p\|_\infty\le\exp(-K^{1-1/(2a)})$.
+\end{lemma}
+\begin{proof}
+Set $l=\lceil 4K^{1-1/(2a)}\rceil$. Enclose $p$ in a closed
+grid box of side $2^{-l}$ with dyadic endpoints of bit length
+$O(1+l)$. On its intersection with $S$ take the minimum of
+$\|P\|_\infty$. The formula for this minimum uses $O(d+1)$
+variables, since the list norm can be specified by inequalities
+and a disjunction. By the same determinant projection bounds
+and the univariate root bound, if the minimum is positive its
+negative logarithm is at most
+\[
+                (1+l+K^{1/j}) K^{Q_0(f)/j}
+\]
+for a primitive-recursive $Q_0$. Here clearing denominators
+costs at most the number of coefficients times their bit bound,
+and the degree and count factors in the elimination are polynomial
+with exponents depending primitive recursively on $f$. In
+particular the grid bit length occurs only linearly.
+For $Q(f)$ sufficiently large compared with $Q_0(f)+1$, this
+bound is strictly less than $K^{1-2/j}$. Thus the minimum is
+zero and the grid box gives the required distance.
+\end{proof}
+
+\subsection{The descent}
+
+Write $\mathcal G$ for the expansion of $\calB$ by global real
+exponentiation.
+
+\begin{theorem}[Local correction from one relation]\label{th:descent}
+Suppose $\widehat A$ majorizes the rate $A(s,j)$. Let
+$W_0\subseteq\mathcal K_m$ be compact semialgebraic of
+format at most $f$ and height at most $H\ge2$.
+For each integer $t\ge8$ there is an integer $P(f,t)$,
+primitive recursive relative to $\widehat A$, such that
+for every dyadic $K\ge H^{P(f,t)}$ and every $p_0\in W_0$,
+\begin{equation}\label{eq:rankminimum}
+ \|D(p_0)\|_2\le e^{-K}\quad\Longrightarrow\quad
+ \exists p_*\in W_0\quad
+ \bigl(D(p_*)=0,\quad\|p_*-p_0\|_\infty\le e^{-K^{1-1/t}}\bigr).
+\end{equation}
+The same estimate holds for a rectangular list $g(E(x))$
+of rational polynomial expressions on $[-1,1]^m$ of format
+at most $f$ and height at most $H$, with a possibly larger
+$P$. More precisely, for $x$ in this cube,
+\begin{equation}\label{eq:listcorrection}
+ \|g(E(x))\|_\infty\le e^{-K}\quad\Longrightarrow\quad
+ \exists x_*\in[-1,1]^m\quad
+ \bigl(g(E(x_*))=0,\quad\|x_*-x\|_\infty\le e^{-K^{1-1/t}}\bigr).
+\end{equation}
+This holds without any rank condition on $g$.
+If $\widehat A$ is primitive recursive, so are the bit-time
+bounds for the three full first-order theories
+$\calB,\calC,\mathcal G$ with rational constants.
+The implications do not assume the comparison results used
+in Proposition~\ref{prop:short}, Schanuel's conjecture, or
+a height conjecture for optimal subvarieties.
+\end{theorem}
+
+\begin{proof}
+A state consists of a compact semialgebraic $W\subseteq W_0$,
+a point $p\in W$ and a matrix $B$ of independent pure rows.
+We include
+$BZ=0$ in the definition of $W$. In addition to $p\in W$,
+require the following exact multiplicative conditions:
+\begin{equation}\label{eq:torusrows}
+       \prod_i b_i^{a_i}=1\ \text{ for }(0,a,0),\qquad
+       \prod_i w_i^{a_i}=1\ \text{ for }(h,0,a).
+\end{equation}
+Clear the nonzero denominators and use real and imaginary parts.
+The equations \eqref{eq:torusrows} are carried separately.
+They can have large degrees. They will never enter the chart
+construction or the input format of the arithmetic estimate.
+
+Start with $W=W_0$, $p=p_0$ and no rows. At each step we
+preserve a small upper bound on the residual and on the
+distance moved. Stop if $D(p)=0$. Otherwise $BD(p)=0$. Indeed,
+a real row gives zero by taking real logarithms in
+\eqref{eq:torusrows}. An imaginary row gives an integral multiple
+of $2\pi$ since $h$ is integral and $BZ=0$, and the product
+of the row norm with the residual bound will be less than one.
+
+Choose the piece $C$ through $p$ in Lemma~\ref{lem:charts}.
+The following three cases are exhaustive. We give the
+numerical choices below.
+\begin{enumerate}
+\item If one of the selected minors is too small for the
+arithmetic estimate, pass to $\overline C$ intersected with
+the zero set of its cleared numerator, keeping $B$. The new
+set is contained in $W$. Its dimension is strictly less than
+$\dim W$, since the numerator is nonzero on $C$ and the
+frontier has smaller dimension than $C$. Apply
+Lemma~\ref{lem:clean} on $\overline C$ with the old multiplicative
+conditions to obtain a nearby feasible point of the new state.
+\item If all selected minors pass and \eqref{eq:ranktest}
+holds, use \eqref{eq:onerow} and append $v$ to $B$,
+intersecting $W$ with $vZ=0$ and adding the new equation
+\eqref{eq:torusrows}. Both new equations are approximately
+satisfied at $p$. For a real row this follows from
+$|a\log b|\le |vZ|+\|v\|_1\|D\|_\infty$. For an imaginary
+row apply the same bound to $|2a\arctan c+2\pi h|$.
+Exponentiating a number this close to zero costs a bounded
+factor, and clearing denominators costs at most
+$\exp(O(1+\|v\|_1))$ on the box. Lemma~\ref{lem:clean} on
+the old state gives a nearby point satisfying both new
+equations exactly. The row rank has increased by one.
+\item Otherwise the two ranks are equal on $C$. Thus every
+vector in $L$, in particular $-D(p)$, belongs to
+$\Omega_y(\ker dR_y)$ for every $y\in C$. Solve
+\[
+                M(y)V(y)=(0,-D(p))
+\]
+using only the pivot columns of the selected minor of $M$.
+The right side is in the image, so solving on the pivot
+rows suffices. This gives a smooth tangent field on $C$.
+Follow $\dot y=V(y)$ from $p$ up to time one or the first
+exit from $C$. Along it $D(y(z))=(1-z)D(p)$, so $BD=0$.
+Together with $BZ=0$ this implies \eqref{eq:torusrows}.
+
+Here is the quantitative continuation argument. At a step
+with parameters $j,a_i$ below let $L_0=K^{1-1/(2j)}$.
+The pivot has modulus at least $e^{-L_0}$ initially.
+The entries, cofactors and first derivatives of the minor
+on the box are bounded by $K^{P_2(f_i)}$ after enlarging
+$P_2$. The rational denominators of $\Omega$ stay away
+from zero. Thus in the ball of radius $e^{-2L_0}$ about
+$p$ the pivot has modulus at least $e^{-L_0}/2$ and
+\[
+      \|V\|_\infty\le e^{2L_0}\|D(p)\|_2
+                \le \exp(-K^{1-1/(3j)}) .
+\]
+The last inequality uses $a_i\ge4j$ and the scale
+lower bound below. This speed precludes reaching the
+edge of the ball by time one. A maximal path has a limit
+at its finite endpoint by the same speed bound. If it
+ends before time one the limit must be in
+$\overline C\setminus C$ by local existence on the smooth
+piece. This frontier is compact since $C$ is locally
+closed and $W$ is compact. Pass to the frontier with that
+limit and the old rows. Its dimension has decreased.
+At time one the limit is already an exact zero in $W$.
+\end{enumerate}
+Thus every nonterminal move decreases $\dim W+2m+1-\rk B$. There can be
+at most $5m+2$ moves from a nonempty starting state.
+
+\paragraph{Choice of scales.}
+We specify the bounds to avoid an inference from termination
+alone. At step $i$ let $f_i$ bound the format of $W$ and
+the dimensions, excluding \eqref{eq:torusrows}. By
+Lemma~\ref{lem:charts} there are primitive-recursive bounds
+$f_{i+1}=P_1(f_i)$ for any move, since appending a row
+adds only a linear equation to $W$. Take $P_1$ increasing and
+large enough also for the chart data and $N$ at step $i$.
+The number of steps to budget is $\bar r=5m+3$. Determine all
+$f_i$ forwards. We choose exponents $a_i$ backwards so that
+at step $i$ the heights of $W,B$ are at most $K^{1/a_i}$ and
+the residual norm is at most $\exp(-K^{1-1/a_i})$.
+Take $a_{\bar r}=t$.
+
+Here are explicit rules, allowing enlargement of the fixed
+primitive-recursive functions of format. There is an increasing
+primitive-recursive $P_2(f)\ge 8$ such that if $j\ge8$ and
+$a_i\ge P_2(f_i)j$, then the following bounds hold once
+$K\ge 2^{P_2(f_i)a_i^2}$.
+\begin{itemize}
+\item All chart heights and heights in $N$ are at most
+$K^{P_2(f_i)/a_i}$, by Lemma~\ref{lem:charts}.
+\item In either correction, including a proposed row of size
+$K^{1/j}$, the degrees, bit sizes and numbers of polynomials
+are at most $K^{P_2(f_i)/j}$. In fact the products in
+\eqref{eq:torusrows} have degree at most $2m$ times the maximum
+entry size and their log coefficient norms are at most a fixed
+multiple of this degree. Old constraints have smaller entry
+bounds. The other descriptions have bounded format and the
+preceding height bounds.
+\item A minor smaller than $\exp(-K^{1-1/(2j)})$ gives a
+cleared numerator at most $\exp(-K^{1-1/j})$ in modulus.
+The denominator in the rational forms is bounded in terms of
+$f_i$ on the box, with any rational coefficient factors
+bounded by the chart height estimate. In the row move the new
+polynomial residuals are at most $\exp(-K^{1-2/j})$, by the
+bounds after \eqref{eq:torusrows} and $a_i\ge4j$.
+\end{itemize}
+These estimates use just fixed-size determinant and polynomial
+expansions at format $f_i$, so the same $P_2$ can be used
+throughout. Set
+\[
+ j_i=2P_2(f_i)\,Q(f_i)\,a_{i+1},\qquad
+ a_i=P_2(f_i)\big(j_i+\widehat A(P_1(f_i),j_i)+a_{i+1}\big),
+\]
+where $\widehat A$ majorizes $A$ monotonically and $Q$ is
+from Lemma~\ref{lem:clean}. With $j=j_i$ the chart heights
+satisfy the arithmetic hypothesis with exponent
+$\widehat A(P_1(f_i),j_i)$, as does the residual.
+When a selected minor fails the fixed threshold, use the
+first move. Otherwise apply the arithmetic estimate with
+that exponent in the second case or use the tangent field
+in the third.
+
+In the first two cases use Lemma~\ref{lem:clean} with its $j$ equal to
+$j_i/P_2(f_i)$ and its $a$ equal to $a_{i+1}$. Its input
+bounds now hold. The displacement is at most
+$\exp(-K^{1-1/(2a_{i+1})})$. Since $D$ is Lipschitz on the box
+with constant bounded in terms of $m$, the next residual norm is at
+most $\exp(-K^{1-1/a_{i+1}})$. The new heights in $W,B$ are
+at most $K^{1/a_{i+1}}$ by the choice of $j_i,a_i$.
+The third case satisfies the same bounds since $3j_i\ge
+2a_{i+1}$ and the residual is nonincreasing.
+
+Finally take $K$ a power of two large enough for these finitely
+many requirements, for the initial heights and for all row norm
+times residual bounds used above. For instance, take
+\[
+          \log_2 K\ge(2+\log_2 H)(a_0+1)+
+                 \sum_{i=0}^{\bar r}P_3(f_i)(a_i+1)^3
+\]
+for a sufficiently large integer-valued
+primitive-recursive $P_3$ dominating $P_1,P_2,Q$. The preceding
+inequalities follow from these choices by absorbing the fixed
+dimension factors in the displayed exponent margins. Both
+recursions and this final choice are primitive recursive
+relative to $\widehat A$. Increase $P_3$ so that
+$\bar r\exp(-K^{1-1/(2t)})\le\exp(-K^{1-1/t})$.
+Since $\log_2 H\ge1$, the lower bound on $K$ in the statement
+can impose all these conditions. The decreasing integer forces
+termination with an exact zero. Summing the displacements
+proves \eqref{eq:rankminimum}.
+
+\paragraph{From the logarithmic residual to arbitrary lists.}
+Substitute
+\[
+     \left(x,b,\frac{2c}{1+c^2},\frac{1-c^2}{1+c^2}\right)
+\]
+for the four blocks of variables in $g$, coordinatewise.
+Clear positive denominators by $\prod_i(1+c_i^2)^{\deg g}$
+to get a polynomial list $F$. Its zero set $W_0$ in
+$\mathcal K_m$ has format bounded by some primitive-recursive
+$f'=J(f)$ and height at most $H^{J(f)}$ by expansion.
+At $p=(2\pi,x,\exp x,\tan(x/2))$ one has $D(p)=0$ and
+$\|F(p)\|_\infty\le 2^{m\deg g}e^{-K}$ under the hypothesis
+of \eqref{eq:listcorrection}.
+
+Apply Lemma~\ref{lem:clean} on the full box at scale $K$
+with $a=4t$ and $j=4tQ(f')$. Increasing the exponent
+in $K\ge H^{P(f,t)}$ ensures that the description bounds
+are at most $K^{1/j}$ and
+$2^{m\deg g}e^{-K}\le\exp(-K^{1-2/j})$. We obtain
+$p_0\in W_0$ within $\exp(-K^{1-1/(8t)})$ of $p$.
+Since $D$ has Lipschitz bound $5\sqrt{2m+1}$ from the
+maximum norm to the Euclidean norm, its residual there is
+at most $\exp(-K')$ for the largest dyadic $K'$ at most
+$K^{1-1/(4t)}$. Use \eqref{eq:rankminimum} at $K'$ with
+parameter $4t$ and format $f'$, enlarging $P(f,t)$ to
+cover the height $H^{J(f)}$. The resulting point of $W_0$
+is on the graph, since $D=0$ forces $u=2\pi$, $b=\exp x$
+and $c=\tan(x/2)$. Its argument is within
+\[
+      \exp(-K^{1-1/(8t)})+\exp(-(K')^{1-1/(4t)})
+                                    \le \exp(-K^{1-1/t})
+\]
+of $x$. Indeed $K'\ge K^{1-1/(4t)}/2$ and
+$(1-1/(4t))^2>1-1/(2t)$. All scale increases use
+exponent gaps with primitive-recursively bounded reciprocals.
+This proves \eqref{eq:listcorrection}.
+
+In particular a zero-free list of length $s$ has minimum
+maximum norm greater than $e^{-K}$ for the least admissible
+dyadic $K$ with $t=8$. Here $H\le2^s$ and $f$ is bounded
+primitive recursively in $s$. Thus a primitive-recursive
+majorant of $A$ gives one of the precision $\nu$ of
+\cite[Section~6.6]{Bounds}. Theorems~6.9, 6.5 and 7.1 of
+that manuscript convert it to a bound at regular zeros
+and then to the three asserted algorithms.
+\end{proof}
+
+\subsection{Separation with a format-dependent exponent}
+
+The local conclusion in \eqref{eq:rankminimum} has a further
+advantage. It preserves the polynomial dependence of the
+precision on coefficient height even at a regular root with
+unknown isolating radius.
+
+\begin{corollary}\label{cor:formatexp}
+The exponent $C(m,D,B)$ in Theorem~\ref{th:sep} can be
+bounded primitive recursively relative to any majorant
+of $A$. In particular the finiteness of $A$ alone gives
+a second proof of that theorem.
+\end{corollary}
+\begin{proof}
+Reduce to $B=1$ by the rescaling in Section~\ref{sec:scale}.
+All degrees and height exponents in this reduction are
+primitive recursive in $m,D,B$ by the binomial theorem.
+For this proof let $J$ denote a sufficiently large
+primitive-recursive function of the format, independently of
+the rational height $H\ge2$.
+
+We use the displacement tests of \cite[Lemma~6.10]{Bounds}
+in the form with symbolic coefficients stated there. Apply
+it to the dense monomial lists of the given format with
+separate coefficient variables. The length of this symbolic
+system depends only on the format. The lemma gives a list of
+tests whose number, degrees and integer coefficients are
+bounded in terms of the format. The list is valid for every
+real value of the coefficient variables. The distance
+threshold of the lemma also depends only on the format.
+Evaluate the tests at the input coefficients and clear their
+denominators. The resulting tests have rational heights at
+most $H^J$ by polynomial expansion. The input coefficients
+have absolute value at most $H$. Hence the factor in the
+displacement inequality of the lemma, multiplied by the
+cleared denominators, is at most $H^J$ after enlargement.
+The same holds for the Lipschitz constants of these tests
+on the unit cube, by termwise differentiation.
+Consequently there is a list
+$\mathcal P$, including $h$, of at most $J$ tests of degrees
+at most $J$, such that for every regular zero $q$ and
+$c$ in the unit cube with $0<\|q-c\|_\infty<H^{-J}$,
+\[
+      0<|P(E(c))|\le H^J\|q-c\|_\infty
+                    \quad\text{for some }P\in\mathcal P .
+\]
+This construction avoids listing all polynomials through
+a bit length depending on $H$.
+
+Let $K_0$ be the least dyadic integer at least $H^{J'}$
+and put $K_{i+1}=K_i^4$. Here $J'$ is an enlargement
+allowed to use the majorant of $A$. Suppose
+$0<|h(E(q))|\le e^{-K_{J+1}}$. Among the $J+1$ intervals
+$(e^{-K_{i+1}},e^{-K_i}]$ one contains no absolute test
+value at $q$. Put $M=K_i$ for this interval and impose all
+tests of absolute value at most $e^{-M^4}$ as equations,
+including $h$. The list has format bounded in terms of $J$
+and height at most $H^J$. Apply \eqref{eq:listcorrection}
+at scale $M^4$ and $t=8$, taking $J'$ large enough for
+these bounds. We obtain $c$ satisfying all imposed equations
+with $\|c-q\|_\infty\le \exp(-M^{7/2})$.
+Since $h(E(c))=0$, the arguments are distinct. A displacement
+test nonzero at $c$ now has value of modulus at most
+$2H^J\exp(-M^{7/2})\le e^{-M}$ at $q$. By the empty
+interval it was imposed at $c$, a contradiction.
+All requirements on $J'$ use primitive recursion relative
+to the majorant. Finally $K_{J+1}\le H^{(J'+1)4^{J+1}}$.
+\end{proof}

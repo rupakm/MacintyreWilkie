@@ -1,0 +1,860 @@
+% !TEX root = separation.tex
+\section{A finite construction of the transverse flags}\label{sec:generate}
+
+There are two different uniformity questions in applying
+\cite[Theorem~5.5]{Mon}. One is the cost of constructing a
+transverse flag from Hodge flags. The other is the scale at
+which the resulting comparison controls the dimensions in
+\eqref{eq:finitetest}. We address the first question for the
+systems used here, up to the realization of the initial Hodge
+flags by the geometric families of \cite[Proposition~8.2]{Mon}.
+
+We give an alternative to the moving hyperplane sections and
+infinite system of linear constraints in
+\cite[Lemmas~8.7, 8.10 and Section~8.3c]{Mon}. The idea is to
+move the two endpoints of a path on a fixed punctured line.
+Two iterated commutators of residues detect the two coordinates
+of a logarithm. The order of the necessary Taylor expansions
+can be bounded by a Wronskian. We use the method of scalar
+graphs and specialization from that paper.
+
+\subsection{Operations and statement}
+Work over $K_0=\Q(x_1,\ldots,x_e)$, with the $x_i$ independent
+base coordinates. In particular these may be the ambient
+coordinates of Section~\ref{sec:jets}. A Kummer space $V_y$
+here means relative path homology on $\mathbb G_m$ from $1$
+to $y$, with $y$ one of the base coordinates. Use the de Rham
+coordinates of boundary and logarithmic integral, in that order.
+The projection to the first coordinate is the compatible boundary
+quotient onto $\Q(0)$. A horizontal vector satisfies
+$d v_0=0$, $d v_1=v_0\,dy/y$. In this convention the Hodge
+step zero is the first coordinate line and step $-1$ is full.
+
+Here are the operations of \cite[Section~8.3]{Mon} that we
+will use. Write $\mathscr A=K_0[[s]]$,
+$\mathscr L=K_0((s))$. Given a family along an arc in $s$,
+transport its Hodge filtration horizontally back to $s=0$,
+obtaining a filtration over $\mathscr L$ on its central fiber.
+Use direct sums and filtrations induced on compatible subobjects
+and quotients. A compatible map is one in the Betti, de Rham
+and arithmetic realizations of \cite[Section~8.1]{Mon}.
+At a single specialization take the image of
+$F^j\cap V_{\mathscr A}$ in $V_{\mathscr A}/sV_{\mathscr A}$
+for each step. After this, again allow direct sums and induced
+filtrations. On the Laurent side tensor products with convolution
+filtration are available by distributing them over presentations
+as in \cite[Section~8.3a]{Mon}. Sums and intersections of
+filtrations on a common space are stepwise, by addition and
+diagonal inclusion.
+
+\begin{theorem}[Finite generation for Kummer tensors]\label{th:generate}
+Let $X$ be a direct sum of tensor products of at most $d_0$
+Kummer spaces, allowing the empty product. Let $v$ be a
+rational-function vector of $X$ in its de Rham frame and let
+$m\ge0$. There is a construction whose step zero contains
+$v$ and whose step $-m$ is exactly
+\[
+      J_m(v)=\operatorname{span}_{K_0}
+          \{\nabla^\alpha v:|\alpha|\le m\},
+\]
+where the $\nabla_i$ are the base connection operators.
+It uses only Hodge flags of Kummer spaces, Tate lines and
+truncated path spaces on the thrice punctured projective line,
+together with their tensor products and the operations above.
+
+The dimensions, number of operations, Taylor orders, and
+degrees and coefficient bit sizes of the algebraic data are
+bounded primitive recursively in the input description and $m$.
+Here the input includes the rational centers chosen for the
+moving paths. This counts the construction from the indicated
+Hodge flags. It excludes the cost of finding an open and a
+geometric realization of each such initial flag for comparison.
+\end{theorem}
+
+All the constructed flags satisfy Griffiths transversality
+$\nabla F^j\subseteq F^{j-1}\otimes\Omega^1$ since the starting
+flags do and the maps are horizontal. In particular $J_m(v)$
+is automatically contained in step $-m$ once step zero contains
+$v$. We prove the reverse inclusion.
+
+\subsection{A moving pair of endpoints}
+
+Let $Y=\mathbb P^1\setminus\{0,1,\infty\}$ and use the path
+from $1/t$ to $y/t$ on $Y$, where $t\notin\{0,1,y\}$.
+Let $E_N(t)$ be the dual of the space of functions of length
+at most $N$ on the unipotent path torsor. The length truncation
+and the map $z\mapsto tz$ to $\mathbb G_m$ give a compatible
+quotient $\pi:E_N(t)\to V_y$ independent of $t$ in horizontal
+coordinates. For the realizations here we use Beilinson's
+description by relative cohomology and the suspension of the
+boundary in \cite[Proposition~3.2 and Lemma~3.3]{MZV}.
+These are ordinary distinct endpoints. The constructions there
+use their coordinate differences and the successive diagonals,
+so apply over the rational function field in $y,t$. They spread
+as in \cite[Section~8.1]{Mon}. Duals are available since the
+length quotients are sums of Tate objects.
+
+The de Rham fiber has basis the words of length at most $N$
+in $X_0,X_1$, dual to iterated integrals of $dz/z,dz/(z-1)$.
+The Hodge step $-j$ for $0\le j\le N$ is the span of words of
+length at most $j$. Indeed the logarithmic forms give the two
+generators of the bar description, both in Hodge degree one,
+and their pairwise wedges are zero on the curve. Dualizing gives
+this convention. The quotient $\pi$ reads the coefficients of
+the empty word and $X_0$. Write $L_P,R_P$ for multiplication
+on the left and right by a word polynomial $P$, discarding
+terms of length greater than $N$. The horizontal equation in
+the variable $t$ is
+\begin{equation}\label{eq:pathode}
+ \frac{dS}{dt}=\left(\frac{A_0}{t}+\frac{A_1}{t-1}
+                           +\frac{A_y}{t-y}\right)S,\qquad
+ \begin{cases}
+ A_0=L_{X_0+X_1}-R_{X_0+X_1},\\
+ A_1=-L_{X_1},\\
+ A_y=R_{X_1}.
+ \end{cases}
+\end{equation}
+For instance differentiating an iterated integral with respect
+to the final endpoint removes its last letter and multiplies
+by the value of the corresponding one-form there. The initial
+endpoint removes the first letter with opposite sign. At the
+two endpoints $dz/z=-dt/t$, and $dz/(z-1)$ is respectively
+$dt/(t-1)-dt/t$ and $dt/(t-y)-dt/t$. This proves the equation.
+The same endpoint rule gives the connection in $y$.
+
+Fix a rational ordinary center $t_0\ne0,1$. Identify the
+nearby fibers horizontally with the fiber at $t_0$. Write
+$F(t)$ for the transported Hodge flag. In this calculation
+$y$ is generic. All matrix identities can first be checked
+over a complex embedding of $K_0$.
+
+\begin{lemma}[Two residues detect a tensor factor]\label{lem:detect}
+Let $W$ be a tensor product of $l$ Kummer spaces and put
+$E=E_N(t_0)\otimes W$, $V=V_y\otimes W$, with the quotient
+$\pi\otimes1$. Assume $N\ge3$ and $N>m+l+1$.
+\begin{enumerate}
+\item On $E_N(t_0)$ the intersection of the transported steps
+$F^{1-N}(t)$ for $t$ in a neighborhood of $t_0$ is zero.
+\item Suppose a constant endomorphism $D$ of $E$ preserves
+the kernel of the quotient and maps every step of the transported
+tensor filtration into the step $m$ indices lower for every
+nearby $t$. Its induced map on $V$ is $1\otimes D_W$ for some
+endomorphism $D_W$ of $W$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The Lie algebra of the Zariski closure of the monodromy of
+\eqref{eq:pathode} contains the three residues. For completeness
+let $\mathfrak g$ be their generated Lie algebra. It is
+nilpotent, since each residue increases length. Transport lies
+in $\exp(\mathfrak g)$ by the differential equation, or by
+products of exponentials and closedness of this polynomial
+group. Modulo $[\mathfrak g,\mathfrak g]$, the logarithms of
+loops around the three poles are $2\pi\ii$ times the residues,
+by integration. Each logarithm belongs to the Lie algebra of
+the Zariski closure by interpolation of the integer powers of
+the unipotent matrix. These logarithms generate $\mathfrak g$,
+since generators modulo the commutator generate a nilpotent
+Lie algebra. Indeed substituting the proposed generators in
+each bracket of length $j$ gives the same spanning set modulo
+brackets of length $j+1$, and the series terminates.
+
+Set $P_j=(\operatorname{ad} X_0)^j X_1$ for $j\ge0$.
+Left and right multiplication commute, and
+$A_0+A_1+A_y=L_{X_0}-R_{X_0}$. Thus the Lie algebra contains
+$L_{P_j}$ and $R_{P_j}$ for $j<N$.
+The common intersection in the first assertion is invariant
+under monodromy, since membership on a neighborhood continues
+analytically on the universal cover. Hence it is invariant under
+the indicated Lie algebra. A nonzero member of least word length
+$j<N$ is taken by $L_{P_{N-j-1}}$ to a vector with a nonzero
+length-$N$ term. Concatenation is injective here on the
+homogeneous piece, since it is tensoring by a nonzero vector.
+This contradicts membership in $F^{1-N}(t_0)$.
+
+The space of endomorphisms obeying the filtration conditions
+in the second assertion is likewise monodromy-stable under
+conjugation. Thus for each Lie algebra operator $B$ tensored
+with $1_W$, $[D,B]$ has the same filtration loss. Use successively
+\[
+        B_0=L_{P_{N-1}},\qquad
+        B_1=L_{P_{N-2}}-R_{P_{N-2}} .
+\]
+On a word vector with coefficients $v_0,v_1,v_2$ at the empty
+word, $X_0,X_1$, respectively, the first reads $v_0$ into
+$P_{N-1}$. The second reads $-v_1$ into $P_{N-1}$ and $v_2$
+into $[P_{N-2},X_1]$. It kills the empty word and words of
+length at least two. The last commutator has two occurrences
+of $X_1$, so cannot affect the coefficient in the first
+direction. In particular for $B=(aB_0-bB_1)\otimes 1_W$
+and $w=(w_0,w_1)\in W\oplus W$ with $aw_0+bw_1=0$, the lift
+\[
+                     \widetilde w=1\otimes w_0+X_0\otimes w_1
+\]
+is killed by $B$. It belongs to step $-1-l$ at $t_0$.
+Consequently $B D\widetilde w$ belongs to step $-1-l-m$,
+which has no component of length $N$ in the first factor.
+Its $P_{N-1}$ component shows that the induced endomorphism
+preserves the kernel of every row $(a,b)\otimes 1_W$.
+The two coordinate rows and their difference already imply
+the assertion, by writing a two-by-two block matrix.
+\end{proof}
+
+\subsection{Finite arc tests}\label{sec:arcs}
+Here and below the loss of an operator is at most $a$ if it
+sends step $j$ into step $j-a$ for every $j$.
+
+\begin{lemma}\label{lem:finitearc}
+The two assertions of Lemma~\ref{lem:detect} can be tested using
+the first $H+1$ Taylor coefficients at $t_0$ of their defining
+linear conditions, for a primitive-recursive $H$ in $N,l$.
+For the second assertion one $H$ works for every loss between
+zero and $m$. In particular use the arcs $t=t_0+cs$ for
+$c=0,\ldots,H$. If a matrix $D(s)$ over $\mathscr A$ preserves
+the kernel and satisfies those loss conditions modulo $s^{H+1}$
+on these arcs, its reduction at zero satisfies the conclusion.
+\end{lemma}
+\begin{proof}
+For a rational system $P'=A(t)P$ of rank $a$ ordinary at
+$t_0$, take a common denominator of $A$ nonzero there and
+bound the degrees of both numerators and denominator by $b$.
+For constant row $u$ consider the solution components $uP(t)$
+of a fundamental matrix. Their nonzero constant linear
+combinations have order at most $a^2(b+1)+a$.
+Indeed form $u_0=u$ and $u_{j+1}=u_j'+u_jA$. If the row
+is nonzero, the first $p$ rows up to the first dependence
+are independent over the rational function field, with
+$p\le a$. Later rows remain in their span. The wedge of
+these $p$ rows has order at most $p^2(b+1)$ by clearing the
+$j$th power of the denominator in row $j$ and using the
+degree bound $j(b+1)$. Multiplication by the exterior power
+of $P$ preserves this order. The resulting minors are
+Wronskians. The functions have span of dimension $p$ over
+the constants since a nonzero minor gives $p$ independent
+functions and the first row dependence gives a scalar equation
+of order $p$. One can see the upper bound on this dimension
+at an ordinary point of that scalar equation, even if $t_0$
+is singular for it. Changing to any basis of the span multiplies
+a nonzero full Wronskian by a nonzero constant. Including a
+chosen nonzero combination as its first function bounds its
+order by $p^2(b+1)+p-1$.
+
+For the first test use the coordinate rows of \eqref{eq:pathode}.
+For the second, in the untransported basis test the entries
+of $P(t)D P(t)^{-1}$ forbidden by the filtration indices.
+These solve the adjoint system with matrix
+$A\otimes1-1\otimes A^{\mathsf T}$ in the appropriate vector
+ordering, using also the constant factor $W$. Both systems
+have denominator $t(t-1)(t-y)$. The preceding bound with
+$b=3$ and rank at most $(2^{N+1}2^l)^2$ suffices.
+Write the linear condition as $B(t-t_0)D=0$, vectorizing
+the unknown matrix. In the coefficient of $s^j$ for $j\le H$
+on the arc of slope $c$, the top power $c^j$ has coefficient
+$B_jD(0)$. Interpolation in $c$ forces this to be zero.
+This proves the assertion. For the first test the same
+argument applied after removing a common power of $s$ shows
+that the intersection on just these arcs over $\mathscr L$
+is zero.
+\end{proof}
+
+We use the following specific flags from
+\cite[Lemma~8.9]{Mon}. For $a$ one of
+\[
+   \xi_i=\frac{\log(1+s x_i)}{\log(1+s)}
+          \quad(1\le i\le e),\qquad
+   \pi_0=\frac{\log(1+s^2)}{\log(1+s)}
+\]
+the graph flag $G_a$ on two copies of the unit has full
+step zero, step one the line $(1,a)$ and step two zero.
+All shifts of indices are available. These formulas follow by
+comparing the two logarithmic slopes on arcs through the same
+torsion point as in that lemma. The point can be taken to be
+$-1$ for constructing the flags alone. A geometric realization
+may require choosing a torsion point in a smaller open.
+The first assertion of Lemma~\ref{lem:detect} and
+Lemma~\ref{lem:finitearc} give the flag with a single jump at
+$-N$ on $E_N(t_0)$ by intersection. Quotients, tensor products
+and shifts therefore give single jumps on all the spaces
+used below.
+
+\subsection{A finite system for the derivative span}
+\begin{proof}[Proof of Theorem~\ref{th:generate}]
+Work first with each tensor summand $V$ of $X$ separately,
+including a common unit space. For every position in $V$
+make a space $E$ by replacing its Kummer factor by $E_N(t_0)$
+with $N=m+d_0+3$. Record the projections $E\to V$ and
+$V\to\Q(0)$ onto the product of boundary coordinates. The
+latter is the identity for an empty product. All these maps
+have constant rational matrices in the indicated frames and
+are horizontal. On each $E$ take the tensor Hodge flags of
+Lemma~\ref{lem:finitearc} for the finitely many slopes, with
+the remaining factors constant along the arc. Enlarge $H$
+to a common bound for these spaces. On every space also take
+a single-jump flag at zero.
+
+For these finitely many spaces $Y$ we impose constraints on
+output vectors $T_Y(w)\in Y_{\mathscr A}$ for a finite set
+of inputs $w\in Y_{\mathscr A}$. The symbols $T_Y$ denote
+assignments on this list. We do not assume that they extend
+to operators on all series. We can impose rational linear
+relations and compatibility under the recorded projections
+whenever the inputs satisfy the corresponding relations.
+We can also impose filtration loss at most $m$ on a specified
+tuple of inputs belonging to a Laurent step. We use for this
+purpose the preceding flags $B$ and their products
+\[
+             G_{a_1}\otimes\cdots\otimes G_{a_p}\otimes B,
+                   \qquad 0\le p\le m+1 .
+\]
+Here the $a_i$ range over $\xi_1,\ldots,\xi_e,\pi_0$.
+For a tuple of coordinates we use the appropriate assignment
+in each position. The finite constraints will be realized by
+one generated flag at the end of the proof.
+
+\paragraph{Commutator tests.}
+For a scalar $a$ write $\Delta_aT(w)=T(aw)-aT(w)$, understood
+as a formula in the output variables. For $w\in B^j\cap
+Y_{\mathscr A}$ we may impose
+\begin{equation}\label{eq:finitecomm}
+       \Delta_{a_1}\cdots\Delta_{a_p}T(w)
+                          \in B^{j-m+p}.
+\end{equation}
+Use the tuple $(1,a_1)\otimes\cdots\otimes(1,a_p)\otimes w$
+in step $j+p$ of the displayed product. Apply the loss
+condition, then contract its output with $(-a_i,1)$ on
+each graph factor. Each contraction vanishes on the step-one
+line and hence preserves the remaining filtration index. This
+is the argument of \cite[Lemma~8.10]{Mon} on a single tuple.
+On a single-jump flag it gives vanishing of every commutator
+of length $m+1$ at any specified input. Include all the
+subset products of the $a_i$ on that input in the list.
+
+\paragraph{Choosing a finite domain.}
+Write $z=(\xi_1,\ldots,\xi_e,\pi_0)$. These are formal
+coordinates since $\xi_i=x_i+O(s)$ and $\pi_0=s+O(s^2)$.
+Substitution identifies $\mathscr A$ with
+$\Q(\xi_1,\ldots,\xi_e)[[\pi_0]]$ by formal inversion.
+Let $P=H+1$ and $L=P+m$. For every specified arc flag
+take integral bases of its steps over $\mathscr A$,
+by transporting the coordinate word bases. Include the
+single-jump bases as well. Call the resulting finite list,
+together with the components of $v$, the test vectors.
+Apply \eqref{eq:finitecomm} to the step bases for every
+$p\le m$ with their corresponding indices.
+
+We need to know the output on each test vector multiplied
+by any monomial in $z$ of degree at most $m$. Expand each of
+these inputs through order $L-1$ in $\pi_0$. With a common
+nonzero polynomial $D(\xi)$ clearing the rational denominators,
+each input has the form
+\[
+            \sum_i p_i(z)e_i/D(\xi)+\pi_0^L u ,
+              \qquad u\in Y_{\mathscr A},
+\]
+where $e_i$ are frame vectors. Choose $D$ common to every
+space and use a common degree bound $M_0\ge m+1$ for the
+$p_i$. Include the inputs $z^\alpha e_i/D$ for all
+$|\alpha|\le M_0$, the powers $\pi_0^j u$ for $0\le j\le L$
+for each remainder, and the rational linear relations for
+the displayed expansions. Require compatibility on the
+monomial lists under the recorded projections. Impose
+\eqref{eq:finitecomm} with length $m+1$ on single-jump flags
+at the monomial inputs of degrees through $M_0-m-1$, and
+with all arguments $\pi_0$ at the remainder inputs through
+$j=L-m-1$. These constraints imply
+\[
+                          T_Y(\pi_0^L u)\in \pi_0^P Y_{\mathscr A}.
+\]
+Indeed the vanishing commutator gives the recurrence expressing
+$T_Y(\pi_0^j u)$ for $j>m$ by the preceding $m+1$ outputs,
+the output $i$ positions earlier being multiplied by an
+integer times $\pi_0^i$. Induction gives divisibility by
+$\pi_0^{j-m}$ for $j\ge m$.
+
+\paragraph{Representing the finite data.}
+For every solution of these constraints there is, on each
+space, a differential operator $\mathcal D_Y$ over
+$\mathscr A$ of order at most $m$ agreeing exactly with the
+monomial outputs. To construct it, first work on polynomial
+vectors without the denominator. The coefficients in front
+of the divided partial derivatives $\partial_z^\alpha/\alpha!$
+are matrices with columns given by the corresponding
+commutators of order $|\alpha|$ applied at $e_i/D$.
+For a monomial $z^\beta$ the evaluation formula is
+\[
+ T_Y(z^\beta e_i/D)
+ =\sum_{\substack{\alpha\le\beta\\|\alpha|\le m}}
+       \binom{\beta}{\alpha}z^{\beta-\alpha}
+                      \Delta_z^\alpha T_Y(e_i/D).
+\]
+This is binomial inversion on the finite list. All higher
+commutators occurring before truncation vanish by the
+length-$(m+1)$ tests on the intervening monomials. Precompose
+this polynomial-vector operator with multiplication by $D$
+to obtain $\mathcal D_Y$. It commutes with the recorded
+projections as a family, by the common denominator and the
+constant projection matrices.
+
+An operator of this order with integral coefficients takes
+$\pi_0^L Y_{\mathscr A}$ into $\pi_0^P Y_{\mathscr A}$.
+It follows that the output on every required test input
+agrees with $\mathcal D_Y$ modulo $\pi_0^P$. In particular
+\eqref{eq:finitecomm} now holds for the differential operators
+on the step bases modulo $\pi_0^P$, using the integral lattices
+of the steps. This last assertion uses that the contracted
+outputs were integral and hence were in the intersection of
+their Laurent step with the integral lattice.
+
+\paragraph{Removing one differential order.}
+Suppose the current operators have order at most $p\le m$,
+still commute with the projections, and satisfy the same
+commutator tests modulo $\pi_0^P$ with the original loss $m$.
+For $|\alpha|=p$ write $M_{\alpha,Y}=
+\Delta_z^\alpha\mathcal D_Y/\alpha!$. These operators are
+$\mathscr A$-linear. They commute with the projections and
+have loss at most $m-p$ modulo $\pi_0^P$ on the tested arc
+flags, since we tested their step bases. By
+Lemma~\ref{lem:finitearc}, on each $V$ the constant term of
+$M_{\alpha,V}$ acts as the identity on the selected factor
+tensored with some endomorphism of the others. This holds
+at every position. Intersecting these matrix subspaces gives
+the scalars, as is also seen by commuting with all elementary
+matrices on each factor. The scalar is common to the summands
+by their projections onto the unit.
+
+Use the original connections extended with the trivial
+$s$-connection and expressed in the $z$-coordinates. On every
+space subtract
+\[
+                  \sum_{|\alpha|=p}M_{\alpha,Y}\nabla_z^\alpha
+\]
+from the current operator. The highest coefficients cancel,
+so the order drops. Horizontality preserves compatibility.
+To check the loss conditions, a commutator of length $q$
+with coordinate multiplications shortens a word of $p$
+connection operators to length $p-q$ or gives zero. By
+transversality this costs at most $p-q$ steps on integral
+sections. The leftmost matrix has loss at most $m-p$
+modulo $\pi_0^P$ on the entire integral step by linearity.
+Thus the subtracted expression satisfies all required
+commutator bounds. No derivatives act on a matrix error
+modulo $\pi_0^P$. This proves the induction, including removal
+of the order-zero term.
+
+Evaluating the resulting sum of connection words on $v$ at
+$s=0$ gives an element of $J_m(v)$. Indeed each left
+coefficient there is a common scalar. The vector $v$ was
+lifted independently of $s$, so the chain rule expresses the
+remaining values in the span of its base derivatives of order
+at most $m$.
+
+\paragraph{One flag for all constraints.}
+As in \cite[Section~8.3c]{Mon}, put all inputs into one tuple
+in a direct sum of copies of the spaces $Y$, identifying
+repeated inputs. Use the single-jump flag at zero on this sum.
+For each rational linear equality, including compatibility
+under a projection, use its difference map to a target with
+single jump at $-m-1$. For each tuple test with prescribed
+step $j$ use the map selecting that tuple with the product
+filtration shifted so that $j$ occurs at zero. These are all
+compatible maps. Restrict the direct sum with the targets to
+their joint graph, specialize, then project to the components
+corresponding to $v$. The input tuple demonstrates that the
+resulting step zero contains $v$. Every vector of step $-m$
+has a lift before specialization with all outputs integral
+satisfying the imposed constraints. In particular the
+remainder recurrence applies to those outputs. The preceding
+calculation puts the vector in $J_m(v)$, proving equality.
+
+For the bounds, the path rank is $2^{N+1}-1$ and the arc
+count is at most $H+1$ per factor. Graph products need at
+most $2^{m+1}$ copies per test. The step bases through order
+$L-1$ are obtained by power series inversion and the recurrence
+of \eqref{eq:pathode} at ordinary points. The coordinate
+change uses the same finite order of series arithmetic.
+
+Multiplying $v$ by a nonzero element of $K_0$ changes neither
+$J_m(v)$, by the Leibniz rule, nor the condition that step
+zero contains $v$. So we may take the entries of $v$ to be
+polynomials in the $x_i$ of degree at most $\delta_v$. The
+degree $M_0$ is given by a weight count. For a series
+$f=\sum_K f_K(\xi)\pi_0^K$ write $\operatorname{wt}f\le w$ if
+$\deg f_K\le w+K$ for every $K$. Weights are subadditive
+under products, $\xi_i$ has weight one and $\pi_0$ has weight
+$-1$. Put $\ell(u)=\log(1+u)/u$. Inverting
+$\pi_0=s\,\ell(s^2)/\ell(s)$ expresses $s$ as a series in
+$\pi_0$ without constant term and with rational coefficients,
+so $s^k$ has weight at most $-k$. Write
+$x_i=\sum_k q_k(\xi_i)s^k$. Comparing coefficients of $s^k$
+in the identity $\xi_i\ell(s)=x_i\ell(sx_i)$ expresses $q_k$
+through $\xi_i$ and products of $j+1$ coefficients $q$ with
+index sum $k-j$ for $j\ge1$.
+Induction gives $\deg q_k\le k+1$, so $x_i$ has weight at most
+one, and a polynomial of degree $\delta$ in the $x_i$ has
+weight at most $\delta$. Along the arc $t=t_0+cs$ for the
+Kummer coordinate $y$, the transport matrix is
+$\sum_k c^kP_k(w)s^k$ with $w=1/(t_0-y)$. Expanding
+\eqref{eq:pathode} along the arc gives
+$kP_k=\sum_{j<k}A_{(j)}P_{k-1-j}$, where $A_{(j)}$ is a
+rational combination of $A_0,A_1$ and $w^{j+1}A_y$. Hence
+$\deg_wP_k\le k$, and the inverse matrix satisfies the same
+bound. Expand $w$ in powers of $y-\xi_y$, which has weight at
+most one and is divisible by $\pi_0$. Modulo $\pi_0^L$ this
+shows that $(t_0-\xi_y)^{2L-2}w^j$ has weight at most
+$2L-2-j$ for $j<L$. Take $D=\prod_y(t_0-\xi_y)^{2L-2}$ over
+the $e_K$ base coordinates $y$ carrying a Kummer factor. Then
+$D$ times any test vector entry has weight at most
+$2(L-1)e_K+\delta_v$ modulo $\pi_0^L$, and multiplication by
+$z^\alpha$ with $|\alpha|\le m$ adds at most $m$. The
+coefficient of $\pi_0^K$ has $\xi$-degree at most the weight
+plus $K$. Hence for $K<L$ the truncated numerators $p_i$
+have total degree at most
+\[
+          M_0=2(L-1)e_K+\delta_v+m+2(L-1),
+\]
+and $M_0\ge m+1$. The coefficient bit sizes follow from the
+same recurrences. Each addition or multiplication of truncated
+series adds at most a linear function of the bit bounds and
+the log number of monomials, and the recurrences above use a
+number of such operations bounded in $L$ and the ranks. Thus
+all input sizes above have primitive-recursive bounds. The
+list sizes are bounded by the monomial counts and subset
+counts in the construction. The tails $u$ require no
+additional data in the maps of the joint graph. Only the
+rational coefficients of the truncated numerators and the
+incidence of the relations are used there.
+
+Let $n_{\rm in}$ be the number of inputs and $n_{\rm con}$
+the number of constraints. The direct sum of the inputs uses
+fewer than $n_{\rm in}$ binary operations. Each constraint
+uses at most $m+d_0+4$, namely at most $m+1$ graph factors
+and $d_0$ tensor factors for its target and two for its
+incidence with the joint graph. Each arc flag uses one
+transport and fewer than $d_0$ tensor products, each
+single-jump flag at most $H$ intersections and $2d_0$
+quotients and tensor products, and the specialization and projection use
+two more. The number of operations is therefore linear in
+$n_{\rm in}$, $n_{\rm con}$ and the number of arc flags. Since
+direct sums and intersections are associative, they can be
+bracketed as balanced binary trees. Composing the stages in
+series, the depth is at most
+$\lceil\log_2n_{\rm in}\rceil+\lceil\log_2n_{\rm con}\rceil
++\lceil\log_2(H+1)\rceil+m+4d_0+7$: the input sum, the constraints
+and their intersection with it ($m+d_0+5$ levels beyond the two
+logarithms), the arc flags ($d_0$), the single-jump flags ($2d_0$
+beyond the third logarithm) and the specialization and projection
+($2$).
+This proves the claimed bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:gen}
+The transverse flag of \eqref{eq:flag} has a construction
+with the same kind of bounds, prior to realizing its starting
+Hodge flags geometrically.
+\end{corollary}
+\begin{proof}
+First work on the tensor sums of Theorem~\ref{th:generate}.
+For a transverse flag choose an adapted rational-function
+basis by minors. For a basis vector $v$ of index $i$, shift
+the construction by $i$ and intersect its outputs for all
+orders $m$ through the width of the flag. At step $i-m$ the
+intersection equals $J_m(v)$, since each output contains
+$v$ at $i$ and is transverse. Intersect with the single jump
+at $i$ to kill higher steps. Sum over the adapted basis.
+The resulting steps agree with the desired ones throughout
+the range by transversality, and the same is true outside
+by decreasingness and the single jumps.
+
+The argument passes to compatible subquotients. For a vector
+in a quotient, lift to the subobject, construct the derivative
+spans in the ambient space, restrict to the subobject and
+project. Horizontality gives exactly the desired spans in
+the quotient. For the degree-one polynomial representation,
+each pair $1,b_i$ lies in a copy of the dual path system and
+$a$ spans the corresponding Tate line. Equivalently, the
+action on $b_i$ is $(b_i-b_i(g))/a(g)$, which is the dual
+action with the boundary functional fixed. Thus $A_d$ is a
+quotient of sums of tensor powers by multiplication. Each
+dual Kummer space is the original space twisted by $\Q(-1)$
+by its determinant. A common twist $\Q(-d)$ suffices for
+the tensor sums by padding shorter products with the loop
+subobject $\Q(1)$. Tensoring by this common line shifts the
+steps uniformly and leaves the connection calculation
+unchanged in the Tate frame. This applies also to the trivial
+summands of \eqref{eq:flag}. The indicated lifts, projections
+and basis computations have the asserted bounds by rational
+linear algebra.
+\end{proof}
+
+This construction bounds the flag operations at the generic
+point. Using it to bound $U(F,r)$ still requires uniform
+bounds for the geometric realizations, the choice of charts
+and the errors in arithmetic specialization.
+
+\subsection{Controlling the Laurent frames}\label{sec:frames}
+
+\begin{proposition}\label{prop:frame}
+For the construction above the algebraic exclusions and pole
+orders in the de Rham frame calculation of
+\cite[Lemma~8.11]{Mon} can be bounded primitive recursively.
+More precisely one can compute a nonzero polynomial in the
+base coordinates whose nonvanishing suffices for that
+calculation. Once a bound for the coordinates and the reciprocal
+modulus of the polynomial is supplied, the reciprocal chart
+radius and the constants in the frame and first derivative
+bounds have primitive-recursive majorants. We count the
+calculation with the initial path systems, before further
+geometric spreading.
+\end{proposition}
+\begin{proof}
+Use the word and Tate frames. Each initial transport matrix
+in $s$ solves a rational differential system ordinary at $0$,
+with identity initial condition. Inverses satisfy the dual
+system. This follows from \eqref{eq:pathode} and the endpoint
+rule, including for the logarithmic arcs defining the scalar
+graphs. The transported Hodge steps are images of coordinate
+subspaces in these frames. A determinant calculation for a
+sum, intersection, image or inverse image expresses each
+matrix entry as a quotient of polynomials in entries of these
+solutions with coefficients in $K_0$, allowing also powers of $s$.
+
+There is a primitive-recursive zero and order test for every
+numerator and denominator arising here. Include the polynomial
+functions $1,s,\ldots,s^D$ in a triangular system when needed.
+A product of solution entries is an entry of a solution of
+the tensor product connection, whose matrix is the sum of
+the operators on the respective factors. Use a direct sum for
+an arbitrary linear combination. The Wronskian argument in
+Lemma~\ref{lem:finitearc}, now over $K_0$, bounds the order of
+a nonzero result by $a^2(b+1)+a$ in terms of the resulting rank
+and rational differential system degree bound. Test the initial
+Taylor coefficients by rational arithmetic. The ranks are at
+most products and sums of the input ranks with one factor per
+occurrence in an expanded monomial. The same operations bound
+the number and degrees of denominators after clearing.
+
+For each meromorphic step of dimension $p$ choose a nonzero
+$p$-row minor of a column basis of least order. Normalize the
+selected rows to the identity. By Cramer's rule all entries
+of the resulting basis are regular, and the identity rows
+show that the columns span the integral lattice of the step.
+Their reductions at zero give its specialization. To adapt
+a basis to all steps, extend in the specialized fibers by
+selecting independent columns and lift the selected columns
+in their own steps. The determinant is a unit. On the punctured
+disk simultaneous frames for a flag and a subspace are obtained
+by extending intersection bases over the Laurent field.
+Include also their inverse matrices in the calculation.
+
+The linear algebra is organized so that no bound is iterated
+through the depth of the expression. Consider one instance of
+Theorem~\ref{th:generate}, and let $n_{\rm src}$ be the
+dimension of the direct sum carrying its inputs. The source carries
+the single jump at zero. So for $j\le0$ step $j$ of the flag
+on the joint graph is the intersection over the constraints of
+the inverse images of the target steps, that is, the kernel of
+one stacked matrix $\mathbb M_j$. Its columns are indexed by
+the $n_{\rm src}$ source coordinates, and its rows are the
+annihilators of the target steps composed with the constraint
+maps. Each target is a tensor product of at most $m+1$ graph
+flags with an arc flag or a single-jump flag and constant
+Kummer flags, so its dual frame is the tensor product of the
+dual frames of the factors. Up to a scalar on each row these
+are $(1,0)$ and $(-\log(1+sx_i),\log(1+s))$, or the analogue
+with $\log(1+s^2)$, for the graph flags, the rows of a
+transport matrix or its inverse for an arc flag, and constant
+rows otherwise. The constraint maps have constant rational
+matrices. Hence every entry of $\mathbb M_j$ is a polynomial
+of degree at most $m+2$ in the \emph{basic entries}: the
+entries of the transport matrices and their inverses,
+$\log(1+sx_i)$, $\log(1+s)$, $\log(1+s^2)$ and $1$. The
+single-jump flags at $-N$ are intersections of arc flags,
+hence kernels of stacked matrices of the same kind and of
+smaller size. Kernel vectors of $\mathbb M_j$ are minors of
+size at most $n_{\rm src}$. The saturated basis chosen above
+uses one further minor of the kernel matrix, again of size at
+most $n_{\rm src}$. Therefore every rank pivot and every
+saturation pivot is a polynomial over $K_0$ of degree at most
+\[
+              q_*=n_{\rm src}^2(m+2)
+\]
+in the basic entries. The basic entries form one solution
+vector of a single rational system in $s$, the direct sum of
+the transport systems, their duals and the equations of the
+logarithms. Let $r_s$ be its rank and $b_s$ the degree of its
+common denominator, which is nonzero at $s=0$. The monomials
+of degree $q_*$ in the basic entries, including $1$, solve its
+$q_*$th symmetric power. This system has the same denominator
+and rank at most $a_*=\binom{r_s+q_*}{q_*}$. The Wronskian
+argument of Lemma~\ref{lem:finitearc}, over $K_0$, therefore
+bounds the order of every nonzero pivot by
+\[
+              \omega=a_*^2(b_s+1)+a_* .
+\]
+At a specialized point the ranks and saturations agree with
+the generic ones when the initial coefficients of these pivots
+do not vanish there. The specialization and further operations
+at the center require only rational functions.
+
+Take the product of the nonzero initial numerators and
+denominators used in the tests, including the denominators of
+the differential matrices at zero. Clear rational coefficients.
+The resulting polynomial has the asserted property. To see the
+analytic bounds, a lower bound for its modulus gives one for
+every factor by the coefficient upper bounds for the others.
+On a smaller polydisk all initial denominators stay separated
+from zero by the polynomial derivative bounds. The differential
+matrices are bounded there, so integration along radii bounds
+each fundamental matrix and its inverse by $\exp(rM)$ on
+a disk of radius $r$ with system norm at most $M$. The same
+bounds and the finite polynomial expressions give upper bounds
+for all holomorphic numerators. After division by their known
+powers of $s$, Cauchy's estimate on the half disk bounds the
+remaining derivatives. Shrink once more so that none of the
+units changes by more than half its lower bound. This gives
+the stated constants and pole bounds. All choices use only
+the indicated finite operations, taking integer upper bounds
+for exponentials.
+\end{proof}
+
+\subsection{Quantitative avoidance of an algebraic exceptional set}
+\label{sec:avoid}
+
+The change of coordinates in Section~\ref{sec:jets} can also
+be bounded once the exceptional set is given. We include
+details because qualitative Zariski density by itself gives
+no radius estimate.
+
+\begin{lemma}\label{lem:theta}
+For nonzero $P\in\Z[T]$ of degree at most $D$ and height at
+most $H$, $|P(\theta)|\ge 2^{-B(D,H)}$ for a primitive-recursive
+$B$.
+\end{lemma}
+\begin{proof}
+We give a weak quantitative form of the classical
+Hermite--Lindemann argument. It suffices to bound the distance
+to each nonzero root $\alpha$, by factoring $P$ over $\C$.
+The conjugates $\alpha_i$ have modulus at most $1+H$, their
+number $d$ is at most $D$, and $c\alpha_i$ are integral for
+$c$ the absolute leading coefficient of $P$.
+Form the product in the group ring of the additive group
+generated by the conjugates, writing $[z][w]=[z+w]$,
+\[
+   \prod_{i=1}^d([0]-[\alpha_i])([0]-[-\alpha_i])
+                    =\sum_\lambda a_\lambda[\lambda].
+\]
+The coefficient $a_0$ is positive. It is the sum of squares
+of the coefficients of the product of the first factors,
+which is nonzero since the group is finitely generated and
+torsion free. The support has at most $4^d$ elements and is
+Galois stable with invariant coefficients. Also
+$\sum |a_\lambda|\le4^d$, $c\lambda$ is integral and
+$|\lambda|\le R=2d(1+H)$.
+
+Write $Q(T)=\prod_{\lambda\ne0}(T-c\lambda)$ over the nonzero
+support. This is a monic integer polynomial with nonzero
+constant term. For a prime $p$ set
+\[
+  f(z)=(cz)^{p-1}Q(cz)^p,\qquad
+  F(z)=\sum_{j=0}^{\deg f}f^{(j)}(z).
+\]
+Then $\sum a_\lambda F(\lambda)/(p-1)!$ is a rational integer.
+Indeed derivatives of order $j$ divided by $j!$ are integral
+at each $\lambda$, by expansion in $cz$, and orders below
+$p-1$ vanish. The sum is Galois invariant. Modulo $p$ it is
+$a_0 c^{p-1}Q(0)^p$, since all derivatives of order $p-1$
+at nonzero support points vanish. Take $p>|a_0 c Q(0)|$.
+The integer has absolute value at least one.
+
+Since $F-F'=f$, integration on the straight segment gives
+\[
+       e^\lambda F(0)-F(\lambda)
+                =\int_0^\lambda e^{\lambda-z} f(z)\,dz .
+\]
+The sum of the weighted absolute errors is at most
+$4^d R e^{2R}(1+2cR)^{p(1+4^d)}$. We can choose $p$ with
+primitive-recursive upper bound so this is below $(p-1)!/2$.
+For example bound the expression by $A^p$ for an integer
+$A\ge2$ by rounding $e$ up to three. Take a prime between
+$L$ and $2L$ with $L> \max(16A^4,|a_0 c Q(0)|+2)$,
+using the last half of the factors in the factorial.
+The product expression bounds $|Q(0)|$ by $(1+cR)^{4^d}$.
+Thus the absolute value of $\sum a_\lambda e^\lambda$ is
+at least $(p-1)!/(2|F(0)|)$. An upper bound for $|F(0)|$
+is $(1+\deg f)!\,\|f\|_1$ with coefficient one-norm, again
+bounded primitive recursively by the product formula for $f$.
+One factor of the exponential product is $1-e^\alpha$,
+and all other factors have modulus at most $1+e^{1+H}$.
+Finally $|1-e^\alpha|\le e^{1+H}|\theta-\alpha|$ by
+integration from $\theta$ to $\alpha$. This proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:avoid}
+Given a nonzero integer polynomial $P(t,z,y,I,v)$ of degree
+at most $D$ and height at most $H$, there is a bound $B$
+primitive recursive in $D,H$ and the number of variables with
+the following property. For every center \eqref{eq:X} in the
+unit-argument problem, one of the changes of coordinates of
+Section~\ref{sec:jets} with $N,|m_i|,|b_1|,|b_2|\le B$ and
+integral shifts makes $|P|$ at least $1/B$ on a polydisk of
+radius $1/B$ about the new center.
+\end{proposition}
+\begin{proof}
+Assume $D\ge1$ and put $L=D+1$, $\zeta=\exp(\theta/L)$.
+First evaluate at the limiting grid
+\[
+ t=\theta,\qquad z_i=\theta n_i/L,\quad y_i=\zeta^{n_i},
+ \quad I=\ii+b_1,\quad v=v_*+b_2,
+\]
+where $0\le n_i<L^2$ and $0\le b_j<L$ are integers.
+At least one coefficient in the remaining variables after
+putting $t=\theta$ has modulus bounded below by
+Lemma~\ref{lem:theta}. The grid matrix is a tensor product.
+For the two shifted variables the Vandermonde determinants
+are products of nonzero integer differences. For a pair
+$(z_i,y_i)$ the columns are
+\[
+        ((\theta n/L)^a\zeta^{bn})_{0\le n<L^2},
+                              \qquad 0\le a,b<L .
+\]
+They form a confluent Vandermonde matrix up to a triangular
+change of basis. Indeed express $n^a$ in falling factorials.
+The derivative column of order $a$ at $\zeta^b$ then has
+leading multiplier $(\theta/L)^a\zeta^{ba}$. The determinant
+of the derivative matrix has modulus
+\[
+       \left(\prod_{a=0}^{L-1}a!\right)^L
+                     \prod_{b<c}|\zeta^b-\zeta^c|^{L^2}.
+\]
+This is the determinant before the column multipliers
+$(\theta/L)^a\zeta^{ba}$; with them the modulus is multiplied by
+$\prod_{a,b}|(\theta/L)^a\zeta^{ba}|$, a nonzero number depending
+only on $L$ since $\theta\ne0$ and $\zeta=\exp(\theta/L)$, so the
+lower bound below changes only by a factor depending on $L$.
+The displayed value follows by taking the ordinary Vandermonde determinant
+at $L$ nearby points per node, dividing out the differences
+within each cluster and passing to the limit by Taylor expansion.
+Each node distance is at least $1/L$. The entries are bounded
+in terms of $L$, since $|v_*|\le1$ and $|\theta|<7$.
+Cofactors therefore bound all inverse norms primitive recursively.
+Padding with zero coefficients to individual degrees $D$,
+some grid value has modulus at least $1/B_0$ with $B_0$
+primitive recursively bounded.
+
+Choose $N$ a multiple of $L$ and take $m_i=N n_i/L$ for that
+grid point. The new $z_i$ differs from its grid value by
+at most $1/N$, and $y_i$ by at most $3/N$. On the unit
+neighborhood of the grid the polynomial derivative is bounded
+directly by degree, height and dimension. Taking $N$ sufficiently
+large by this bound and then a sufficiently small rational
+radius preserves a lower bound $1/(2B_0)$. Both the integers
+and the reciprocal radius have the asserted bounds.
+\end{proof}
+
+Together these two propositions bound the chart choices
+caused by the flag calculation itself. If further algebraic
+exclusions are supplied by the initial geometric realizations,
+one can include their defining polynomials in the product in
+Proposition~\ref{prop:avoid}. The comparison error at finite
+scale remains a separate issue.
+

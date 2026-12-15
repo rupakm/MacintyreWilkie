@@ -1,0 +1,392 @@
+% !TEX root = separation.tex
+\section{A finite construction of the initial path}\label{sec:path}
+
+The estimates above require small transport energy on the
+antidiagonals of the grid of \cite[Theorem~G.9]{Adelic}.
+We turn to the construction of its initial antidiagonal.
+The proof in \cite[Section~G6]{Adelic} uses a complete
+space of equivalence classes of sequences and a fixed point
+on the space of realizable paths. We show that finitely
+many operations suffice under estimates on pairs of nodes.
+The number of operations is independent of the localization
+scale $k$. We keep a single representative at each vertex
+of the path, including every shared vertex.
+
+Write $d$ for distance divided by $\sqrt{r_0}$ in the
+units of \cite[Section~D2]{Adelic}, $r_0=\log k$. Write
+\[
+     h(a,b)=k H(a,b)/r_0,\qquad
+     p_s(a,b)=\big(D_s(a,b)+D_s(b,a)\big)/r_0
+\]
+using the elliptic energy density of \cite[Section~G2]{Adelic}
+and the full pad defects of its Proposition~E.10, before
+normalization. In particular $p_s$ is symmetric, nonnegative,
+nonincreasing in $s\ge0$, and
+\[
+       p_{s+t}(x,z)\le p_s(x,y)+p_t(y,z).
+\]
+No separation axiom or vanishing on the diagonal is needed.
+Take clamped nodes with caps $[0,1]$. Denote the heat
+operation followed by clamping by $\mathcal R=(\mathcal R_1,
+\mathcal R_2)$ and the distinguished clamped pair by
+$S=(S_0,S_1)$. In this section $S_0$ denotes a node.
+
+\begin{proposition}[Finite extension of the distinguished pair]
+\label{prop:path}
+Let $N\ge1$ be an integer and $0<v,\epsilon_0\le 1/8$.
+Let $B_0\ge1$ bound $p_0(S_0,S_1)$. Take
+\[
+ \begin{split}
+ m&=\left\lceil 4(N+1)B_0/\epsilon_0\right\rceil,\qquad
+ Q_0=1+N(m+2),\\
+ \omega&=\epsilon_0/(32(N+1)),\qquad \delta_0=v/Q_0 .
+ \end{split}
+\]
+Suppose the following comparisons hold with constants
+$z>0$ and $0\le z_0\le z$. They are required only on the
+nodes used in the proof, with shifts $s$ integral multiples
+of $\delta_0$ up to $v$.
+\begin{enumerate}
+\item Every output pair has $h\le z$ and
+$p_{\delta_0}(\mathcal R_i(S),S_{i-1})\le\omega$ for
+$i=1,2$.
+\item For pairs $X,Y$, writing $X=(x_1,x_2)$ and
+$Y=(y_1,y_2)$, one has
+\[
+ \begin{split}
+ \sum_i p_s(\mathcal R_i X,\mathcal R_i Y)
+                   &\le\sum_i p_s(x_i,y_i)+\omega,\\
+ \sum_i h(\mathcal R_i X,\mathcal R_i Y)
+                   &\le\sum_i h(x_i,y_i)+z_0 .
+ \end{split}
+\]
+\item For two edges $(a,b),(a',b')$ each of energy
+$h\le 3^{Q_0}z$, the conservation estimate is
+\[
+                  |p_s(a,a')-p_s(b,b')|\le\omega.
+\]
+\end{enumerate}
+There is a path extending the distinguished positions by
+any prescribed total of $N$ steps to the left and right.
+Its edge energies are at most $3^{Q_0}z$ and the nodes
+$x_i,x_{i+1}$ at those positions satisfy
+\[
+             p_v(x_i,S_0),\ p_v(x_{i+1},S_1)
+                        \le\epsilon_0 .
+\]
+The path uses at most $Q_0$ successive layers of $\mathcal R$
+with at most $N+2$ pairs per layer.
+\end{proposition}
+\begin{proof}
+By comparing the two output edges in conditions 2 and 3,
+for either $j$,
+\[
+ p_s(\mathcal R_j X,\mathcal R_j Y)
+               \le\tfrac12\sum_i p_s(x_i,y_i)+\omega .
+\]
+Start with $\mathcal R(S)$. The two distinguished
+comparisons hold with bound $\omega$ at shift $\delta_0$.
+Suppose they hold with bound $b$ at shift $s$ on the
+current path $x=(x_0,\ldots,x_l)$.
+
+For a right extension put $y^0=x$, and in parallel over
+$0\le j\le l$ compute for $1\le t\le m$
+\[
+       (w^t_j,y^t_j)=\mathcal R(x_j,y^{t-1}_j).
+\]
+If all old edges had energy at most $E\ge z$, one layer
+gives paths whose edge energies are at most $2E+z_0\le3E$
+by condition 2. This also covers the paths held fixed.
+At the distinguished position $i$ we have
+$p_s(y^0_i,S_1)\le b+B_0$ by the shifted triangle inequality.
+Induction using the component estimate with $Y=S$ gives
+\[
+  \max\{p_{s+t\delta_0}(w^t_i,S_0),
+        p_{s+t\delta_0}(y^t_i,S_1)\}
+               \le b+2^{-t}B_0+4\omega .
+\]
+Indeed the first input contributes at most $b/2$ and
+replacement of the output of $S$ costs $\omega$ and
+one shift increment. To compare $w^m_{i+1}$ with $S_1$,
+first compare $w^m_i$ with $\mathcal R_1(S)$, apply
+condition 3 to the path edge and $\mathcal R(S)$, and
+replace $\mathcal R_2(S)$ by $S_1$. This costs at most
+$3\omega$ and two more shift increments.
+
+Use the entire path $w^m$ followed by $y^m_l$. Its last
+edge is an actual output pair. For a left extension use
+$(y^t_j,w^t_j)=\mathcal R(y^{t-1}_j,x_j)$ at every position,
+starting with $y^0=x$. Compare at $i+1$ and apply condition
+3 toward $i$. Prepend $y^m_0$ to $w^m$. Both extensions
+therefore add at most $2^{-m}B_0+7\omega$ to $b$ and
+$(m+2)\delta_0$ to $s$. The bounds follow from
+$2^{-m}\le1/m$ and the stated choices.
+\end{proof}
+
+\paragraph{Relation to the heat estimates.}
+For clarity, the following bounds show how much of
+\cite[Sections~G4--G6]{Adelic} must be made quantitative to
+apply Proposition~\ref{prop:path}. In particular the
+conservation estimate is needed only for a pair of edges.
+
+\begin{lemma}\label{lem:heatcost}
+Suppose $d(S_i,S_j)\le B_1$ and
+$d(\mathcal R(S),S)\le1$ with $B_1\ge1$. Suppose the
+heat operation before the last clamp moves $S$ by at
+most one, giving a test field of normalized density
+$h\le z_1$. Let the final clamp add at most $z_2$ to
+the normalized density of a pair. With heat time
+$t_0=k r_0^{3/5}$, put $B_2=6\cdot2^{Q_0/2+1}B_1$. Then all
+nodes used above have distance at most $B_2$ from each
+of $S_0,S_1$, and the output energy bound can be taken
+to be
+\[
+             z=z_1+z_2+ 32(B_2+1)^2/r_0^{3/5}.
+\]
+In condition 2 one can take $z_0=2z_2$ (enlarging $z$ if
+necessary) and defect allowance $16\log 2/r_0$.
+For condition 1 it suffices that
+\[
+     d(\mathcal R(S),S)^2/\delta_0+2\log 2/r_0\le\omega.
+\]
+\end{lemma}
+\begin{proof}
+Nonexpansiveness of heat and of the final comparisons
+\cite[Lemma~G.6]{Adelic} gives the distance recursion
+$B\mapsto\sqrt2 B+1+B_1$ for a layer, starting from $B_1$.
+After $t$ layers it gives at most
+$2^{t/2}B_1+(1+B_1)(2^{t/2}-1)/(\sqrt2-1)\le6\cdot2^{t/2}B_1$,
+since $1+B_1\le2B_1$ and $1+2/(\sqrt2-1)<6$. With $t\le Q_0+2$
+this is at most $B_2$. This is the recursion of
+Lemma~\ref{er:lem:dist}, which states it in unnormalized units as
+$13\cdot2^{t/2}\sqrt r$. For the energy
+apply \cite[(C4)]{Adelic} with the heated field of $S$
+as comparison field. Divide by the area of the fixed
+quotient and use homogeneity. The hyperbolic metric in
+disk coordinates at zero is $2|dz|$, so converting an
+area density to the density for the two generators at
+zero costs a factor four. The squared initial distance
+per area to the test is at most
+$r_0(\sqrt2 B_2+1)^2$. Monotonicity of energy and the
+last clamp give the displayed bound. With the explicit
+distance recursion of Lemma~\ref{er:lem:dist} this
+computation gives $z\le410\cdot2^{Q}r_0^{-3/5}$ for $Q$
+layers and $k\ge k_\Theta$ (Lemma~\ref{er:lem:output}).
+Column energy contracts before the final clamp by the
+statement of \cite[Lemma~G.6, p.~168]{Adelic}, and the
+final clamp adds at most $16/r_0$ to each column
+(Lemma~\ref{er:lem:columns}). The shifted defects contract
+before the final clamp by the same lemma. Each comparison with
+a common stop adds at most its self-defect per direction
+(Lemma~\ref{fs:lem:rules}(7)),
+at most $\log 2/r_0$ after normalization by the Maxwell
+formula. There are two stops on each of two components.
+
+Finally the proof of \cite[(D8)]{Adelic} with actual
+comparator outputs gives
+$2s(D_s(a,b)-D_0(b,b))\le r_0 d(a,b)^2$
+(Lemma~\ref{go:lem:cond1}).
+Indeed the length difference of its two higher outputs
+after undoing the shift is exactly $D_s(a,b)-D_0(b,b)$
+by (D5). Take expanding bands at fixed $k$ and apply the
+Maxwell formula to the two self-defects. Adding the two
+directions proves the sufficient test.
+\end{proof}
+
+\subsection{Conservation for two edges}
+
+In the preceding construction all inputs and outputs of
+$\mathcal R$ are clamped using the same two stops. This
+observation permits absolute constants in the following
+estimate. The dimension of a node here is one complex
+wire, even when the path is very long.
+
+\begin{lemma}[Rate in the sweep argument]\label{lem:sweeprate}
+Use the fixed stops of \cite[Section~G5]{Adelic}. On clamped
+edges with Lipschitz orbits, unnormalized edge distances
+at most $\sqrt k/2$ and $0\le s\le 1/8$ the following
+estimate holds with a constant $C_2$ depending only on a common
+localization bound for the inputs and the fixed cap widths:
+\[
+ \begin{split}
+ |p_s(a,a')-p_s(b,b')|
+ \le C_2\left(h(a,b)+h(a',b')+
+       \frac1{r_0}+\frac{d(a,b)+d(a',b')}{\sqrt{r_0}}\right).
+ \end{split}
+\]
+The same assertion holds on the fixed interior slice, and more
+generally on any cap interval of width at most one whose width
+exceeds $s$ by at least $1/4$. The same bound holds for the
+difference of each directed defect,
+$|D_s(a,a')-D_s(b,b')|/r_0$, in place of
+$|p_s(a,a')-p_s(b,b')|$. For inputs
+clamped to the fixed stops the common localization bound, hence
+$C_2$, is absolute, and the estimate holds for $k\ge k_2$ with an
+absolute threshold $k_2$; explicitly one may take
+$C_2=2(2C_3+4\log2)$ with $C_3$ as in \eqref{go:eq:C2}
+(Theorem~\ref{go:thm:sweep}). Its value is not computed, since
+the localization constants are absolute by transfer
+(Remark~\ref{rd:rem:effective}). For other localized inputs the proof uses
+their stated tail bounds, including any dependence on the number
+of earlier comparators.
+\end{lemma}
+\begin{proof}
+In this proof use unnormalized length $\ell$, distance
+$d_{\rm u}=\sqrt{r_0}d$ and density $H$. We first verify
+the bound
+\begin{equation}\label{eq:sweepraw}
+   |\ell(a)-\ell(b)|
+           \le C_3\big(1+kH(a,b)+d_{\rm u}(a,b)\big).
+\end{equation}
+We use the sweep construction of \cite[Theorem~G.4, p.~164]{Adelic},
+carried out with explicit constants in Section~\ref{go:sec:sweep}.
+Its localization constants can be fixed here and also
+for one parallel comparison and the temperature slices
+used below. The absolute bounds for nodes between the fixed
+stops follow from \cite[Sections~E5 and G5]{Adelic}. For inputs
+with different localization bounds, use a tail $M e^{-cj}$
+beyond $Dk$ digits. A bounded number of further comparisons and
+slices enlarges the input parameters by the corresponding tail
+estimates; all widths used here are between $1/4$ and $1$.
+With the enlarged parameters choose the band coefficient
+$C_4>D+1$ and require $M e^{-c(C_4-D)k}\sqrt k\le1$.
+For the nodes of a recursive grid see
+Theorem~\ref{go:thm:gridsweep}.
+
+For nodes obtained from clamp outputs by at most six
+averagings, comparisons, slices and central shifts
+(Definition~\ref{go:def:adm}), Lemma~\ref{go:lem:raw} gives
+\eqref{eq:sweepraw} for $k\ge k_2$ and $d_{\rm u}(a,b)\le\sqrt k$ with
+\[
+ C_3=8(A+1)\bigl(56C_{\mathrm{G2}}+2c_1+2C_8\bigr),\qquad
+ A=D_{\rm loc}\log2+2,
+\]
+where $C_{\mathrm{G2}}$ is the constant of \cite[Lemma~G.2]{Adelic},
+$D_{\rm loc}$ the localization coefficient of the clamp outputs,
+and $c_1,C_8$ are the explicit functions of these and of the
+profile and step-distance constants given in
+Lemmas~\ref{go:lem:prop1} and~\ref{go:lem:prop2}. The proof
+smooths the nodes by averaging their dilates over $[0,k]$, which
+gives dilation speeds at most $2T/\sqrt k$
+(Lemma~\ref{go:lem:speed}), and applies the normalized diamond
+comparison \cite[Lemma~G.2]{Adelic}, so that each output pair
+has forward shear densities at most
+$U=C_{\mathrm{G2}}(H(a,b)+4T^2/k)$ (Lemma~\ref{go:lem:reduce}).
+The test node $w$ minimizes $p(w)^2+k^{-2}d_{\rm u}(w,f)^2$ for the
+averaged marker $f$; its dilates stay within $C_w\sqrt k$ of the
+outputs, and its profile at $t=k$ and $t=0$ differs by the
+central shift $c_*=-T/(2A+2)$ on the band
+(Lemma~\ref{go:lem:prop2}). The first variation identity
+\cite[(G1)]{Adelic} then bounds the pairing
+$\langle\overrightarrow{b_1a_1},\overrightarrow{w_0w_k}\rangle$ by
+$7kU+c_1$, which gives \eqref{eq:sweepraw}
+(Lemma~\ref{go:lem:raw}). For other localized inputs the same
+proof applies with their tail constants in place of those of the
+clamp outputs.
+
+At shift zero apply \eqref{eq:sweepraw} to the first
+edge and to the lower outputs of the two edges compared
+in parallel. The distance and energy of the output pair
+are bounded by the respective sums on the inputs by
+nonexpansiveness and \cite[Lemma~G.1]{Adelic}. Subtract
+the length differences using (E2). This estimates the
+difference of the directed defects.
+
+For a shift $s$ on caps $[l,u]$ replace the first entry
+$x$ of a directed comparison by the higher output for
+$(x-s,c_l)$, denoted $x'$, and its second entry $y$ by
+the lower output for $(y,c_{u-s})$, denoted $y'$.
+We justify the finite error in this use of (D9). First
+work on a finite band. By the column bound and (D4),
+\[
+ D(x',y)\le D(x-s,y)+D(c_l,y)=D(x-s,y).
+\]
+The reverse inequality costs at most the self-defect of
+$x-s$ by projection from the diagonal kernel and
+composition. Similarly $D(x',y')\le D(x',y)$ by the
+row bound and (D4), since the extra signed map from
+$c_{u-s}$ into $x'$ has zero defect by its upper cap.
+The reverse comparison costs at most the self-defect
+of $y$ by inclusion followed by the difference quotient.
+Pass to expanding bands at fixed $k$ by
+\cite[Proposition~E.10]{Adelic}. The two self-defects
+are $O(1)$ in unnormalized units by (E3). These operations
+on the two edges preserve the distance and energy upper
+bounds and leave a common cap interval of width at least
+$1/4$. Apply the zero-shift estimate, add the reverse
+direction and divide by $r_0$.
+\end{proof}
+
+\begin{corollary}\label{cor:pathcost}
+Given $N,v,\epsilon_0$ and a desired upper bound $h_*>0$
+on all the edge energies, suppose $B_0,B_1$ above are
+absolute bounds. A primitive-recursive lower threshold
+on $r_0$ and a primitive-recursive upper bound on the
+required precision of the two heat tests at $S$ suffice
+for Proposition~\ref{prop:path}.
+\end{corollary}
+\begin{proof}
+Take
+\[
+ z_* = 3^{-Q_0}\min\{h_*,\omega/(8(1+C_2))\}.
+\]
+Require $z_1,z_2\le z_*/4$ and
+$32(B_2+1)^2/r_0^{3/5}\le z_*/4$. Require also
+\[
+  \frac{16\log 2}{r_0}\le\omega/2,\qquad
+  C_2\left(\frac1{r_0}+\frac{4B_2}{\sqrt{r_0}}\right)
+     \le\omega/2,\qquad
+  d(\mathcal R(S),S)^2\le\delta_0\omega/2 .
+\]
+Lemma~\ref{lem:heatcost} and Lemma~\ref{lem:sweeprate}
+give the three hypotheses with $z=z_*$. The motion test of
+condition~1 also follows from the metric formula without the
+self-defect term. Directed shifted defects are nonnegative and
+nonincreasing in the shift, so for $0<\delta\le T$
+\[
+  \delta\,p_\delta(a,b)\le\int_0^\delta p_s(a,b)\,ds
+       \le\tfrac12 d(a,b)^2
+\]
+up to $\doteq$ by Lemma~\ref{lem:d7rate}. Hence
+$d(\mathcal R_i(S),S_{i-1})^2\le\delta_0\omega$ for $i=1,2$
+suffices for condition~1 once $r_0$ is large, and the third
+requirement above implies it. In the cloud normalization of
+\cite[Section~12.1]{Mon}, $d=\sqrt2\,d_{\rm raw}/R$, where the squared distance is four
+times the sum of the two integrated directed gains, the same
+argument on the completed register gives
+$p_\delta(a,b)\le d(a,b)^2/(4\delta)$ exactly, so there
+$d(\mathcal R_i(S),S_{i-1})^2\le4\delta_0\omega$ suffices. The stops
+contribute $z_2\le16/r_0$. Indeed by \cite[Lemma~G.1]{Adelic}
+the final clamp adds at most $2p(L)^2+2p(U)^2$ to the energy
+of a pair, the stops have speed $p\le2/\sqrt k$ by
+\cite[Lemma~E.12 with Sections~E6 and~E8]{Adelic}, and the normalization multiplies
+by $k/r_0$ (Lemmas~\ref{er:lem:stops} and~\ref{er:lem:clamp}).
+The constants $C_2$, $B_0$, $B_1$ and $16\log2$ are
+independent of all four parameters and can be replaced
+by fixed integer upper bounds: $C_2$ by
+Theorem~\ref{go:thm:sweep}, $B_0=3$ by Lemma~\ref{go:lem:B0},
+and $B_1$ by ($\Theta3$), ($\Theta4$) of
+Lemma~\ref{er:lem:theta}, for $k$ beyond absolute
+thresholds. The required precision $\delta_0\omega/2$ of
+the motion test does depend on $(N,v,\epsilon_0)$. Under the
+hypotheses of Theorem~\ref{ch:thm:claimC} it is
+attained for all $k\ge\max\{k_\Theta,\varphi_M(j)\}$ with
+$j=\lceil4/(\delta_0\omega)\rceil$, where $\varphi_M$ is the
+elementary function of Theorem~\ref{ch:thm:claimC}. This is the
+value of $j$ in Proposition~\ref{go:prop:path}, which needs
+$\hd(\cR(S),S)^2/\delta_0\le\omega/4$; here
+$j=\lceil2/(\delta_0\omega)\rceil$ would already suffice.
+\end{proof}
+
+The two tests concern the energy and motion of the heated
+distinguished pair, including the last clamp for the
+motion. Their limiting assertions in \cite[Section~G5]{Adelic}
+use the theta comparison on the modular curve. The corollary
+specifies accuracies for them. The scale needed to attain
+those accuracies is bounded in Theorem~\ref{er:thm:main}
+for the energy, with the explicit form
+$h\le410\cdot2^{Q_0}r_0^{-3/5}$ on output edges
+(Lemma~\ref{er:lem:output}), and in
+Theorem~\ref{ch:thm:claimC} for the motion.
+Proposition~\ref{go:prop:path} collects the resulting
+conditions.

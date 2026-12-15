@@ -1,0 +1,296 @@
+% !TEX root = bounds.tex
+\subsection{Separation from a disjoint algebraic set}\label{sec:disjoint}
+
+There is an alternative to bounding the distance between two
+solutions of an analytic system. We need only the distance between
+two disjoint compact sets, one a product of copies of a fixed curve
+and the other given by quadratic equations. This formulation has
+no regularity condition and no selected root.
+
+Put
+\[
+  \Gamma=\{(x,e^x/4,\sin x,\cos x): -1\le x\le 1\}\subset I^4.
+\]
+Let $\delta(s)$ be the least nonnegative integer $b$ with the
+following property. For every $m\ge1$, $k\ge0$ and every nonempty
+$V\subset I^{4m+k}$ cut out in the cube by rational polynomials of
+degree at most two, with total description length at most $s$
+including one symbol per coordinate,
+\begin{equation}\label{eq:disjoint}
+ V\cap(\Gamma^m\times I^k)=\varnothing
+       \quad\Longrightarrow\quad
+ \operatorname{dist}_\infty(V,\Gamma^m\times I^k)\ge2^{-b}.
+\end{equation}
+Compactness and finiteness of the input list give existence.
+Let $\nu(s)$ denote the analogous precision for the minimum of
+$\max_i |f_i|$ on a unit cube when the list $f$ has no common
+zero. Use rational polynomials in the coordinates and their
+exponential, sine and cosine, with unary degrees and total length
+at most $s$, as in \eqref{lambda}. Lists may be rectangular.
+
+\begin{theorem}[Three forms of separation]\label{th:disjoint}
+For a sufficiently large fixed elementary function $J$,
+\[
+               \delta(s)\le \lambda(J(s))+1,\qquad
+               \nu(s)\le J\big(s+\delta(J(s))\big).
+\]
+There are fixed increasing elementary functions $U,T$ such that
+\begin{equation}\label{eq:gaprec}
+ b_0=U(s),\qquad b_{i+1}=b_i+1+\nu(U(s+b_i)),\qquad
+                      \lambda(s)\le b_{T(s)}.
+\end{equation}
+Consequently each of $\delta,\nu,\lambda,\sigma$ has a
+primitive-recursive majorant if any one does. The reductions proving
+this equivalence are independent of the arithmetic estimate.
+In particular, \eqref{eq:height-budget} gives such majorants for
+all four functions by Theorem~\ref{th:separation}.
+\end{theorem}
+
+\revision{For the first inequality, select a pair attaining the distance between the
+two compact sets. The square of that distance is a test value at a regular
+witness for the minimum. For the second, separate the analytic graph from
+an algebraic zero set and use polynomial elimination away from that set.
+The harder direction goes from a test at a regular root to a system with
+no common zero: other roots can approach that root, so the system must
+also record which nearby points have been excluded. This accounts for the
+iteration in \eqref{eq:gaprec}.}
+
+\begin{proof}[Proof of the first two bounds]
+Minimize the squared Euclidean distance between $V$ and the
+graph product over their compact parameter spaces. The objective
+is a polynomial in the indicated evaluations. The construction
+of Lemma~\ref{lex} gives a regular witness at a minimizing pair.
+In detail, adjoin an extra coordinate equal to the objective
+divided by a power of two putting it in $I$, and minimize this
+coordinate first in the lexicographic order. No slack variable
+is needed. The same proof, including the derivative and length
+estimates, applies. If the sets are disjoint, the unscaled squared
+distance there is nonzero and is at least $2^{-\lambda(J_0(s))}$
+for an elementary $J_0$. To pass to the maximum norm, divide
+the squared distance by $4m+k$. The dimension factor can be
+absorbed by using the squared distance divided by $4m+k$
+as the test in \eqref{lambda}. This proves the first inequality.
+
+For the second, treat all analytic outputs as independent
+coordinates using the scaling of $\Gamma$. Form the algebraic
+list $F$ of the resulting polynomials on $I^{4m}$. The zero set
+of $F$ is disjoint from $\Gamma^m$. Its distance, if it is
+nonempty, is at least $2^{-\delta(J_0(s))}$ with a larger
+elementary $J_0$. Indeed add arithmetic gate coordinates in $I$
+as in Lemma~\ref{lem:two-lifts}, with the same power-of-two scalings
+but with the analytic inputs now free. Projection gives exactly
+the zero set of $F$, and the extra coordinates on the graph side
+are unrestricted in $I$. Hence this lift does not change the
+distance.
+
+Set $p=1+\delta(J_0(s))$. Consider all $z\in I^{4m}$ with
+$\|z-w\|_\infty\ge2^{-p}$ for every zero $w$ of $F$ in that cube.
+This compact semialgebraic set contains $\Gamma^m$, also when
+$F$ has no zero. The minimum of $\max_i|F_i(z)|$ on it is
+strictly positive. Real quantifier elimination on the formula
+for that minimum followed by a univariate root bound gives
+a lower bound $2^{-J_1(s+p)}$ with $J_1$ elementary
+\cite{Basu,Renegar}. In fact the singleton minimum is a root
+of one of the nonzero univariate polynomials in the resulting
+sign description. After removing powers of the variable the
+integer constant coefficient has modulus at least one.
+Restricting to the graph gives the second inequality.
+\end{proof}
+
+The reverse direction must deal with the possibility that
+$f=h=0$ has a solution extremely near a regular zero of $f$
+where $h\ne0$. We first show that for every such pair one of a
+bounded list of tests detects the displacement at the former
+point. This is a finite version of the local isolation argument
+in \cite[Lemma~6.2]{separation-paper}. The following proof gives the
+size control needed here without the arithmetic arguments of
+that draft.
+
+\begin{lemma}[Finite list of displacement tests]\label{lem:displacement}
+For a square system $g$ on $I^m$ of length $s$ there is an
+elementary bound $A(s)$ with the following property. Let $q$ be
+a regular zero and $c\in I^m$ any other point. If
+$0<\|q-c\|_\infty<2^{-A(s)}$, some test $P$ of length at most
+$A(s)$ in the same generators satisfies
+\[
+             0<|P(c)|\le 2^{A(s)}\|q-c\|_\infty .
+\]
+The bound and the list of all tests through this length are
+independent of $c,q$.
+
+The same holds with symbolic coefficients. Suppose the coefficients
+of $g$ are integer polynomials in a tuple $\theta$ of additional real
+parameters, and let $s$ be the length of this symbolic system,
+counting one symbol per parameter. Then there is a list $\mathcal P$
+of at most $A(s)$ polynomials $P(\,\cdot\,;\theta)$ in the same
+generators with coefficients in $\Z[\theta]$, each of total degree
+and integer coefficient bit length at most $A(s)$, with the following
+property. For every real value of $\theta$, every regular zero
+$q\in I^m$ of $g(\,\cdot\,;\theta)$ and every $c\in I^m$ with
+$0<\|q-c\|_\infty<2^{-A(s)}$, some $P\in\mathcal P$ satisfies
+\[
+   0<|P(c;\theta)|\le 2^{A(s)}\bigl(1+\|\theta\|_\infty\bigr)^{A(s)}
+                                         \|q-c\|_\infty .
+\]
+The list is independent of $\theta,c,q$.
+\end{lemma}
+\begin{proof}
+Use $w_1,w_2$ as in Lemma~\ref{crossings}, clearing positive
+denominators. Use Euclidean distance during the construction,
+absorbing the initial factor $\sqrt m$ in the bound. At each
+step we have a regular root $q'$ different from a comparison
+point $c'$. The latter consists of $c$ and the evaluations at
+$c$ already released. The current system can have coefficients
+polynomial in these parameters, treated as constants.
+All comparison points are in the unit cube. Keep the roots in
+the open cube of radius $3/2$ by starting sufficiently close.
+
+Release one evaluation into $y$ as in Lemma~\ref{crossings},
+lifting $q',c'$ to $Q,C$. The distance increases by at most
+a factor four by the derivative bounds on $[-3/2,3/2]$. In
+the notation of that lemma, $Q$ is on the smooth curve
+$M=\{F=0,\Delta\ne0\}$ in the open cube of radius $3/2$.
+The orientation function $\Phi_i$ vanishes at both $Q$ and $C$
+and is strictly increasing on the arc through $Q$, with strictly
+ordered values also at its two ends. Minimize the squared
+distance to $C$ on the compact closure of that arc. A minimizer
+$e$ can be taken from the union of two finite sets.
+\begin{enumerate}
+\item the frontier $\overline M\setminus M$,
+\item critical points of squared distance to $C$ on components
+where that function is nonconstant.
+\end{enumerate}
+For a constant component take an end. The frontier is finite by
+o-minimal dimension. The second set is finite by analyticity and
+o-minimality, using the derivative test in the incidence argument
+of Lemma~\ref{crossings}. If $e=C$, the closure of this arc would
+contain two different zeros $C,Q$ of $\Phi_i$, which is impossible.
+Hence
+\[
+                    0<\|e-C\|_2\le\|Q-C\|_2 .
+\]
+Both finite sets use only the remaining evaluations, by the
+closure and tangential derivative constructions in that lemma.
+The finite-set construction there supplies a square system
+regular at $e$, with the enlarged parameter list. Use $e,C$
+as the next pair. A starting Euclidean distance less than
+$4^{-l-2}$ for $l$ evaluations guarantees the asserted interior
+margin at every stage, including for the chosen minimizers.
+
+After the last release, use real quantifier elimination to
+describe the finite set of squared distances to the final
+comparison point of all regular zeros of the last polynomial
+system in the cube of radius $3/2$. Leave the comparison point
+and parameters free. The actual squared distance $d>0$ is an
+isolated point of this fiber. It is a root of a univariate sign
+polynomial that is nonzero after specialization. Drop the
+initial coefficients vanishing after specialization, dividing
+by the corresponding power of the variable. The resulting
+constant coefficient $a$ is nonzero, and
+\[
+                  |a|\le d\sum_{j\ge1}|a_j|
+\]
+where $a_j$ are the remaining coefficients, since $d<1$.
+These coefficients are polynomial expressions in $c$ and the
+released evaluations at $c$.
+
+For the size estimate the path has at most $l$ steps, one
+released variable per step and only the single tuple of comparison
+values as parameters. The degree and bit-length recurrence
+$B\mapsto B^{J(s)}$ of Lemma~\ref{crossings} applies with an
+elementary $J$, including the derivative and closure tests at
+each step. The final real elimination is applied only once.
+All resulting lengths, degrees and coefficient bit sizes are
+therefore elementary in $s$. All parameters lie in the unit
+cube, so the sum of absolute coefficients above is at most
+two to an elementary power. To obtain $P$ from $a$, replace
+$\tan(c_i/2)$ by $\sin c_i/(1+\cos c_i)$ and clear denominators.
+They are strictly positive and bounded by two per factor.
+The accumulated distance factors, coefficient bounds and
+denominator products are absorbed by increasing $A(s)$.
+
+\paragraph{Symbolic coefficients.}
+For the last assertion adjoin $\theta$ to the parameter list from
+the start. At release $j$ keep $\theta$ and the comparison
+coordinates produced up through that release as formal parameters
+in the point equations. The geometric argument chooses a finite
+set containing the minimizing point. For each of the two finite
+sets construct its sign formula using Lemma~\ref{crossings}, with
+real elimination only in the point variables for the fiber closure.
+Enumerate all its atoms, minors and derivative words in the
+finite-set construction. Keep all the resulting square systems
+as branches. A system is used at a particular point only when
+the chosen minor is nonzero there. There is a branch with a
+regular zero at every point of the actual finite set for every
+specialization, including ones where some symbolic atoms become
+identically zero. This follows from the rank-increase proof on
+that fiber and the uniform derivative cutoff. All degrees in
+$\theta$ are included in the recurrence in
+Lemma~\ref{crossings}. Neither the fiber closure nor the enumeration
+of candidates requires a sign decision at $\theta$.
+
+On each branch carry out the final real elimination leaving
+$\theta$ and the comparison coordinates free. At the actual
+data the fiber of regular-root distances is finite. If every
+sign polynomial nonzero after specialization were nonvanishing
+at $d$, the sign formula would hold on an interval about $d$.
+Thus at least one of those polynomials has root $d$. Let $\mathcal P$
+consist of all coefficients of all these sign polynomials on all
+branches, after the half-angle substitution and clearing of
+denominators. The first coefficient not vanishing at the actual data
+belongs to $\mathcal P$. It satisfies the inequality displayed above
+for the constant coefficient.
+
+The size estimate applies to the symbolic system with at most $s$
+further parameters. The number of branches and of sign polynomials,
+and all degrees and integer bit lengths, including those in
+$\theta$, are elementary in $s$. The comparison values lie in the
+unit cube, and $\theta$ enters each coefficient polynomially with
+degree at most $A(s)$. Thus the sum of the absolute values of the
+other coefficients is at most
+$2^{A(s)}(1+\|\theta\|_\infty)^{A(s)}$ after increasing $A$. The
+starting distance $4^{-l-2}$ and the accumulated distance factors
+do not depend on $\theta$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:gaprec}]
+First take $q\in I^m$ and the functions $g,h$ on the unit cube.
+Let $\mathcal P$ contain all tests through length $A(s)$ of
+Lemma~\ref{lem:displacement} and also $h$. Its cardinality is
+bounded by an elementary function. Choose an elementary integer
+$C=C(s)$ large enough that on the unit cube all the Lipschitz
+constants of these tests and the factor $2^{A(s)}$ are less
+than $2^{C-4}$. This follows by termwise differentiation.
+
+For an integer $b\ge1$, let $r=2^{-b-C}$ and center a cube of
+radius $r$ at a dyadic point $q_0$ within $r/2$ of $q$.
+Use the equations $x=q_0+r v$ with $v\in I^m$ and $x\in I^m$.
+Together with any subset of $\mathcal P$ set equal to zero
+they have total length at most $U(s+b)$ for a fixed elementary
+$U$. These choices are only for a bound, so no isolating data
+for $q$ have to be computed.
+
+Use the recursion in \eqref{eq:gaprec} with $T(s)>|\mathcal P|$.
+Some interval
+\[
+                  (2^{-b_{i+1}},2^{-b_i}],\qquad 0\le i<T(s),
+\]
+contains none of the values $|P(q)|$ for $P\in\mathcal P$.
+Suppose $0<|h(q)|\le 2^{-b_{T(s)}}$. Take the preceding box
+at $b=b_i$ and set equal to zero all the tests with
+$|P(q)|\le2^{-b_{i+1}}$, in particular $h$. At $q$ with the
+appropriate $v$ the residual is strictly below
+$2^{-\nu(U(s+b_i))}$. Hence this system has an exact solution
+$c$ in the box. We have $c\ne q$ since $h(c)=0$, and
+$\|q-c\|_\infty\le 2r$. Lemma~\ref{lem:displacement} gives a
+test $P\in\mathcal P$ with $P(c)\ne0$ but
+$|P(q)|\le 2^{-b_i}$ by the two bounds defining $C$.
+The empty interval forces $|P(q)|\le2^{-b_{i+1}}$, so this
+very equation was imposed at $c$, a contradiction.
+
+For \eqref{lambda} replace the original coordinates by twice
+unit-cube coordinates and apply the double-angle and exponential
+power identities. The transformed test retains its value and
+the system retains regularity. All size increases are elementary
+and can be included in $U,T$. This proves the recursion.
+\end{proof}

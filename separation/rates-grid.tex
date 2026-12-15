@@ -1,0 +1,2334 @@
+% !TEX root = separation.tex
+\section{Energy rate, sweep and signs for the Hodge grid}\label{sec:rates-grid}
+
+This section gives explicit forms of the estimates of
+Sections~\ref{sec:path} and~\ref{sec:grid} that cite
+\cite[Sections~G4--G9]{Adelic}. Theorem~\ref{er:thm:main}
+bounds the energy of every antidiagonal edge of the Hodge grid
+by $300\cdot4^N6^Q(\log k)^{-3/5}$ beyond one absolute
+threshold. Theorem~\ref{go:thm:sweep} proves the sweep
+estimate of Lemma~\ref{lem:sweeprate} with an absolute
+constant $C_2$, and Theorem~\ref{go:thm:gridsweep} extends its
+zero-shift case to the nodes of the grid, with constants elementary
+in the grid radius. Theorem~\ref{go:thm:signs} proves the sign
+clause with an explicit error, and
+Proposition~\ref{go:prop:transverse} the transversality
+inequality \cite[(G4), p.~172]{Adelic} with an explicit
+error. Theorem~\ref{go:thm:order} gives the order and purity
+clauses of Proposition~\ref{prop:fullgrid} with a
+primitive-recursive threshold, using the motion modulus of
+Theorem~\ref{ch:thm:claimC} and the first square of
+Corollary~\ref{fs:cor:claimD}. Proposition~\ref{go:prop:G12}
+gives the field energy in growing rank with constant $m^3/4$.
+The basic estimates are proved in Section~\ref{sec:readings}.
+Constants obtained through (RC) are absolute but not computed
+(Remark~\ref{rd:rem:effective}).
+
+\subsection{Setting and cited statements}\label{er:sec:setting}
+
+Throughout, $k\ge3$ is the scale and $r=\log k\ge1$ (written
+$r_0$ in Section~\ref{sec:path}). Distances $d$, defects $D$,
+lengths $\ell$, energy densities $H$ of pairs and integrated
+transport energies $J$ are in the units of
+\cite[Section~D2]{Adelic}, which include the factor $2/k^2$ in
+squared distances and energies \cite[pp.~101, 160]{Adelic}.
+Normalized quantities are
+\[
+ h(a,b)=\frac{kH(a,b)}{r},\quad \hd=\frac d{\sqrt r},\quad
+ \hD=\frac Dr,\quad \hl=\frac\ell r,\quad
+ p_s(a,b)=\hD_s(a,b)+\hD_s(b,a),
+\]
+as in Section~\ref{sec:path}, where $D_s(a,b)=D(a-s,b)$ is the
+shifted defect of \cite[Proposition~E.10]{Adelic}. A
+\emph{node} is a complex localized Maxwell state on one complex
+scalar (real dimension $2$) on the pad of a cap interval of
+width $T\le1$ \cite[p.~160]{Adelic}. A \emph{pair} $(a,b)$ is
+the tensor product of two nodes, with the Euclidean product
+distance $d((a,b),(a',b'))^2=d(a,a')^2+d(b,b')^2$
+\cite[p.~160]{Adelic}. $H(a,b)=M_{a,b}(1,1)$ is the elliptic
+energy density of \cite[Section~G2]{Adelic}; $X,Y$ denote the
+two shear densities there. $p(a)$ is the speed of
+$s\mapsto g_sa$, where $g_s$ multiplies labels by $e^s$. We
+write $Y_3=\Gamma(3)\backslash\HH$ with its curvature $-1$
+metric and $A_Y=\area(Y_3)=4\pi$. For a pair $X$ with Lipschitz
+orbit, $F_X$ is its homogeneous field on the disk, descended to
+$Y_3$ as in \cite[Sections~G2 and~G5]{Adelic}, so that
+$F_X(g\cdot0)=g\cdot X$; $F_{X,t}$ is its $J$-heat flow and
+$d_2$ the $L^2$ distance of fields over $Y_3$ with hyperbolic
+area. We write $x\preceq_\eta y$ if $\hD(x,y)\le\eta$, and
+$x\simeq_\eta y$ if both $x\preceq_\eta y$ and $y\preceq_\eta x$.
+
+The following stated results and text of \cite{Adelic} are
+used. ``Text'' marks an assertion of running prose that is not
+a step of a proof.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(A\arabic{enumi})}
+\item\label{er:A:G1} Lemma~G.1 (p.~161). $H$ is defined for a pair
+with Lipschitz $\mathrm{SU}(1,1)$ orbit, and $H\ge0$.
+``Comparing two pairs by applying a comparator in parallel to
+corresponding entries does not increase the sum of their $H$
+values. The normalized comparator satisfies the same
+inequality. If we slice both entries of a single pair $(a,b)$
+at a common temperature, the sum of the $H$ values on the two
+resulting intervals is at most $H(a,b)$.''
+\item\label{er:A:diag} Diagonal formula (Section~G2, p.~162,
+text). If $p(a)<\infty$, the orbit of $(a,a)$ is Lipschitz and
+$M_{a,a}(\alpha,\gamma)=\frac12(\alpha+\gamma)^2p(a)^2$. In
+particular $H(a,a)=2p(a)^2$.
+\item\label{er:A:E12} Lemma~E.12 (p.~125). For a localized
+Maxwell state $a$ of real dimension $m$ on a cap interval of
+width $T$, on two copies the shear adding $z$ times one copy
+into the other has squared displacement at most
+$mT^2\log(1+|z|^2)$, with $z$ real in the orthogonal case.
+\item\label{er:A:Maxwell} Definition~E.11 and the text after it
+(p.~125). The tensor powers of a Maxwell state are invariant
+under orthogonal mixing of the copies, or unitary mixing in the
+complex case. For a fixed field the Maxwell condition is closed
+and convex.
+\item\label{er:A:lin} Section~E8 (p.~130, text): ``Any
+simultaneous linear changes, even depending arbitrarily on $k$,
+preserve distances.'' In particular each $g_s$ is an isometry.
+\item\label{er:A:G5stops} Section~G5 (p.~167, text). The lower
+stop $L$ is the barycenter of $g_sm$ for $s$ uniform on
+$[Ck,(C+1)k]$, and the upper stop $U$ the barycenter for the
+reflected interval, where $m$ is the complex marker. Both are
+localized at scale $k$. To clamp a node, compare it with $L$
+and keep the higher output, then compare with $U$ and keep the
+lower output, using ordinary comparators. Each output has
+finite orbit speeds. ``Clamping is nonexpansive in distance.''
+\item\label{er:A:G5R} Section~G5 (p.~168). For a clamped pair
+$X$ take the $J$-heat flow of $F_X$ at time $t_0=kr^{3/5}$. The
+resulting field is homogeneous. $\cR(X)$ is its base value with
+each factor clamped.
+\item\label{er:A:G6} Lemma~G.6 (p.~168). The heated base value
+is a pair of nodes. Heating is nonexpansive for distance. ``If
+two input pairs are arranged in rows, heating each row does not
+increase the sum of the $H$ values of the two columns oriented
+from the first row to the second.''
+\item\label{er:A:C22} Proposition~C.22 (p.~88). From $F_0$ of
+finite relaxed energy the heat flow $F_t$ has nonincreasing
+energy, and for every field $G$ of finite relaxed energy and
+$0\le s<t$,
+\[
+ \tfrac12 d_2(F_t,G)^2+\int_s^tJ(F_\rho)\,\dd\rho
+ \le\tfrac12d_2(F_s,G)^2+(t-s)J(G).
+ \tag{C4}
+\]
+\item\label{er:A:C25} Proposition~C.24, (C6) (p.~90), and
+Theorem~C.25 (p.~91). For admissible data the flow has a
+representative that is locally Lipschitz in space and
+H\"older of exponent $1/2$ in time on compact space sets
+and bounded time intervals. Heat flow commutes with $W$
+isometries and preserves homogeneity
+\cite[Corollary~C.26, p.~92]{Adelic}.
+\item\label{er:A:C27} Proposition~C.27 (p.~93). If a Lie group
+acts by $W$ isometries preserving the primitive and $x$ has
+locally Lipschitz orbit, then for a smooth map $g$ the energy
+density of $f=gx$ in an oriented orthonormal frame $e_1,e_2$ is
+$\frac12(p(U)^2+p(V)^2)+b(U,V)$, where $U=g^{-1}dg(e_1)$ and
+$V=g^{-1}dg(e_2)$.
+\item\label{er:A:F16} Theorem~F.16 (p.~149), as applied in
+Section~G5, ``The elliptic pair'' (pp.~168--169). Let $S$ be the
+clamped pair obtained from $(A^-,A^+)$. ``Theorem~F.16 gives
+motion $o(\sqrt r)$ and energy $o(r/t)$ before the final
+clamp'', for $t=t_0$. With $S'$ the heated base value of $S$,
+this says $d(S',S)=o(\sqrt r)$ and $J(F_{S,t_0})=o(r/t_0)$.
+The section also states $d(\cR(S),S)=o(\sqrt r)$ (p.~168).
+\item\label{er:A:F14} Theorem~F.14 (p.~146). Each complex
+activation lies above its marker $m^{\otimes2}$, ``and its
+squared distance from the marker is $T^2$'' in macroscopic
+units, that is after dividing squared distances by $r$ and
+passing to the limit (Section~E8, p.~128). On $[0,1]$, $T=1$.
+\end{enumerate}
+We also use Sturm's contraction of barycenters in Wasserstein
+distance: in a complete CAT(0) space,
+$d(b(\mu),b(\nu))\le W_1(\mu,\nu)$ \cite[Theorem~6.3]{Sturm}.
+\cite{Adelic} uses the same fact in the proof of Theorem~G.4
+(p.~164).
+
+For the sweep and the signs we further cite the following.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(B\arabic{enumi})}
+\item\label{go:B:G2} Lemma~G.2 (p.~162). Comparing $(a,b)$ with
+$(a,a)$ in parallel by the normalized comparator gives
+$(a,b_-),(a,b_+)$. If the orbit is Lipschitz and $p(a)\le p_0$,
+then $X(a,b_\pm)+Y(a,b_\pm)\le\GG(H(a,b)+p_0^2)$ and
+$Y(b_-,a)+X(b_+,a)\le\GG p_0^2$.
+\item\label{go:B:G1conv} Lemma~G.1 (p.~161), first sentence: $M$
+is geodesically convex in the pair, in the order of quadratic
+forms; and the text after it: orbit speed bounds are preserved
+by geodesic interpolation, and Jensen's inequality applies to
+$H$ for barycenters taken componentwise.
+\item\label{go:B:G3} Lemma~G.3 (p.~162), formula (G1): for
+$w_s=g_sw$ and $x_t$ the geodesic of pairs from $(w_s,w_s)$ to
+$(a,b)$, with Lipschitz orbits at both ends, at each $s$ where
+the squared distances are differentiable,
+$\frac{d}{dt}\big|_{0+}(X-Y)(x_t)=-\frac{d}{ds}[d(w_s,a)^2-d(w_s,b)^2]$.
+\item\label{go:B:normcomp} Normalized comparator (Section~E6,
+p.~126, defining text in the proof of Lemma~E.12). For Maxwell
+$a$ the ordinary outputs of $(a,a)$ are $g_{\pm\log\sqrt2}a$.
+The normalized comparator rescales the lower output by
+$1/\sqrt2$ and the higher by $\sqrt2$, and amounts to grading
+after an orthogonal change of coordinates. It returns $(a,a)$
+on $(a,a)$ and is nonexpansive.
+\item\label{go:B:E1} Theorem~E.6 (p.~120), formula (E1):
+$\ell(gx)=\ell(x)-T\log|\det g|$ on localized points.
+\item\label{go:B:E8slice} Proposition~E.8 (p.~122) and the text
+of Section~E4b. Temperature slicing at $h$ is comparison with
+the anchor $c_h$ on canonical restrictions. It is nonexpansive
+into the product of the pads for $[l,h]$ and $[h,u]$,
+exponentially convergent on localized inputs with the
+uniformity of Section~E1, and commutes with the real linear
+action. Central shift identifies the pad of $[l,u]$ with that
+of $[l+s,u+s]$ isometrically.
+\item\label{go:B:E10} Proposition~E.10 (p.~124) and (E2).
+For fixed $s$, $D_s$ is lower semicontinuous and $W$-submean.
+On localized inputs $D_0(a,b)=\ell(a)-\ell(a_-)=\ell(a_+)-\ell(b)$.
+Convexity in $s$ follows from the proof (p.~125) by taking
+the supremum of the convex finite-band defects.
+\item\label{go:B:E9} Lemma~E.9 (p.~123): tails pass through
+comparator outputs.
+\item\label{go:B:E1loc} Definition~E.1 and Section~E1
+(pp.~114--116, text): localization at scale $S$ with uniform
+constants; canonical restrictions approximate with at most
+twice the error; length converges exponentially on uniformly
+localized families; ``both tails at $j$ imply
+$d(x,p_j)=O(1)$'' and ``a capped state is within $O(T\sqrt L)$
+of either extreme anchor'', with constants independent of $j$.
+The ambient pad is formed by adjoining cold anchors below a
+band and hot anchors above.
+\item\label{go:B:E8prof} Section~E8, ``Comparison with steps''
+(p.~130, text): for a Maxwell marker $m$ the dilate $g_tm$ lies
+within $O(1)$ of the step with threshold $\lfloor t/\log2\rfloor$,
+uniformly for arbitrary real $t$. End of Section~E7 (p.~128):
+the marker has both tails at zero and $d(m,p)=O(1)$ uniformly
+in $k$.
+\item\label{go:B:D2} Sections~D2--D3 (pp.~102--103): on the parallel
+set of the anchor line, length $\ell$ is affine,
+$\sqrt{L}$-Lipschitz, commutes with barycenters, $\ell(c_t)=tL$,
+and (D2): $d(a+s,b)^2=d(a,b)^2+2s(\ell(a)-\ell(b))+Ls^2$. For
+disjoint product coordinates the readings span a common flat in
+which velocities add.
+\item\label{go:B:B12} Theorem~B.12 (p.~39) with the convention
+of Section~D1 (p.~99) that the states of Section~D are centered
+points: squared distances of tensor factors add.
+\item\label{go:B:Dorder} Lemma~D.4 (p.~104, subadditivity of
+defects), Theorem~D.9 (p.~108, (D4)), Proposition~D.11
+(p.~110, (D5), (D6): outputs are meet and join, modular lattice
+with valuation $\ell$), Proposition~B.9 (p.~34, joint
+contraction of the comparator).
+\item\label{go:B:C23} Lemma~C.23 (p.~89), (C5):
+$(\partial_t-\Delta)d(F_t,G_t)^2\le0$, also with $G$ a
+stationary $W$ map; and the text after Proposition~C.24 (p.~91):
+Brownian stopping on disks applies to these subsolutions up to
+the parabolic boundary.
+\item\label{go:B:C26} Corollary~C.26 (p.~92), first assertion:
+for a homogeneous admissible field,
+$d(F_t(q),F_0(q))\le\sqrt{2tE}$ with $E=J(F_0)/\area$. Only this
+assertion is used; the disk constant is proved in
+Lemma~\ref{go:lem:disk}.
+\item\label{go:B:Wcomp} Proposition~C.4 (p.~60): the distance of
+two interpolants pulled back to a common domain is
+subharmonic. Section~C4: the holomorphic pullback of a $W$ map
+is $W$.
+\item\label{go:B:G7} Section~G7 (p.~171, text): definition of
+positive and negative edges; the homogeneous disk estimate on
+the shear torus with $X$ (holomorphic upper shear) and $Y$
+(antiholomorphic lower shear); conjugate reversal
+$H(a,b)=H(\bar b,\bar a)$ (Lemma~G.1) gives the other two edges.
+\item\label{go:B:G5} Section~G5 (p.~167, text): every clamp
+output has uniform localization at scale $k$; any fixed finite
+product of outputs has orbit speeds at most $\exp(C'k)$;
+clamping adds $O(1)$ to a $D_s$ comparison, namely the
+self-defects of the stops.
+\item\label{go:B:G6} Lemma~G.6 (p.~168): heating contracts the
+sum of the two $D_s$ comparisons between inputs.
+\item\label{go:B:E3} Lemma~E.12 (p.~125), (E3):
+$D(g_ta,g_va)=mT\log(\sqrt{e^{2t}+e^{2v}}/e^t)$; in particular
+the self-defect of a node is $T\log2$.
+\item\label{go:B:shears} Section~G2, ``Shears and comparison''
+(p.~162): output shear speeds are bounded by sums of input
+speeds, up to a fixed factor for the normalized comparator.
+\item\label{go:B:F21} Proposition~F.21 (p.~158): on any compact
+subset of $\HH$ the classical knot centers have distance at
+most $\sqrt r+C$ from the step and bounded displacement;
+``the constants are independent of the levels''.
+\item\label{go:B:Gschw} Lemma~S (p.~175) and Proposition~C.27
+(p.~93); Theorem~E.15 (p.~130): $J$ of a field with integral
+monodromy is defined by an invariant primitive, adds on tensor
+products, and is not increased by comparison and slicing.
+\end{enumerate}
+We use the CAT(0) four-point inequality and quadrilateral
+Cauchy--Schwarz \cite{BergNik}:
+\begin{equation}\label{go:eq:4pt}
+ d(x,z)^2+d(y,w)^2\le d(x,y)^2+d(y,z)^2+d(z,w)^2+d(w,x)^2,\qquad
+ |\langle\overrightarrow{ab},\overrightarrow{uv}\rangle|\le d(a,b)d(u,v),
+\end{equation}
+where $\langle\overrightarrow{ab},\overrightarrow{uv}\rangle
+=\tfrac12[d(a,v)^2+d(b,u)^2-d(a,u)^2-d(b,v)^2]$. The pairing is
+additive:
+$\langle\overrightarrow{ab},\overrightarrow{uv}\rangle
+=\langle\overrightarrow{ab},\overrightarrow{uu'}\rangle
++\langle\overrightarrow{ab},\overrightarrow{u'v}\rangle$, and
+likewise in the first slot. We also use Simpson's curvature
+formula \cite[proof of Lemma~2.7]{Simpson}.
+
+\paragraph{$O$-type and $o$-type inputs.}\label{go:sec:Otype}
+For the quantities listed in (RC) of Section~\ref{rd:sec:scale},
+Lemma~\ref{rd:lem:btransfer} gives an absolute bound and threshold
+in the bounded case. For the quantities tending to zero,
+Lemma~\ref{rd:lem:transfer} gives a threshold at any fixed precision.
+Below, $o$-type inputs are used only at fixed precisions $1$ and
+$3$. The only varying-precision input is the motion of the
+distinguished pair, which is Theorem~\ref{ch:thm:claimC}. All
+constants obtained by transfer are absolute but not computed
+(Remark~\ref{rd:rem:effective}).
+
+\paragraph{Order rules.}\label{go:sec:MI}
+The order and purity clauses use the following rules of
+Section~\ref{sec:rules} with the precision costs stated there.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(MI\arabic{enumi})}
+\item\label{go:MI:order} Lemma~\ref{lem:ordercost}: arrows, meet
+and join up to $\simeq$, modular lattice with valuation,
+$D(a,b)\doteq\ell(a)-\ell(a\wedge b)$; order equality implies
+$\hd\doteq0$.
+\item\label{go:MI:d7} Lemma~\ref{lem:d7rate}: the metric formula,
+splitting of squared distance through meet and join, equal
+opposite sides of a comparator diamond.
+\item\label{go:MI:pure} Lemma~\ref{lem:purecost}: purity passes
+across saturated pairs; saturation passes to opposite sides and
+is transitive; the clip sandwich assertion.
+\item\label{go:MI:iter} The iteration rule of
+Section~\ref{sec:rules} (``Conventions on estimates''), in the
+form of Lemma~\ref{go:lem:iterate}.
+\end{enumerate}
+We write $P_{\rm ord}(f,m)$ for a common primitive-recursive
+majorant of the precision indices required by (MI1)--(MI3) to
+reach precision $1/m$, increasing in $m$ and at least $m+1$.
+
+\begin{lemma}[Iteration]\label{go:lem:iterate}
+Let $P(f,m)$ and $\mathcal D(f)$ be primitive recursive, with
+$P$ increasing in $m$ and $P\ge m+1$. Then
+$(f,m)\mapsto P^{(\mathcal D(f)+1)}(f,m)$, the iterate in $m$,
+is primitive recursive. A calculation of depth at most
+$\mathcal D(f)$ whose local rules need input precision index at
+most $P(f,m)$ for output precision $1/m$ reaches precision $1/m$
+from inputs at precision index $P^{(\mathcal D(f)+1)}(f,m)$.
+\end{lemma}
+\begin{proof}
+Bounded iteration of a primitive-recursive function is
+primitive recursive. The second assertion is induction on the
+depth, using monotonicity of $P$.
+\end{proof}
+
+\subsection{The energy rate}\label{er:sec:construction}
+
+\begin{construction}[Grid $\mathcal G(k;N,Q)$]\label{er:con:grid}
+Fix $k\ge3$, a grid radius $N\ge1$ and a layer count $Q\ge1$.
+\begin{enumerate}
+\item \emph{Distinguished pair.} Let $S=(S_0,S_1)$ be the
+clamped pair obtained from $(A^-,A^+)$ (A\ref{er:A:F16}), using
+the stops of (A\ref{er:A:G5stops}) on the cap interval $[0,1]$.
+\item \emph{Ladder.} Put $\cN_0=\{S_0,S_1\}$ and
+$\cE_0=\emptyset$. For $t=1,\dots,Q$ choose finitely many
+\emph{input pairs} $X\in\cN_{t-1}\times\cN_{t-1}$, compute
+$\cR(X)=(\cR_1X,\cR_2X)$, and let $\cN_t$ be $\cN_{t-1}$
+together with all outputs. Let $\cE_t\supseteq\cE_{t-1}$
+consist of $\cE_{t-1}$ together with edges of two kinds:
+(i) \emph{output edges} $(\cR_1X,\cR_2X)$ for an input pair $X$
+of layer $t$; (ii) \emph{column edges} $(\cR_iX,\cR_iY)$,
+$i=1,2$, for input pairs $X=(x_1,x_2)$, $Y=(y_1,y_2)$ of layer
+$t$ with $(x_1,y_1),(x_2,y_2)\in\cE_{t-1}$. Layer~1 processes
+only $X=S$.
+\item \emph{Path.} Choose nodes $x_{-N},\dots,x_{N+1}\in\cN_Q$
+with $(x_i,x_{i+1})\in\cE_Q$ for all $i$.
+\item \emph{Interior interval.} Slice every $x_i$ to
+$[1/4,3/4]$: slice at temperature $1/4$ and keep the upper
+piece, then slice at $3/4$ and keep the lower piece. Put
+$W_{i,1-i}=x_i$ after slicing.
+\item \emph{Meets and joins.} For $i+j\le0$ let $W_{ij}$ be the
+lower output of the comparator on $(W_{i,j+1},W_{i+1,j})$. For
+$i+j\ge2$ let $W_{ij}$ be the higher output of the comparator on
+$(W_{i-1,j},W_{i,j-1})$. Use the ordinary comparator and proceed
+line by line away from $i+j=1$. Retain $-N\le i,j\le N$.
+\end{enumerate}
+\end{construction}
+
+\begin{remark}\label{er:rem:instances}
+The finite path of Proposition~\ref{prop:path} is an instance of
+steps~1--3. Its right extension is $(w^t_j,y^t_j)=\cR(x_j,y^{t-1}_j)$
+with $y^0=x$. Its column edges are $(w^t_j,w^t_{j+1})$ and
+$(y^t_j,y^t_{j+1})$, over the old edges $(x_j,x_{j+1})$ and
+$(y^{t-1}_j,y^{t-1}_{j+1})$. Its output edges are $(w^t_j,y^t_j)$.
+The left extension is the mirror image. The number of layers is
+at most $Q_0=1+N(m+2)$ in the notation of that proposition.
+Step~4 is the slicing of \cite[Section~G6, p.~170]{Adelic},
+which Proposition~\ref{prop:central} also uses for the energy.
+Step~5 is the recursion of \cite[proof of Theorem~G.9]{Adelic}
+and of Proposition~\ref{prop:fullgrid}. The line-1 positions
+$-N,\dots,N+1$ suffice: a node $W_{ij}$ with $i+j\le0$ depends
+on line-1 positions in $[i,1-j]$, and one with $i+j\ge1$ on
+positions in $[1-j,i]$. Both ranges lie in $[-N,N+1]$.
+\end{remark}
+
+All objects are well defined at each fixed $k$ and are
+independent of any ultrafilter. All pairs that occur have
+Lipschitz orbits: clamped outputs by (A\ref{er:A:G5stops});
+heated base values by (A\ref{er:A:G6}) and (A\ref{er:A:C25});
+comparator outputs by the triangular speed estimates of
+\cite[Section~G2, ``Shears and comparison'', p.~162]{Adelic},
+since only finiteness is needed at fixed $k$; slices by
+(A\ref{er:A:G1}). So $H$ is defined on every edge.
+
+\begin{theorem}[Energy rate]\label{er:thm:main}
+There is an absolute integer $k_\Theta\ge3$ with
+the following property. Let $N,Q\ge1$, let $k\ge k_\Theta$, and
+let $\mathcal G(k;N,Q)$ be any output of
+Construction~\ref{er:con:grid}. Then every antidiagonal edge
+$(W_{i-1,j+1},W_{ij})$ of $\mathcal G(k;N,Q)$ satisfies
+\[
+ h(W_{i-1,j+1},W_{ij})\ \le\ 300\cdot4^{N}\cdot6^{Q}\cdot(\log k)^{-3/5}.
+\]
+Consequently, for every integer $m\ge1$, $h\le1/m$ on all these
+edges for all
+\[
+ k\ \ge\ k_0(N,Q,m):=\max\bigl\{k_\Theta,\ 3^{X^2}\bigr\},\qquad
+ X=300\,m\,4^N6^Q .
+\]
+\end{theorem}
+
+The integer $k_\Theta$ is the threshold of
+Lemma~\ref{er:lem:theta}. It does not depend on $N$, $Q$, $m$,
+the path parameters or the format. It exists by
+Lemma~\ref{rd:lem:transfer}; its value is not computed
+(Remark~\ref{er:cl:eff}).
+
+\begin{corollary}[Primitive-recursive form]\label{er:cor:pr}
+Use the path of Proposition~\ref{prop:path} with $N_p$ extension
+steps on each side, tolerance $\epsilon_0$ and an integer bound
+$B_0$. Then $Q\le Q_0=1+N_p(m_p+2)$ with
+$m_p=\lceil4(N_p+1)B_0/\epsilon_0\rceil$, and
+Theorem~\ref{er:thm:main} gives $h\le1/m$ on every antidiagonal
+edge for all $k\ge\max\{k_\Theta,3^{X^2}\}$ with
+$X=300\,m\,4^N6^{Q_0}$. This threshold is an elementary function
+of $(N,N_p,m,\lceil1/\epsilon_0\rceil)$ and the absolute
+integers $k_\Theta,B_0$. In particular it is bounded by a
+primitive-recursive function of $(N,m,\lceil1/\epsilon_0\rceil)$
+whenever $N_p$ is, for instance $N_p\le8N+8$ as in
+Proposition~\ref{prop:fullgrid}.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{er:thm:main} holds for every layer count
+$Q\le Q_0$, since the bound is increasing in $Q$.
+\end{proof}
+
+The energy bound does not use the distinguished-position tests
+of Proposition~\ref{prop:path} (conditions~1 and~3). It holds
+for every ladder with at most $Q$ layers, and $B_0$ enters only
+through $Q_0$.
+
+\begin{lemma}[Fixed-precision theta input]\label{er:lem:theta}
+Write $S'$ for the heated base value of $S$ before
+clamping, $\mu'=d(S',S)$, $\mu=d(\cR(S),S)$ and
+$\beta=d(S_0,S_1)$. There is an absolute integer $k_\Theta\ge3$
+such that for all $k\ge k_\Theta$:
+\[
+ (\Theta1)\ \mu'\le\sqrt r,\qquad
+ (\Theta2)\ J(F_{S,t_0})\le r/t_0,\qquad
+ (\Theta3)\ \mu\le\sqrt r,\qquad
+ (\Theta4)\ \beta\le3\sqrt r .
+\]
+\end{lemma}
+\begin{proof}
+Put $f_1=\mu'/\sqrt r$, $f_2=t_0J(F_{S,t_0})/r$,
+$f_3=\mu/\sqrt r$ and $f_4=d(A^-,A^+)/\sqrt r$. These are
+functions of $k$ alone. By (A\ref{er:A:F16}) and (RC),
+$f_1,f_2,f_3\to0$ along every nonprincipal ultrafilter; note
+$t_0=kr^{3/5}=o(kr)$, as Theorem~F.16 requires. By
+(A\ref{er:A:F14}), $d(A^\pm,m^{\otimes2})^2/r\to1$, so
+$\lim_{\U}f_4\le2$ along every nonprincipal ultrafilter.
+Lemma~\ref{rd:lem:transfer} with $\epsilon=1$ for $f_1,f_2,f_3$
+and with bound $3$ for $f_4$ gives one $k_\Theta$ for all four.
+Finally $S_0,S_1$ are the clamps of $A^-,A^+$ and clamping is
+nonexpansive (A\ref{er:A:G5stops}), so
+$\beta\le d(A^-,A^+)\le3\sqrt r$.
+\end{proof}
+
+\begin{remark}[The value of $k_\Theta$]\label{er:cl:eff}
+Lemma~\ref{er:lem:theta} uses transfer only at the fixed
+precisions $1$ and $3$, so $k_\Theta$ is one absolute integer
+(Remark~\ref{rd:rem:effective}). It is not computed. An explicit
+value would need: for ($\Theta1$), ($\Theta2$) numerical
+constants in Theorem~\ref{ch:thm:core} at one fixed cusp height,
+with which Proposition~\ref{prop:thetastart} gives both bounds;
+for ($\Theta3$) the explicit clamp bound of
+Theorem~\ref{ce:thm:K} together with ($\Theta1$); for
+($\Theta4$) an explicit form of \cite[Corollary~F.13, p.~146]{Adelic}
+(``distance from the ordinary step is at most $T\sqrt r+O(1)$'')
+with its $O(1)$ made explicit. Only the existence of $k_\Theta$
+is used in this paper.
+\end{remark}
+
+\begin{lemma}[Homogeneity]\label{er:lem:homog}
+For a pair $X$ with Lipschitz $\mathrm{SU}(1,1)$ orbit,
+$J(F_X)=\kappa H(X)$ with $\kappa=A_Y/4=\pi$. For two such
+pairs, $d_2(F_X,F_{X'})^2=A_Y\,d(X,X')^2$.
+\end{lemma}
+\begin{proof}
+By definition $H(X)=M_X(1,1)$, the density of
+\cite[Section~C11]{Adelic} at $X$ with derivatives $L(1),L(i)$
+(p.~161). In the disk model $\exp(sL(1))\cdot0=\tanh s$ and
+$\exp(sL(i))\cdot0=\ii\tanh s$. So along the Euclidean
+coordinate vectors $\partial_x,\partial_y$ at $0$, the left
+derivatives of a local section $g$ with $g(0)=1$ are $L(1)$ and
+$L(i)$ modulo the stabilizer. The stabilizer acts by phases,
+which fix the pair (p.~161). Its generator therefore has zero
+speed and drops out of the alternating form
+(A\ref{er:A:C27}). The identification ``at $0$ the derivatives
+in these coordinates are precisely $L(1),L(i)$'' is also stated
+in \cite[proof of Lemma~G.1, p.~161]{Adelic}.
+
+The hyperbolic metric at $0$ is $2|dz|$, with oriented
+orthonormal frame $(\frac12\partial_x,\frac12\partial_y)$. By
+(A\ref{er:A:C27}) and homogeneity of the quadratic form, the
+energy density of $F_X$ at $0$ is $\frac14M_X(1,1)=H(X)/4$. The
+group acts by isometries of the disk and $F_X$ is equivariant,
+so the density is constant. Integrating over $Y_3$ gives
+$J(F_X)=A_YH(X)/4$. For the second assertion,
+$d(F_X(q),F_{X'}(q))=d(X,X')$ for every $q$, since the action is
+isometric. Integrate over $Y_3$.
+\end{proof}
+
+Only $\kappa>0$ matters below. Another normalization of $J$
+would change the constants $1/\pi$ and $2$ of
+Lemma~\ref{er:lem:output}, and those of
+Theorem~\ref{er:thm:main}, by a fixed factor. The proof of
+Lemma~\ref{lem:heatcost} uses the same factor four.
+
+\begin{lemma}[Energy after heating]\label{er:lem:evi}
+Let $X$ be a clamped pair with heated base value $X'$, so that
+$F_{X,t_0}=F_{X'}$. For every field $G$ of finite relaxed
+energy, $J(F_{X,t_0})\le J(G)+d_2(F_X,G)^2/(2t_0)$.
+Consequently
+\[
+ H(X')\le \frac{4}{A_Y}J(F_{S,t_0})+\frac{2\,d(X,S')^2}{t_0}.
+\]
+\end{lemma}
+\begin{proof}
+By (C4) of (A\ref{er:A:C22}) with $s=0$, $t=t_0$, and since the
+energy is nonincreasing,
+$t_0J(F_{X,t_0})\le\int_0^{t_0}J(F_{X,\rho})\,\dd\rho
+\le\frac12d_2(F_X,G)^2+t_0J(G)$. Take $G=F_{S,t_0}=F_{S'}$. Its
+energy is finite, since it is at most $J(F_S)$. The flow of a
+homogeneous field is homogeneous (A\ref{er:A:C25}), and its base
+value is the heated base value (A\ref{er:A:G6}). By
+Lemma~\ref{er:lem:homog}, $d_2(F_X,F_{S'})^2=A_Yd(X,S')^2$ and
+$H(X')=J(F_{X'})/\kappa$ with $\kappa=A_Y/4$. Divide by $\kappa$.
+\end{proof}
+
+\begin{lemma}[Dilation speed of the stops]\label{er:lem:stops}
+$p(L)\le2/\sqrt k$ and $p(U)\le2/\sqrt k$.
+\end{lemma}
+\begin{proof}
+\emph{Dilation of the marker.} Let $a$ be a localized Maxwell
+state of real dimension $m$ with cap width $T$. Put
+$z=2\sinh t$. The shear
+$\sigma=\left(\begin{smallmatrix}1&0\\ z&1\end{smallmatrix}\right)$
+has singular values $e^{\pm t}$, because
+$\operatorname{tr}\sigma\sigma^{\mathsf T}=2+z^2=2\cosh2t$ and
+$\det\sigma=1$. Write
+$\sigma=U_1\operatorname{diag}(e^t,e^{-t})V_1^{\mathsf T}$ with
+$U_1,V_1\in\mathrm O(2)$ acting by mixing the two copies. By
+(A\ref{er:A:Maxwell}) the product $a\otimes a$ is fixed by
+$V_1^{\mathsf T}$ and by $U_1^{-1}$, and by (A\ref{er:A:lin})
+these act isometrically. With the product distance on pairs,
+\[
+ d(\sigma(a\otimes a),a\otimes a)^2=d(g_ta\otimes g_{-t}a,a\otimes a)^2
+ =d(g_ta,a)^2+d(g_{-t}a,a)^2\ \ge\ d(g_ta,a)^2 .
+\]
+By (A\ref{er:A:E12}) the left side is at most
+$mT^2\log(1+4\sinh^2t)$, and
+$1+4\sinh^2t=e^{2t}+e^{-2t}-1\le e^{2|t|}$, so
+$d(g_ta,a)^2\le2mT^2|t|$. For the complex marker on $[0,1]$,
+$m=2$ and $T=1$. Hence $d(m,g_km)\le2\sqrt k$.
+
+\emph{The barycenter.} By (A\ref{er:A:lin}), $g_h$ is an isometry,
+so it maps barycenters to barycenters, and $g_hL$ is the
+barycenter of $g_sm$ for $s$ uniform on $[Ck+h,(C+1)k+h]$. For
+$0<h\le k$ couple the two uniform laws by $s\mapsto s$ on the
+overlap and $s\mapsto s+k$ on $[Ck,Ck+h)$. Mass $h/k$ moves,
+each point by $d(g_sm,g_{s+k}m)=d(m,g_km)\le2\sqrt k$. Hence
+$W_1\le 2h/\sqrt k$, and by \cite[Theorem~6.3]{Sturm},
+$d(L,g_hL)\le2h/\sqrt k$. Since $d(g_sL,g_{s'}L)=d(L,g_{s'-s}L)$,
+the orbit is $2/\sqrt k$-Lipschitz and $p(L)\le2/\sqrt k$. The
+reflected interval gives the same bound for $U$. The stops are
+Maxwell, since the barycenter of a measure supported in a closed
+convex set lies in that set; they are localized by
+(A\ref{er:A:G5stops}). So the diagonal formula
+(A\ref{er:A:diag}) applies to them.
+\end{proof}
+
+\begin{lemma}[Clamp increment]\label{er:lem:clamp}
+For a pair $(x,y)$ with Lipschitz orbit,
+$H(\cl x,\cl y)\le H(x,y)+16/k$, where $\cl$ is the clamp of
+(A\ref{er:A:G5stops}).
+\end{lemma}
+\begin{proof}
+Compare $(x,y)$ in parallel with $(L,L)$: the comparator is
+applied to $(x,L)$ and to $(y,L)$. By (A\ref{er:A:G1}) and
+$H\ge0$, the pair of higher outputs has $H\le H(x,y)+H(L,L)$.
+Comparing next with $(U,U)$ and keeping lower outputs adds at
+most $H(U,U)$. By (A\ref{er:A:diag}) and
+Lemma~\ref{er:lem:stops}, $H(L,L)+H(U,U)=2p(L)^2+2p(U)^2\le16/k$.
+\end{proof}
+
+\begin{lemma}[Distance recursion]\label{er:lem:dist}
+Every $x\in\cN_t$ satisfies $\max\{d(x,S_0),d(x,S_1)\}\le B_t$,
+where $B_0=\beta$ and $B_t=\sqrt2B_{t-1}+\mu+\beta$. For
+$k\ge k_\Theta$ this gives $B_t\le13\cdot2^{t/2}\sqrt r$.
+\end{lemma}
+\begin{proof}
+The case $t=0$ is immediate. A new node at layer $t$ is $\cR_iX$
+with $X=(x_1,x_2)\in\cN_{t-1}^2$. The map $\cR$ is nonexpansive
+on pairs, because heating is (A\ref{er:A:G6}) and clamping is
+(A\ref{er:A:G5stops}). Hence
+\[
+ d(\cR_iX,S_{i-1})\le d(\cR X,\cR S)+d(\cR S,S)\le d(X,S)+\mu
+ \le\sqrt{d(x_1,S_0)^2+d(x_2,S_1)^2}+\mu\le\sqrt2B_{t-1}+\mu .
+\]
+Adding $\beta$ bounds the distance to the other node of $S$.
+Solving the recursion,
+$B_t=2^{t/2}\beta+(\mu+\beta)\frac{2^{t/2}-1}{\sqrt2-1}
+\le2^{t/2}\bigl(\beta+(1+\sqrt2)(\mu+\beta)\bigr)$, and by
+Lemma~\ref{er:lem:theta},
+$\beta+(1+\sqrt2)(\mu+\beta)\le(3+4(1+\sqrt2))\sqrt r<13\sqrt r$.
+\end{proof}
+
+\begin{lemma}[Output edges]\label{er:lem:output}
+Let $k\ge k_\Theta$ and $1\le t\le Q$. For an input pair $X$ of
+layer $t$,
+\[
+ h(\cR_1X,\cR_2X)\le\Bigl(\frac1\pi+400\cdot2^Q\Bigr)r^{-3/5}+\frac{16}{r}
+ \le 410\cdot2^Q\,r^{-3/5}.
+\]
+\end{lemma}
+\begin{proof}
+Since $X\in\cN_{t-1}^2$, Lemma~\ref{er:lem:dist} gives
+$d(X,S)\le\sqrt2B_{t-1}\le 13\sqrt2\cdot2^{(Q-1)/2}\sqrt r$. With
+($\Theta1$),
+$d(X,S')\le d(X,S)+\mu'\le(13\sqrt2\cdot2^{(Q-1)/2}+1)\sqrt r
+\le20\cdot2^{(Q-1)/2}\sqrt r$, so $d(X,S')^2\le200\cdot2^Qr$.
+Lemma~\ref{er:lem:evi}, ($\Theta2$) and $A_Y=4\pi$ give
+$H(X')\le\frac1\pi\cdot\frac{r}{t_0}+\frac{400\cdot2^Qr}{t_0}$.
+The output pair is the clamp of $X'$, so by
+Lemma~\ref{er:lem:clamp}, $H(\cR X)\le H(X')+16/k$. Multiply by
+$k/r$ and use $k/t_0=r^{-3/5}$. The second inequality uses $r\ge1$
+and $Q\ge1$.
+\end{proof}
+
+\begin{lemma}[Column edges]\label{er:lem:columns}
+For input pairs $X=(x_1,x_2)$ and $Y=(y_1,y_2)$,
+\[
+ h(\cR_1X,\cR_1Y)+h(\cR_2X,\cR_2Y)\le h(x_1,y_1)+h(x_2,y_2)+\frac{32}{r}.
+\]
+\end{lemma}
+\begin{proof}
+Arrange $X,Y$ as the rows of a $2\times2$ array. By
+(A\ref{er:A:G6}), heating both rows does not increase the sum of
+the $H$ values of the columns. Clamping each column adds at most
+$16/k$ (Lemma~\ref{er:lem:clamp}). Multiply by $k/r$.
+\end{proof}
+
+\begin{lemma}[Ladder energy]\label{er:lem:ladder}
+Suppose every output edge has $h\le z$ and every pair of column
+edges obeys Lemma~\ref{er:lem:columns} with additive constant
+$z_0\le z$. Then every edge in $\cE_t$ has $h\le3^{t-1}z$ for
+$t\ge1$.
+\end{lemma}
+\begin{proof}
+Put $e_t=3^{t-1}z$. We show by induction on $t$ that every edge
+in $\cE_t$ has $h\le e_t$. Layer~1 creates only the output edge
+$\cR(S)$, so its edges have $h\le z=e_1$. Let $t\ge2$ and assume
+the bound for $\cE_{t-1}$. A new output edge has $h\le z\le e_t$.
+A new column edge has
+$h\le h(x_1,y_1)+h(x_2,y_2)+z_0\le2e_{t-1}+z
+=2\cdot3^{t-2}z+z\le3^{t-1}z=e_t$, since $z_0\le z$ and
+$1\le3^{t-2}$. Edges of $\cE_t$ already in $\cE_{t-1}$ have
+$h\le e_{t-1}\le e_t$.
+\end{proof}
+
+\begin{remark}[Layered hypotheses]\label{er:rem:layered}
+The output bound of Lemma~\ref{er:lem:output} depends on
+$d(X,S)$, and outputs of distant inputs have no comparable
+bound. The hypotheses of Lemma~\ref{er:lem:ladder} are therefore
+imposed only on inputs in $\cN_{t-1}$, as in
+Proposition~\ref{prop:path}, where the comparisons are
+``required only on the nodes used in the proof''.
+\end{remark}
+
+\begin{lemma}[Slicing]\label{er:lem:slice}
+Slicing both nodes of a pair to $[1/4,3/4]$ does not increase
+$H$.
+\end{lemma}
+\begin{proof}
+Apply (A\ref{er:A:G1}) twice and use $H\ge0$ on the discarded
+pieces.
+\end{proof}
+
+\begin{lemma}[Grid recursion]\label{er:lem:grid}
+Let $E_s$ be the maximum of $H$ over the antidiagonal edges on
+the line $i+j=s$. Then $E_{s-1}\le2E_s$ for $s\le1$ and
+$E_{s+1}\le2E_s$ for $s\ge1$.
+\end{lemma}
+\begin{proof}
+Take $s\le1$ and consecutive nodes $a=W_{i,j+1}$, $b=W_{i+1,j}$,
+$c=W_{i+2,j-1}$ on line $s$. The consecutive nodes $W_{ij}$ and
+$W_{i+1,j-1}$ on line $s-1$ are the lower outputs of the
+comparator on $(a,b)$ and on $(b,c)$. This is the parallel
+comparison of the two pairs $(a,b)$ and $(b,c)$, entry by entry.
+By (A\ref{er:A:G1}) and $H\ge0$,
+$H(W_{ij},W_{i+1,j-1})\le H(a,b)+H(b,c)\le2E_s$. All three edges
+are oriented towards increasing $i$. Joins are treated in the
+same way with higher outputs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{er:thm:main}]
+Let $k\ge k_\Theta$. By Lemmas~\ref{er:lem:output}
+and~\ref{er:lem:columns}, the hypotheses of
+Lemma~\ref{er:lem:ladder} hold with $z=410\cdot2^Qr^{-3/5}$ and
+$z_0=32/r\le32r^{-3/5}\le z$. The path edges lie in $\cE_Q$, so
+they have
+$h\le3^{Q-1}\cdot410\cdot2^Qr^{-3/5}\le137\cdot6^Qr^{-3/5}$.
+Slicing does not increase this (Lemma~\ref{er:lem:slice}), so
+the line $i+j=1$ has $\max h\le137\cdot6^Qr^{-3/5}$. Within
+$-N\le i,j\le N$ the lines run from $i+j=-2N$ to $2N$; they are
+reached from line~1 in at most $2N+1$ steps downward and $2N-1$
+steps upward. Lemma~\ref{er:lem:grid} gives
+$\max h\le2^{2N+1}\cdot137\cdot6^Qr^{-3/5}\le300\cdot4^N6^Qr^{-3/5}$.
+For the second assertion, $300\cdot4^N6^Qr^{-3/5}\le1/m$ once
+$r\ge X^{5/3}$, and $k\ge3^{X^2}$ gives
+$r\ge X^2\log3\ge X^{5/3}$.
+\end{proof}
+
+\subsection{The quantitative sweep}\label{go:sec:sweep}
+
+\begin{definition}\label{go:def:adm}
+A node is \emph{admissible} on $I\in\{[0,1],[1/4,3/4]\}$ if it
+is $S_0$, $S_1$ or an output of $\cR$ with the fixed stops, or
+the slice of such a node to $I_0=[1/4,3/4]$. It is
+\emph{derived} if it arises from admissible nodes by at most six
+of the following operations: averaging dilates $g_s$ over
+$s\in[0,k]$; the ordinary or normalized comparator with another
+derived node; slicing at a temperature in $[0,1]$; a central
+shift by at most $1/8$.
+\end{definition}
+
+The following constants are absolute. For (BK1)--(BK3) we
+use (RC), item~3, proved using the uniform tail estimates (T)
+of Section~\ref{rd:sec:scale}. The constant in (BK4) is from
+a non-asymptotic result. None is computed here.
+\begin{enumerate}
+\item[(BK1)] \emph{Localization} $(M_{\rm loc},c_{\rm loc},D_{\rm loc})$,
+with $M_{\rm loc}\ge0$ and $c_{\rm loc},D_{\rm loc}>0$. Every
+derived node $x$ on its interval satisfies, for
+$n\ge D_{\rm loc}k$,
+$d(x,\rho_nx)+|\ell(x)-\ell(\rho_nx)|\le M_{\rm loc}e^{-c_{\rm loc}n}$.
+Basis: clamp outputs are uniformly localized at scale $k$
+(B\ref{go:B:G5}); tails pass through comparators
+(B\ref{go:B:E9}) and slices (B\ref{go:B:E8slice}); dilation by
+$e^s$, $|s|\le k$, preserves uniform localization at scale $k$
+by (RC), item~3. The restrictions and lengths converge
+exponentially (B\ref{go:B:E1loc}). A bounded number of
+operations changes the constants by a bounded amount.
+\item[(BK2)] \emph{Profile} $\Cp$. For the real marker $m$ on
+$[0,1]$ and all real $t$, $d(g_tm,p_{\lfloor t/\log2\rfloor})\le\Cp$
+(B\ref{go:B:E8prof}).
+\item[(BK3)] \emph{Distance to the step} $\Cd$. Every derived
+node $x$ on an interval $J$ satisfies $d(x,p^J)\le\Cd\sqrt k$,
+where $p^J$ is the step on $J$ (B\ref{go:B:E1loc}, with tails at
+thresholds $\pm D_{\rm loc}k$).
+\item[(BK4)] $\GG$, the constant of Lemma~G.2 (B\ref{go:B:G2}).
+\end{enumerate}
+
+\begin{remark}[Dependence on $N$]\label{go:rem:Ndep}
+Every node of the path is a clamp output or $S_0,S_1$, so its
+localization data are those of the clamp, independent of the
+number of layers: the clamp resets localization (B\ref{go:B:G5}).
+The degradation of tail constants per comparator layer concerns
+the grid comparators of Lemma~\ref{lem:activecost}. It is treated in
+Lemma~\ref{go:lem:layerloc} and Theorem~\ref{go:thm:gridsweep}, and
+is not used in the order, sign or purity clauses. There $C_2$ is needed
+only for path edges and their slices, at most six operations from
+clamp outputs. Hence $C_2$ is absolute. A primitive-recursive
+dependence $C_2=C_2(Q_0)$ would also suffice, since in
+Proposition~\ref{prop:path} the quantities $Q_0$, $B$ and $C_2$
+are fixed before the threshold on $r$.
+\end{remark}
+
+\begin{theorem}[Quantitative sweep]\label{go:thm:sweep}
+There are absolute constants $C_2$ and $k_2$, with $C_2$ the
+explicit expression \eqref{go:eq:C2}, built by sums, products and
+square roots, in the absolute constants
+$\GG,\Cp,\Cd,D_{\rm loc}$, with the following property. Let
+$k\ge k_2$, $I\in\{[0,1],I_0\}$ and $0\le s\le1/8$. Let
+$(a,b),(a',b')$ be pairs of admissible nodes on $I$ with
+Lipschitz orbits and $d(a,b),d(a',b')\le\sqrt k/2$. Then
+\[
+ |p_s(a,a')-p_s(b,b')|\le C_2\Bigl(h(a,b)+h(a',b')+\frac1r
+   +\frac{\hd(a,b)+\hd(a',b')}{\sqrt r}\Bigr),
+\]
+and the same bound holds for each of the two directed defects
+separately.
+\end{theorem}
+
+\begin{lemma}[Dilation speeds]\label{go:lem:speed}
+For a node $a$ with cap width $T$,
+$d(g_ta,a)^2\le2T^2\log(1+4\sinh^2t)$. Hence $p(a)^2\le8T^2$,
+$d(g_ta,a)^2\le4T^2|t|$, and the dilate average
+$\tilde a=\operatorname{bar}_{s\sim U[0,k]}g_sa$ has
+$p(\tilde a)\le2T/\sqrt k$ and $d(\tilde a,a)\le2T\sqrt k$.
+\end{lemma}
+\begin{proof}
+The first bound is the singular value argument in the proof of
+Lemma~\ref{er:lem:stops} with real dimension $2$. As $t\to0$,
+$\log(1+4\sinh^2t)\sim4t^2$, giving $p(a)^2\le8T^2$. Using
+$1+4\sinh^2t\le e^{2|t|}$ gives the linear bound. The coupling
+argument of Lemma~\ref{er:lem:stops} with $d(a,g_ka)\le2T\sqrt k$
+bounds $p(\tilde a)$. Finally
+$d(\tilde a,a)\le\sup_{s\le k}d(g_sa,a)\le2T\sqrt k$ by Jensen's
+inequality.
+\end{proof}
+
+\begin{lemma}[Reduction to separate shears]\label{go:lem:reduce}
+Let $(a,b)$ be derived nodes on $J$ with Lipschitz orbit. Let
+$\tilde a,\tilde b$ be their dilate averages and $(\tilde a,b_\pm)$
+the outputs of Lemma~G.2 for $(\tilde a,\tilde b)$. Then
+$\ell(\tilde a)-\ell(b_-)+\ell(\tilde a)-\ell(b_+)=\ell(a)-\ell(b)$,
+$d(\tilde a,b_-)^2+d(\tilde a,b_+)^2\le d(a,b)^2$, and with
+$U:=\GG(H(a,b)+4T^2/k)$ each output pair $(a_1,b_1)$ satisfies
+\[
+ X(a_1,b_1)+Y(a_1,b_1)\le U,\qquad \min\{X(b_1,a_1),Y(b_1,a_1)\}\le U .
+\]
+\end{lemma}
+\begin{proof}
+Lengths: $\ell(g_sx)=\ell(x)-2Ts$ for both nodes by (E1)
+(B\ref{go:B:E1}), and length is preserved in the mean by
+barycenters of uniformly localized data \cite[Section~E1,
+p.~115]{Adelic}, so $\ell(\tilde a)-\ell(\tilde b)=\ell(a)-\ell(b)$.
+By (D5) and (E1) the two normalizing dilations cancel, so
+$\ell(b_-)+\ell(b_+)=\ell(\tilde a)+\ell(\tilde b)$. Distances:
+coupling identically, $d(\tilde a,\tilde b)\le d(a,b)$. The
+normalized comparator returns $(\tilde a,\tilde a)$ on
+$(\tilde a,\tilde a)$ and is nonexpansive (B\ref{go:B:normcomp});
+comparing the second entries $(\tilde b,\tilde a)$ with
+$(\tilde a,\tilde a)$ gives the distance bound. Energy:
+$H(g_sa,g_sb)=H(a,b)$ since a common scalar commutes with the
+group, and Jensen's inequality (B\ref{go:B:G1conv}) gives
+$H(\tilde a,\tilde b)\le H(a,b)$. Apply (B\ref{go:B:G2}) with
+$p_0^2=4T^2/k$ (Lemma~\ref{go:lem:speed}).
+\end{proof}
+
+\paragraph{The test node.}\label{go:sec:testnode}
+Fix a derived pair on an interval $J$ of width $T_J\in[1/4,1]$.
+The marker $m_J$ is the complex marker $m\otimes m$ on $[0,1]$,
+and on a sliced or shifted interval the same slices and shifts
+applied to $m\otimes m$. By (B\ref{go:B:E8slice}), slicing
+commutes with $g_t$, is nonexpansive and maps steps to steps.
+With (B\ref{go:B:B12}) this gives
+\begin{equation}\label{go:eq:prof}
+ d(g_tm_J,p^J_t)\le\sqrt2\,\Cp\qquad\text{for all real }t,
+\end{equation}
+with $p^J_t$ the step on $J$ with threshold $t/\log2$ on both
+real wires. Fix $A:=D_{\rm loc}\log2+2$ and the probability
+measure $\mu=(\mathbf 1_{[-A,A]}dv+\delta_{-A}+\delta_A)/(2A+2)$.
+Put $f=\operatorname{bar}_{v\sim\mu}g_{kv}m_J$. Let $\cM$ be the
+closed convex set of Maxwell states of the given type on $J$
+(B\ref{go:B:Dorder}, A\ref{er:A:Maxwell}); it contains $f$ and
+is invariant under $g_t$. Let $w$ minimize
+\[
+ \Phi(v)=p(v)^2+k^{-2}d(v,f)^2\qquad\text{over }v\in\cM,
+\]
+where $p(v)^2=\sup_{j\ge0}d(v,g_{2^{-j}}v)^2/4^{-j}$. The
+functional is a supremum of convex lower semicontinuous
+functions plus a strongly convex term, so $w$ exists and is
+unique. Since $w\in\cM$ and $p(w)<\infty$, the orbit of $(w,w)$
+is Lipschitz by the diagonal formula (A\ref{er:A:diag}). By
+isometry, $w_s=g_sw$ minimizes the same functional with $g_sf$
+in place of $f$.
+
+\begin{lemma}[First property of the test node]\label{go:lem:prop1}
+Put $c_V=4(A+2)$ and $C_w=\sqrt{c_V}+2\sqrt A+\Cd+6$. Then
+$\Phi(w)\le c_V/k$ and $d(w,f)\le\sqrt{c_Vk}$. If
+$d(a,b)\le\sqrt k$ and $(a_1,b_1)$ is an output pair of
+Lemma~\ref{go:lem:reduce}, then $d(w_s,a_1),d(w_s,b_1)\le C_w\sqrt k$
+for $0\le s\le k$. For $0<t\le1$ and $u'\in\cM$ with
+$d(u',w_s)\le tC_w\sqrt k$,
+\[
+ p(u')^2\ge p(w_s)^2-c_1t/k,\qquad c_1=2C_w\sqrt{c_V}+C_w^2 .
+\]
+\end{lemma}
+\begin{proof}
+Competitor: the dilate average $\tilde m$ of $m_J$ over $[0,k]$
+lies in $\cM$, has $p(\tilde m)^2\le4/k$
+(Lemma~\ref{go:lem:speed}), and
+$d(\tilde m,f)\le\sup d(g_sm_J,g_{kv}m_J)\le2\sqrt{(A+1)k}$ by
+Sturm's contraction and Lemma~\ref{go:lem:speed}. So
+$\Phi(w)\le4/k+4(A+1)/k=c_V/k$. Distances:
+$d(w_s,\tilde a)\le d(w_s,g_sf)+d(g_sf,g_sm_J)+d(g_sm_J,m_J)
++d(m_J,a)+d(a,\tilde a)$, with $d(f,m_J)\le2\sqrt{Ak}$,
+$d(g_sm_J,m_J)\le2\sqrt k$,
+$d(m_J,a)\le d(m_J,p^J)+d(p^J,a)\le(\Cd+1)\sqrt k$ for
+$k\ge2\Cp^2$ (by \eqref{go:eq:prof} and (BK3)), and
+$d(a,\tilde a)\le2\sqrt k$. This gives $C_w-1$ for
+$d(w_s,\tilde a)$. Add $d(\tilde a,b_\pm)\le d(a,b)\le\sqrt k$ for
+the outputs. Perturbation: by minimality,
+$p(u')^2\ge p(w_s)^2-k^{-2}[d(u',g_sf)^2-d(w_s,g_sf)^2]$, and with
+$\delta=d(u',w_s)$ the bracket is at most
+$2d(w,f)\delta+\delta^2\le2\sqrt{c_Vk}\,tC_w\sqrt k+t^2C_w^2k$.
+\end{proof}
+
+\begin{lemma}[Barycenter identity]\label{go:lem:bary}
+For $h>0$ let $v_h$ minimize
+$\Phi_h(v)=h^{-2}d(v,g_hv)^2+k^{-2}d(v,f)^2$ over $\cM$. Then
+$v_h$ is the barycenter of $g_hv_h,g_{-h}v_h,f$ with weights
+$1,1,h^2/k^2$. As $h=2^{-j}\to0$, $v_h\to w$.
+\end{lemma}
+\begin{proof}
+Let $\psi(v)=d(v,g_hv_h)^2+d(v,g_{-h}v_h)^2+(h^2/k^2)d(v,f)^2$,
+with unique minimizer $b\in\cM$. Suppose $\psi(b)<\psi(v_h)$ and
+let $v_t$ run along the geodesic from $v_h$ to $b$. Apply
+\eqref{go:eq:4pt} to $x=v_t$, $y=g_hv_h$, $z=g_hv_t$, $w=v_h$:
+$d(v_t,g_hv_t)^2\le d(v_t,g_hv_h)^2+d(v_h,g_hv_t)^2-d(v_h,g_hv_h)^2+2d(v_t,v_h)^2$,
+and $d(v_h,g_hv_t)=d(g_{-h}v_h,v_t)$. Hence
+$h^2\Phi_h(v_t)-h^2\Phi_h(v_h)\le\psi(v_t)-\psi(v_h)+2t^2d(b,v_h)^2
+\le t(\psi(b)-\psi(v_h))+2t^2d(b,v_h)^2<0$ for small $t$, a
+contradiction. For convergence: $\Phi_{h/2}\ge\Phi_h$ by the
+triangle inequality, so the minima increase and are bounded by
+$\Phi(w)$. Strong convexity of the second term gives
+$d(v_h,v_{h'})^2\le k^2|\min\Phi_h-\min\Phi_{h'}|$, so $(v_h)$ is
+Cauchy. Its limit minimizes $\Phi$ by lower semicontinuity, so
+equals $w$.
+\end{proof}
+
+\begin{lemma}[Second property of the test node]\label{go:lem:prop2}
+Let $c_*=-T_J/(2A+2)$ and $C_8=2\sqrt2\,\Cp+1$. For $k\ge k_2$
+(defined in the proof) and derived nodes $a_1,b_1$ on $J$,
+\[
+ \bigl|\langle\overrightarrow{b_1a_1},\overrightarrow{w_0w_k}\rangle
+  -c_*(\ell(a_1)-\ell(b_1))\bigr|\le C_8\bigl(1+d(a_1,b_1)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+\emph{The flat.} Products of digit anchors with independent
+temperatures form a closed convex Euclidean flat $\Pi$ in the
+ambient pad, with $d^2=\sum_j2\log2\,(t_j-t'_j)^2$ over digits
+$j$ and the two real wires. This follows from (B\ref{go:B:D2}),
+since $d(c_t,c_{t'})^2=\log2\,(t-t')^2$ on one digit by (D2), and
+from (B\ref{go:B:B12}). Barycenters of measures on $\Pi$ are
+Euclidean means.
+
+\emph{The flat recursion.} For $h=2^{-j}$ let $\alpha>0$ solve
+$2\cosh\alpha=2+h^2/k^2$, $K_n=\tanh(\alpha/2)e^{-\alpha|n|}$ on
+$\Z$, $\Phi_s=\operatorname{bar}_{v\sim\mu}p^J_{s+kv}\in\Pi$ and
+$P^h_s=\sum_nK_n\Phi_{s+hn}$. Then
+$(2+h^2/k^2)K_n-K_{n-1}-K_{n+1}=(h^2/k^2)\mathbf 1_{n=0}$, so
+$P^h_s$ is the barycenter of $P^h_{s+h},P^h_{s-h},\Phi_s$ with
+weights $1,1,h^2/k^2$. By Lemma~\ref{go:lem:bary}, $g_sv_h$ is
+the barycenter of $g_{s+h}v_h,g_{s-h}v_h,g_sf$ with the same
+weights. Coupling $\mu$ with itself and \eqref{go:eq:prof} give
+$d(\Phi_s,g_sf)\le\sqrt2\Cp$. Let $B=\sup_sd(P^h_s,g_sv_h)$; it
+is finite at fixed $k,h$, since the kernel has exponential tails
+and $d(p^J_s,p^J_{s'})^2\le2T^2(|s-s'|+\log2)$. Sturm's
+contraction gives $(2+h^2/k^2)B\le2B+(h^2/k^2)\sqrt2\Cp$, so
+$B\le\sqrt2\Cp$. As $h\to0$, $P^h_s\to P_s$ in $\Pi$ (the kernel
+tends to the Laplace law of scale $k$; dominated convergence in
+$\ell^2$), and $v_h\to w$. Hence $d(w_s,P_s)\le\sqrt2\Cp$, where
+$P_s$ has temperature $l+T_JF((j\log2-s)/k)$ at digit $j$ and $F$
+is the distribution function of $V+E$, with $V\sim\mu$ and $E$ of
+density $\frac12e^{-|x|}$. For $|x|<A$ one computes
+$F'(x)=1/(2A+2)$, the atoms replacing the missing tails exactly.
+
+\emph{Replacement.} By additivity and \eqref{go:eq:4pt},
+$|\langle\overrightarrow{b_1a_1},\overrightarrow{w_0w_k}\rangle
+-\langle\overrightarrow{b_1a_1},\overrightarrow{P_0P_k}\rangle|
+\le2\sqrt2\Cp\,d(a_1,b_1)$.
+
+\emph{Band.} Let $n=\lfloor(A-1)k/\log2\rfloor\ge D_{\rm loc}k$ and
+$a'=\rho_na_1$, $b'=\rho_nb_1$, extended by anchors. Then
+$|\langle\overrightarrow{b_1a_1},\overrightarrow{P_0P_k}\rangle
+-\langle\overrightarrow{b'a'},\overrightarrow{P_0P_k}\rangle|
+\le2M_{\rm loc}e^{-c_{\rm loc}n}d(P_0,P_k)$, and
+$d(P_0,P_k)^2\le2T_J^2(k+\log2)$ because $0\le F(x)-F(x-1)\le1$
+and $\int(F(x)-F(x-1))dx=1$. Write $a'=\alpha\otimes\tau$,
+$b'=\beta\otimes\tau$ and $P_s=\pi_s\otimes\sigma_s$ (band
+$\otimes$ exterior). By (B\ref{go:B:B12}) the exterior terms
+cancel in the pairing:
+$\langle\overrightarrow{b'a'},\overrightarrow{P_0P_k}\rangle
+=\langle\overrightarrow{\beta\alpha},\overrightarrow{\pi_0\pi_k}\rangle$.
+On the band $x=j\log2/k\in[1-A,A)$, so the temperatures of
+$\pi_k$ and $\pi_0$ differ by $T_J(F(x-1)-F(x))=c_*$, and
+$\pi_k=\pi_0+c_*$ is a central shift. By (D2),
+$d(\pi_0+c_*,\gamma)^2-d(\pi_0,\gamma)^2=2c_*(\ell(\pi_0)-\ell(\gamma))+Lc_*^2$
+for $\gamma=\alpha,\beta$, hence
+$\langle\overrightarrow{\beta\alpha},\overrightarrow{\pi_0\pi_k}\rangle
+=c_*(\ell(\alpha)-\ell(\beta))=c_*(\ell(a')-\ell(b'))$; the
+exterior anchors of $a',b'$ agree, so their pad lengths differ by
+$\ell(\alpha)-\ell(\beta)$. Finally
+$|\ell(a')-\ell(a_1)|+|\ell(b')-\ell(b_1)|\le2M_{\rm loc}e^{-c_{\rm loc}n}$.
+Let $k_2$ be the least integer with $k_2\ge\max\{3,2\Cp^2\}$ and
+$2M_{\rm loc}e^{-c_{\rm loc}D_{\rm loc}k}(T_J\sqrt{2(k+1)}+1)\le1$
+for all $k\ge k_2$. It exists because $c_{\rm loc}D_{\rm loc}>0$.
+Then the two band errors are at most $1$.
+\end{proof}
+
+\begin{lemma}[Raw sweep]\label{go:lem:raw}
+For $k\ge k_2$ and derived nodes $a,b$ on $J$ with Lipschitz orbit
+and $d(a,b)\le\sqrt k$,
+\[
+ |\ell(a)-\ell(b)|\le C_3\bigl(1+kH(a,b)+d(a,b)\bigr),\qquad
+ C_3=8(A+1)\bigl(56\GG+2c_1+2C_8\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Take an output pair $(a_1,b_1)$ of Lemma~\ref{go:lem:reduce} and
+$s\in[0,k]$. Let $x_t$ be the geodesic of pairs from
+$x_0=(w_s,w_s)$ to $(a_1,b_1)$ and $\Delta_t=M_{x_t}-M_{x_0}$.
+Since $X,Y\le U$ at $x_1$, the cross term of the positive form
+$M_{x_1}$ is at most $\sqrt{XY}$, so $M_{x_1}\preceq2U\,I$; by
+convexity (B\ref{go:B:G1conv}), $\Delta_t\preceq2tU\,I$. Since
+$M_{x_0}(1,-1)=0$ by the diagonal formula, $\Delta_t(1,-1)\ge0$.
+Suppose the reversal bound of Lemma~\ref{go:lem:reduce} holds for
+$X$. Let $x'_t$ be $x_t$ with entries exchanged; convexity gives
+$X(x'_t)\le X(x_0)+tU$. The midpoint of $x_t$ and $x'_t$ is a
+diagonal pair $(u,u)$ with $u\in\cM$ and
+$d(u,w_s)\le tC_w\sqrt k$, so by the diagonal formula and
+Lemma~\ref{go:lem:prop1}, $X(u,u)\ge X(x_0)-c_1t/(2k)$. Convexity
+at the midpoint gives $\Delta_t(1,0)\ge-t(U+c_1/k)$. Put
+$Q=2tU\,I-\Delta_t\succeq0$. Then $Q(1,-1)\le4tU$,
+$Q(1,0)\le3tU+c_1t/k$ and
+$Q(0,1)\le2Q(1,0)+2Q(1,-1)\le14tU+2c_1t/k$. As $X=Y$ at $x_0$,
+$|(X-Y)(x_t)|=|Q(0,1)-Q(1,0)|\le t(14U+2c_1/k)$. The case of $Y$
+is symmetric. By (G1) (B\ref{go:B:G3}),
+$|\frac d{ds}[d(w_s,a_1)^2-d(w_s,b_1)^2]|\le14U+2c_1/k$ almost
+everywhere. This function is Lipschitz in $s$, and its change
+over $[0,k]$ is
+$-2\langle\overrightarrow{b_1a_1},\overrightarrow{w_0w_k}\rangle$.
+Hence $|\langle\overrightarrow{b_1a_1},\overrightarrow{w_0w_k}\rangle|\le7kU+c_1$.
+With Lemma~\ref{go:lem:prop2},
+$|c_*||\ell(a_1)-\ell(b_1)|\le7kU+c_1+C_8(1+d(a_1,b_1))$, where
+$kU=\GG(kH(a,b)+4T^2)$. Sum over the two outputs
+(Lemma~\ref{go:lem:reduce}) and use $|c_*|^{-1}\le4(2A+2)$.
+\end{proof}
+
+\begin{lemma}[Shift reduction]\label{go:lem:shift}
+Let $x,y$ be derived nodes with caps $[l,u]$ and $0\le s\le u-l$.
+Let $x'$ be the higher output of $(x-s,c_l)$ and $y'$ the lower
+output of $(y,c_{u-s})$, both slices with caps $[l,u-s]$. Then
+$|D_s(x,y)-D_0(x',y')|\le D(x,x)+D(y,y)\le2T\log2$. If
+$(x,\bar x)$ is a pair and $x',\bar x'$ are obtained by the same
+operation, then $H(x',\bar x')\le H(x,\bar x)$ and
+$d(x',\bar x')\le d(x,\bar x)$.
+\end{lemma}
+\begin{proof}
+On finite bands the join rule gives
+$D(x',y)\le D(x-s,y)+D(c_l,y)=D(x-s,y)$; conversely
+$D(x-s,y)\le D(x-s,x')+D(x',y)$ and the arrow into the join costs
+at most the self-defect of $x-s$. Dually
+$D(x',y')\le D(x',y)+D(x',c_{u-s})=D(x',y)$ and
+$D(x',y)\le D(x',y')+D(y',y)\le D(x',y')+D(y,y)$. This is the
+argument at the end of the proof of Lemma~\ref{lem:sweeprate},
+using (B\ref{go:B:Dorder}) and the caps. Pass to the pad by
+(B\ref{go:B:E10}) and the full band convention. Self-defects are
+$T\log2$ by (B\ref{go:B:E3}). Slicing is comparison with an
+anchor (B\ref{go:B:E8slice}), so the slicing clause of Lemma~G.1
+(A\ref{er:A:G1}) and shift invariance of $H$ give the energy
+bound; nonexpansiveness gives the distance bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{go:thm:sweep}]
+\emph{Zero shift.} Let $a_-,b_-$ be the lower outputs of $(a,a')$
+and $(b,b')$. By (E2),
+$D_0(a,a')-D_0(b,b')=[\ell(a)-\ell(b)]-[\ell(a_-)-\ell(b_-)]$. By
+Lemma~G.1, $H(a_-,b_-)\le H(a,b)+H(a',b')$, and by joint
+contraction $d(a_-,b_-)\le d(a,b)+d(a',b')\le\sqrt k$.
+Lemma~\ref{go:lem:raw} applied twice gives
+$|D_0(a,a')-D_0(b,b')|\le2C_3(1+kH(a,b)+kH(a',b')+d(a,b)+d(a',b'))$.
+
+\emph{Shift.} Apply Lemma~\ref{go:lem:shift} to both directed
+defects and the zero-shift bound to the modified edges on
+$[l,u-s]$, whose width is at least $3/8$. The test node then uses
+the sliced marker.
+
+\emph{Normalization.} Divide by $r$; $kH/r=h$ and
+$d/r=\hd/\sqrt r$. For the sum of both directions put
+\begin{equation}\label{go:eq:C2}
+ C_2=2\bigl(2C_3+4\log2\bigr),\qquad
+ C_3=8(A+1)\bigl(56\GG+2c_1+2C_8\bigr),
+\end{equation}
+with $A=D_{\rm loc}\log2+2$, $c_V=4(A+2)$,
+$C_w=\sqrt{c_V}+2\sqrt A+\Cd+6$, $c_1=2C_w\sqrt{c_V}+C_w^2$ and
+$C_8=2\sqrt2\Cp+1$. All constants are those of the derived
+class, hence absolute.
+\end{proof}
+
+\subsection{Signs}\label{go:sec:signs}
+
+\begin{lemma}[Disk constant]\label{go:lem:disk}
+Let $F$ be a homogeneous admissible field on the plane,
+equivariant under translations acting by $W$ isometries, with
+energy density $E$. Let $\mathcal W$ be the $W$ interpolation of
+$F$ on the disk $\Omega=\{|z|<R\}$. Then
+$\sup_\Omega d(F,\mathcal W)\le4\sqrt2R\sqrt E$. For every
+continuous $f:\overline{\mathbb D}\to\overline\Omega$, holomorphic
+inside, the $W$ center of $F\circ f|_{\partial\mathbb D}$ is
+within $8\sqrt2R\sqrt E$ of $F(f(0))$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal D=\sup_\Omega d(F,\mathcal W)<\infty$ and
+$x\in\Omega$. By (B\ref{go:B:C26}), $d(F(x),F_t(x))\le\sqrt{2tE}$.
+By (C5) with the stationary map $\mathcal W$ and Brownian stopping
+(B\ref{go:B:C23}), with the Brownian motion of generator $\Delta$
+from $x$ and its exit time $\tau$,
+$d(F_t(x),\mathcal W(x))^2\le2tE+\Pr_x(\tau>t)\mathcal D^2$: at an
+exit point $\mathcal W=F_0$, and the remaining flow moves by at
+most $\sqrt{2tE}$. Since $\Delta|z|^2=4$,
+$\mathbb E_x\tau=(R^2-|x|^2)/4\le R^2/4$, so with $t=R^2$ the
+probability is at most $1/4$. Thus
+$\mathcal D\le\sqrt2R\sqrt E+\sqrt{2R^2E+\mathcal D^2/4}\le2\sqrt2R\sqrt E+\mathcal D/2$.
+For the pullback, $\mathcal W\circ f$ is $W$ (Section~C4), so its
+center is $\mathcal W(f(0))$; by (B\ref{go:B:Wcomp}) the centers
+of $F\circ f$ and $\mathcal W\circ f$ differ by at most
+$\mathcal D$, and $d(\mathcal W(f(0)),F(f(0)))\le\mathcal D$.
+\end{proof}
+
+\begin{theorem}[Signs]\label{go:thm:signs}
+Let $(a,b)$ be a pair of nodes on a cap interval of width $T$ with
+Lipschitz orbit, and $a\wedge b$, $a\vee b$ the ordinary
+comparator outputs. Then the edges $a\wedge b\to b$,
+$a\to a\vee b$ are positive and $a\wedge b\to a$, $b\to a\vee b$
+negative, each with normalized error at most
+\[
+ \sigma(R;a,b)=\frac{8\sqrt2\,R\sqrt{\GG(H(a,b)+8T^2)}+2T\sqrt{2\log\frac32}}
+ {\sqrt r}
+\]
+for disks into $\{|z|\le R\}$. Consequently the sign clause holds
+for every edge of the grid of Theorem~\ref{go:thm:order} at
+precision $1/m$ once $k\ge k_\Theta$,
+$300\cdot4^N6^{Q_0}r^{2/5}\le k$ and
+$r\ge m^2(8\sqrt6\sqrt{\GG}\,R+1)^2$.
+\end{theorem}
+\begin{proof}
+Apply (B\ref{go:B:G2}) to $(a,b)$ with $p_0^2=8T^2$
+(Lemma~\ref{go:lem:speed}): $X(a,b_+)\le\GG(H(a,b)+8T^2)$. The
+field $z\mapsto G_{a,b_+}(z)$ is homogeneous on the plane, and
+its density in the orthonormal frame $\partial_x,\partial_y$ is
+$M_{a,b_+}(1,0)=X(a,b_+)$ by Proposition~C.27.
+Lemma~\ref{go:lem:disk} gives the positive sign of $a\to b_+$
+with error $8\sqrt2R\sqrt{X(a,b_+)}$. The negative sign of
+$b_-\to a$ uses $Y(b_-,a)\le\GG\cdot8T^2$ and antiholomorphic
+maps. The other two edges follow by conjugate reversal with
+$H(\bar b,\bar a)=H(a,b)$ (B\ref{go:B:G7}).
+
+Replacement of normalized by ordinary outputs: $b_+$ is $\sqrt2$
+times the higher output of $(b,a)$ (B\ref{go:B:normcomp}). That
+output equals $a\vee b$: the kernel of the difference map is the
+diagonal in both orders, and the quotients differ by label
+negation, which fixes Maxwell states (B\ref{go:B:E3}). By
+Lemma~\ref{go:lem:speed},
+$d(b_+,a\vee b)^2\le2T^2\log(1+4\sinh^2\tfrac{\log2}2)=2T^2\log\tfrac32$.
+Since shears act isometrically, replacing the second entry of
+$G_{p,q}$ by a node at distance $\delta$ moves both the center and
+the assigned value by at most $\delta$. Divide by $\sqrt r$.
+
+For the grid: every edge between lines $s$ and $s+1$ is an edge
+of the comparator diamond of a consecutive pair on line $s$ (if
+$s\ge1$, the target is the join) or on line $s+1$ (if $s\le0$,
+the source is the meet), oriented toward increasing $i$. By
+Theorem~\ref{er:thm:main},
+$H=hr/k\le300\cdot4^N6^{Q_0}r^{2/5}/k\le1$ under the stated
+condition. With $T=1/2$,
+$8\sqrt2R\sqrt{\GG(1+2)}=8\sqrt6\sqrt{\GG}R$ and
+$2T\sqrt{2\log1.5}<1$.
+\end{proof}
+
+\begin{remark}\label{go:rem:signs}
+The signs use only $H(a,b)\le1$ in unnormalized units, not
+$h(a,b)\doteq0$; in \cite[Section~G7]{Adelic} $H=o(r)$ suffices.
+The proof of Lemma~\ref{lem:signcost} takes time $4(1+R)^2$ and
+survival probability $1/4$; time $R^2$ suffices since the
+expected exit time is at most $R^2/4$.
+\end{remark}
+
+\subsection{Transversality at a rate}\label{go:sec:transverse}
+
+\begin{lemma}[Harmonic measure]\label{go:lem:harm}
+Let $k\ge3$, $k^4/2\le2^p\le k^4$,
+$Z=\{\frac12+\ii n2^{-p}:|n|\le2^{p-1}\}$,
+$\rho_k=\frac12e^{-k^{3/2}}$, $R>3$ and
+$\Omega=\{|z|<R\}\setminus\bigcup_{\zeta\in Z}\overline B(\zeta,\rho_k)$.
+The harmonic measure at $0$ of $\{|z|=R\}$ in $\Omega$ is at most
+$C_0/\log(R-1)$, with $C_0=2+2\log2$.
+\end{lemma}
+\begin{proof}
+Let $u(z)=|Z|^{-1}\sum_{\zeta\in Z}\log|z-\zeta|$, harmonic on
+$\Omega$. Since $|\zeta|\le1/\sqrt2$, $u(0)<0$. On $|z|=R$,
+$u\ge\log(R-1)$. On $\partial B(\zeta_{n_0},\rho_k)$:
+$\rho_k\le\frac12k^{-4}\le\frac122^{-p}$ for $k\ge3$, so
+$|z-\zeta_n|\ge\frac12|n-n_0|2^{-p}$. Each value $|n-n_0|=j\ge1$
+occurs at most twice among $2^p$ terms, so
+$\sum_{n\ne n_0}\log|z-\zeta_n|\ge2\log((2^{p-1})!)-2^p(p+1)\log2
+\ge-2^p(1+2\log2)$ by $\log K!\ge K\log K-K$. Hence
+$u\ge-(1+2\log2)-(k^{3/2}+\log2)/(2^p+1)\ge-C_0$. Optional
+stopping gives $0>u(0)\ge-C_0+\omega_{\rm out}(\log(R-1)+C_0)$.
+\end{proof}
+
+\begin{lemma}[Disk choice]\label{go:lem:diskchoice}
+For $\epsilon\in(0,1]$ put $R_\epsilon=2+\exp(2C_0/\epsilon)$.
+There is a continuous $f:\overline{\mathbb D}\to\{|z|\le R_\epsilon\}$,
+holomorphic inside, with $f(0)=0$, such that outside a boundary
+set of measure at most $\epsilon$ each $f(e^{\ii\theta})$ is within
+$e^{-k^{3/2}}$ of a point of $Z$.
+\end{lemma}
+\begin{proof}
+Let $\pi:\mathbb D\to\Omega$ be the universal covering with
+$\pi(0)=0$. Its radial limits exist almost everywhere, lie in
+$\partial\Omega$, and have the harmonic measure of $\Omega$ at $0$
+as their law. By Lemma~\ref{go:lem:harm} the outer circle has
+measure at most $\epsilon/2$. As $\rho\uparrow1$,
+$\pi(\rho e^{\ii\theta})$ converges in measure to the radial
+limits; take $f(\zeta)=\pi(\rho\zeta)$ with exceptional set of
+measure at most $\epsilon/2$ for tolerance $\rho_k$.
+\end{proof}
+
+\begin{proposition}[(G4) with error]\label{go:prop:transverse}
+Let $a\to b$ be a positive and $a\to c$ a negative edge of nodes,
+with unnormalized sign errors $\sigma_+,\sigma_-$ for the radii
+$R_\epsilon$ and $R_\epsilon+1$. Suppose the product of $a,b,c$
+has orbit speed at most $e^{C_ok}$, and the two triangular basis
+changes of \cite[Section~G7, ``Comparing the centers'', p.~172]{Adelic}
+displace the centers by at most $\tau$. Then, with
+$s_\epsilon=T\sqrt{2\log(1+(R_\epsilon+2)^2)}$,
+\[
+ \sqrt{d(a,b)^2+d(a,c)^2}\le2\tau+\sigma_++\sigma_-
+ +\Bigl[\bigl(d(b,c)+2e^{C_ok-k^{3/2}}\bigr)^2
+ +\epsilon\bigl(d(a,b)+d(a,c)+2s_\epsilon\bigr)^2\Bigr]^{1/2}.
+\]
+The same holds for edges $b\to a$, $c\to a$.
+\end{proposition}
+\begin{proof}
+Let $f$ be as in Lemma~\ref{go:lem:diskchoice},
+$F_1=G_{a,b}\circ f$ and $F_2=G_{a,c}\circ(1-\bar f)$, and let
+$W_1,W_2$ be the centers of their boundary values. Then
+$d(W_1,(a,b))\le\sigma_+$ and $d(W_2,G_{a,c}(1))\le\sigma_-$,
+since $1-\bar f$ is antiholomorphic into $\{|z|\le R_\epsilon+1\}$.
+By (B\ref{go:B:Wcomp}), $d(W_1,W_2)^2$ is at most the boundary
+mean of $d(F_1,F_2)^2$. On the good set, $f$ and $1-\bar f$ are
+within $e^{-k^{3/2}}$ of the same $\zeta\in Z$, since reflection
+in $\Re z=1/2$ fixes $Z$. The orbit bound and isometry give
+$d(F_1,F_2)\le d(b,c)+2e^{C_ok-k^{3/2}}$. Elsewhere compare both
+with $(a,a)$: by Lemma~E.12 a shear of size at most $R_\epsilon+2$
+moves $(a,a)$ by at most $s_\epsilon$. Finally, by the basis
+change the centers are within $\tau$ of points whose squared
+distance is $d(a,b)^2+d(a,c)^2$, by (B\ref{go:B:B12}).
+\end{proof}
+
+\begin{remark}[The center error]\label{go:rem:tau}
+The triangular change is a shear between a colder and a hotter
+node of an increasing edge. It is trivial in order
+\cite[Section~E8, ``Triangular changes'', p.~130]{Adelic}: its two
+defects on the product are bounded by the defect of the edge in
+its increasing direction and the self-defects, which are
+$\doteq0$. By (MI1) order equality gives $\hat\tau\doteq0$ at the
+cost $P_{\rm ord}$. The direction conventions of (D3) and of the
+paragraph ``Triangular changes'' agree: adding the hotter label
+into the colder one is the free direction
+(Proposition~\ref{fs:prop:arrows}).
+\end{remark}
+
+\begin{corollary}\label{go:cor:transverse}
+If both edges are saturated up to $\eta$ and
+$\hd(a,b),\hd(a,c),\hd(b,c)\le2$, then $b\wedge c\simeq a$
+(respectively $b\vee c\simeq a$) at the precision obtained from
+$\eta$, $\hat\tau$ and the normalized error $\hat E_T$ of
+Proposition~\ref{go:prop:transverse} by the costs $P_{\rm ord}$.
+Given a target precision $1/m$ and $T=\frac12$, put
+$m'=P_{\rm ord}(\cdot,m)$. It suffices to take the saturations at
+precision $1/(9m')$, the inequality of (MI2) for $\hd(b,c)^2$ at
+precision $1/(3m')$, $\epsilon=1/(64m'(4+2\sqrt2)^2)$,
+$\hat\tau\le1/(256m')$, $r\ge\log(1+(R_\epsilon+2)^2)$,
+$k\ge4C_o^2$ with $2e^{-k^{3/2}/2}\le1/(64m')$, and $r$ so large
+that $\hat\sigma_\pm\le1/(256m')$.
+\end{corollary}
+\begin{proof}
+Write $x=\hd(a,b)$, $y=\hd(a,c)$, $z=\hd(b,c)$,
+$X=2\hat\tau+\hat\sigma_++\hat\sigma_-$ and
+$\delta=2e^{C_ok-k^{3/2}}/\sqrt r$. For $k\ge4C_o^2$ we have
+$C_ok\le k^{3/2}/2$, so with the choices above
+$X,\delta\le1/(64m')$; and $r\ge\log(1+(R_\epsilon+2)^2)$ gives
+$s_\epsilon/\sqrt r\le\sqrt2T=1/\sqrt2$. Dividing
+Proposition~\ref{go:prop:transverse} by $\sqrt r$ gives
+$\sqrt{x^2+y^2}\le X+Y$ with
+$Y^2=(z+\delta)^2+\epsilon(x+y+\sqrt2)^2\le(z+\delta)^2+30\epsilon$.
+Since $z\le2$ and $\delta,\epsilon\le1/64$, $Y\le3$, and
+$64(4+2\sqrt2)^2>2984$. Hence
+\[
+ x^2+y^2\le z^2+5\delta+30\epsilon+7X
+ \le z^2+\frac5{64m'}+\frac{30}{2984m'}+\frac7{64m'}<z^2+\frac1{3m'} .
+\]
+For outgoing edges saturation at precision $1/(9m')$ gives
+$x^2+y^2\ge T(\hl(b)+\hl(c)-2\hl(a))-1/(3m')$, and (MI2) gives
+$z^2\le T(\hl(b)+\hl(c)-2\hl(b\wedge c))+1/(3m')$. With $2T=1$ this
+yields $\hl(b\wedge c)\le\hl(a)+1/m'$. Since
+$a\preceq b\wedge c$ by (MI1), the lengths agree and (MI1) gives
+$b\wedge c\simeq_{1/m}a$. Edges into $a$ are treated in the same way.
+The inputs are needed at precision indices $9m'$,
+$P_{\rm ord}(\cdot,3m')$, $P_{\rm ord}(\cdot,m')$ and, for $\hat\tau$ by
+Remark~\ref{go:rem:tau}, $P_{\rm ord}(\cdot,256m')$. The conditions on
+$\epsilon$, $r$, $k$ and $\hat\sigma_\pm$ are leaf thresholds at
+precision $1/m'$.
+\end{proof}
+
+\subsection{The path, the motion and the first line}\label{go:sec:motion}
+
+\begin{lemma}[$B_0$ by transfer]\label{go:lem:B0}
+There is an absolute $k_1$ with $p_0(S_0,S_1)\le3$
+for $k\ge k_1$.
+\end{lemma}
+\begin{proof}
+By Theorem~F.14 (A\ref{er:A:F14}) and (D6),
+$\hD(A^-,A^+)\to T=1$ and $\hD(A^+,A^-)\to1$ along every
+nonprincipal ultrafilter. Clamping changes defects by $O(1)$
+(B\ref{go:B:G5}). So $p_0(S_0,S_1)\to2$; apply
+Lemma~\ref{rd:lem:transfer} at precision $1$. The threshold $k_1$
+is absolute and not computed (Remark~\ref{rd:rem:effective}).
+\end{proof}
+
+\begin{lemma}[Conditions~2 and~3 of Proposition~\ref{prop:path}]\label{go:lem:cond23}
+Let $k\ge\max\{k_\Theta,k_1,k_2\}$, $Q\le Q_0$ and
+$B=13\cdot2^{Q_0/2}$.
+\begin{enumerate}
+\item Output edges have $h\le z(r):=410\cdot2^{Q_0}r^{-3/5}$; column
+edges obey condition~2 for energy with $z_0=32/r$; and
+condition~2 for defects holds with additive error $16\log2/r$.
+\item Condition~3 holds with error
+$C_2(2\cdot3^{Q_0}z(r)+1/r+4B/\sqrt r)$ for path edges, provided
+$2B\sqrt r\le\sqrt k/2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Energy: Lemmas~\ref{er:lem:output} and~\ref{er:lem:columns}.
+Defects: (B\ref{go:B:G6}) for heating. A clamp adds at most
+$D_s(L,L)+D_s(U,U)\le D(L,L)+D(U,U)\le2\log2$ to each directed
+shifted defect. Indeed apply Lemma~\ref{fs:lem:rules}(7) to
+$(x-s,L-s)$ against $(y,L)$, dropping the meet term, then to
+$((x\vee L)-s,U-s)$ against $(y\vee L,U)$, dropping the join
+term. The comparator commutes with simultaneous central shifts.
+Use Lemma~\ref{ce:lem:stops}(3) and monotonicity in $s$
+(Lemma~\ref{fs:lem:rules}(4)). Neither the self-defects of the
+clamped nodes nor that of the intermediate output enter. Two
+components and two directions give $8\log2\le16\log2$. Condition~3: path edges have
+$h\le3^{Q_0}z(r)$ by Lemma~\ref{er:lem:ladder} and $\hd\le2B$ by
+Lemma~\ref{er:lem:dist}; apply Theorem~\ref{go:thm:sweep}.
+\end{proof}
+
+\begin{lemma}[Condition~1 from the motion]\label{go:lem:cond1}
+For nodes $a,b$ on caps of width one and $s>0$,
+$2s(D_s(a,b)-D_0(b,b))\le d(a,b)^2$. Hence
+$p_{\delta_0}(\cR_iS,S_{i-1})\le\hd(\cR(S),S)^2/\delta_0+2\log2/r$.
+\end{lemma}
+\begin{proof}
+Compare $(a,b+s)$ with $(b,b)$ in parallel and let $w,b'$ be the
+higher outputs. Joint contraction and (D2) give
+$d(w,b')^2\le d(a,b)^2+Ls^2$ and
+$d(w,b')^2=d(w-s,b')^2+2s(\ell(w-s)-\ell(b'))+Ls^2$. By (D5),
+$\ell(w-s)-\ell(b')=D(a-s,b)-D(b,b)$. Drop $d(w-s,b')^2$; this is
+exact on finite bands, and passes to the pad by (B\ref{go:B:E10}).
+Add both directions; the self-defects are $\log2$ each for $T=1$.
+\end{proof}
+
+The motion requirement of Corollary~\ref{cor:pathcost} needs
+$\hd(\cR(S),S)^2$ below a precision $\delta_0\omega/2$ that tends
+to zero with $N$ and $1/\epsilon_0$. Theorem~\ref{er:thm:main}
+and Lemma~\ref{rd:lem:transfer} give a threshold for each fixed
+precision but no bound on its dependence on the precision. The
+modulus is Theorem~\ref{ch:thm:claimC}: there is an elementary
+function $\varphi_M$ with $\hd(\cR(S),S)^2\le1/j$ for all $j\ge1$
+and $k\ge\max\{k_\Theta,\varphi_M(j)\}$.
+
+\begin{proposition}[Path with a rate]\label{go:prop:path}
+Let the stop constant satisfy $C\ge7$. Given $N$ and $\epsilon_0$, the path of
+Construction~\ref{go:con:grid} satisfies
+$p_v(x_0,S_0),p_v(x_1,S_1)\le\epsilon_0$ and has edge energies at
+most $137\cdot6^{Q_0}r^{-3/5}$ for all $k\ge\max\{k_\Theta,k_1,k_2\}$
+satisfying
+\[
+ z(r)\le\frac{3^{-Q_0}\omega}{8(1+C_2)},\quad
+ \frac{16\log2}r\le\frac\omega2,\quad
+ C_2\Bigl(\frac1r+\frac{4B}{\sqrt r}\Bigr)\le\frac\omega4,\quad
+ \frac{2\log2}{r}\le\frac\omega2,\quad
+ k\ge\varphi_M\bigl(\lceil4/(\delta_0\omega)\rceil\bigr),
+\]
+and $16B^2r\le k$. All these conditions are primitive recursive
+in $(N,\lceil1/\epsilon_0\rceil)$.
+\end{proposition}
+\begin{proof}
+Lemmas~\ref{go:lem:cond23} and~\ref{go:lem:cond1} and
+Theorem~\ref{ch:thm:claimC} give conditions~1--3 of
+Proposition~\ref{prop:path} with constant $\omega$ (the first two
+displayed conditions give $C_2\cdot2\cdot3^{Q_0}z\le\omega/4$). In
+the proof of Proposition~\ref{prop:path} the component estimate
+$p_s(\cR_jX,\cR_jY)\le\frac12\sum_ip_s(x_i,y_i)+\omega$, the
+recursion $c_t\le b/2+c_{t-1}/2+2\omega$ with $c_0\le b+B_0$, the
+cost $2^{-m_p}B_0+7\omega$ per extension and the total shift
+$Q_0\delta_0=v$ give the final bound
+$\omega+N_p(B_0/m_p+7\omega)<\epsilon_0$, with $B_0=3$ by
+Lemma~\ref{go:lem:B0}. The energy bound is
+Theorem~\ref{er:thm:main}. The function $\varphi_M$ is
+elementary.
+\end{proof}
+
+\begin{proposition}[First line]\label{go:prop:firstline}
+Let the stop constant satisfy $C\ge7$ as in
+Corollary~\ref{fs:cor:claimD}. For every $\eta>0$ there are $\epsilon_0$,
+primitive recursive in $\lceil1/\eta\rceil$ relative to
+$P_{\rm ord}$, and a primitive-recursive threshold, such that
+consecutive nodes $\tilde x_j,\tilde x_{j+1}$ on line~$1$ satisfy
+$|\hD(\tilde x_j,\tilde x_{j+1})-T|,|\hD(\tilde x_{j+1},\tilde x_j)-T|\le\eta$
+and $|\hd(\tilde x_j,\tilde x_{j+1})^2-2T^2|\le\eta$, and
+$\tilde x_0\simeq_\eta A^{-\prime}$, $\tilde x_1\simeq_\eta A^{+\prime}$.
+\end{proposition}
+\begin{proof}
+Write (F1), (F2) for the two parts of Corollary~\ref{fs:cor:claimD}
+(the first square on $I_0$ and on $[0,1]$), with constant $C_F$
+and modulus $\kappa_F$.
+
+\emph{Distinguished positions.} From $p_v(x_0,S_0)\le\epsilon_0$,
+$x_0-v\preceq S_0$ and $S_0-v\preceq x_0$ up to $\epsilon_0$. With
+(F2) and subadditivity (B\ref{go:B:Dorder}),
+$A^--v\preceq x_0\preceq A^-+v$ up to $\epsilon_0+C_F/r$. Since
+$v=1/8<1/4$ and $A^-$ is pure, the sandwich assertion of (MI3)
+gives $\tilde x_0\simeq[A^-]_{1/4,3/4}$, the clip in the order of
+Construction~\ref{er:con:grid}. Lemma~\ref{fs:lem:sliceorder}
+with $D(A^-,A^-)=\log2$ (Lemma~\ref{ce:lem:stops}(3) and
+conjugation) gives
+$\hD([A^-]_{1/4,3/4},A^{-\prime})\le7\log2/r$ and
+$\hD(A^{-\prime},[A^-]_{1/4,3/4})\le4\log2/r$. These are below
+$\epsilon_0$, since $C_F>7\log2$ and $C_F/r\le\epsilon_0$. Hence
+$\tilde x_0\simeq A^{-\prime}$. Likewise for $x_1$.
+
+\emph{Defects of the distinguished edge.} By subadditivity,
+$|D(x,y)-D(x',y')|\le D(x,x')+D(x',x)+D(y,y')+D(y',y)$; with
+(F1), $\hD_s(\tilde x_0,\tilde x_1)$ and $\hD_s(\tilde x_1,\tilde x_0)$
+agree with the chord $T-s$ for $s\in\{0,1/8\}$.
+
+\emph{Propagation.} Sliced path edges have
+$h\le137\cdot6^{Q_0}r^{-3/5}$ (Lemma~\ref{er:lem:slice}) and
+$\hd\le2B$. Theorem~\ref{go:thm:sweep}, directed, with $I=I_0$ and
+$s\in\{0,1/8\}$, applied to consecutive edges
+$(\tilde x_j,\tilde x_{j+1}),(\tilde x_{j+1},\tilde x_{j+2})$ and to
+the same pair of edges exchanged, gives errors at most
+$\eta_1=C_2(2\cdot137\cdot6^{Q_0}r^{-3/5}+1/r+4B/\sqrt r)$ per step,
+over at most $2N+1$ steps.
+
+\emph{All shifts.} The chord deficit
+$g(s)=(1-s/T)D(a,b)-D(a-s,b)$ is concave by (B\ref{go:B:E10}),
+nonnegative and zero at $0$ and $T$; for $T=1/2$,
+$\max g\le4g(1/8)$. Then (MI2) gives
+$\hd^2\doteq2\int_0^T2(T-s)\,ds=2T^2$.
+
+\emph{Choices.} Choose $\epsilon_0$ and the target for
+$(2N+1)\eta_1$ from $\eta$ through $P_{\rm ord}$; then the
+thresholds of Proposition~\ref{go:prop:path}, of
+Corollary~\ref{fs:cor:claimD} and of $(2N+1)\eta_1$ small.
+With $M=\lceil1/\eta\rceil$ it suffices to take
+$\epsilon_0^{-1}=2P_{\rm ord}^{(2)}(\cdot,20P_{\rm ord}(\cdot,8M))$
+and $(2N+1)\eta_1\le\epsilon_0$. The factor $8$ covers
+$\max g\le4g(1/8)$ and the integral in (MI2); the factor $20$ covers
+the four subadditivity terms, each the sandwich error plus the
+slice-order error at most $\epsilon_0<1/(40P_{\rm ord}(\cdot,8M))$,
+and (F1) for the distinguished edge;
+the two applications of $P_{\rm ord}$ are the sandwich of (MI3), with
+error $\epsilon_0+C_F/r\le2\epsilon_0$. In the applications of the
+cost $P$ of the proof of Theorem~\ref{go:thm:order} this is at most
+$P^{(3)}(M)$.
+\end{proof}
+
+\subsection{Order and purity of the grid}\label{go:sec:grid}
+
+\begin{construction}[Grid $\mathcal G_k(N,\epsilon_0)$]\label{go:con:grid}
+Fix $N\ge1$ and $0<\epsilon_0\le1/8$. Put $v=1/8$, $B_0=3$,
+$N_p=2N$ and, as in Proposition~\ref{prop:path},
+\[
+ m_p=\lceil4(N_p+1)B_0/\epsilon_0\rceil,\quad Q_0=1+N_p(m_p+2),\quad
+ \omega=\frac{\epsilon_0}{32(N_p+1)},\quad\delta_0=\frac v{Q_0}.
+\]
+Build the path $x_{-N},\dots,x_{N+1}$ of Proposition~\ref{prop:path},
+with the distinguished positions at $0,1$, by $N$ left and $N$
+right extensions, using the fixed stops and the operation $\cR$.
+Slice every node to $I_0=[1/4,3/4]$ (width $T=1/2$), put
+$W_{i,1-i}=\tilde x_i$, and build $W_{ij}$, $-N\le i,j\le N$, by
+ordinary meets below line~$1$ and joins above, as in
+Construction~\ref{er:con:grid}.
+\end{construction}
+
+By Remark~\ref{er:rem:instances} this is an instance of
+Construction~\ref{er:con:grid} with $Q\le Q_0$ layers. Its line~1
+is obtained by slicing, as in the proof of
+Proposition~\ref{prop:central}.
+
+\begin{definition}[Clauses at precision $\eta$]\label{go:def:clauses}
+Let $m_2'$, $A^{\pm\prime}$, $R_2'$ be the complex marker, the two
+complex activations and the square of the real activation, sliced
+to $I_0$ as in Section~\ref{fs:sec:I0}, $x'=(x\wedge c_{3/4})\vee
+c_{1/4}$.
+\begin{itemize}
+\item[(O)] \emph{Order and metric.} (O1)
+$W_{ij}\preceq_\eta W_{i+1,j}$ and $W_{ij}\preceq_\eta W_{i,j+1}$.
+(O2) For every increasing coordinate step $(p,q)$:
+$|\hl(q)-\hl(p)-T|\le\eta$, $|\hD(q,p)-T|\le\eta$,
+$|\hd(p,q)^2-T^2|\le\eta$. (O3) For all index pairs,
+$W_{ij}\wedge W_{i'j'}\simeq_\eta W_{\min(i,i'),\min(j,j')}$ and
+$W_{ij}\vee W_{i'j'}\simeq_\eta W_{\max(i,i'),\max(j,j')}$. (O4)
+$W_{01}\simeq_\eta A^{-\prime}$, $W_{10}\simeq_\eta A^{+\prime}$,
+$W_{00}\simeq_\eta m_2'$, $W_{11}\simeq_\eta R_2'$.
+\item[(S)] \emph{Signs}, for a radius $R\ge1$. For every edge
+$(p,q)$ with $q$ one step higher in $i$ (respectively $j$) and every
+map $f$ of the closed unit disk into $\{|z|\le R\}$, continuous,
+holomorphic (respectively antiholomorphic) inside, the $W$ center
+of the boundary values of $G_{p,q}\circ f$ is within normalized
+distance $\eta$ of $G_{p,q}(f(0))$. Here
+$G_{p,q}(z)=\begin{pmatrix}1&z\\0&1\end{pmatrix}(p,q)$.
+\item[(P)] \emph{Purity.} Every $W_{ij}$ is pure up to $\eta$ in
+the sense of Section~\ref{sec:rules}, on $I_0$.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Order and purity]\label{go:thm:order}
+There are an absolute integer $k_{\rm abs}$ and, for
+every $N,m\ge1$, a choice $\epsilon_0=\epsilon_0(N,m)$ and a
+threshold $K(N,m)$, primitive recursive in $(N,m)$ relative to
+$P_{\rm ord}$, such that for all $k\ge\max\{k_{\rm abs},K(N,m)\}$
+the grid $\mathcal G_k(N,\epsilon_0(N,m))$ satisfies (O) and (P)
+at precision $1/m$. The integer $k_{\rm abs}$ is absolute but not
+computed (Remark~\ref{rd:rem:effective}).
+\end{theorem}
+
+\begin{lemma}[Speeds]\label{go:lem:speeds}
+There are absolute $C_{\rm sp},c_{\rm sh}\ge1$ such that any
+product of at most three grid nodes has orbit speed at most
+$e^{C_ok}$ with $C_o=C_{\rm sp}+(2N+3)\log(2c_{\rm sh})+\log9$, for
+$k\ge1$.
+\end{lemma}
+\begin{proof}
+Products of clamp outputs have speed at most $e^{C_{\rm sp}k}$
+(B\ref{go:B:G5}). Slicing is nonexpansive and equivariant
+(B\ref{go:B:E8slice}), so it does not increase speeds. Each
+comparator multiplies entry speeds by at most $2c_{\rm sh}$
+(B\ref{go:B:shears}); there are at most $2N+2$ comparator layers.
+Sum over at most $9$ entries.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{go:thm:order}]
+Fix $N,m$. \emph{Line~1.} Proposition~\ref{go:prop:firstline} at a
+precision $\eta_1$ chosen below gives the defects $T$, the squared
+distance $2T^2$ and $W_{01}\simeq A^{-\prime}$,
+$W_{10}\simeq A^{+\prime}$.
+
+\emph{First diamonds.} For a consecutive pair $(a,b)$ on line~1,
+$\hl(a)-\hl(a\wedge b)=\hD(a,b)\doteq T$ and
+$\hd(a\wedge b,a)^2\le T\hD(a,a\wedge b)+T\hD(a\wedge b,a)\doteq T^2$
+by (MI2). The splitting
+$\hd(a,b)^2\doteq\hd(a,a\wedge b)^2+\hd(a\wedge b,b)^2=2T^2$ forces
+equality, so all four sides are saturated with increment $T$.
+Theorem~\ref{go:thm:signs} gives their signs.
+
+\emph{Induction downward.} On line $s\le0$, the square with top
+$W_{i+1,s-i}$ has two incoming edges, one positive and one
+negative, both saturated with increment $T$ by the previous step.
+Proposition~\ref{go:prop:transverse} with
+Corollary~\ref{go:cor:transverse} and Lemma~\ref{go:lem:speeds}
+identify the top as the join of the two middle nodes. The bottom
+is their meet by construction. By (MI2) and (MI3) opposite sides
+have equal lengths and distances and are saturated;
+Theorem~\ref{go:thm:signs} applied to the middle pair (a
+consecutive pair on line $s$, with $H\le1$) gives the signs of the
+lower edges. The induction upward is dual. There are at most
+$2N+1$ steps down and $2N-1$ up.
+
+\emph{Rectangles.} Pasting by lattice associativity, as in the
+proof of \cite[Theorem~G.9, p.~172]{Adelic}, uses at most
+$(2N+1)^4$ applications of (MI1).
+
+\emph{Central nodes.}
+$W_{00}=W_{01}\wedge W_{10}\simeq A^{-\prime}\wedge A^{+\prime}\simeq m_2'$
+and dually $W_{11}\simeq R_2'$, by (F1) of
+Corollary~\ref{fs:cor:claimD} and (MI1).
+
+\emph{Purity.} $m_2'$ is pure by (F1). Every node is joined to
+$W_{00}$ by at most $4N$ saturated edges; apply (MI3) along them.
+
+\emph{Thresholds.} Its local rules are (MI1)--(MI3) and the
+transverse identification of Corollary~\ref{go:cor:transverse}. Let
+$P$ be an increasing majorant of $m\mapsto P_{\rm ord}(\cdot,256m)$
+and of $m\mapsto2P_{\rm ord}(\cdot,m)$. Then (MI1) and (MI2) cost one
+application of $P$, (MI3) and the transverse identification two,
+and one induction step four: the identification, then (MI2) and
+(MI3) in parallel on its output, at the output precision of the
+identification. Counted in applications of $P$, the calculation
+has depth $\mathcal D(N)\le(2N+1)^4+24N+10$: the rectangles count
+$(2N+1)^4$, the $4N$ induction steps $16N$, the at most $4N$ uses of
+(MI3) for purity $8N$, and the first diamonds, the central nodes
+and the collection of the clauses at most $4$.
+Theorem~\ref{go:thm:signs}, with the threshold
+$r\ge j^2(8\sqrt6\sqrt{\GG}R+1)^2$ at precision $1/j$ and the radii
+$R_\epsilon,R_\epsilon+1$, and the choices of
+Corollary~\ref{go:cor:transverse} are leaf thresholds at the
+precision of the step that uses them. Lemma~\ref{go:lem:iterate}
+gives the line-one precision $\eta_1=1/P^{(\mathcal D(N)+1)}(m)$, and
+Proposition~\ref{go:prop:firstline} gives
+$\epsilon_0=1/P^{(3)}(1/\eta_1)$. Every step is primitive
+recursive relative to $\varphi_M$, $\kappa_F$ and $P_{\rm ord}$,
+and $\varphi_M$ (Theorem~\ref{ch:thm:claimC}) and $\kappa_F$
+(Corollary~\ref{fs:cor:claimD}) are elementary. So every threshold
+of the proof, at the precision indices above, is primitive
+recursive in $(N,m)$ relative to $P_{\rm ord}$, and $K(N,m)$ is
+their maximum. Put
+$k_{\rm abs}=\max\{k_\Theta,k_1,k_2\}$ together with the absolute
+thresholds of Theorem~\ref{ch:thm:claimC} and
+Corollary~\ref{fs:cor:claimD}.
+
+Under the additional numerical hypotheses of Appendix~\ref{sec:constants}, the
+explicit cost there is $P_{\rm ord}(B,m)=2^{32}B^8m^4$ at format
+scale $B$ (Section~\ref{cn:sec:order}), one may take
+$P=P_{\rm ord}(16B,\cdot)$, since $c^4\le16^8$ for $c\le256$, and
+Section~\ref{cn:sec:open} shows that every threshold of the proof
+holds once $k\ge3^{X^2}$ with $X=300\cdot4^N6^{Q_0}$. The proof above
+does not use these values.
+\end{proof}
+
+\paragraph{Nodes of the grid.}\label{go:sec:gridnodes}
+The proof of Lemma~\ref{lem:activecost} applies the zero-shift
+sweep estimate to grid nodes and to their dilates. A node on the
+line $i+j=s$ is $|s-1|$ comparators away from line~$1$, and
+$|s-1|$ reaches $2N+1$. Such nodes are not derived in the sense of
+Definition~\ref{go:def:adm}, so Theorem~\ref{go:thm:sweep} does not
+apply to them. The rest of this subsection proves the zero-shift
+estimate for them, with constants elementary in $N$
+(Theorem~\ref{go:thm:gridsweep}). The tail constants are followed
+through each comparator by the bound (TE) of
+Section~\ref{sec:readings}. Dilations are moved onto the clamp
+outputs, and the threshold of the tails does not move.
+
+Throughout, nodes have two real wires. $\hbin$ is the binary
+entropy in nats, and we put $\hbin(p)=\log2$ for $p\ge\frac12$.
+
+\begin{definition}[Envelopes]\label{go:def:env}
+Let $\Lambda\ge1$ and $\kappa>0$ be real, and $i_0,j\ge0$ integers.
+A node $x$ has \emph{envelope} $(\Lambda,\kappa,i_0;j)$ if it has
+high tails above $j$ and low tails below $-j$ (CE\ref{ce:Q:E1})
+whose capped splitting errors $\delta_i$ satisfy
+$\delta_i\le\Lambda2^{-i/\kappa}$ for all $i\ge i_0$. Here high tails
+above $j$ with capped errors $\delta_i$ means that, for each $i$,
+\[
+ \limsup_{n\to\infty}d\bigl(x,Q_n^{j+i}\bigr)\le\delta_i ,
+\]
+where $Q_n^{j+i}$ is the set of states on the band of radius $n$
+that are products of the hot anchor on the positions in $[j+i,n)$
+with a state on $[-n,j+i)$ capped in $[l,u]$, embedded in the
+ambient pad by anchors. For low tails below $-j$ the cold anchor
+occupies the positions in $[-n,-j-i)$ and the capped state the
+positions in $[-j-i,n)$.
+\end{definition}
+
+Each $Q_n^{j+i}$ is closed and convex in the ambient pad: capped
+states on a band form a closed convex set (CE\ref{ce:Q:caps}),
+squared distances of tensor factors add (B\ref{go:B:B12}), and the
+embeddings are isometric (B\ref{go:B:E1loc}). Since $\rho_nx\to x$
+for pad points (CE\ref{ce:Q:E1}), the condition is the one of
+Section~E1 (p.~116), imposed on canonical restrictions in the limit
+superior, with the remainder taken capped. By the text there, a
+capped remainder costs at most a factor~$2$ in the errors. We do not
+use products with a capped state on infinitely many positions:
+\cite{Adelic} does not define them, and notes (p.~115) that
+extension by product tails need not preserve the caps.
+
+Envelopes are monotone: an envelope $(\Lambda,\kappa,i_0;j)$ is also
+an envelope $(\Lambda',\kappa',i_0';j')$ whenever $\Lambda'\ge\Lambda$,
+$\kappa'\ge\kappa$, $i_0'\ge i_0$ and $j'\ge j$. For the first three
+parameters this holds because $\Lambda2^{-i/\kappa}$ increases in
+$\Lambda$ and $\kappa$. For the threshold, the positions at or above
+$j'+i$ are the positions at or above $j+i'$ with $i'=i+j'-j\ge i$,
+and $\Lambda2^{-i'/\kappa}\le\Lambda2^{-i/\kappa}$; this is the
+threshold monotonicity in the proof of Lemma~\ref{ce:lem:dilates}.
+Nodes with a common envelope have tails at $\pm j$ with common
+constants. As in the text of Theorem~E.13 (CE\ref{ce:Q:E13}), they
+are therefore uniformly localized, at scale $j+1$.
+
+\begin{lemma}[Transport through one comparator]\label{go:lem:transport}
+Let $x,y$ be nodes on a pad with $m$ real
+wires and cap width $T$, with tails at a common threshold $j$ and
+nonincreasing capped errors $\delta^x=(\delta^x_i)$ and
+$\delta^y=(\delta^y_i)$, where the value $\infty$ is allowed.
+\begin{enumerate}
+\item High tails of either input above $j$ pass to $x\vee y$ with
+errors $8\delta_i$, where $\delta$ is the error sequence of that
+input.
+\item High tails of both inputs above $j$ pass to $x\wedge y$ with
+errors\\
+$4\bigl(2(\delta^x_{\lceil i/2\rceil}+\delta^y_{\lceil i/2\rceil})
++2T\sqrt{m\,\hbin(2^{-\lfloor i/2\rfloor})}\bigr)$.
+\item Low tails of either input below $j$ pass to $x\wedge y$ with
+errors\\
+$2m\sum_{i'\ge i}\bigl(2\delta_{\lfloor i'/2\rfloor}
++12T\sqrt{\hbin(4m2^{-\lfloor i'/2\rfloor})}\bigr)$, where $\delta$
+is the error sequence of that input.
+\item Low tails of both inputs below $j$ pass to $x\vee y$ with
+errors
+$2m\sum_{i'\ge i}\bigl(2(\delta^x_{\lfloor i'/2\rfloor}
++\delta^y_{\lfloor i'/2\rfloor})
++12T\sqrt{\hbin(4m2^{-\lfloor i'/2\rfloor})}\bigr)$.
+\end{enumerate}
+The threshold $j$ of the outputs is that of the inputs.
+\end{lemma}
+
+\begin{proof}
+That the threshold does not move is the statement of Lemma~E.9
+(CE\ref{ce:Q:E9}): tails above or below a fixed $j$ pass to the
+outputs. Items~(1) and~(3) are the either-input cases, item~(e) of
+(TE). Two elementary facts are used for~(2) and~(4). First, if a
+state moves by $\delta$, the displacement of an isometry at it
+changes by at most $2\delta$; moving the pair $(x,y)$ to a pair of
+split approximants within $\delta^x_i$ and $\delta^y_i$ moves it by
+at most $\delta^x_i+\delta^y_i$ (B\ref{go:B:B12}). As in the proof
+of Lemma~E.9 we work on a band of radius $n$, where by
+Definition~\ref{go:def:env} the approximants in $Q_n$ lie within
+$\delta_i+\eta$ for large $n$, and let $\eta\to0$ at the end. Second, a toggle
+of a fresh hot bit on an event of probability $\epsilon$ moves a
+state of cap width $T$ by at most $2T\sqrt{\hbin(\epsilon)}$. Indeed
+the two readings differ only on that event, so both conditional
+entropies are at most $\hbin(\epsilon)$, and (D1) of Lemma~D.2
+(RI\ref{ri:S:D1}) applies. By (TE)(a), a test of displacement
+$\delta$ for adding a tail gives a swap of displacement $2\delta$
+and a capped splitting error $4\delta$.
+
+(2) In the proof of Lemma~E.9 the addition test for the lower
+output at offset $i$ predicts the borrow from a buffer of
+$\lfloor i/2\rfloor$ positions below the cut. On the split
+approximants of $x$ and $y$ at offset $\lceil i/2\rceil$ the
+predicted test is a translation of a hot register controlled by
+hot registers, hence free. So on $(x,y)$ its displacement is at
+most $2(\delta^x_{\lceil i/2\rceil}+\delta^y_{\lceil i/2\rceil})$. The
+correction adds a unit to the fresh register on the wires where the
+prediction fails, so it is a vector of $m$ indicators, each of an
+event of probability at most $2^{-\lfloor i/2\rfloor}$ by (TE)(b).
+Each of the two readings determines the other given the correction,
+so both conditional entropies are at most its entropy, which is at
+most $m\,\hbin(2^{-\lfloor i/2\rfloor})$, and (D1) bounds the cost of
+the correction by $2T\sqrt{m\,\hbin(2^{-\lfloor i/2\rfloor})}$.
+Multiply the sum by $4$.
+
+(4) In the proof of Lemma~E.9 the low tail of the higher output at
+offset $i$ is split off depth by depth, at depths $i'\ge i$, and
+the errors of the depths add. At depth $i'$ there are $m$ output
+digits, one on each wire, and they are swapped with fresh cold bits
+one at a time. For one of them let $C_a$ be the toggle of the digit
+by its fresh bit and $C_b$ the toggle of the fresh bit by the digit.
+By the lower cap $C_b$ fixes the state, so the swap $C_bC_aC_b$ has
+the displacement of $C_a$. On the pairs of the involution whose low
+part does not extend to depth $\lfloor i'/2\rfloor$ the toggle $C_a$
+costs
+$2(\delta^x_{\lfloor i'/2\rfloor}+\delta^y_{\lfloor i'/2\rfloor})$,
+as in~(2). The remaining pairs are the boundary events of (TE)(b)
+on that wire, of probability at most
+$4\cdot2^{-\lfloor i'/2\rfloor}\le\epsilon=4m2^{-\lfloor
+i'/2\rfloor}$. On them
+the toggle is a matching of disjoint pairs with a single difference.
+By Lemma~E.3 and (TE)(c) it is a word of six letters, four toggles
+of a fresh hot bit and two conjugated transpositions. Each conjugated
+transposition is the conjugate of such a toggle by a shear that is
+free by the upper cap, so each letter costs at most one toggle and
+the word costs at most $6\cdot2T\sqrt{\hbin(\epsilon)}$, since
+$\hbin$ is nondecreasing. So depth $i'$ contributes a swap
+displacement at most
+$m\bigl(2(\delta^x_{\lfloor i'/2\rfloor}+\delta^y_{\lfloor i'/2\rfloor})
++12T\sqrt{\hbin(\epsilon)}\bigr)$, and capping doubles it. Sum over
+$i'\ge i$. The factor $2m$ is two (capping) for each of the $m$
+wires.
+\end{proof}
+
+\begin{lemma}[One comparator]\label{go:lem:step}
+Let $T\le1$, $\Lambda\ge1$, $\kappa\ge17$ and
+$i_0\ge32$. If two nodes $x,y$ have envelope $(\Lambda,\kappa,i_0;j)$,
+then both outputs of the ordinary comparator on $(x,y)$ have
+envelope $(50\kappa\Lambda,\,2\kappa,\,2i_0+1;\,j)$.
+\end{lemma}
+
+\begin{proof}
+Let $i\ge2i_0+1$; then $\lceil i/2\rceil,\lfloor i/2\rfloor\ge i_0$,
+so every input error used below is at most $\Lambda$ times a power
+of $2^{-1/\kappa}$. Put $n=\lfloor i/2\rfloor\ge32$, so $i\le2n+1$.
+Apply Lemma~\ref{go:lem:transport} with $m=2$, so $2m=4$, and
+$T\le1$. Item~(1)
+gives $8\Lambda2^{-i/\kappa}\le8\Lambda2^{-i/(2\kappa)}$. Item~(2)
+gives at most
+$16\Lambda2^{-\lceil i/2\rceil/\kappa}+8\sqrt{2\hbin(2^{-n})}
+\le(16\Lambda+8B_1)2^{-i/(2\kappa)}$, with
+$B_1=\sup_{i\ge2i_0+1}2^{i/(2\kappa)}\sqrt{2\hbin(2^{-\lfloor i/2\rfloor})}$.
+Each value of $\lfloor i'/2\rfloor$ occurs at most twice, so
+\[
+ \sum_{i'\ge i}2^{-\lfloor i'/2\rfloor/\kappa}
+ \le\frac{2\cdot2^{-n/\kappa}}{1-2^{-1/\kappa}}
+ \le\frac{2\cdot2^{1/(2\kappa)}}{1-2^{-1/\kappa}}\,2^{-i/(2\kappa)} .
+\]
+Hence item~(4) gives at most
+\[
+ \Bigl(\frac{32\Lambda\,2^{1/(2\kappa)}}{1-2^{-1/\kappa}}+48B_2\Bigr)2^{-i/(2\kappa)},\qquad
+ B_2=\sup_{i\ge2i_0+1}2^{i/(2\kappa)}\sum_{i'\ge i}\sqrt{\hbin(2^{3-\lfloor i'/2\rfloor})},
+\]
+and item~(3) gives at most the same.
+
+\emph{The suprema.} We use $\hbin(p)\le p(1+\log(1/p))$, which holds
+since $-(1-p)\log(1-p)\le p$, and $2^{i/(2\kappa)}\le2^{(2n+1)/34}$.
+Then
+\[
+ 2^{i/(2\kappa)}\sqrt{2\hbin(2^{-n})}\le b(n):=
+ 2^{(2n+1)/34+(1-n)/2}\sqrt{n\log2+1}.
+\]
+Since
+$b(n+1)/b(n)\le2^{2/34-1/2}\sqrt{1+\log2/(n\log2+1)}<1$ for
+$n\ge32$, we get $B_1\le b(32)<4.0\cdot10^{-4}$. Next put
+$g(n')=\sqrt{2^{3-n'}((n'-3)\log2+1)}$, so that
+$\sqrt{\hbin(2^{3-n'})}\le g(n')$ and
+$g(n'+1)/g(n')\le2^{-1/2}\sqrt{1+\log2/((n'-3)\log2+1)}<0.7187$ for
+$n'\ge32$. Hence
+\[
+ \sum_{i'\ge i}\sqrt{\hbin(2^{3-\lfloor i'/2\rfloor})}
+ \le2\sum_{n'\ge n}g(n')\le7.11\,g(n),
+\]
+and
+$2^{(2n+1)/34}g(n)$ decreases in $n$, since its ratio is at most
+$2^{2/34}\cdot0.7187<1$. So $B_2\le7.11\cdot2^{65/34}g(32)<5.4\cdot10^{-3}$.
+
+\emph{The factor.} With $1/(1-e^{-y})\le1+1/y$ for $y>0$,
+\[
+ \frac{32\cdot2^{1/(2\kappa)}}{1-2^{-1/\kappa}}
+ \le32\cdot2^{1/34}\Bigl(\frac{\kappa}{\log2}+1\Bigr)
+ \le47.12\kappa+32.66\le49.04\kappa\qquad(\kappa\ge17).
+\]
+So every output error at $i\ge2i_0+1$ is at most
+$\max\{16\Lambda+0.01,\ 49.04\kappa\Lambda+0.26\}\,2^{-i/(2\kappa)}
+\le50\kappa\Lambda\,2^{-i/(2\kappa)}$, because $\kappa\Lambda\ge17$.
+\end{proof}
+
+\begin{lemma}[Barycentres and dilations]\label{go:lem:bardil}
+\begin{enumerate}
+\item Let $\mu$ be a probability measure of bounded support on
+nodes of one pad. If $\mu$-almost every node has envelope
+$(\Lambda,\kappa,i_0;j)$, so does the barycentre of $\mu$.
+\item For real $\sigma$, $g_\sigma$ commutes with both outputs of
+the ordinary comparator, with temperature slicing and central
+shifts, and with barycentres: $g_\sigma\operatorname{bar}\mu
+=\operatorname{bar}\,(g_\sigma)_*\mu$. The outputs of the normalized
+comparator on $(x,y)$ are $g_{-\frac12\log2}x\wedge g_{-\frac12\log2}y$
+and $g_{\frac12\log2}x\vee g_{\frac12\log2}y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Fix $i\ge i_0$ and $n$, and put $P=Q_n^{j+i}$, which is closed
+and convex (after Definition~\ref{go:def:env}). Let $\pi$ be the
+nearest-point projection onto $P$; it is $1$-Lipschitz. The
+barycentre of $\pi_*\mu$ lies in $P$, since projection onto $P$ does
+not increase distances to points of $P$. By Sturm's contraction
+\cite[Theorem~6.3]{Sturm},
+\[
+ d(\operatorname{bar}\mu,P)\le
+ d(\operatorname{bar}\mu,\operatorname{bar}\pi_*\mu)
+ \le\int d(x,P)\,d\mu(x).
+\]
+Now let $n\to\infty$. Since $\mu$ has bounded support, there are a
+node $x_0$ with envelope $(\Lambda,\kappa,i_0;j)$ and $D\ge0$ with
+$d(x,x_0)\le D$ for $\mu$-almost every $x$. Then
+$d(x,P)\le D+d(x_0,P)$ for such $x$,
+and $\limsup_nd(x_0,Q_n^{j+i})$ is finite, so the integrands are
+bounded uniformly for large $n$. By the reverse Fatou lemma,
+\[
+ \limsup_{n\to\infty}d\bigl(\operatorname{bar}\mu,Q_n^{j+i}\bigr)
+ \le\int\limsup_{n\to\infty}d\bigl(x,Q_n^{j+i}\bigr)\,d\mu(x)
+ \le\Lambda2^{-i/\kappa}.
+\]
+Low tails are treated in the same way.
+
+(2) $g_\sigma$ is the scalar $e^\sigma$ of the linear action, which
+acts by isometries (CE\ref{ce:Q:E6}) and commutes with every linear
+change. The comparator is equivariant under simultaneous linear
+changes (CE\ref{ce:Q:E4}), so $g_\sigma(x\wedge y)=g_\sigma x\wedge
+g_\sigma y$ and likewise for $\vee$. Slicing commutes with the real
+linear action and with central shifts (B\ref{go:B:E8slice}). An
+isometry maps the barycentre of a measure to the barycentre of its
+image. The normalized comparator rescales the lower output by
+$1/\sqrt2$ and the higher output by $\sqrt2$
+(B\ref{go:B:normcomp}); these are $g_{\mp\frac12\log2}$, and
+equivariance moves them onto the inputs.
+\end{proof}
+
+\begin{definition}[Classes]\label{go:def:classes}
+For $R\ge0$ let $\mathcal K_0(R)$ be the set of nodes $g_\tau c$ with
+$|\tau|\le R$ and $c$ admissible (Definition~\ref{go:def:adm}). For
+$d\ge0$ let $\mathcal K_{d+1}(R)$ consist of $\mathcal K_d(R)$ and
+the outputs of the ordinary comparator on pairs in $\mathcal
+K_d(R)$. Put $\overline{\mathcal K}_{-1}(R)=\emptyset$, and for
+$d\ge0$ let $\overline{\mathcal K}_d(R)$ be the smallest set of
+nodes containing $\mathcal K_d(R)$ that contains the barycentre of
+every probability measure of bounded support carried by it, and the
+outputs of the ordinary comparator on every pair in
+$\overline{\mathcal K}_{d-1}(R)$.
+\end{definition}
+
+\begin{lemma}[Classes]\label{go:lem:classes}
+\begin{enumerate}
+\item $\overline{\mathcal K}_d(R)\subseteq\overline{\mathcal
+K}_{d+1}(R)$, and $\overline{\mathcal K}_d(R)\subseteq
+\overline{\mathcal K}_d(R')$ for $R\le R'$.
+\item $g_\sigma\overline{\mathcal K}_d(R)\subseteq
+\overline{\mathcal K}_d(R+|\sigma|)$ for real $\sigma$.
+\item In the grid $\mathcal G_k(N,\epsilon_0)$ of
+Construction~\ref{go:con:grid}, $W_{ij}\in\mathcal K_L(0)$ with
+$L=|i+j-1|$. In particular every grid node lies in
+$\mathcal K_{2N+1}(0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All three use the minimality in Definition~\ref{go:def:classes}: a
+set of nodes that contains $\mathcal K_d(R)$ and has the two closure
+properties contains $\overline{\mathcal K}_d(R)$.
+
+(1) By induction on $d$. The set $\overline{\mathcal K}_{d+1}(R)$
+contains $\mathcal K_{d+1}(R)\supseteq\mathcal K_d(R)$ and is closed
+under barycentres. It is closed under comparator outputs of pairs in
+$\overline{\mathcal K}_d(R)$, hence of pairs in
+$\overline{\mathcal K}_{d-1}(R)\subseteq\overline{\mathcal K}_d(R)$
+by the induction hypothesis. So it contains $\overline{\mathcal
+K}_d(R)$. Monotonicity in $R$ is proved in the same way from
+$\mathcal K_d(R)\subseteq\mathcal K_d(R')$.
+
+(2) First $g_\sigma\mathcal K_d(R)\subseteq\mathcal K_d(R+|\sigma|)$,
+by induction on $d$: $g_\sigma g_\tau c=g_{\sigma+\tau}c$ and
+$|\sigma+\tau|\le R+|\sigma|$, and $g_\sigma$ commutes with comparator
+outputs (Lemma~\ref{go:lem:bardil}(2)). Next, by induction on $d$,
+let $S$ be the set of $x\in\overline{\mathcal K}_d(R)$ with
+$g_\sigma x\in\overline{\mathcal K}_d(R+|\sigma|)$. It contains
+$\mathcal K_d(R)$. If $\mu$ is carried by $S$, then $(g_\sigma)_*\mu$
+is carried by $\overline{\mathcal K}_d(R+|\sigma|)$ and has bounded
+support, so $g_\sigma\operatorname{bar}\mu=\operatorname{bar}
+(g_\sigma)_*\mu$ lies there. If $x,y\in\overline{\mathcal
+K}_{d-1}(R)$, then $g_\sigma x,g_\sigma y\in\overline{\mathcal
+K}_{d-1}(R+|\sigma|)$ by the induction hypothesis, and the outputs on
+them are the images of the outputs on $(x,y)$. So $S$ has both
+closure properties and $S=\overline{\mathcal K}_d(R)$.
+
+(3) Line~$1$ consists of the slices $\tilde x_i$ of the path nodes,
+$-N\le i\le N+1$. They are admissible, so they lie in
+$\mathcal K_0(0)$. For $s=i+j\le0$, $W_{ij}$ is the lower output on
+$(W_{i,j+1},W_{i+1,j})$, both on line $s+1$. For $s\ge2$ it is the
+higher output on $(W_{i-1,j},W_{i,j-1})$, both on line $s-1$
+(Construction~\ref{er:con:grid}, step~5, with the ordinary
+comparator). The indices used stay in $[-N,N+1]$: for $s\le0$ and
+$i,j\le N+1$ we have $j+1\le1-i\le N+1$ and $i+1\le N+1$, and for
+$s\ge2$ and $i,j\ge-N$ we have $i-1,j-1\ge1-N$. Induction on $|s-1|$
+gives the claim. The lines retained run from $s=-2N$ to $s=2N$, so
+$L\le2N+1$.
+\end{proof}
+
+\begin{lemma}[Localization by layers]\label{go:lem:layerloc}
+There are absolute $\Lambda_0\ge1$, $\kappa_0\ge17$, integers
+$i_0\ge32$ and $k_{\rm lf}$, and $D_{\rm lf}>0$ with the following
+property. Let $k\ge k_{\rm lf}$, put $j_0=\lceil D_{\rm lf}k\rceil$
+and, for $d\ge0$,
+\[
+ \kappa_d=2^d\kappa_0,\qquad i_d=2^d(i_0+1)-1,\qquad
+ \Lambda_d=\Lambda_0\,(50\kappa_0)^d\,2^{d(d-1)/2}.
+\]
+Every node $x\in\overline{\mathcal K}_d(6k)$, that is, every node
+obtained from nodes $g_\tau c$ with $|\tau|\le6k$ and $c$ admissible
+by barycentres and ordinary comparators, with at most $d$
+comparators on each path, has envelope
+$(\Lambda_d,\kappa_d,i_d;j_0)$. If moreover $k\ge i_d+2$, then for
+every integer $n\ge(2D_{\rm lf}+1)k$,
+\[
+ d(x,\rho_nx)+|\ell(x)-\ell(\rho_nx)|\le M_d\,e^{-c_dn},\qquad
+ c_d=\frac{\log2}{4\kappa_d},\qquad M_d=410\,\kappa_d^{3/2}\Lambda_d .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Leaves.} A node $g_\tau c$ of $\mathcal K_0(6k)$ is a clamp
+output, $S_0$ or $S_1$, possibly sliced to $I_0$, followed by at
+most six dilations of log modulus at most $k$. This is the basis of
+(BK1): clamp outputs are uniformly localized at scale $k$
+(B\ref{go:B:G5}), slices keep tails (B\ref{go:B:E8slice}), and a
+dilation by $e^s$, $|s|\le k$, preserves uniform localization
+at scale $k$ by \cite[Theorem~E.6]{Adelic}. As the number of
+operations is bounded, (RC), item~3, gives absolute
+$C,D'>0$, $c\in(0,1]$, $i'\ge0$ and $k_{\rm lf}$ such that for
+$k\ge k_{\rm lf}$ every node of $\mathcal K_0(6k)$ has high tails
+above some threshold at most $D'k$ and low tails below some
+threshold at least $-D'k$, with splitting errors at most $Ce^{-ci}$
+for $i\ge i'$. Taking the remainders capped doubles these errors
+(Section~E1, p.~116), and we replace $C$ by $2C$, so the capped
+errors in the sense of Definition~\ref{go:def:env} are at most
+$Ce^{-ci}$. Since $Ce^{-ci}=C2^{-i/(\log2/c)}$, threshold
+monotonicity gives the envelope $(\Lambda_0,\kappa_0,i_0;j_0)$ with
+$\Lambda_0=\max\{1,C\}$, $\kappa_0=\max\{17,\log2/c\}$,
+$i_0=\max\{32,i'\}$ and $D_{\rm lf}=D'$.
+
+\emph{Induction.} Let $\mathcal E_d$ be the set of nodes with
+envelope $(\Lambda_d,\kappa_d,i_d;j_0)$. We show
+$\overline{\mathcal K}_d(6k)\subseteq\mathcal E_d$. The sets
+$\mathcal E_d$ are closed under barycentres by
+Lemma~\ref{go:lem:bardil}(1), and $\mathcal E_{d-1}\subseteq\mathcal
+E_d$ by monotonicity. For $d=0$, $\mathcal E_0$ contains
+$\mathcal K_0(6k)$, so it contains $\overline{\mathcal K}_0(6k)$.
+Let $d\ge1$ and $\overline{\mathcal K}_{d-1}(6k)\subseteq\mathcal
+E_{d-1}$. Since $\kappa_{d-1}\ge17$, $i_{d-1}\ge32$ and
+$\Lambda_{d-1}\ge1$, Lemma~\ref{go:lem:step} shows that comparator
+outputs on pairs in $\overline{\mathcal K}_{d-1}(6k)$ have envelope
+$(50\kappa_{d-1}\Lambda_{d-1},2\kappa_{d-1},2i_{d-1}+1;j_0)
+=(\Lambda_d,\kappa_d,i_d;j_0)$. Indeed $50\kappa_{d-1}\Lambda_{d-1}
+=\Lambda_0(50\kappa_0)^d2^{(d-1)+(d-1)(d-2)/2}=\Lambda_d$ and
+$2i_{d-1}+1=i_d$. Hence $\mathcal E_d$ contains
+$\mathcal K_d(6k)\subseteq\mathcal K_{d-1}(6k)\cup\{$outputs on
+pairs in $\overline{\mathcal K}_{d-1}(6k)\}$ and has both closure
+properties, so it contains $\overline{\mathcal K}_d(6k)$.
+
+\emph{Localization.} Let $k\ge i_d+2$ and write
+$\delta^H_i,\delta^L_i\le\Lambda_d2^{-i/\kappa_d}$ for the capped
+errors of $x$, and let $\eta>0$. For all large $n$
+(Definition~\ref{go:def:env}) there is a state $y$ on
+$[-n,j_0+i)$, capped, with
+$d(x,c_{\rm hot}\otimes y)\le\delta^H_i+\eta$, the hot anchor being
+on $[j_0+i,n)$, and $x$ lies within $\delta^L_i+\eta$ of
+$Q_n^{\rm low}$, the corresponding set for the low tail. The swap of
+the digits in $[-n,-j_0-i)$ with a fresh cold anchor fixes every
+point of $Q_n^{\rm low}$. Since moving a state by $\delta$ changes a
+displacement by at most $2\delta$, this swap moves $x$ by at most
+$2(\delta^L_i+\eta)$, and $c_{\rm hot}\otimes y$, hence $y$
+(B\ref{go:B:B12}), by at most $2(\delta^L_i+\delta^H_i)+4\eta$. By
+(TE)(a), $y$ lies within $4(\delta^L_i+\delta^H_i)+8\eta$ of the
+product of a capped state $w$ on $[-j_0-i,j_0+i)$ with the cold
+anchor on $[-n,-j_0-i)$. So $x$ lies within
+$5\delta^H_i+4\delta^L_i+9\eta$ of the capped state $w$ on the band
+$[-j_0-i,j_0+i)$, extended by anchors. As $\eta$ is arbitrary, $x$
+lies within any distance exceeding
+$5\delta^H_i+4\delta^L_i\le9\Lambda_d2^{-i/\kappa_d}$ of a capped state
+on that band. This is the one-sided estimate of
+Section~E1 with its constant fixed by (TE)(a). Canonical
+restrictions approximate with at most twice the error
+(B\ref{go:B:E1loc}). Let $n'\ge n\ge(2D_{\rm lf}+1)k$. Since
+$j_0\le D_{\rm lf}k+1$ and $k\ge i_d+2$, we have
+$n'\ge2j_0+i_d$, so $i=n'-j_0$ satisfies $i\ge n'/2$ and $i\ge
+i_d$. Hence, with $a=\log2/(2\kappa_d)$,
+\[
+ d(x,\rho_{n'}x)\le2\varepsilon_{n'},\qquad
+ \varepsilon_{n'}=9\Lambda_d2^{-i/\kappa_d}\le10\Lambda_de^{-an'} .
+\]
+Lengths: $\ell(x)-\ell(\rho_nx)$ is the sum over $n'\ge n$ of
+$\ell(\rho_{n'+1}x)-\ell(\rho_{n'}x)$, both computed on the band of
+radius $n'+1$, where $\ell$ is $\sqrt L$-Lipschitz with
+$L=4(n'+1)\log2$ (B\ref{go:B:D2}), and length converges along the
+restrictions (B\ref{go:B:E1loc}). The two restrictions are within
+$2\varepsilon_{n'+1}+2\varepsilon_{n'}\le4\varepsilon_{n'}$ of each
+other. So
+\[
+ |\ell(x)-\ell(\rho_nx)|\le\sum_{n'\ge n}8\sqrt{(n'+1)\log2}\;
+ 10\Lambda_de^{-an'} .
+\]
+Since $\sqrt y\,e^{-ay/2}\le(ae)^{-1/2}$ for $y>0$, with $y=n'+1$ we
+get $\sqrt{n'+1}\,e^{-an'}\le e^{a/2}(ae)^{-1/2}e^{-an'/2}$, and
+summing the geometric series,
+\[
+ d(x,\rho_nx)+|\ell(x)-\ell(\rho_nx)|
+ \le\Bigl(20+\frac{80\sqrt{\log2}\,e^{a/2}}{\sqrt{ae}\,(1-e^{-a/2})}\Bigr)
+ \Lambda_de^{-an/2}.
+\]
+Here $a/2=c_d$. For $\kappa_d\ge17$ we have $a\le0.0204$ and
+$e^{a/2}\le1.0103$. With $1/(1-e^{-y})\le1+1/y$ and
+$a^{-1}=2.8854\,\kappa_d$, the bracket is at most
+$20+69.4\kappa_d^{1/2}+400.1\kappa_d^{3/2}\le410\kappa_d^{3/2}$.
+\end{proof}
+
+\begin{lemma}[Distance to the marker]\label{go:lem:griddist}
+Let $J=I_0$ and $m_J$ the marker of Section~\ref{go:sec:testnode}.
+Let $N\ge1$ and $k\ge25$, and let $E_0\ge\frac12$ be such that every
+node $x$ on line~$1$ of the grid satisfies $d(x,m_J)\le E_0\sqrt k$.
+Let $p,p',q,q'$ be grid nodes and $|\sigma|\le k$. Put $a=p$, $b=p'$,
+$a'=g_\sigma q$, $b'=g_\sigma q'$, $a_-=a\wedge a'$ and
+$b_-=b\wedge b'$. Then each $u\in\{a,b,a',b',a_-,b_-\}$ satisfies
+\[
+ d(u,m_J)\le C_e(N)\sqrt k,\qquad C_e(N)=2^{N+1}(E_0+1).
+\]
+For $k\ge2\Cp^2$ one may take $E_0=\Cd+1$.
+\end{lemma}
+
+\begin{proof}
+A node $x$ on line~$1$ is admissible on $I_0$, so by (BK3) and
+\eqref{go:eq:prof},
+$d(x,m_J)\le d(x,p^J)+d(p^J,m_J)\le\Cd\sqrt k+\sqrt2\Cp\le(\Cd+1)\sqrt k$
+for $k\ge2\Cp^2$. This gives the last assertion. Write $E=E_0$. By (B\ref{go:B:normcomp}) the ordinary comparator
+on $(m_J,m_J)$ has outputs $g_{\pm\frac12\log2}m_J$. Joint
+contraction (B\ref{go:B:Dorder}) gives
+$d(x\wedge y,g_{-\frac12\log2}m_J)\le\sqrt2\max\{d(x,m_J),d(y,m_J)\}$,
+and the same for $x\vee y$ and $g_{\frac12\log2}m_J$. By
+Lemma~\ref{go:lem:speed} with $T_J=\frac12$ and
+$4\sinh^2(\frac12\log2)=\frac12$,
+$\epsilon:=d(g_{\pm\frac12\log2}m_J,m_J)\le\frac12\sqrt{2\log\frac32}<0.4503$.
+So $d(x\wedge y,m_J)$ and $d(x\vee y,m_J)$ are at most
+$\sqrt2\max\{d(x,m_J),d(y,m_J)\}+\epsilon$. By
+Lemma~\ref{go:lem:classes}(3) a grid node is reached from line~$1$
+through at most $2N+1$ comparators, layer by layer, so it satisfies
+\[
+ d(p,m_J)\le2^{N+\frac12}\Bigl(E\sqrt k+\frac{\epsilon}{\sqrt2-1}\Bigr)
+ \le2^{N+\frac12}(E+0.2175)\sqrt k\qquad(k\ge25).
+\]
+Since $g_\sigma$ is an isometry,
+$d(g_\sigma q,m_J)\le d(q,m_J)+d(g_\sigma m_J,m_J)\le d(q,m_J)+\sqrt k$
+by Lemma~\ref{go:lem:speed}. One more comparator gives
+\[
+ d(a_-,m_J)\le\sqrt2\bigl(2^{N+\frac12}(E+0.2175)+1\bigr)\sqrt k+\epsilon
+ \le\bigl(2^{N+1}(E+0.2175)+1.51\bigr)\sqrt k\le2^{N+1}(E+1)\sqrt k,
+\]
+since $1.51\le0.78\cdot2^{N+1}$. The same bound holds for $b_-$, and
+the bounds for $a,b,a',b'$ are smaller.
+\end{proof}
+
+\begin{theorem}[Sweep on the grid]\label{go:thm:gridsweep}
+Let $N\ge1$ and $d_*=2N+3$, and let $\Lambda_d,\kappa_d,i_d,M_d,c_d$
+and $D_{\rm lf}$, $k_{\rm lf}$ be as in Lemma~\ref{go:lem:layerloc}.
+Let $E_0\ge\frac12$ bound $d(x,m_J)/\sqrt k$ for the nodes $x$ on
+line~$1$ of the grid, as in Lemma~\ref{go:lem:griddist}; for instance
+$E_0=\Cd+1$. Put $D_{\rm g}=2D_{\rm lf}+1$, $C_e(N)=2^{N+1}(E_0+1)$ and
+\[
+\begin{gathered}
+ A=D_{\rm g}\log2+2,\qquad c_V=4(A+2),\qquad
+ C_w(N)=\sqrt{c_V}+2\sqrt A+C_e(N)+5,\\
+ c_1(N)=2C_w(N)\sqrt{c_V}+C_w(N)^2,\qquad C_8=2\sqrt2\,\Cp+1,\\
+ C_3(N)=8(A+1)\bigl(56\GG+2c_1(N)+2C_8\bigr).
+\end{gathered}
+\]
+These are the constants of \eqref{go:eq:C2} with $D_{\rm g}$ in place
+of $D_{\rm loc}$ and $C_e(N)+5$ in place of $\Cd+6$; for $E_0=\Cd+1$,
+$C_e(N)=2^{N+1}(\Cd+2)$. Let
+\[
+ k\ge k_2(N):=\max\Bigl\{k_{\rm abs},\ 25,\ 2\Cp^2,\ i_{d_*}+2,\
+ \frac2c\log^+\frac{6M_{d_*}}{\sqrt{ec}}\Bigr\},\qquad c=c_{d_*}D_{\rm g},
+\]
+where $k_{\rm abs}\ge k_{\rm lf}$ is the absolute threshold of
+(BK1)--(BK3), together with any threshold on $k$ under which the
+chosen $E_0$ is valid.
+In the grid $\mathcal G_k(N,\epsilon_0)$ let $p,p',q,q'$ be grid
+nodes, $|\sigma|\le k$, $(a,b)=(p,p')$ and
+$(a',b')=(g_\sigma q,g_\sigma q')$, with
+$d(a,b),d(a',b')\le\sqrt k/2$. Then
+\[
+ |D_0(a,a')-D_0(b,b')|\le2C_3(N)\bigl(1+kH(a,b)+kH(a',b')+d(a,b)+d(a',b')\bigr),
+\]
+and the same bound holds for $D_0(a',a)-D_0(b',b)$. In normalized
+form the bound of Theorem~\ref{go:thm:sweep} at $s=0$, for each
+directed defect and for $p_0$, holds for these pairs with
+$C_2(N)=2(2C_3(N)+4\log2)$ in place of $C_2$.
+\end{theorem}
+
+\begin{proof}
+\emph{Nodes.} By Lemma~\ref{go:lem:classes}, $a,b\in\mathcal
+K_{2N+1}(0)$ and $a',b'\in\overline{\mathcal K}_{2N+1}(k)$, so
+$a_-=a\wedge a'$ and $b_-=b\wedge b'$ lie in $\overline{\mathcal
+K}_{2N+2}(k)$. The lower output of $(a',a)$ is $a_-$, so by (E2)
+(B\ref{go:B:E10})
+\begin{gather*}
+ D_0(a,a')-D_0(b,b')=[\ell(a)-\ell(b)]-[\ell(a_-)-\ell(b_-)],\\
+ D_0(a',a)-D_0(b',b)=[\ell(a')-\ell(b')]-[\ell(a_-)-\ell(b_-)].
+\end{gather*}
+The input pairs are therefore $(u,v)\in\{(a,b),(a',b'),(a_-,b_-)\}$,
+all in $\overline{\mathcal K}_{2N+2}(k)$. For such a pair the proof
+of Lemma~\ref{go:lem:reduce} uses the dilate averages $\tilde u$,
+$\tilde v$ and the outputs $v_\pm$ of the normalized comparator on
+$(\tilde v,\tilde u)$. By Lemma~\ref{go:lem:classes}(2),
+$g_su\in\overline{\mathcal K}_{2N+2}(2k)$ for $s\in[0,k]$, so
+$\tilde u,\tilde v\in\overline{\mathcal K}_{2N+2}(2k)$. By
+Lemma~\ref{go:lem:bardil}(2) and Lemma~\ref{go:lem:classes}(2),
+$v_-=g_{-\frac12\log2}(\tilde v\wedge\tilde u)$ and
+$v_+=g_{\frac12\log2}(\tilde v\vee\tilde u)$ lie in
+$\overline{\mathcal K}_{d_*}(2k+1)\subseteq\overline{\mathcal
+K}_{d_*}(6k)$. So every node used below lies in
+$\overline{\mathcal K}_{d_*}(6k)$.
+
+\emph{Localization.} By Lemma~\ref{go:lem:layerloc} with $d=d_*$,
+since $k\ge\max\{k_{\rm lf},i_{d_*}+2\}$, all these nodes have the
+common envelope $(\Lambda_{d_*},\kappa_{d_*},i_{d_*};j_0)$, so they
+and their dilate families are uniformly localized, and they satisfy
+the bound of (BK1) with $(M_{d_*},c_{d_*},D_{\rm g})$ in place of
+$(M_{\rm loc},c_{\rm loc},D_{\rm loc})$. They are Maxwell: clamp
+outputs and their slices are, the class is closed and convex and
+preserved by comparison (CE\ref{ce:Q:E11}), and $\cM$ is invariant
+under $g_t$.
+
+\emph{Orbits.} By Lemma~\ref{go:lem:speeds} the pairs $(p,p')$ and
+$(q,q')$ have Lipschitz orbits. The common scalar $g_\sigma$ is an
+isometry commuting with the linear action, so $(a',b')$ has the
+orbit speeds of $(q,q')$. The pair $(a_-,b_-)$ is the lower output
+of the parallel comparison of $(a,b)$ with $(a',b')$, so its shear
+speeds are bounded by sums of the input speeds
+(B\ref{go:B:shears}); its orbit is Lipschitz.
+
+\emph{Distances.} By Lemma~\ref{go:lem:griddist},
+$d(m_J,u)\le C_e(N)\sqrt k$ for every input node $u$.
+
+\emph{Raw sweep.} Read the proofs of Lemmas~\ref{go:lem:reduce},
+\ref{go:lem:prop1}, \ref{go:lem:bary}, \ref{go:lem:prop2}
+and~\ref{go:lem:raw} on $J=I_0$ for an input pair $(u,v)$ above,
+with $d(u,v)\le\sqrt k$. They use that the nodes are derived in the
+following ways, and in no other.
+(i) In Lemma~\ref{go:lem:prop1} the bound
+$d(m_J,u)\le(\Cd+1)\sqrt k$ enters the estimate of $d(w_s,\tilde u)$.
+With $C_e(N)$ in its place (step \emph{Distances}) the proof gives
+$d(w_s,a_1),d(w_s,b_1)\le C_w(N)\sqrt k$ and the perturbation bound
+with $c_1(N)$.
+(ii) In the band step of Lemma~\ref{go:lem:prop2}
+(BK1) is applied to the output pair $(a_1,b_1)$ of
+Lemma~\ref{go:lem:reduce}. Here $a_1,b_1\in\overline{\mathcal
+K}_{d_*}(6k)$, and the band index is
+$n=\lfloor(A-1)k/\log2\rfloor\ge D_{\rm g}k$. So the two band errors
+are at most
+\[
+ 2M_{d_*}e^{-c_{d_*}n}\bigl(T_J\sqrt{2(k+1)}+1\bigr)
+ \le6M_{d_*}\sqrt k\,e^{-ck}\le\frac{6M_{d_*}}{\sqrt{ec}}e^{-ck/2}\le1,
+\]
+using $\sqrt{2(k+1)}+1\le3\sqrt k$, $\sqrt k\,e^{-ck/2}\le(ec)^{-1/2}$
+and $k\ge\frac2c\log^+\frac{6M_{d_*}}{\sqrt{ec}}$. Everything else in
+these proofs depends on the marker only: $\Cp$, $\GG$, the test node
+$w$ and $C_8$ are unchanged, and $k\ge\max\{3,2\Cp^2\}$.
+(iii) Qualitative properties, which hold at every depth. The dilate
+family $\{g_su\}_{s\in[0,k]}$ is uniformly localized, which is used
+for the barycentre length identity and for (E1) in
+Lemma~\ref{go:lem:reduce}; the nodes $u,v,a_-,b_-$ are localized,
+which is used for (E2); both follow from the common envelope of the
+step \emph{Localization}. The output pair $(a_1,b_1)$ lies in the
+Maxwell set $\cM$, which is used in Lemma~\ref{go:lem:raw}
+(``$u\in\cM$''); this holds by the step \emph{Localization}, since
+$\cM$ is closed under comparison, linear changes and barycentres. The
+input pair has Lipschitz orbit, which is used in
+Lemmas~\ref{go:lem:reduce} and~\ref{go:lem:raw}; this is the step
+\emph{Orbits}.
+Hence
+\eqref{eq:sweepraw}, in the form of Lemma~\ref{go:lem:raw},
+\[
+ |\ell(u)-\ell(v)|\le C_3(N)\bigl(1+kH(u,v)+d(u,v)\bigr),
+\]
+holds for the three input pairs.
+
+\emph{Zero shift.} By Lemma~G.1, $H(a_-,b_-)\le H(a,b)+H(a',b')$, and
+by joint contraction $d(a_-,b_-)\le d(a,b)+d(a',b')\le\sqrt k$. The
+raw bound for $(a,b)$ and $(a_-,b_-)$, respectively $(a',b')$ and
+$(a_-,b_-)$, and the two identities above give both bounds. Dividing
+by $r$ as in the proof of Theorem~\ref{go:thm:sweep} gives each
+directed defect with $2C_3(N)\le C_2(N)$ and their sum with
+$4C_3(N)\le C_2(N)$.
+\end{proof}
+
+\begin{remark}[Size of the constants]\label{go:rem:gridsize}
+$C_e(N)$ is linear in $2^N$, so $C_3(N)$ and $C_2(N)$ are
+polynomials of degree two in $2^N$ with coefficients built from
+$E_0$ and the absolute constants $\GG,\Cp,D_{\rm lf}$; for
+$E_0=\Cd+1$ these coefficients are absolute. Further
+$\kappa_{d_*}=8\cdot4^N\kappa_0$, $i_{d_*}=8\cdot4^N(i_0+1)-1$ and
+$\log\Lambda_{d_*}=\log\Lambda_0+(2N+3)\log(50\kappa_0)
++(2N+3)(N+1)\log2$. Hence $1/c_{d_*}=O(4^N)$, $\log M_{d_*}=O(N^2)$ and
+$k_2(N)=\max\{k_{\rm abs},f(N)\}$ with $f(N)=O(4^NN^2)$ explicit in
+$N$ and the absolute constants, which is the form of
+Remark~\ref{rd:rem:effective}. All these bounds are elementary in
+$N$. The iteration of Lemma~\ref{go:lem:step} produces no tower:
+$\log\Lambda_d$ is quadratic in $d$. Under the additional numerical hypotheses of
+Appendix~\ref{sec:constants}, Corollary~\ref{cn:cor:gridsweep} gives
+numerical values; the proofs above do not use them.
+\end{remark}
+
+\subsection{Energy in growing rank}\label{go:sec:G12}
+
+\begin{proposition}[Energy in growing rank]\label{go:prop:G12}
+For the field $y$ of \cite[Theorem~G.12, p.~176]{Adelic} built from
+a grid on a polarized variation of rank $m$ on a hyperbolic curve
+$C$ of finite type,
+\[
+ \frac{J_{\rm raw}(y)}{kr}\le\frac{m^3}{4}\,\area(C)\,
+ \max_{i,j}h(W_{i-1,j+1},W_{ij}).
+\]
+\end{proposition}
+\begin{proof}
+Work at a point $q$ of $C$ with a local coordinate $z$ that is
+orthonormal for the curvature $-1$ metric at $q$. Write
+$\theta=R\,dz$ in a Hodge-orthonormal frame ordered by increasing
+first Hodge index. Then $R$ is strictly upper triangular, since
+$\theta$ lowers the first index.
+
+\emph{Density.} The field is $y=g\cdot x_0$, $x_0=\bigotimes W$,
+with $g$ the matrix of frame columns. By Proposition~C.27 its
+density at $q$ is $Q(U,V)=\tfrac12(p(U)^2+p(V)^2)+\mathfrak b(U,V)$,
+with $U,V$ the values of $g^{-1}dg$ on $\partial_x,\partial_y$. The
+block-unitary part fixes $x_0$, so it has zero speed and drops
+out. Thus $U=R+R^*$ and $V=\ii(R-R^*)$, and $Q$ is a real
+quadratic form in the entries of $R$.
+
+\emph{No cross terms.} For a diagonal unitary $\phi$,
+$\phi x_0=x_0$, so $y=(g\phi)x_0$ and $Q$ is invariant under
+$R\mapsto\phi^{-1}R\phi$. The entry $(t,s)$ acquires the character
+$\phi_t\bar\phi_s$. For distinct entries of a strictly upper
+triangular matrix these characters are distinct and no product of
+two of them is trivial. Averaging over the torus leaves
+$Q=\sum_a A_a|R_a|^2$.
+
+\emph{Diagonal terms.} For a single entry $a$ from type $(i,j)$ to
+$(i-1,j+1)$, with the target wire first, $U,V$ are $L(R_a),L(\ii R_a)$
+of \cite[Section~G2]{Adelic}. A diagonal phase rotation conjugates
+them to $|R_a|L(1),|R_a|L(\ii)$, and the other wires are constant
+factors, which do not change energy (Theorem~E.15). So
+$A_a|R_a|^2=|R_a|^2H(W_{i-1,j+1},W_{ij})$.
+
+\emph{Schwarz bound.} With $u=\|R\|_{\rm HS}^2$ and
+$D=\operatorname{diag}(1,\dots,m)$,
+$\operatorname{tr}(D(R^*R-RR^*))=\sum_{s<t}(t-s)|R_{st}|^2\ge u$ and
+$\|D\|_{\rm HS}^2\le m^3$, so $\|[R,R^*]\|^2\ge u^2/m^3$. Simpson's
+formula \cite{Simpson} gives
+$\partial_z\partial_{\bar z}\log u\ge\|[R,R^*]\|^2/u\ge u/m^3$ where
+$u>0$. On $|z|<a<1$, with $\rho_a=2a/(a^2-|z|^2)$,
+$\partial\bar\partial\log\rho_a^2=\rho_a^2/2$; at a positive maximum
+of $u/\rho_a^2$, $u/m^3\le\rho_a^2/2$. Letting $a\uparrow1$, a unit
+hyperbolic tangent $v$ has $\|\theta(v)\|_{\rm HS}^2\le m^3/2$.
+
+\emph{Integration.} The density is at most $(m^3/2)\max H$, so
+$J\le(m^3/2)\area(C)\max H$ in the units of Section~D
+(Theorem~E.15 for the global field with integral monodromy). In
+raw units $J_{\rm raw}=(k^2/2)J$, so
+$J_{\rm raw}/(kr)\le(m^3/4)\area(C)\max h$.
+\end{proof}
+
+\begin{remark}[Absolute constants]\label{go:rem:constants}
+The following constants of this section are absolute and are not
+computed. $k_\Theta$ (Lemma~\ref{er:lem:theta}) and $k_1$
+(Lemma~\ref{go:lem:B0}) are transfer thresholds by (RC). The
+localization data $(M_{\rm loc},c_{\rm loc},D_{\rm loc})$, $\Cp$
+and $\Cd$ of (BK1)--(BK3) follow directly from (RC), item~3.
+$\GG$ is the
+constant of the stated Lemma~G.2. $k_2$ is explicit in these
+(Lemma~\ref{go:lem:prop2}), and $C_{\rm sp},c_{\rm sh}$ are the
+speed constants of Sections~G5 and~G2. Explicit in terms of these:
+$A=D_{\rm loc}\log2+2$, $c_V=4(A+2)$,
+$C_w=\sqrt{c_V}+2\sqrt A+\Cd+6$, $c_1=2C_w\sqrt{c_V}+C_w^2$,
+$C_8=2\sqrt2\Cp+1$, $C_3=8(A+1)(56\GG+2c_1+2C_8)$,
+$C_2=2(2C_3+4\log2)$, $C_0=2+2\log2$ and the disk constant
+$4\sqrt2R$. The leaf data $\Lambda_0,\kappa_0,i_0,D_{\rm lf},k_{\rm lf}$
+of Lemma~\ref{go:lem:layerloc} are absolute in the same way, and the
+constants of Theorem~\ref{go:thm:gridsweep} are explicit in them and
+in $N$ (Remark~\ref{go:rem:gridsize}).
+\end{remark}

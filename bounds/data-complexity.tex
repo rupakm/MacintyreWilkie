@@ -1,0 +1,460 @@
+% !TEX root = bounds.tex
+\section{Data complexity from fixed-format separation}\label{sec:data}
+
+The bounds of Sections~\ref{sec:fo} and~\ref{sec:globalpr} are
+uniform in the sentence. They call the separation parameter
+$\lambda$ at arguments that grow with the sentence. We now fix
+the formula and vary only its rational data. For this purpose we use the dependence on coefficient height in
+Theorem~\ref{th:separation}.
+
+For $x\in\R^m$ write
+\[
+             E(x)=(x,\exp x,\sin x,\cos x)
+\]
+with coordinatewise evaluation. In this section and the next,
+$E$ denotes this evaluation map and not an elementary function.
+The height of $u/v\in\Q$ in lowest terms is $\max(|u|,|v|)$. We use
+the maximum height of the coefficients of a list of polynomials.
+Regularity of a zero of $g(E(x))$ means invertibility of its Jacobian
+in $x$, including differentiation of all analytic evaluations.
+
+\paragraph{Separation at fixed format.}
+By Theorem~\ref{th:separation}, the following estimate holds.
+For all $m,D$ and every positive integer $B$ there is $C=C(m,D,B)$
+with the following property. Let $g_1,\ldots,g_m,h$ be rational
+polynomials of degree at most $D$ and height at most $H\ge 2$.
+At every regular zero $a\in[-B,B]^m$ of $g(E(x))$,
+\begin{equation}\label{eq:fsep}
+              h(E(a))\ne0 \quad\Longrightarrow\quad
+              |h(E(a))|\ge \exp(-H^C).
+\end{equation}
+\revision{At a fixed format the exponent $C$ is fixed before any rational
+data are supplied. If the coefficient bit length is $L$, then $H\le 2^L$,
+so \eqref{eq:fsep} requires at most $2^{O(L+1)}$ bits to distinguish zero
+from a nonzero test value. This dependence on height is what gives the
+data complexity bound.}
+
+Recall that $\B$ is the ordered real field with $\exp,\sin,\cos$
+restricted to $[-1,1]$ and extended by zero, and that $\mathcal C$
+is the complex field with exponential restricted to the closed unit
+disk and extended by zero. Rational data for a complex variable
+specify both parts.
+\begin{theorem}[Data complexity]\label{th:data}
+For each fixed first-order formula
+$\varphi(u)$ over the rationals in either structure, there is a
+deterministic Turing machine deciding $\varphi(c)$ on rational data
+of total binary length $L$ in time $2^{O_\varphi(L+1)}$. If $\B$ is
+expanded by global real exponentiation, the bound is elementary
+in $L$.
+\end{theorem}
+The formula may have any fixed number of quantifier alternations.
+The constant in the running time depends on the exponents $C$ in
+\eqref{eq:fsep} for the finitely many formats determined by $\varphi$. The data bound by itself gives no uniform running time in
+the formula length. Theorem~\ref{th:global} specifies the tower
+height in the global case. In particular, replacing coefficient
+bits by additional variables and equations would lose the conclusion.
+
+\revision{The restricted proof has two steps. First choose a regular witness from
+a list whose equations have fixed degrees and coefficient bit lengths
+linear in the data length. Then approximate the analytic functions by
+polynomials. A real algebraic feasibility test searches for a certified
+center and verifies its signs in one query. This avoids enumerating a
+mesh whose size would be exponential in the required precision.}
+
+\subsection{Regular witnesses of bounded format}
+\begin{lemma}\label{lem:witness}
+Consider a fixed list of equations and strict inequalities in
+$E(x)$ on $[-1,1]^m$ with rational coefficients of bit length at
+most $L$, of fixed degrees. If feasible, there is a feasible point
+which, together with one extra variable in $[0,1]$, is a regular
+zero of one of a fixed finite list of square systems. Their
+coefficients can be computed by fixed rational polynomial operations
+on the given coefficients and have $O(L+1)$ bits.
+\end{lemma}
+\begin{proof}
+Replace each strict inequality $h>0$ by $h\ge t$, with $0\le t\le1$.
+Maximize $t$ on the resulting compact set and then minimize each
+coordinate successively. The selected point has $t>0$. Include
+the box constraints and regard active inequalities as equations.
+
+Repeat the rank increase in the proof of Lemma~\ref{lex} for these
+equations, using the polynomial differentiation rules for
+$\exp,\sin,\cos$. If all the equations vanish as germs on a
+positive-dimensional graph, the graph is locally feasible by
+strictness of the remaining inequalities. Take the first coordinate
+in optimization order whose restriction is nonconstant as a germ.
+It has an extremum there. Subtract its value and apply the derivative
+argument to this centered expression, treating the value as an
+indeterminate. Its order is at least two, so after omitting the
+last derivative at least one derivative remains. This kills the
+unknown value. The new equation again increases rank and uses
+only known coefficients. There are finitely many rank increases,
+choices of minors and derivative words for the fixed format.
+Expanding the resulting fixed polynomial operations gives the
+bit estimate.
+\end{proof}
+
+\subsection{Testing a candidate without a mesh}
+\begin{proof}[Proof of Theorem~\ref{th:data} for the restricted structures]
+For $\mathcal C$ use real and imaginary parts, the disk inequality and
+the usual exponential addition formula. For $\B$ use
+Macintyre's effective model completeness theorem
+\cite[Theorem~2.3]{MacintyreTuringSchanuel} on $\varphi(u)$ with $u$ still free.
+The restrictions to $[0,N]$ in that theorem have existential
+graph definitions by scaling by the fixed integer $N$, using
+powers and multiple angles. Conversely negative arguments use
+reciprocals or parity. Thus we obtain one fixed existential
+formula. Flatten all analytic terms, splitting the zero-extension
+cases, so active arguments lie in $[-1,1]$. For every unbounded
+ordinary variable substitute $v/(1-v^2)$ with $-1<v<1$ and
+clear positive denominators. Keep the bounded arguments as
+separate variables. Substitute the rational input and split into
+finitely many conjunctions of equations and strict inequalities.
+All degrees and dimensions are fixed, and coefficient bit lengths
+are $O_\varphi(L+1)$.
+
+Use Lemma~\ref{lem:witness} on each conjunction. For each candidate
+square system $g$ let the tests $h$ include all original signs and
+the box conditions. Include the Jacobian determinant in the
+separation estimate. On the double cube \eqref{eq:fsep} gives
+a common lower bound $2^{-p}$ for every nonzero test at every
+regular zero, with
+\[
+                        p=2^{C_\varphi(L+1)}
+\]
+for a sufficiently large integer $C_\varphi$. Increase the constant
+so that the inverse Jacobian norm at any regular zero is at most
+$2^p$ by cofactors. Values and first two derivatives throughout
+the double cube are also bounded by $2^p$, including dimension
+factors. Use maximum norms and their induced matrix norms.
+
+Take $\rho=2^{-4p}$ and $p\ge10$. On the double cube construct
+rational polynomials $\widetilde g,\widetilde J,\widetilde h$
+approximating the system, its Jacobian and the tests to absolute
+error at most $2^{-12p}$ in the indicated norms. Taylor series
+of degree $O_\varphi(p)$ suffice by the factorial remainder and
+the coefficient bounds. The dense polynomials have bit length
+polynomial in $p$ and are computable in polynomial time in $p$,
+since dimension and the number of factors are fixed.
+
+Ask by real algebraic feasibility for a center $b\in[-3/2,3/2]^l$
+and a real matrix $A$, where $l$ is the dimension of $g$, satisfying
+\[
+ \|A\|\le 2^p,\qquad
+ \|1_l-A\widetilde J(b)\|<1/8,\qquad
+ \|A\widetilde g(b)\|<\rho/8 .
+\]
+Here $1_l$ denotes the identity matrix. Require the following
+tests according to the conjunction, with weak signs already split.
+\[
+ \begin{array}{c|c}
+ h=0 & |\widetilde h(b)|<2^{-p-1}\\
+ h>0 & \widetilde h(b)>2^{-p-1}\\
+ h<0 & \widetilde h(b)<-2^{-p-1}.
+ \end{array}
+\]
+A true witness with its inverse Jacobian passes all tests.
+Conversely on the closed $\rho$-ball about a passing center,
+the derivative of $x\mapsto x-Ag(x)$ has norm at most
+$1/8+2^{-11p}+2^{2p}\rho<1/2$. Displacement at the center
+is at most $\rho/8+2^{-11p}<\rho/2$. Contraction gives a fixed
+point in the double cube with $A Dg$ invertible, hence a regular
+zero of $g$. Test errors there are bounded by
+$2^{-12p}+2^p\rho<2^{-p-2}$. The separation estimate therefore
+certifies every sign, including equality and the box guards.
+
+There are only a fixed number of real unknowns in these
+semialgebraic questions. Real algebraic feasibility in fixed
+dimension takes polynomial bit time in the dense input size
+\cite{Renegar}. Consequently the total bit cost is polynomial
+in $p$, as claimed.
+\end{proof}
+
+\subsection{Global real exponentiation}
+Write $\mathcal G=(\B,\exp)$, now allowing the real exponential
+on the entire line. We first need a magnitude estimate for
+definable values, including those defined using quantifiers.
+
+\begin{corollary}\label{cor:size}
+For every fixed parameter-free $\B$-definable partial function
+$f$ with real values there is an integer $C$ such that at rational
+inputs $c$ of total bit length $L$ in its domain,
+\[
+        f(c)\ne0\quad\Longrightarrow\quad
+        |\log_2 |f(c)||\le 2^{C(L+1)} .
+\]
+\end{corollary}
+\begin{proof}
+Apply the restricted existential conversion and compactification
+to the graph with the output included as an existential variable.
+Write this output as $v/(1-v^2)$ with $|v|<1$.
+At the regular witness of Lemma~\ref{lem:witness} apply
+\eqref{eq:fsep} to $v$ and $1-v^2$. Both have absolute
+value at most one, and every nonzero value is at least
+$2^{-2^{C(L+1)}}$ after increasing $C$. Uniqueness of the output
+gives the conclusion.
+\end{proof}
+
+Put $T_0(u)=u$ and $T_{j+1}(u)=2^{T_j(u)}$. Name all parameter-free
+$\B$-definable total functions and use $\log$ extended by zero
+on nonpositive arguments. In this language $\mathcal G$ admits
+quantifier elimination by van den Dries and Speissegger
+\cite[Theorem~B]{vdDS2000}, in the form of \cite[Theorem~6.2.5]{Foster}.
+Indeed the expanded base eliminates quantifiers by characteristic
+functions, is polynomially bounded and o-minimal as a reduct up
+to definitions of the restricted analytic field, and defines
+the required restricted exponential. We use this theorem only
+to fix one equivalent formula before the input data are supplied.
+
+\begin{theorem}[Global data complexity]\label{th:global}
+Fix a quantifier-free presentation as above. Give a path in a
+term weight two per global exponential and one per logarithm,
+with all base operations of weight zero. If $w$ is the maximum
+path weight, truth at rational data of length $L$ can be decided
+in bit time $T_{w+1}(O(L+1))$.
+\end{theorem}
+\begin{proof}
+Represent each evaluated subterm by a fixed $\B$-definable
+function at rational data, recording additional rational arguments
+as needed. There are finitely many function templates for a
+fixed term. Base operations compose these functions and concatenate
+their data. For an input value $x$ so represented with $M$ bits
+of data, Corollary~\ref{cor:size} bounds $|x|$ by $T_2(O(M+1))$
+and, for $x>0$, $|\log_2 x|$ by $T_1(O(M+1))$.
+
+For $\exp x$ find the integer $n$ such that
+$n\log 2\le x<(n+1)\log 2$. The constant $\log 2$ is defined
+in the base as the unique root of $\exp_I t=2$ on $[0,1]$,
+where $\exp_I$ denotes the restricted exponential.
+Comparisons with integer multiples are fixed base formulas.
+Use doubling in the appropriate direction followed by binary
+search. Then use the base expression
+\[
+                     2^n\exp_I(x-n\log 2).
+\]
+The two new rational arguments $n,2^n$ cost $O(1+|n|)$ bits
+in all, bounded by $T_2(O(M+1))$. For $\log x$ first handle
+$x\le0$. Otherwise find $n$ with $2^n\le x<2^{n+1}$, using
+the same search with rational powers of two. Use
+\[
+                 n\log 2+\log_{[1,2]}(x/2^n),
+\]
+where the last logarithm is the inverse of the base exponential
+on $[0,\log 2]$. Here the added data cost $T_1(O(M+1))$ bits.
+Neither search requires knowing the magnitude constant.
+
+By induction the data at a node of weight $j$ have length at most
+$T_j(O(L+1))$. Concatenation and fixed factors are absorbed by
+increasing the linear constant at the bottom of the tower.
+All comparisons during the searches have data bounded by the
+same estimate as the output node, and their number is at most
+linear in that bound. The restricted part of Theorem~\ref{th:data}
+applied at each comparison and to the final base tests proves the
+claimed time bound. This completes Theorem~\ref{th:data}.
+\end{proof}
+
+\subsection{An unbounded number of tests}
+The preceding time estimate also holds for a class of formulas
+whose Boolean structure and number of atomic occurrences are part
+of the input. The following reduction keeps the number of parameters
+in each final call bounded.
+
+\begin{theorem}[Bounded quantifier rank]\label{th:many}
+Fix $r$ and a finite list of formulas $\psi_i(x,u)$ in $\B$
+or $\mathcal C$. An input is a sentence of length $N$ built by Boolean
+operations and quantifiers from instances $\psi_i(x,c)$ with
+rational data, where $x$ denotes a tuple of variables in scope.
+Count each instance as an atom. At most $r$ quantifiers may occur
+along any path in the syntax tree. Their total number is unrestricted.
+If the maximum binary length of any one data tuple is $L$, truth
+is decidable in deterministic bit time
+\[
+                      (N+1)^{O(1)}\,2^{O(L+1)} .
+\]
+The constants depend only on $r$ and the list. In particular
+one may take all sign tests of a fixed degree in $E(x)$ on
+the unit cube with arbitrary rational coefficients.
+For $\mathcal G$ the analogous bound is
+$(N+1)^{O(1)}T_b(O(L+1))$ for some fixed $b$.
+\end{theorem}
+\begin{proof}
+Translate to real coordinates first, at most doubling the rank.
+Rename variables by their binding depths, so only a fixed finite
+set of names is needed. At an innermost quantifier on a real
+variable $t$, freeze the outer variables $x'$. Each instance
+defines a subset of the line with a uniformly bounded number of
+finite boundary points by o-minimality and cell decomposition
+\cite{vdDries}. For each formula the $j$th boundary point in increasing
+order is a partial definable function of $x'$ and its parameters.
+Its domain and graph are fixed formulas, by the first-order
+definition of boundary and the fixed bound on $j$.
+
+Take as candidates all defined boundary points, their translates
+by $\pm1$, the midpoints of all pairs of defined boundary points,
+and zero. This list meets every singleton and every interval
+of the common partition, including the two unbounded intervals
+and the case of empty boundary. Truth of every instance is
+constant on each open interval. An existential quantifier is
+therefore a disjunction over candidates of their domain condition
+and the Boolean formula evaluated there. Use negation for a
+universal quantifier. A substituted atom is itself a member of
+a fixed finite list of formulas in $x'$ with parameters from at
+most three old instances, by existentially inserting the graph
+of the candidate. Domain conditions also come from a fixed list.
+
+Process all innermost quantifiers in one round. The subtrees
+are disjoint, so the sum of their cubed lengths is at most the
+cube of the original length. Each round therefore increases the
+length at most cubically up to a constant and multiplies tuple
+lengths by at most a constant. Iterate for at most twice the
+rank bound, treating the new formulas as indivisible
+tests at the next step. There remain polynomially many calls to
+Theorem~\ref{th:data} from a finite list with data lengths
+$O(L+1)$. Their Boolean combination gives the asserted bound.
+For $\mathcal G$ use its o-minimality \cite[Theorem~6.2.6]{Foster}
+and take the maximum tower height from Theorem~\ref{th:global}
+over the finite list of final tests.
+\end{proof}
+
+\paragraph{Scope of the bound.}
+For a fixed list of tests the last theorem gives polynomial time
+in their number at bounded coefficient precision. The dependence
+on precision comes from the separation theorem and the polynomial
+approximation, even for one quantified variable. In the other
+direction the bound for a single fixed formula does not control
+the cost of increasing the degree or number of evaluations within
+an atom, or increasing the quantifier rank.
+
+\section{Bounded linear flows}\label{sec:flows}
+
+Consider a real scalar observation $f(t)=u^{\mathsf T}\exp(tA)v$
+on $[0,T]$. The bounded continuous Skolem problem asks whether
+$f(t)=0$ for some $t$ in this interval. A difficulty for complexity
+bounds is that a short binary input can describe exponentially
+many oscillations. We use the Jordan representation of exponential
+polynomials as in Chonev, Ouaknine and Worrell \cite{COW2023}.
+We separate the cost of oscillation from the cost of the different
+rates of exponential growth.
+
+\begin{corollary}[Spectral width]\label{cor:flow}
+Fix the matrix dimension and an upper bound on the degrees of
+the defining polynomials of the entries of $A,u,v$. Let $n$ count
+the bits of these polynomials and rational isolating intervals and
+of the rational horizon $T\ge0$. Put
+\[
+  W=T\left(\max_{\lambda\in\operatorname{spec}A}\Re\lambda-
+           \min_{\lambda\in\operatorname{spec}A}\Re\lambda\right).
+\]
+Both existence of a zero and nonnegativity throughout $[0,T]$
+can be decided in deterministic bit time $2^{O(n+1+W)}$.
+In particular the bound is doubly exponential in $n$ in general
+and singly exponential when all eigenvalues have the same real
+part. No simplicity or diagonalizability assumption is needed.
+\end{corollary}
+\begin{proof}
+Use finitely many Jordan block patterns in the fixed dimension.
+Write $A=PJQ$ with $PQ=QP=1$ in real and imaginary parts, and
+specify the input algebraic entries by their defining conditions.
+Let $\alpha_*$ be the least real part of an eigenvalue, determined
+by comparisons among the diagonal entries. The sign of $f(t)$
+is unchanged on multiplying by $\exp(-\alpha_*t)$. A block
+$(\alpha+\mathrm{i}\beta)1+N$ of size $l$ now contributes the matrix
+\[
+   \exp((\alpha-\alpha_*)t)
+   \big(\cos(\beta t)+\mathrm{i}\sin(\beta t)\big)
+      \sum_{j=0}^{l-1}(tN)^j/j! .
+\]
+
+First find an integer $B_0$ with $W\le B_0\le 2W+1$ by testing
+successive powers of two starting at one. These are fixed-dimensional
+real algebraic questions about the eigenvalues. The isolating
+intervals and the matrix norm bound give
+$T\max_\lambda|\lambda|\le2^{O(n+1)}$, so the search has polynomial
+bit cost. For each block enumerate integers $0\le h\le 2B_0$
+and $|j|\le 2^{O(n+1)}$, with the latter cutoff taken, for example,
+as two plus the ceiling of a rational upper bound on
+$T\|A\|_\infty$ from the input intervals. Impose
+\[
+          s=(\alpha-\alpha_*)t-h\log 2,\quad 0\le s\le\log 2,
+      \qquad r=\beta t-j\pi/2,\quad -1\le r\le1 .
+\]
+These cases cover the interval by taking the integer part in the
+first reduction and the nearest integer in the second. Both
+constants are definable in $\B$. For $\pi$ take four times
+the unique solution of $\sin x=\cos x$ on $[0,1]$.
+The two analytic factors are now
+\[
+                  2^h\exp_I(s),\qquad
+                  \mathrm{i}^j(\cos r+\mathrm{i}\sin r).
+\]
+Only the integer $2^h$ needs more than $O(n+1)$ bits, and it
+needs $O(1+W)$ bits. The residues of $j$ modulo four give
+four fixed templates. Each choice gives a fixed restricted formula
+with rational data of length $O(n+1+W)$, including the coefficients
+of the defining polynomials. Apply Theorem~\ref{th:data} to test
+for a zero or for a negative value, negating the latter existence
+answer for nonnegativity. The $2^{O(n+1)}$ choices and the
+construction of their data fit the stated bound.
+\end{proof}
+
+For example, for a rational skew-symmetric $A$ the width is zero
+regardless of the time horizon. If $v$ is an initial state and
+$u^{\mathsf T}x=0$ a monitored hyperplane, the corollary tests
+whether the trajectory reaches the hyperplane by time $T$ in
+singly exponential bit time for fixed dimension. To monitor
+several observations simultaneously, replace each sign test by
+the disjunction of its cases above, keeping time free.
+Theorem~\ref{th:many} then handles arbitrary Boolean combinations
+at bounded quantifier rank, with all times quantified over the
+common interval and with the largest width and total input length
+in the same bound.
+
+\subsection{Large state spaces with observations of small order}
+\cutcandidate{This realization-theoretic extension can be omitted if the application is limited to fixed matrix dimension. The spectral-width bound already holds in that case.}
+
+
+For rational input the ambient state dimension can be arbitrary
+if we bound the order of the scalar observation. We use the
+classical realization method from Markov parameters
+\cite{HoKalman}, giving the bit estimate explicitly.
+
+\begin{corollary}\label{cor:order}
+Fix $r$. For dense rational input of length $n$ and arbitrary
+state dimension $d$, suppose the sequence
+$s_j=u^{\mathsf T}A^jv$ satisfies a linear recurrence of order
+at most $r$ with constant coefficients, starting at index zero.
+This condition can be checked in polynomial time.
+The bound of Corollary~\ref{cor:flow} holds with $W$ computed
+using only the roots of the minimal recurrence polynomial.
+The identically zero observation is decided directly.
+\end{corollary}
+\begin{proof}
+Compute $s_0,\ldots,s_{d+r-1}$ by rational matrix-vector products.
+Clearing a common denominator of all entries costs $O(n)$ bits.
+Thus $s_j$ has $O((j+2)(n+\log(d+1)))$ bits by expanding the
+products over a common denominator, and the computation has
+polynomial bit cost. The first $d$ terms detect the zero sequence
+by Cayley--Hamilton. Otherwise, for $1\le l\le r$ in increasing
+order solve
+\[
+            s_{j+l}=\sum_{i=0}^{l-1}b_i s_{j+i}
+                         \qquad(0\le j<d).
+\]
+The residual sequence is $u^{\mathsf T}A^j p(A)v$ with
+$p(X)=X^l-\sum_{i<l}b_iX^i$. Hence these $d$ equalities suffice
+for all $j$ by Cayley--Hamilton. At the smallest successful
+order $l$, the first $l$ rows have invertible coefficient matrix.
+Indeed a nonzero kernel vector would give a linear combination
+of shifts of order below $l$ vanishing for the first $l$ indices.
+That combination itself satisfies the order-$l$ recurrence, so
+it vanishes everywhere, contradicting minimality. Consequently
+the $b_i$ have $O_r(n+1)$ bits by fixed-size determinants using
+only the first $2l$ moments.
+
+The derivatives of $f$ at zero are $s_j$, so its entire Taylor
+series gives $p(d/dt)f=0$. The state $(f,f',\ldots,f^{(l-1)})$
+has the companion matrix of $p$ and initial values
+$(s_0,\ldots,s_{l-1})$. This is an instance of
+Corollary~\ref{cor:flow} with $O_r(n+1)$ bits. The polynomial
+preprocessing cost is absorbed in its time bound.
+\end{proof}

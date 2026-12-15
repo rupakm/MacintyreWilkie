@@ -1,0 +1,403 @@
+% !TEX root = separation.tex
+\section{Disk estimates and a sufficient list of input bounds}
+\label{sec:diskcost}
+
+In this section all bounds and accuracies use
+Section~\ref{sec:rules}. We give a version of the reduction
+in \cite[Section~8.4]{Mon} with explicit uniformity
+requirements. There are two disk variables. The variable
+$w$ approaches a puncture on the curve used to generate
+an initial variation. The variable $s$ deforms a Hodge
+flag before one specialization at zero.
+
+\subsection{Interpolation in the deformation variable}
+
+\begin{lemma}\label{lem:disktime}
+Let $F(s)$ be a holomorphic descending flag with
+Griffiths transversality in flat coordinates and $G$
+a constant descending flag. Assume the ranks, weights
+and index ranges are bounded, as are the derivative
+of $F$ and the reciprocal radius of its disk of definition
+in lattice coordinates. Use a band as in
+Proposition~\ref{prop:flagcost}. Put $S_0=k^\beta$
+with $\beta$ as in Lemma~\ref{lem:splitcost}. On
+$|s|\le\exp(-4S_0/5)$ the states
+$\mathcal L(V,F(s);G)$ are approximated uniformly in
+distance to any requested precision by a capped
+interpolating disk, at a cost that is primitive recursive
+relative to the absolute constants of
+Remark~\ref{rd:rem:effective}.
+On $|s|\le\exp(-C_1 k)$ the oscillation of this disk
+can be made as small as prescribed for every $C_1\ge A+2$,
+where $A$ is the bounded constant of the local energy
+calculation in the proof.
+\end{lemma}
+\begin{proof}
+We track \cite[Section~9.4]{Mon}. The steps of its proofs used
+with explicit constants are (MP1)--(MP3) of
+Section~\ref{rd:sec:proofsteps}. Put $s=\exp(-S_0/2)z$
+and go to moving coordinates. The derivative in the
+unit $z$ disk is bounded by the initial derivative times
+$\exp(-S_0/2)\|D\|\|D^{-1}\|$ using the subspace tangent
+norm. Thus it can be made smaller than any prescribed
+positive reciprocal bound, since the weight shifts have
+bounded powers of $k$ and $\beta\ge\beta_->0$.
+Explicitly, let the initial derivative times
+$\|D\|\|D^{-1}\|$ be at most $Bk^b$ with integers $B,b\ge0$,
+and let $q\ge1$ be an integer with $1/q\le\beta_-$, so that
+$S_0\ge k^{1/q}$. Then $Bk^b\exp(-S_0/2)\le1/j$ for all
+$k\ge Bj(2n)^n+1$ with $n=q(b+1)$. Since $\beta<1$ we also have
+$S_0\le k$, and $S_0\ge3$ once $k\ge3^{1/\beta_-}$. We assume
+$3\le S_0\le k$ below.
+In a unitary frame at the central flag choose the
+Hermitian form of sign $(-1)^i$ on the $i$th summand.
+The signed orthonormal frame on the varying orthogonal
+summands can be chosen with bounded norm and first
+derivatives; the inverse is then bounded too, since it is
+$\eta g^*\eta$ with $\eta$ the signature matrix. Explicitly, first project the central
+basis onto the nearby successive Euclidean summands
+as in Lemma~\ref{lem:framecost}, then apply signed
+Gram--Schmidt in descending order. This preserves the
+spans of the initial columns, so the frame stays adapted
+to the flag, which gives the transversality used below.
+Explicitly, with $n$ the rank, sup norms on entries and
+$L_n=(288n^3)^n$: if every input column is within
+$\rho_n=1/(96n^3L_n)$ of the central one, all pivot moduli
+are at least $1/2$, the output entries are at most $2$,
+and the output is $L_n$-Lipschitz in the input. Hence if
+the projected basis equals the central one at $z=0$ and
+its derivative is at most $\vartheta$ on a disk of radius
+$R'>1$ with $96n^3L_n\vartheta R'\le1$ (we take $R'=2$), the frame has
+$B_0=2$ and $B_1=L_n\vartheta$ on the unit disk. The disk of
+radius $R'$ is available because the rescaled disk of
+definition is large, and $\vartheta$ can be made as small as
+required by the first paragraph. The constants are
+explicit in the rank.
+
+Assign $W_{i,-i}$ in this frame, giving the pad map $x$.
+Differentiation of the signed orthogonality identity
+and transversality give adjacent lowering blocks of
+type $(1,0)$ and their adjoint raising blocks, exactly
+as in \cite[Section~9.4b]{Mon}. Indeed differentiating
+$g^*\eta g=\eta$ gives $\omega^*\eta+\eta\omega=0$ for the
+connection $\omega=g^{-1}\partial_v g$, and consecutive summands
+have opposite signs. With transversality $\omega$ is its
+block-diagonal part plus the adjacent lowering entries and their
+adjoints. Each coefficient of $\omega$ is at most $nB_0B_1|v|$.
+By the local energy
+calculation there, (MP2), with the orbit calculation of
+\cite[Proposition~C.27 and Theorem~G.12]{Adelic},
+after acting by $D$ the map has
+Lipschitz bound $c\exp(Ak)$ and transport energy in
+normalized units at most
+$A\max h(W_{i-1,1-i},W_{i,-i})/k$, with one constant
+$A=\max\{C_{\rm orb},\pi n^6B_0^2B_1^2/T^2\}$ for both bounds and
+$c=c_0nB_0B_1$. Here $n$ is the rank, $B_0,B_1$ bound the frame
+entries and their first derivatives, $T=2R\ge2R_1$ is the cap
+width of the band (not the cap width $T=1/2$ of the center states
+in Section~\ref{sec:assembly}), $C_{\rm orb}$ is the orbit constant of
+\cite[Theorem~G.9(1)]{Adelic}, and $c_0$ is absolute. By that
+theorem $C_{\rm orb}$ depends only on the index range and the
+number of factors, and Proposition~\ref{prop:fullgrid} bounds it
+by $C(N,m)$, primitive recursive in the grid radius $N$ and the
+number $m$ of factors. Both are bounded here by
+Lemma~\ref{lem:spreadcost}(1). So $A$ is
+bounded because $C(N,m)$ is bounded and $T$ is bounded below.
+Indeed the square root of the energy density is
+subadditive, there are at most the square of the rank
+many entries, and the frame derivative bound controls
+each coefficient. The orbit estimate is that of
+Proposition~\ref{prop:fullgrid} and
+\cite[Theorem~G.9(1)]{Adelic}. In
+\cite[Lemma~9.4]{Mon} take subradius $1/2$ and
+$\rho=\exp(-(A+2)k)$. By (MP1) its constant $K+2K/(1-3/4)^2$ is $33K$ for
+the Lipschitz constant $K\le c\exp(Ak)$, and
+$\log(2/\rho)\le(A+3)k$ for $k\ge1$. The transport comparisons
+of that lemma come from three cited statements. The local
+transport energy is nonnegative by
+\cite[Proposition~C.16]{Adelic}. The exchange inequality is the
+local form of (C2) in \cite[Proposition~C.18]{Adelic} at the
+exchange fraction on the interior disk of radius $1-\delta/2$.
+The interpolating map is Lipschitz only in the interior, so
+local minimality uses \cite[Proposition~C.19]{Adelic} in its
+H\"older form. The midpoint inequality is (C2) at fraction
+$\frac12$ on the interior disk of radius $1-\delta/4$, as in the
+proof of that proposition.
+The distance from the interpolation
+of the boundary is at most
+\[
+        \varepsilon_0=33c\exp(-2k)
+        +\sqrt{A(A+3)\max h(W_{i-1,1-i},W_{i,-i})/\pi}
+\]
+on the disk of radius $1/2$. For $|z|\le\rho_1\le\frac12$ the
+oscillation of the interpolating disk is at most
+$2\varepsilon_0+c\exp(Ak)\rho_1$, by the triangle inequality
+through the family. Since $S_0\le k$, the disk $|s|\le\exp(-C_1k)$
+lies in $|z|\le\exp(S_0/2-C_1k)$, and for $C_1\ge A+2$ the last
+term is at most $c\exp(-k)$. Now take integers $\bar A\ge A$ and
+$\bar c\ge c$. If every antidiagonal energy is at most
+$1/(4j^2\bar A(\bar A+3)+1)$ and $k\ge33\bar cj$, then
+$\varepsilon_0\le1/j$ and the oscillation on $|s|\le\exp(-C_1k)$ is
+at most $3/j$. By the energy clause of
+Proposition~\ref{prop:fullgrid} this holds above a threshold that
+is primitive recursive in $j$, the grid radius and the number of
+heat layers. In this way the error is absorbed by the
+available energy tolerance.
+
+On restriction to the band, the boundary is in the
+transformed assignment interval to the required
+precision. Localization is uniform at each $k$ by
+compactness of the frame range and
+\cite[Sections~E1 and E3]{Adelic}. Thus
+Corollary~\ref{cor:fullinterval} identifies restriction
+of the interpolation with interpolation of the restriction,
+up to the order errors, at the center. At a point $z$ with
+$|z|\le\frac12$ precompose the boundary data with the disk
+automorphism $w\mapsto(w+z)/(1+\bar zw)$, which takes $0$ to $z$
+and preserves the unit circle. The interpolation is conformally
+invariant, so the comparison at $z$ is the comparison at the
+center, as in \cite[proof of Claim~9.5]{Mon} (see (MP3)). The distance
+estimate follows from the
+two-sided order equality to a precision $\varepsilon$ and the cap
+condition of the band of width $T$, namely that each state
+translated down by $T$ lies below the other: the squared distance
+is at most $8T\varepsilon$. Restriction is nonexpansive, so the
+restricted family is within $\varepsilon_0+\sqrt{8T\varepsilon}$ of
+the interpolation of its restricted boundary data on the disk of
+radius $\frac12$. This proves Claim~9.5 of \cite{Mon}
+with a rate.
+
+For Claim~9.6 there, suppose two families have
+interpolating disks to given precision and that the
+meet size is constant up to the allowed errors. Take
+the meet of the two continuous boundary data of the
+disks, then interpolate. Its two order inequalities
+hold in the interior by the averaging rule and its
+length is the required one up to the uniform boundary
+error by harmonicity. Order against the meet follows
+from the two order inequalities by the valuation
+inequality: the defect against a meet is at most the sum
+of the defects against its factors. Distance then follows
+from order equality and the cap condition of the band, as
+for Claim~9.5, at the cost of a square root of the
+precision. Here constant boundary data interpolate to
+constant disks. To pass between
+the prescribed and interpolated families use that
+the change of an entropy of a reading is bounded by
+its speed times distance. For a finite band all speeds
+here are at most the square root of the normalized
+logarithmic size of the product alphabet, a bounded
+quantity; this holds for the hypotheses of $\cdot\wedge w$ and
+$\cdot\vee w$ uniformly in $w$, which is needed because $w$
+is the interpolated value. This argument also applies to
+joins. Quantitatively, let the two families be within
+$\varepsilon_1,\varepsilon_2$ of their interpolating disks, let the
+meet size be within $\sigma$ of a constant, let $S$ bound the
+speeds, and let $\alpha$ and $\lambda$ bound the errors of the
+averaging rule and of harmonicity of length ($\alpha=\lambda=0$
+for the exact rules). Then the defect of the interpolated meet
+against the meet family is at most $2\alpha+S(\varepsilon_1+
+\varepsilon_2)$, their lengths differ by at most
+$2\sigma+S(\varepsilon_1+\varepsilon_2)+\lambda$, and the
+interpolation of the meet of the boundary data is within
+\[
+  \sqrt{8T\big(2\sigma+2S(\varepsilon_1+\varepsilon_2)+\lambda
+          +2\alpha\big)}
+\]
+of the meet family. The same bound holds for joins.
+
+In the signed frame $x$ recombines the first orientation
+for $F$ with the other orientation for the auxiliary
+opposite flag. Meet its restriction with the constant
+restriction of the active part of the upper endpoint
+of the first orientation. This gives the active part
+of $p(F)$ by the two splittings. Its size is constant
+up to the prescribed precision since its relative
+length depends only on the indices. Conjugate the
+wires, an integral isometry that commutes with
+interpolation, to give the other active part. Join these and then the constant dormant parts.
+The intermediate sizes are constant to the same
+precision by relative length additivity. This uses
+three applications of the preceding interpolation
+rule. Write $e(\sigma;\varepsilon_1,\varepsilon_2)$ for the bound
+of the preceding paragraph and $\varepsilon$ for the precision of
+the restricted family. With size errors $\sigma_1,\sigma_2,\sigma_3$
+of the three steps the precisions are
+$e_1=e(\sigma_1;\varepsilon,0)$, $e_2=e(\sigma_2;e_1,e_1)$ and
+$e_3=e(\sigma_3;e_2,0)$, the constant and conjugate data having
+precision $0$ and $e_1$. Each step loses a square root of the precision, so
+Claim~9.5 is requested at the eighth power of the target
+precision times a bounded factor, which collects the factors
+$8T$ and $2S$ in $e(\sigma;\varepsilon_1,\varepsilon_2)$; the cost
+stays primitive recursive. The $z$ disk of
+radius $1/2$ contains the desired $s$ disk in the new coordinates,
+since $|s|\le\exp(-4S_0/5)$ gives $|z|\le\exp(-3S_0/10)<1/2$ for
+$S_0\ge3$. For the
+smaller disk apply exponential stability in
+Lemma~\ref{lem:framecost} using the derivative bound.
+Passing between lattice and moving coordinates costs
+only a bounded power of $k$.
+\end{proof}
+
+\subsection{A seed on the punctured line}
+
+Use the seed of \cite[Theorem~5.4]{Mon} with subquotient
+$U_1/U_0$ of its tangential lattice. Suppose the data
+of Lemma~\ref{lem:circle} and the lattice heights of the
+subquotient chain and of the comparison with the prescribed
+Betti realization are bounded. The chain is taken in
+the unipotent limit, consists of sub-mixed Hodge structures
+and has trivial induced monodromy on the output. Use a
+power substitution if needed.
+
+\begin{lemma}\label{lem:cuspcost}
+On $|w|=\exp(-C_0 k)$ for sufficiently large bounded
+$C_0$, the prescribed residue of the seed agrees in
+order with the assignment of the limiting Hodge
+filtration on the output in both slots. This holds
+uniformly in the argument of $w$ and all continuations.
+\end{lemma}
+\begin{proof}
+Use Proposition~\ref{prop:metric} in the lattice basis
+of Lemma~\ref{lem:circle}. With $Y=C_0k/(2\pi)$
+the rescaled frame and the moving frame differ by
+bounded changes of coordinates. Indeed the change
+from an adapted integral basis to the rational Jordan
+basis respects weights and is bounded with bounded
+inverse. Conjugation by the weight shifts multiplies
+entries going down in weight by bounded factors.
+The ratios of $Y^{-m/2}$ and $2^{d_m}$ and their
+reciprocals are bounded as well. A Hodge-orthonormal
+frame in these coordinates is therefore tempered,
+so the pure seed state is the assignment with the
+actual Hodge flag in both slots by the grid rule.
+
+In a fundamental sector write $F(w)=\exp(zM)G(z)$ with
+$z=(\log w)/(2\pi\ii)$. By Proposition~\ref{prop:metric}(2),
+$\operatorname{dist}(G(z),F_\infty)\le C|w|=Ce^{-C_0k}$ once
+$C_0k\ge2\pi C$, with $C$ the constant there, bounded through
+Lemma~\ref{lem:circle}. Moving two subspaces by an invertible
+linear map $g$ multiplies the distance of their orthogonal
+projections by at most $\|g\|\,\|g^{-1}\|$. Indeed for
+orthogonal projections
+$\|P-Q\|=\max(\|(1-Q)P\|,\|(1-P)Q\|)$
+\cite[Chapter~I, \S6.8]{Kato}. If $\|P_U-P_{U'}\|=\delta$ and
+$x=gu$ is a unit vector of $gU$, then $|u|\le\|g^{-1}\|$, and
+$u'=P_{U'}u$ satisfies $|u-u'|\le\delta|u|$, so the distance
+from $x$ to $gU'$ is at most $\|g\|\,\|g^{-1}\|\,\delta$; the
+other term is symmetric. Let $a$ be the rank and $B$ the input
+bound of Proposition~\ref{prop:metric}, so that the monodromy
+$T=e^M$ satisfies $(T-1)^a=0$ and $\|T-1\|\le a(B+1)$. Then
+$M=\sum_{j=1}^{a-1}(-1)^{j+1}(T-1)^j/j$ gives
+$\|M\|\le\mu=(a(B+1))^a$, and $M^a=0$ gives
+$\|\exp(\pm zM)\|\le\sum_{j<a}(|z|\mu)^j/j!\le(1+|z|\mu)^{a-1}$.
+On $|w|=\exp(-C_0k)$ and $0\le x\le1$ we have
+$|z|\le1+C_0k/(2\pi)\le(1+C_0)(1+k)$. Hence the error of
+replacing $F(w)$ by $\exp(zM)F_\infty$, measured on step
+projections in lattice coordinates, is at most
+\[
+  (1+|z|\mu)^{2a-2}Ce^{-C_0k}\le B'(1+k)^{2a-2}\exp(-C_0k),
+  \qquad B'=C\bigl((1+C_0)(1+\mu)\bigr)^{2a-2},
+\]
+for $k\ge2\pi C/C_0$. First choose $C_0$ larger than the stability
+exponent in Lemma~\ref{lem:framecost} by two and
+then increase $k$ so that $k\ge2\pi C/C_0$ and
+$B'(1+k)^{2a-2}\le e^{2k}$. The exponent
+of stability depends on grid and rank, independently
+of the norm of the frame here. Proposition~\ref{prop:metric}
+gives a simultaneous frame for the limiting flag
+and the chain. Rescale its columns by their weights
+and apply $\exp(zM)$. This frame and its inverse
+are bounded in moving coordinates, since $M$ lowers
+weight by at least two and $|z|=O(C_0 k)$. Now use
+Proposition~\ref{prop:flagcost}. On the output the
+exponential induces the identity. A further turn
+acts by integral monodromy preserving the chain,
+so equivariance gives the same error on the output
+for any number of turns.
+\end{proof}
+
+\begin{lemma}\label{lem:calibratesize}
+Under the same geometric chart bounds let $y$ be the
+seed on a common band, with parameters in the chart,
+and let $x$ be the matching external reading. The
+distance from $y$ to either anchor agrees up to
+$\doteq$ with the corresponding distance from $x$.
+The same holds after a common central translation
+with bounded parameter. At an auxiliary point the
+permutation error of a generating shear in
+Corollary~\ref{cor:mode} is zero up to $\doteq$.
+\end{lemma}
+\begin{proof}
+First use a smooth reference point of the line.
+The paths and Hodge basis bounds in
+Lemma~\ref{lem:circle} apply on its compact patch.
+Choose independent translates of generating vectors
+and, by polarization, covectors. Their determinant
+and the determinant of their return maps have bounded
+logarithms by the integral lattice estimate there.
+Subdivide the paths into segments shorter than one
+tenth the minimum distance to punctures along the
+paths. Polygonal paths of bounded length and bounded
+reciprocal clearance give bounded step counts and
+one may keep adjacent vertices separated by a bounded
+reciprocal by combining short segments or inserting
+small detours. The auxiliary shears respect both flags
+with the external type $(0,0)$, so they preserve the
+pad product in order by Lemma~\ref{lem:framecost}.
+The tempered bounds here follow from the metric
+bound along the paths. The shears are integral and
+commute with restriction. On external coordinates the
+marker is at bounded unnormalized distance from the
+step on every band. After translation and recentering
+the additional carry error is at most
+$2U_*\sqrt{m\log 2/r_0}$ for $m$ cyclic coordinates
+as in \cite[Lemma~H.2(3)]{Adelic}. These estimates
+give the claimed permutation bound.
+
+Use the two loop directions of \cite[proof of
+Proposition~H.10]{Adelic}, one for vectors and the
+other for covectors (see (PS4) of
+Section~\ref{rd:sec:proofsteps}). The hypotheses of
+Lemma~\ref{lem:shortloop} follow from the preceding
+bounds, Lemma~\ref{lem:twodisks} and the energy
+estimate at the end of Section~\ref{sec:grid}.
+The two lower bounds for the squared distances sum
+to the squared distance between the anchors. This
+is also the sum of the two upper bounds from
+Lemma~\ref{lem:d7rate}, so both match to the stated
+precision. In particular the length above cold is
+$T$ times the normalized log size of the upper
+digits, up to $\doteq$.
+
+For a point at the sampling radius compare with the
+reference point by two holes as in
+\cite[Section~H5]{Adelic}. Lemma~\ref{lem:twodisks}
+allows hole radius $\exp(-10Ak)$ with bounded $A$.
+For each fixed anchor the scalar energy of its distance
+from the boundary data is at most twice the energy
+of those data. The scalar harmonic extension $u$ descends
+to the sphere with its two holes and has constant boundary
+values $u_1,u_2$. Extend $u$ by those constants inside the
+holes. Write $a=\exp(-10Ak)$ for their common radius and
+$E=\tfrac12\int |\nabla u|^2\,dA$. Choose
+$R=1+a+|c_1-c_2|$ for the centers $c_1,c_2$.
+For each $i$, the circle of radius $R$ about $c_i$
+encloses both holes. Its mean equals $u(\infty)$ by the
+harmonic mean-value property in the coordinate
+$\zeta=R/(z-c_i)$ at infinity.
+Integrating the radial derivative from $a$ to $R$ and
+applying Cauchy--Schwarz with weights $t$ and $1/t$ gives
+$|u_i-u(\infty)|^2\le E_i\log(R/a)/\pi$, where $E_i$
+is the energy on the corresponding annulus. Since each
+$E_i\le E$, we obtain
+$|u_1-u_2|^2\le 4E\log(R/a)/\pi$.
+The chart bounds give $\log(R/a)=O(Ak)$. Thus the squared difference of the original
+values in normalized units is bounded by a bounded
+multiple of $J_{\rm holes}/(k r_0)$, since the
+squared distance conversion from raw units is
+$2/(k^2r_0)$. Apply the same two length upper
+bounds. Finally (D2) shows that the corresponding
+translated distances still agree, using equality
+of lengths to the same precision.
+\end{proof}

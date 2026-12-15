@@ -1,0 +1,344 @@
+% !TEX root = separation.tex
+\section{Uniform analytic bounds at one puncture}\label{sec:cusp}
+
+We give estimates for the ordinary Hodge metrics and flags
+used in \cite[Section~9.3]{Mon}. These do not involve the
+tensor measurements of the transport theorem. Our tools are
+the basic estimate and subharmonicity for flat sections of
+Sabbah and Schnell \cite[Sections~16--18]{SS}. The comparison
+with a model variation on each Jordan string follows the method
+of that paper. We give the dependence of the constants because
+the comparison of two varying filtrations will use the
+conditioning of their frames.
+
+Use $w=\exp(2\pi\ii z)$, $z=x+\ii Y$, on a punctured disk
+$0<|w|<\exp(-2\pi Y_0)$ with $Y_0$ a positive integer.
+Take a polarized integral variation of weight zero, rank $a$,
+and Hodge indices in $[-a_0,a_0]$, with unipotent local
+monodromy $\exp M$ in the convention
+$F(z+1)=\exp(M)F(z)$. Here $M$ is the logarithm and $F$ is
+the period flag in flat coordinates. Fix a lattice basis.
+Let $B$ be an integer upper bound for the entries in absolute
+value of the monodromy and polarization matrices, the Hodge
+metric and its inverse on $Y=Y_0+1$, $0\le x\le1$.
+Use Euclidean operator norms and distances of subspaces measured
+by the differences of their orthogonal projections.
+
+\begin{proposition}\label{prop:metric}
+There is a primitive-recursive bound in $a,a_0,B,Y_0$ for an
+integer $C$ with the following properties. In a rational Jordan
+basis for $M$ of bounded height give each string of length
+$l+1$ successive weights $l,l-2,\ldots,-l$ starting at the
+cyclic vector. Let $D_Y$ act by $Y^{-j/2}$ at weight $j$.
+For $Y\ge C$ and $0\le x\le1$ the following assertions hold.
+\begin{enumerate}
+\item In the basis with columns $D_Y$ the Hodge metric and
+its inverse have norms at most $C$.
+\item The periodic flag $G(z)=e^{-zM}F(z)$ extends
+holomorphically to $w=0$, with value $F_\infty$, and
+\[
+              \operatorname{dist}(G(z),F_\infty)\le C|w|.
+\]
+The distance here is the maximum over the steps in the fixed
+flat frame.
+\item The weight filtration $W$ and $F_\infty$ have a
+simultaneously adapted frame with matrix and inverse of norm
+at most $C$. The frame may also respect any nested chain of
+sub-mixed Hodge structures of the limit.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For this proof bounded means bounded above by a primitive-recursive
+function of the four parameters. The logarithm is a finite
+polynomial in the monodromy minus the identity. Rational
+elimination in its kernels and images gives a bounded Jordan
+basis with bounded inverse.
+
+\paragraph{Comparison of norms.}
+We recall two consequences of \cite{SS}. In the Hodge norm
+the velocity of the period flag and the absolute derivative of
+the log norm of a nonzero flat vector along a unit tangent
+in the $z$-plane are at most
+\[
+                         C_a/(Y-Y_0),
+\]
+with $C_a$ bounded polynomially in $a$. Indeed the first
+derivative is given by the Higgs field and the second is
+bounded by twice its norm, by the metric connection plus
+Higgs field and adjoint decomposition. Apply the basic estimate
+to $e^{2\pi Y_0}w$. Also the log norm of a nonzero flat section
+is subharmonic, including on tensor products and duals.
+These facts apply to polarized complex variations as well.
+
+For each string take the $l$th symmetric power of the
+rank-two variation on the upper half plane with Hodge line
+spanned by $e_1+z e_2$ and translation $e_1\mapsto e_1+e_2$.
+Use the complex variation with a shift of Hodge indices to
+give weight zero on each string. The shift does not change
+the metric. In a divided monomial basis, rescaled by factorials
+to give Jordan entries one, its monodromy logarithm is the
+prescribed block. In rank two the Hodge norm squared is,
+up to normalization,
+\[
+           Y|v_1|^2+Y^{-1}|v_2-xv_1|^2 ,
+\]
+so the direct sum model has bounded metric and inverse
+in the moving frame for $Y\ge Y_0+1$, $0\le x\le1$, by
+taking symmetric powers. One can equivalently compare
+separately on each string with its original weight, using
+the flat inclusion and projection.
+
+The identity between the model and the given flat bundle
+in either direction is a single-valued flat section of the
+corresponding Hom variation. Its log Hilbert--Schmidt norm
+is periodic and subharmonic. It is bounded above on the
+bottom circle by the input bounds and grows at most as
+$O(1+\log Y)$ by integration of the derivative bound on
+vertical lines. A periodic subharmonic function with this
+upper growth is bounded above by its bottom supremum. Apply
+the maximum principle on a finite cylinder after subtracting
+$\epsilon(Y-Y_0-1)$ and let its height tend to infinity,
+then $\epsilon$ to zero. This proves the first assertion.
+
+\paragraph{Extension with a bound.}
+We include the details of an estimate using periodicity.
+In the moving frame $D_Y^{-1}MD_Y=M/Y$.
+Consequently $e^{\pm zM}$ have bounded norms there on the
+strip in question. The derivative of $G$ at height $Y$,
+measured with the frame frozen at that height, is bounded
+by $C_1/Y$ for $Y\ge 2(Y_0+1)$. Here $C_1$ is bounded.
+Indeed the period flag derivative has this estimate by part
+one and the basic estimate, and differentiating the untwisting
+adds the infinitesimal action of $M$. A linear change of
+basis with norm and inverse norm at most $A$ changes tangent
+norms on Grassmannians by at most $A^2$ by the description
+of a tangent as a map to the quotient. Use the operator norm
+of this map.
+
+Let $g(Y)$ be the maximum of these tangent norms of $G'$
+over a period and all steps at height $Y$. For large $Y$,
+\begin{equation}\label{eq:decay}
+            g(Y)\le \tfrac12\sup_{|u-Y|\le 4}g(u).
+\end{equation}
+To verify this, take the moving frame at $Y$ throughout the
+strip $|u-Y|\le4$. Ratios of the diagonal factors and their
+inverses are at most two once $Y\ge 20(a+1)$.
+In this frame the image of each step is in the graph chart
+of its value at $\ii Y$ with graph norm at most $1/2$.
+Indeed a path of length at most five modulo the period suffices
+and the velocity is at most $4C_1/(Y-4)$. Increasing the
+lower bound on $Y$ by a bounded amount ensures that the
+projection distance is less than $1/4$. For graphs of norm
+at most $1/2$ the derivative of the graph matrix has norm at
+most twice the Grassmannian tangent norm. This follows by
+identifying the graph with its domain and the quotient with
+the orthogonal complement of that domain by projection along
+the graph. The reverse bound holds with factor two as well.
+The graph matrix is holomorphic and periodic. Its derivative
+has zero constant Fourier coefficient. By integrating its
+Fourier coefficients on the two boundary lines of the strip,
+the central derivative has norm at most
+\[
+           8\sup_{|u-Y|\le4}g(u)\,
+                    \frac{2e^{-8\pi}}{1-e^{-8\pi}} .
+\]
+This proves \eqref{eq:decay}.
+
+Taking suprema on successive half strips now gives
+$g(Y_*+4j+v)\le 2^{-j}C_1$ for $v\ge0$ and a bounded $Y_*$.
+Returning to the fixed frame costs at most a bounded constant
+times $Y^{a}$. Thus the total variation on a vertical tail
+is at most a bounded multiple of
+$\sum_{j\ge j_0}(1+Y_*+4j+4)^a2^{-j}$, which can be made
+less than $1/16$ with bounded $j_0$. For instance the ratio
+is at most $3/4$ once $j\ge 4(a+1)$, after which a geometric
+bound suffices. Horizontal variation is bounded the same
+way. Beyond this height each step stays in a single bounded
+graph chart in the fixed frame. The removable singularity
+theorem and Cauchy's estimate there give the extension and
+$C|w|$ bound on a disk of half the radius.
+
+\paragraph{Conditioning at the limit.}
+A compactness argument here needs an effective description
+of the compact set. We give one in the language of real
+closed fields. The constant term of the transversality equation
+for $G$ gives $M F_\infty^j\subset F_\infty^{j-1}$, since
+$\partial_z G=2\pi\ii w\partial_w G$ in local coordinates.
+The bilinear isotropy conditions hold at the limit as well,
+as the monodromy logarithm is skew for the polarization.
+
+For all $Y\ge Y_1$ with $Y_1$ bounded, the flag
+\[
+                        D_Y^{-1}e^{\ii YM}F_\infty
+\]
+is polarized by the form in this moving basis, with Hodge
+metric and inverse bounded by a fixed integer $C_2$.
+To see this first use $G(\ii Y)$ in place of $F_\infty$.
+Part one supplies the bounds. All Hodge summands then have
+a common adapted orthonormal frame with bounded Euclidean norm
+and inverse. In particular every step and the complementary
+conjugate step are uniformly transverse. The projections
+along those complementary spaces are given by matrix
+inversion, and the Hodge metric by the polarization and
+the resulting projections. These formulas are uniformly
+stable for small perturbations. More explicitly, the
+polarization in the moving frame has bounded norm by the
+metric bound and the isometry of the Weil operator. Invert
+the concatenated bases of complementary spaces by cofactors
+on the region where the least singular value stays at least
+half its original lower bound. This gives bounded Lipschitz
+constants and a bounded reciprocal tolerance for preserving
+positivity and the metric bound enlarged by a factor two.
+The perturbation in part two, multiplied by at most a bounded
+multiple of $Y^a$, lies within this tolerance beyond a bounded
+$Y_1$. This proves the assertion.
+
+Consider the set of flags $F_*$ of the given dimensions
+satisfying the isotropy and transversality conditions just
+stated and the polarized metric bounds for
+$D_Y^{-1}e^{\ii YM}F_*$ for every $Y\ge Y_1$. It is a compact
+semialgebraic set of bounded description size. Indeed all the
+matrix exponential expressions here are finite polynomials
+and we may quantify over $\sqrt Y$. For each $Y$ closedness
+follows by taking limits of orthonormal frames with the
+stated norm and inverse bounds, using non-strict inequalities.
+Equivalently one can impose these frame bounds as the
+closed conditions. The underlying flag variety is compact.
+
+For every such $F_*$ the expression $e^{zM}F_*$ gives a
+polarized nilpotent orbit on a half plane, by the conditions
+at $\ii Y$ and the real isometries $e^{xM}$. Schmid's limit
+theorem \cite[Theorem~6.16]{Schmid}, in the polarized form
+explained in \cite[Section~9.3]{Mon}, implies that $(W,F_*)$
+is a mixed Hodge structure. Here the untwisted flag is
+constant, so this application requires no convergence rate.
+The dimensions $\dim(W_b\cap F_*^j)$ are locally constant
+on the compact set. In fact they are upper semicontinuous,
+and for an integer $h$ below all indices,
+\[
+           \sum_{j>h}\dim(W_b\cap F_*^j)
+                  =\sum_{l\le b}(l/2-h)\dim\operatorname{gr}_l^W .
+\]
+This follows from Hodge symmetry and strictness on the
+weight grades.
+
+The Deligne splitting of a mixed Hodge structure is functorial.
+On the present set its subspaces vary continuously, as is
+seen by the intersection and sum formula for the splitting
+with the fixed graded Hodge numbers
+\cite[Section~5.2b]{Mon}. Take Euclidean orthonormal bases
+within these subspaces. Their concatenation and its inverse
+are uniformly bounded by compactness, independently of the
+choice of bases. Within each subspace the orthonormal basis
+can respect the induced nested subspaces of any given chain,
+so this proves the required simultaneous assertion.
+Finally all these sums, intersections, orthonormality
+conditions and matrix norm tests are semialgebraic. Apply
+quantifier elimination to the possible least singular values
+of the concatenation. Their infimum is positive, hence bounded
+away from zero by a primitive-recursive rational bound using
+the univariate root estimate. The bounded rational changes
+to and from the Jordan basis preserve this conclusion.
+\end{proof}
+
+\subsection{Starting the estimate away from the puncture}
+
+\begin{lemma}\label{lem:circle}
+Suppose a block as in \cite[Section~H1a]{Adelic} has rank
+at most $a$, integral polarization and indices bounded by
+$a_0$. Let the base point of its generating Hodge vectors be
+$1$, and the puncture be $0$ with unipotent monodromy.
+Assume the finite punctures and $1$ are distinct, of modulus
+at most $R$ and mutual distances at least $1/R$, where
+$R\ge2$ is an integer. Let $s$ bound the number of punctures
+and $D$ the squared Hodge norms at $1$ of the integral
+generating vectors. Then there is a lattice basis in which
+the inputs $B,Y_0$ of Proposition~\ref{prop:metric} have
+primitive-recursive bounds in $R,s,D,a,a_0$.
+\end{lemma}
+\begin{proof}
+Choose $Y_0=R+1$. There are generators of the fundamental
+group based at $1$, and a path to and around the initial
+circle, with lengths and reciprocal distances to the
+punctures bounded primitive recursively. For example take
+the square $[-R-1,R+1]^2$, which contains the punctures and
+$1$ in its interior, and use a shifted square mesh of step
+$1/(10R)$. Put $\mu=1/(100R(s+1))$. Choose the two shifts
+separately in one mesh interval, keeping every grid line at
+distance at least $\mu$ from the punctures and from $1$ by
+deleting intervals. Each of these at most $s+1$ points deletes
+an interval of length $2\mu$ from each shift range, and
+$2(s+1)\mu<1/(10R)$, so rational shifts remain. A cell has
+diameter less than $1/R$, so no cell contains two marked
+points. A marked point outside a closed cell is separated from
+it by one of the four grid lines bounding the cell, hence has
+distance at least $\mu$ from the cell. Join $1$ by a segment
+to a corner of its cell and use a spanning tree of the grid
+graph and the edges outside it for based loops. These loops
+are polygonal, have bounded length and bounded moduli, and
+keep distance at least $\mu$ from the punctures. They generate
+since every punctured cell retracts to its boundary and
+filling the other cells only imposes relations. The cell
+containing zero contains the disk of radius $\mu$ about zero.
+For a starting point $c$ with $0<c\le\mu/2$, join $c$ by a
+segment to a corner of positive abscissa of this cell. The
+segment lies in the closed cell and all its points have
+abscissa at least $c$. So it keeps distance at least $c$
+from zero and at least $\mu$ from the other punctures and
+from $1$. Continuing along the grid to the corner of the cell
+of $1$ and then to $1$ joins $c$ to the base point. In the
+cell containing zero join a corner radially to the initial
+circle. This radial segment also lies in the closed cell.
+The circle has radius $e^{-2\pi(Y_0+1)}$, which is smaller
+than $\mu$ if necessary after increasing $Y_0$ by $s+1$.
+This gives the required bounds including on the entire circle.
+
+On the paths the absolute derivative of the logarithm of the
+norm of a flat vector is bounded by a fixed polynomial in
+$a$ divided by the distance to the nearest puncture. Apply
+the basic estimate on a punctured subdisk inside a smooth disk,
+evaluating at half its radius. Integrating gives bounded
+norm distortion on these paths and their inverses. The
+generating vectors and their translates by words of length
+at most $a$ already span. Otherwise the increasing spans
+would stabilize before filling the fiber and would be
+invariant under all generators. Choose $a'$ independent
+translates where $a'$ is the actual rank, with norms bounded
+as above. Their polarization Gram matrix is integral and
+nonsingular, with entries bounded by the product of the
+norms by the Weil operator formula. Its determinant has
+absolute value at least one, so the frame has a bounded
+inverse in the Hodge metric as well, by applying the
+polarization against the frame and using cofactors.
+
+The index of the resulting sublattice is at most the square
+root of the absolute Gram determinant since the whole
+polarization is integral and nondegenerate. In frame
+coordinates the lattice therefore lies between $\Z^{a'}$
+and $I^{-1}\Z^{a'}$ for an integer $I$ bounded as above.
+Hermite reduction gives a lattice basis and inverse with
+bounded coordinate matrices. The polarization in this
+basis, the monodromy about zero and the metric and its inverse
+along the initial circle have the asserted bounds by transport
+along the chosen paths.
+\end{proof}
+
+For the cycles of Proposition~\ref{prop:seed}, the bound $D$
+is supplied by the self-intersection formula and the degree
+of the embedding since the cycles are of type $(0,0)$.
+Tensor products multiply the corresponding norm bounds.
+On an algebraic chart whose puncture coordinates and inverse
+differences are bounded this gives the inputs for the analytic
+estimate without any basis of transcendental periods.
+
+\paragraph{Scope of the quantitative results.}
+The estimates in Sections~\ref{sec:generate}--\ref{sec:cusp}
+concern the construction of the flags and the ordinary
+geometry of the initial systems. Lemma~\ref{lem:increment}
+controls a coefficient in a limit. None of these bounds gives
+a rate for comparing tensor measurements on distinct packets.
+In particular \eqref{eq:finitetest} still requires a uniform
+threshold for the arithmetic comparison. A bound on the
+size of the geometric families alone cannot be substituted
+for such a threshold in Proposition~\ref{prop:short}.

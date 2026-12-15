@@ -1,0 +1,442 @@
+% !TEX root = separation.tex
+\section{The ghost geodesic}\label{sec:rates-ghost}
+
+The passage of phase tests to the slices on $I_0$
+(Lemma~\ref{fs:lem:I0tests}) and the clipping step in the proof
+of Proposition~\ref{prop:central} move the quantum ghost of the
+phase test from the upper temperature toward the lower one while
+the phase gate stays fixed. They use that displacement is convex
+along this interpolation. The same sentence occurs in the proof
+of \cite[Theorem~F.14, p.~147]{Adelic}: ``Interpolate the ghost
+simultaneously from the upper temperature to the lower one,
+keeping the phase gate unchanged. At the cold endpoint the
+displacement is bounded by Lemma~F.2, and displacement is convex
+during the interpolation.'' We prove this from
+\cite[Theorem~B.13(1), p.~41]{Adelic} and the text of
+Sections~D1, D2 and F1 of \cite{Adelic}, under the convention (GC)
+of Section~\ref{sec:readings}. The result is exact, with no
+error term: for states $y_0,y_1$ on the tested registers and
+ghost temperatures $u_0,u_1$, the path
+$t\mapsto\chd(y_0,y_1)(t)\otimes g_{(1-t)u_0+tu_1}$ is the
+geodesic from $y_0\otimes g_{u_0}$ to $y_1\otimes g_{u_1}$, of
+squared speed $d(y_0,y_1)^2+2\log N\,(u_1-u_0)^2$, where $N$ is
+the number of positions of the ghost. The displacement of every
+isometry is convex along it (Theorem~\ref{gg:thm:main}).
+
+\paragraph{What is used.} Fix a band $n$, a state
+$x\in\{R_n,A^\pm_n\}$ with caps $[0,1]$, its query $z$, and a
+list $\mu\in\{\Lambda,\Lambda/2,\Lambda/(2\ii)\}$, so that
+$|w|\le2\pi$ and $|z|\le2$. Let $g_t$ be the ghost at
+temperature $t$, let $\gamma$ be the geodesic from $c_0$ to $x$
+parametrized on $[0,1]$ at constant speed, and let
+$\Phi=\Phi_z(\mu)$. The first leg of the proof of
+Lemma~\ref{fs:lem:I0tests} needs
+\begin{equation}\tag{N}\label{gg:eq:N}
+ f(\tfrac34)\le\tfrac14f(0)+\tfrac34f(1),\qquad
+ f(t):=d\bigl(\gamma(t)\otimes g_t,\ \Phi(\gamma(t)\otimes g_t)
+ \bigr).
+\end{equation}
+Here $f(1)=\disp_x(z;\mu)$ is the original test with the ghost
+at the upper temperature $u=1$, and $f(0)\le\Cdr=4\sqrt2\,\pi$ is
+the drift bound at $c_0\otimes g_0$ (Lemma~F.2 and the drift
+bound of Section~F3, as in (FS\ref{fs:P:F2})). The second leg
+keeps the ghost fixed at $\frac34$, along $\theta\mapsto
+\beta(\theta)\otimes g_{3/4}$. It needs only that tensoring with
+a fixed state carries geodesics to geodesics
+(Lemma~\ref{gg:lem:prodchord}). Convexity of $f$ at the single
+point $\frac34$ suffices for \eqref{gg:eq:N}. An approximate
+geodesic would also do: if the path were within $\varepsilon$ of
+a geodesic, \eqref{gg:eq:N} would hold with error $2\varepsilon$.
+We prove the geodesic statement exactly, so $\varepsilon=0$.
+
+\subsection{Statements cited}
+``Text'' means an assertion in running prose of \cite{Adelic}
+that is not a step of a proof.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(GG\arabic{enumi})}
+\item\label{gg:S:B13} \emph{Theorem~B.13 (Template theorem)},
+item~(1), p.~41: ``The $Q(t)$ belong to the centered small space.
+The relative law from $Q(t)$ to $Q(u)$ is $N(0,c(t-u)^2)$. In
+particular the wire gives a line of speed $\sqrt c$, constant
+when $c=0$.'' Here (Section~B6, p.~40) $Q(t)$ is the wire with
+identity matrix between the hub and one cloud leg at temperature
+$t$, on a register of dyadic dimension $d$, and
+$c=\lim_B(\log d)/B$. The closing sentence of the theorem reads:
+``Bounded temperature sequences are allowed, with their limits in
+the distance formula.''
+\item\label{gg:S:B5} \emph{Section~B5 text}, p.~38: the tensor
+product is ``isometric in each slot, and hence on their
+completions''; and ``Geodesics and the center. The simultaneous
+product of two affinely parametrized geodesics is a geodesic.''
+\item\label{gg:S:B12} \emph{Theorem~B.12 (Tensor product metric)},
+p.~39: the cross term
+$b(A,A';C,C')=\frac12\bigl(d(A\otimes C,A'\otimes C')^2-
+d(A,A')^2-d(C,C')^2\bigr)$ equals
+$\langle\mathrm{cen}(A')-\mathrm{cen}(A),\mathrm{cen}(C')-
+\mathrm{cen}(C)\rangle$, with $\mathrm{cen}$ affine, 1-Lipschitz
+and vanishing on centered points.
+\item\label{gg:S:D1} \emph{Section~D1 text}, pp.~99--100.
+``Register spaces. To a register, or a finite list of registers,
+we associate a complete CAT(0) space \dots\ Tensoring identifies
+the metric product (with the sum of the squared distances) with a
+closed convex subspace. \dots\ An allowed gate acts by a
+$W$-isometry \dots\ The action extends compatibly when other
+registers are present.'' Then the pointed metric ultralimit
+(``gates must have bounded displacement at the base''); replicas
+(at level $n$, $n$ copies with squared distances divided by $n$,
+and $x\mapsto x\otimes x$ is an isometry from level $n$ to $2n$);
+and spectators (completed union, then the fixed points of the
+finite permutations of spectators).
+\item\label{gg:S:D2} \emph{Section~D2 text}, pp.~100--101: a wire
+on an alphabet $X$ uses $B$ independent copies, ``the factors of
+one register of dimension $|X|^B$''. One takes the pointed limit
+of Section~D1 as $M\to\infty$ with base $R(-M,0)$ on each wire,
+and multiplies squared distances by $2/k^2$. Then
+$c_t=R(-M,kt)$ and $d(c_s,c_t)^2=L(t-s)^2$ with $L=\log|X|$. The
+birth level is one unless otherwise stated.
+\item\label{gg:S:Fint} \emph{Section~F introduction}, p.~132: ``To
+test a fractional query, adjoin a quantum register at temperature
+$1$, called a ghost. Its basis is indexed by the positions of a
+finite list of complex frequencies $w$, with repetitions allowed.
+We use the uniform law on the positions.''
+\item\label{gg:S:F1} \emph{Section~F1 text}, p.~133: ``distances
+carry a factor $\sqrt2/k$ relative to Section~B, and a quantum
+register at temperature $t$ means $Q(kt)$ in the notation of
+Section~B6''; ``By Sections B3, B5 and C4, gates of bounded drift
+act by $W$-isometries''; and ``Displacement is convex and
+$W$-subharmonic.''
+\item\label{gg:S:F2} \emph{Text after Lemma~F.2}, p.~134: ``In
+particular a fixed one-copy gate on a ghost conditional on the
+labels also acts in the pointed limit of Section~D2. Test bounded
+displacement at the reference state with all labels read at the
+ghost temperature. Extra ghosts and spectator factors can be
+adjoined as in Section~D1.'' \emph{Lemma~F.2} itself (p.~134) is
+used only for the bound $f(0)\le\Cdr$.
+\item\label{gg:S:F3} \emph{Section~F3 text}, p.~137:
+$\Phi_z(w)=\exp(kwz(X))$ is a diagonal gate on the joint register,
+and its drift is at most $\sqrt2\,\|wz(X)\|_2$.
+\end{enumerate}
+Items (GG\ref{gg:S:D1}), (GG\ref{gg:S:D2}), (GG\ref{gg:S:F1}) and
+(GG\ref{gg:S:F2}) are text, not numbered results. This is the
+same standard as several items of Section~\ref{fs:sec:cited}. For
+the product formula of Lemma~\ref{gg:lem:struct}(2) there is also
+the numbered route through Theorems~B.12 and~B.13(1).
+
+\subsection{Three facts about CAT(0) spaces}
+
+In this subsection $\cY$, $\cX$ and $\cG$ are CAT(0) spaces. For
+$a,b$ in one of them, $\chd(a,b):[0,1]\to\cdot$ is the
+constant-speed geodesic from $a$ to $b$. It exists and is unique.
+Everything is standard \cite[II.1.4, II.2.2, II.6.2]{BH}. We give
+the proofs because they are short and show which hypotheses are
+used.
+
+\begin{lemma}[Lines are chords]\label{gg:lem:line}
+Let $g:[\alpha,\beta]\to\cG$ satisfy $d(g(s),g(t))=v|s-t|$ for
+some $v\ge0$. Then $g((1-t)\alpha+t\beta)=\chd(g(\alpha),
+g(\beta))(t)$ for $t\in[0,1]$.
+\end{lemma}
+
+\begin{proof}
+Put $a=g(\alpha)$, $b=g(\beta)$, $D=d(a,b)=v(\beta-\alpha)$ and
+$p=g((1-t)\alpha+t\beta)$. Then $d(p,a)=tD$ and $d(p,b)=(1-t)D$.
+The CAT(0) inequality with base point $p$ gives
+$d(p,\chd(a,b)(t))^2\le(1-t)t^2D^2+t(1-t)^2D^2-t(1-t)D^2=0$.
+\end{proof}
+
+\begin{lemma}[Products of chords]\label{gg:lem:prodchord}
+Let $\otimes:\cX\times\cG\to\cY$ be isometric in each slot:
+$x\mapsto x\otimes z$ and $z\mapsto x\otimes z$ are isometries
+for fixed $z$ and fixed $x$. Then for $x,y\in\cX$, $z,w\in\cG$
+and $t\in[0,1]$,
+\[
+ \chd(x\otimes z,\,y\otimes w)(t)=\chd(x,y)(t)\otimes
+ \chd(z,w)(t).
+\]
+If moreover $d(x\otimes z,y\otimes w)^2=d(x,y)^2+d(z,w)^2$ for
+all arguments, then $t\mapsto\chd(x,y)(t)\otimes\chd(z,w)(t)$ has
+constant speed $\sqrt{d(x,y)^2+d(z,w)^2}$.
+\end{lemma}
+
+\begin{proof}
+Write $\gamma=\chd(x,y)$, $\eta=\chd(z,w)$, $a=x\otimes z$,
+$D=d(a,y\otimes w)$ and $p=\gamma(t)\otimes\eta(t)$. An isometry
+carries the unique geodesic between two points to the unique
+geodesic between their images. So
+$p=\chd(x\otimes\eta(t),y\otimes\eta(t))(t)$ and
+$y\otimes\eta(t)=\chd(y\otimes z,y\otimes w)(t)$. Apply the
+CAT(0) inequality at base point $a$ to both chords, using
+$d(a,x\otimes\eta(t))=d(z,\eta(t))=t\,d(z,w)$,
+$d(x\otimes\eta(t),y\otimes\eta(t))=d(x,y)=d(a,y\otimes z)$ and
+$d(y\otimes z,y\otimes w)=d(z,w)$:
+\[
+ d(a,p)^2\le(1-t)t^2d(z,w)^2+t\bigl[(1-t)d(x,y)^2+tD^2-
+ t(1-t)d(z,w)^2\bigr]-t(1-t)d(x,y)^2=t^2D^2 .
+\]
+By symmetry ($t\leftrightarrow1-t$, exchanging the two
+endpoints), $d(p,y\otimes w)\le(1-t)D$. The uniqueness argument
+of Lemma~\ref{gg:lem:line} gives $p=\chd(a,y\otimes w)(t)$. The
+second assertion is the computation
+$d(\gamma(s)\otimes\eta(s),\gamma(t)\otimes\eta(t))^2=(s-t)^2
+(d(x,y)^2+d(z,w)^2)$.
+\end{proof}
+
+\begin{lemma}[Convex displacement]\label{gg:lem:convex}
+Let $\Phi$ be an isometry of $\cY$, $P=\chd(a,b)$ and
+$f(t)=d(P(t),\Phi P(t))$. Then $f$ is convex on $[0,1]$. In
+particular $f(t)\le(1-t)f(0)+tf(1)$.
+\end{lemma}
+
+\begin{proof}
+$\Phi P=\chd(\Phi a,\Phi b)$, since isometries carry chords to
+chords. For two chords, \cite[II.2.2]{BH} gives
+\[
+ d(\chd(a,b)(t),\chd(a',b')(t))\le(1-t)d(a,a')+t\,d(b,b').
+\]
+Take $a'=\Phi a$ and
+$b'=\Phi b$. For convexity on subintervals, note that the
+restriction of $P$ to $[s,s']$, reparametrized, is
+$\chd(P(s),P(s'))$, by Lemma~\ref{gg:lem:line}.
+\end{proof}
+
+\subsection{The ghost line}
+
+Let $\cX_n$ be the space of states on the registers of the
+tested object at band $n$, in the limit of
+\cite[Section~D2]{Adelic}. Let $G$ be the ghost register. Its
+alphabet is the set of positions of the list $\mu$; write
+$N=|\mu|$. For $\Lambda$ (and for $\Lambda/2$, $\Lambda/(2\ii)$,
+which use the same positions), $N=2(K-1)+2=2K$, which is dyadic.
+The test of \cite[Section~F]{Adelic} evaluates distances
+$d(x\otimes g,\Phi(x\otimes g))$ in a space $\cY_n$ that contains
+the products $x\otimes g$.
+
+\begin{convention}[Ghost convention]\label{gg:conv:GC}
+We use the convention (GC) of Section~\ref{sec:readings}. Thus
+$\cY_n$ is the pointed ultralimit, as $M\to\infty$, of the
+Section~D1 spaces of the list (tested registers, $G$) with base
+$R(-M,0)^{\otimes}\otimes Q(ku_*)$ for a fixed ghost temperature
+$u_*$, followed by the replica and spectator constructions and
+the scaling by $2/k^2$.
+\end{convention}
+
+\begin{remark}[Why (GC) is forced]\label{gg:rem:forced}
+The alternative is to treat the ghost as a Section~D2 wire, with
+base $R(-M,0)$ on it. Then by \cite[Theorem~B.13(3),
+p.~41]{Adelic} (one template, both ends moving),
+$d(Q(kt),R(-M,0))^2=\frac c2\bigl((kt+M)^2+(kt)^2\bigr)\to\infty$
+as $M\to\infty$, so no ghost state would lie in the pointed
+limit. The text (GG\ref{gg:S:F2}), ``Extra ghosts and spectator
+factors can be adjoined as in Section~D1'', and the phrase
+``adjoin a quantum register'' (GG\ref{gg:S:Fint}) describe (GC).
+Different choices of $u_*$ change the base by a bounded distance
+and give the same pointed limit.
+\end{remark}
+
+\begin{lemma}[Structure of $\cY_n$]\label{gg:lem:struct}
+Under (GC):
+\begin{enumerate}
+\item $\cY_n$ and $\cX_n$ are complete CAT(0) spaces.
+\item For $y,y'\in\cX_n$ and ghost states $g,g'$ (points $Q(kt)$
+with $t$ bounded), $d(y\otimes g,y'\otimes g')^2=d(y,y')^2+
+d(g,g')^2$.
+\item Every phase gate $\Phi_z(\mu)$ with $|w|\le2\pi$ and
+$|z|\le2$ acts on $\cY_n$ by an isometry.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Each Section~D1 space is complete CAT(0)
+(GG\ref{gg:S:D1}). Pointed ultralimits of CAT(0) spaces are
+complete CAT(0) spaces: the CAT(0) inequality is a closed
+condition on four distances, and midpoints of represented points
+are represented \cite[II.3.9--II.3.10]{BH}. The replica
+construction is the completion of a directed union of CAT(0)
+spaces along isometric embeddings $x\mapsto x\otimes x$, with all
+squared distances at level $n$ divided by $n$. The CAT(0)
+inequality passes to directed isometric unions and to
+completions. The spectator construction takes the fixed points of
+a group of isometries in such a space. That set is closed and
+geodesically convex, so it is again CAT(0), and its geodesics are
+those of the ambient space. Scaling all distances by $\sqrt2/k$
+preserves CAT(0). The same argument, without the ghost factor,
+applies to $\cX_n$. It is needed because the chords
+$\chd(y_0,y_1)$ used below are geodesics of $\cX_n$.
+
+(2) At each $M$ this is the Section~D1 statement ``Tensoring
+identifies the metric product (with the sum of the squared
+distances) with a closed convex subspace'' (GG\ref{gg:S:D1}). The
+ghost points do not depend on $M$, so the identity holds between
+representing sequences and passes to the limit. It is preserved
+by replicas (both sides are divided by $n$, and the ghost at level
+$n$ is $g^{\otimes n}$), by spectators and by scaling.
+Alternatively, by Theorem~B.12 (GG\ref{gg:S:B12}) the cross term
+is $\langle\mathrm{cen}(y')-\mathrm{cen}(y),\mathrm{cen}(g')-
+\mathrm{cen}(g)\rangle$, and $\mathrm{cen}(g)=\mathrm{cen}(g')=0$
+because the $Q(t)$ are centered (GG\ref{gg:S:B13}).
+
+(3) $\Phi_z(\mu)$ is an invertible diagonal gate on the joint
+register with drift at most $\sqrt2\|wz\|_2\le4\sqrt2\pi$
+(GG\ref{gg:S:F3}). Gates of bounded drift act by $W$-isometries
+(GG\ref{gg:S:F1}), and the action extends when other registers
+are present (GG\ref{gg:S:D1}). The text (GG\ref{gg:S:F2}) states
+that such a gate ``also acts in the pointed limit of Section
+D2''. In the pointed limit it acts as the limit of the isometries
+at each $M$, which is an isometry. The bounded displacement at
+the base that this requires is the content of the same text. It
+acts compatibly with replicas, ``repeatedly on the blocks
+produced by later doublings'' (GG\ref{gg:S:D1}).
+\end{proof}
+
+For $t$ in a bounded set, let $g_t\in\cY_n$ denote the ghost at
+temperature $t$. By (GG\ref{gg:S:F1}) this is $Q(kt)$ on $G$, at
+replica level one (GG\ref{gg:S:D2}: birth level one unless
+otherwise stated).
+
+\begin{proposition}[The ghost line]\label{gg:prop:line}
+For bounded $s,t$,
+\[
+ d(g_s,g_t)^2=2\log N\,(s-t)^2 .
+\]
+Hence $t\mapsto g_t$ is a geodesic line of speed
+$\sqrt{2\log N}$, and $g_{(1-t)u_0+tu_1}=\chd(g_{u_0},g_{u_1})(t)$
+for $t\in[0,1]$. For a ghost born at level $n_G$, replace $\log N$
+by $\log N/n_G$.
+\end{proposition}
+
+\begin{proof}
+The $B$-level register of $G$ has dimension $N^B$
+(GG\ref{gg:S:D2}), so its rate is $c=\lim_BB^{-1}\log N^B=\log N$,
+finite. By Theorem~B.13(1) (GG\ref{gg:S:B13}), $t\mapsto Q(t)$ is
+a line of speed $\sqrt c$ in the units of Section~B. Raw
+temperatures are bounded at fixed $k$, which the theorem allows.
+So in those units $d(Q(ks),Q(kt))=\sqrt c\,k|s-t|$. The pointed
+ultralimit of Section~D1 preserves distances between represented
+points, and the ghost points do not depend on $M$. The replica
+normalization at level one is trivial, and later levels are
+reached by the isometries $x\mapsto x\otimes x$. The Section~D2
+factor $2/k^2$ on squared distances (equivalently $\sqrt2/k$ on
+distances, GG\ref{gg:S:F1}) gives $d(g_s,g_t)^2=\frac2{k^2}\,c\,
+k^2(s-t)^2=2\log N\,(s-t)^2$. The second assertion is
+Lemma~\ref{gg:lem:line}. For a later birth level, $L$ is divided
+by $n_G$ (GG\ref{gg:S:D2}).
+\end{proof}
+
+\begin{remark}[Consistency of normalizations]\label{gg:rem:norm}
+The anchor line has $d(c_s,c_t)^2=L(t-s)^2$ (GG\ref{gg:S:D2}).
+Only the top of the template $R(-M,kt)$ moves, which accounts for
+half of the squared speed of a wire (Theorem~B.13(3)). The ghost
+$Q(kt)=R(kt,kt)$ moves both ends, so its squared speed is $2L$
+with $L=\log N$. For the lists $\Lambda,\Lambda/2,\Lambda/(2\ii)$,
+$N=2K$, so the ghost speed satisfies $v_G^2=2(\log K+\log2)<
+2r+4\log2$.
+\end{remark}
+
+\subsection{The geodesic and the convexity of displacement}
+
+\begin{theorem}[Ghost geodesic]\label{gg:thm:main}
+Let $y_0,y_1\in\cX_n$, let $u_0,u_1$ be bounded
+temperatures, and put
+\[
+ P(t)=\chd(y_0,y_1)(t)\otimes g_{(1-t)u_0+tu_1}\qquad(0\le t\le1).
+\]
+\begin{enumerate}
+\item[(a)] $P=\chd(y_0\otimes g_{u_0},\,y_1\otimes g_{u_1})$. That
+is, $P$ is the geodesic between its endpoints, and it has
+constant speed
+\[
+ |P'|^2=d(y_0,y_1)^2+2\log N\,(u_1-u_0)^2 .
+\]
+\item[(b)] For every isometry $\Phi$ of $\cY_n$, in particular
+for every phase gate $\Phi_z(\mu)$ with $|w|\le2\pi$ and
+$|z|\le2$, the displacement $f(t)=d(P(t),\Phi P(t))$ is convex on
+$[0,1]$, and $f(t)\le(1-t)f(0)+tf(1)$.
+\end{enumerate}
+The case $u_0=u_1$ (ghost fixed) needs only
+Lemma~\ref{gg:lem:struct}(2) with $g=g'$.
+\end{theorem}
+
+\begin{proof}
+(a) Write $\gamma=\chd(y_0,y_1)$ and $u(t)=(1-t)u_0+tu_1$. By
+Lemma~\ref{gg:lem:struct}(2) and Proposition~\ref{gg:prop:line},
+\[
+ d(P(s),P(t))^2=d(\gamma(s),\gamma(t))^2+d(g_{u(s)},g_{u(t)})^2
+ =(s-t)^2\bigl(d(y_0,y_1)^2+2\log N\,(u_1-u_0)^2\bigr).
+\]
+So $d(P(s),P(t))=|s-t|\,d(P(0),P(1))$, and
+Lemma~\ref{gg:lem:line} gives $P=\chd(P(0),P(1))$. Two
+independent routes give the same conclusion with weaker inputs.
+The first is Lemma~\ref{gg:lem:prodchord} in the ghost register's
+own space $\cG$, which is CAT(0) by (GG\ref{gg:S:D1}); it needs
+only isometry in each slot. There $\chd(g_{u_0},g_{u_1})(t)=
+g_{u(t)}$ by Proposition~\ref{gg:prop:line}. The second is the
+Section~B5 text ``the simultaneous product of two affinely
+parametrized geodesics is a geodesic'' (GG\ref{gg:S:B5}).
+(b) Lemma~\ref{gg:lem:struct}(3) and Lemma~\ref{gg:lem:convex}.
+\end{proof}
+
+\begin{corollary}[Inequality (N)]\label{gg:cor:N}
+In the setting of \eqref{gg:eq:N},
+\[
+ f(\tfrac34)\le\tfrac14f(0)+\tfrac34f(1)\le\tfrac14\Cdr+
+ \tfrac34\disp_x(z;\mu),
+\]
+exactly, at every band $n$. Consequently
+Lemma~\ref{fs:lem:I0tests} holds:
+$\disp_{x'}(z;\mu)\le\frac12\disp_x(z;\mu)+\frac12\Cdr+
+\frac43e_\gamma(x)+2e_\beta(x)$ with the ghost at $\frac34$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{gg:thm:main} with $y_0=c_0$, $y_1=x$, $u_0=0$,
+$u_1=1$ and $\Phi=\Phi_z(\mu)$. Then $P(t)=\gamma(t)\otimes g_t$
+and $f(t)$ is the function of \eqref{gg:eq:N}. The bound
+$f(0)\le\Cdr$ is (FS\ref{fs:P:F2}): at $c_0\otimes g_0$ all labels
+are read at the ghost temperature $0$, and the drift is at most
+$\sqrt2\cdot2\pi\cdot2$. The second leg uses
+Theorem~\ref{gg:thm:main} with $y_0=x^\flat$, $y_1=c_{3/4}$ and
+$u_0=u_1=\frac34$; its endpoint $c_{3/4}\otimes g_{3/4}$ again has
+displacement at most $\Cdr$. The rest of the proof of
+Lemma~\ref{fs:lem:I0tests} (the replacements of
+$\gamma(\frac34)$ by $x^\flat$ and of $\beta(\frac13)$ by $x'$,
+at cost twice the distance, since $\Phi$ is an isometry and
+tensoring with $g_{3/4}$ is isometric) is unchanged.
+\end{proof}
+
+\begin{remark}[The clipping sentences]\label{gg:rem:clip}
+(1) The sentence of the proof of \cite[Theorem~F.14,
+p.~147]{Adelic} quoted at the beginning of this section is
+Theorem~\ref{gg:thm:main} with $y_0=x$, $y_1=c_l$, $u_0=u$ and
+$u_1=l$. Clipping at the top by the fraction $\theta$ corresponds
+to the time $\theta$ on the activation factor. Here
+``simultaneously'' must mean at the same time parameter $t$ on
+both factors, and Theorem~\ref{gg:thm:main} needs exactly that.
+With any other pairing of parameters the path is not the geodesic
+of the product, and convexity along it is not given by
+Lemma~\ref{gg:lem:convex}.
+(2) The step ``move the phase ghost toward the lower temperature
+by the same fraction'' in the proof of
+Proposition~\ref{prop:central} is this statement.
+(3) ``For clipping at the bottom interpolate with the hot anchor,
+keeping the ghost at the top'' is the case $u_0=u_1$.
+\end{remark}
+
+\begin{remark}[The same fact inside Lemma~F.5]\label{gg:rem:F5}
+The proof of \cite[Lemma~F.5, p.~139]{Adelic} also moves the
+ghost: ``Flow toward the reading of $T$, raising the ghost
+temperature at unit speed. Displacement is convex along this
+product ray''. Here a flow ray on the label factor is tensored
+with the ghost line. Proposition~\ref{gg:prop:line} and
+Lemma~\ref{gg:lem:prodchord} (applied to the ray truncated to
+compact intervals) justify that sentence too.
+\end{remark}
+
+\begin{remark}[Product additivity]\label{gg:rem:B12}
+Theorem~B.12 asserts additivity of squared distances of tensor
+factors only for centered points; in general there is the cross
+term of (GG\ref{gg:S:B12}). In Lemma~\ref{fs:lem:I0tests} the
+additivity is used for products with ghosts, which are centered
+by Theorem~B.13(1), so the cross term vanishes. Moreover
+Lemma~\ref{gg:lem:prodchord} needs no $\ell^2$ identity at all,
+only separate isometry.
+\end{remark}

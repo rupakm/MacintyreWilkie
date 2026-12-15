@@ -1,0 +1,255 @@
+% !TEX root = separation.tex
+\section{A finite estimate for grading}\label{sec:finitegrading}
+
+Transport of a row measurement requires two different operations.
+On the sampling circle we have to construct the state on a
+subquotient. At the center of the disk we only have to measure
+its length. We give bounds for each operation. In particular we
+can replace the application of the limiting metric formula in
+\cite[Lemma~10.2]{Mon} by one use of metric contraction.
+
+Throughout this section divide the entropies, lengths and squared
+distances of \cite[Section~D2]{Adelic} by $r_0=\log k$.
+Thus $L_X=\log|X|/r_0$, the speed of the anchor is $\sqrt{L_X}$,
+and the length $\ell$ in these units is $T$ times the size $S$
+in Section~\ref{sec:error}. Write
+\[
+ e_f(x\to y)=h_{x\otimes y}(Y-fX)-h_y(Y),\quad
+ D(y,x)=e_1(x\to y),\quad
+ \rho(x)=\max_{\pm}e_{\pm1}(x\to x).
+\]
+We use $\operatorname{dist}$ for the distance in these units.
+The comparator on $a,b$ grades their product by the difference
+of labels. It returns the quotient $m$ and the diagonal kernel
+$j$, in that order. We use \cite[Sections~D3--D6]{Adelic},
+in particular nonexpansiveness in the product metric, the
+inequality (D4) for grading and the identities
+\[
+ \ell(a)-\ell(m)=\ell(j)-\ell(b)=D(a,b),\qquad
+ D(a,b)-D(b,a)=\ell(a)-\ell(b).
+\]
+All hold at the chosen $k$.
+
+\begin{lemma}[Comparator estimate]\label{lem:comparefinite}
+Let $a,b$ have common caps of width $W$. Suppose $z$ bounds
+both self-defects of each state and also $D(a,b)$. Applying the comparator in
+either input order gives
+\[
+      \max\{\operatorname{dist}(m,a),\operatorname{dist}(j,b)\}
+             \le 3\sqrt{4Wz}.
+\]
+Every $x$ with caps $[0,T]$ satisfies
+$\operatorname{dist}(x,c_0)\le 3T\sqrt{2L_X}$.
+\end{lemma}
+\begin{proof}
+For two states $v,w$ let $e$ bound both $D(v,w)$ and $D(w,v)$.
+The two elementary difference shears move their product by
+at most $\sqrt{2We}$ each by \cite[Proposition~D.6]{Adelic}.
+The same holds for the inverses. Three such operations give a
+signed swap, so the distance between $v$ and $w$ is at most
+$3\sqrt{2We}$ by the product metric. For $x,c_0$ we can take
+$e=TL_X$ by the caps and the length identity.
+
+Apply (D4) to the signed inclusion from $a$ into its factor
+of the input pair, putting the source entirely in quotient
+degree. Choose the sign so the composite with the difference
+is the identity. By the column inequality $D(m,a)\le\rho(a)$.
+Similarly project the pair to $b$, putting the target in
+kernel degree, to get $D(b,j)\le\rho(b)$. The reverse
+defects are larger by $D(a,b)$ by the length identities.
+Use the signed swap with $e=2z$.
+\end{proof}
+
+\begin{proposition}[Separation after one cap width]\label{prop:splitfinite}
+Let $x$ on $X$ have caps $[0,T]$. Choose section coordinates
+for $0\to K_0\to X\to Q\to0$, and let $x_Q,x_{K_0}$ be the
+two graded states. Write $F_t$ for the flow toward the $Q$
+reading at its speed, and put
+\[
+       y=(x_Q+T)\otimes x_{K_0},\quad
+       A_0=T\sqrt{L_X},\qquad \Delta=12\sqrt{T\rho(x)} .
+\]
+In these coordinates,
+\[
+       \operatorname{dist}(F_Tx,y)^2
+                \le 2A_0\Delta+2\Delta^2 .
+\]
+\end{proposition}
+\begin{proof}
+Use the original group law on $X$. We claim that $y$ has
+caps $[0,2T]$ and
+\begin{equation}\label{eq:splitthree}
+       \rho(y),\ D(x,y),\ D(y,x+T)\ \le\ \rho(x).
+\end{equation}
+We detail the defect estimates because a small displacement
+alone could lose a factor depending on the label size.
+Choose the set section $\sigma$ with $\sigma(0)=0$. In the
+coordinates $(q,z)\mapsto\sigma(q)+z$, addition with sign
+$\varepsilon=\pm1$ acts on the target by
+\[
+ (q',z')\longmapsto
+ (q'+\varepsilon q,z'+\varepsilon z+
+ \sigma(q')+\varepsilon\sigma(q)-\sigma(q'+\varepsilon q)).
+\]
+The last term is in $K_0$ and depends only on $q,q'$. The
+quotient labels of two copies of $y$ have lower cap $T$ and
+the target kernel has upper cap $T$. The correction preserves
+the initial product by \cite[Section~D4]{Adelic}. Apply it before
+the componentwise addition. The defects of that product operation
+are the sum of the defects for the two factors. In the quotient
+factor subtracting the common shift $T$ leaves its defect unchanged.
+Applying (D4) to the two grades of the original $\varepsilon$ shear
+therefore gives $\rho(y)\le\rho(x)$ for both signs. The same
+test with a fresh source at $2T$ uses quotient and kernel anchors
+at $2T$. Its componentwise operations have zero defect by their
+upper caps. This gives the upper cap of $y$. Lower control is
+control of permutations of a fresh anchor, which is independent
+of the choice of set section.
+
+For the shear from $y$ into $x$, first translate $x$ by the
+section of the source quotient label. That label has lower cap
+$T$ and $x$ has upper cap $T$, so this operation preserves the
+product. The remaining shear has source $x_{K_0}$ and is induced
+by the inclusion $K_0\to X$. Its defect is at most $e_1(x\to x)$
+by (D4), grading the source and retaining that kernel block.
+For the shear from $x+T$ into $y$, the entire source and the
+target quotient both have lower cap $T$. They control the
+entire kernel update, including the section correction. The
+remaining defect is the one for the projected source entering
+$x_Q+T$. This is the quotient block in (D4) with both states
+shifted by $T$, again at most $e_1(x\to x)$. The ordering of
+these operations ensures the controls are applied to their
+original product states. This proves \eqref{eq:splitthree}.
+
+Compare the two inputs $(x,y)$ and $(x+T,y)$, at distance $A_0$.
+By Lemma~\ref{lem:comparefinite} their outputs are within
+$\Delta$ of $(x,y)$ and $(y,x+T)$ respectively. Hence
+\[
+ \operatorname{dist}(x,y)^2+\operatorname{dist}(y,x+T)^2
+                       \le (A_0+2\Delta)^2 .
+\]
+The central translation formula \cite[(D2)]{Adelic} gives
+\[
+ \operatorname{dist}(y,x+T)^2
+     =\operatorname{dist}(x,y)^2+A_0^2-2T^2L_Q
+\]
+since $\ell(y)-\ell(x)=TL_Q$. Also $h_y(Q)-h_x(Q)=-TL_Q$
+by the grading identity. Squared distance comparison along
+the reading ray as in \cite[Proposition~D.6]{Adelic} gives
+\[
+  \operatorname{dist}(F_Tx,y)^2
+          \le\operatorname{dist}(x,y)^2-T^2L_Q .
+\]
+Combining the inequalities proves the assertion.
+\end{proof}
+
+\begin{corollary}[Cost of extracting a factor]\label{cor:extract}
+For $A\ge T$, $M\ge1$ integral, put $B_0=3T\sqrt{2L_X}$, and
+$B_1=3T\sqrt{2L_Y}\le B_0$, where $Y$ is the unwanted factor and
+$L_Y=\log|Y|/\log k$.
+Choose recentering caps of width $U_*$ covering
+$[T-A,A+T]$. Write $Q$ as a product of $m$ cyclic groups.
+Use the section formed from lifts of their generators and
+least nonnegative digits.
+The construction of \cite[Proposition~10.4]{Mon} from the
+recentered $x$ gives either recentered grade, with the
+prescribed auxiliary factors, to distance at most
+\[
+ \sqrt{2A_0\Delta+2\Delta^2}
+ +\frac{2TB_0}{A}+\frac{B_1}{\sqrt M}
+ +4U_*\sqrt{m\log 2/r_0}.
+\]
+\end{corollary}
+\begin{proof}
+Move by fraction $T/A$ from $x$ toward $F_A c_0$.
+By convexity and contraction of the flow this costs at most
+$TB_0/A$ relative to $F_Tx$. Proposition~\ref{prop:splitfinite}
+then gives the first term. The split target $y$ has caps
+$[0,2T]$ for the original law by that proposition, and for
+the product law by the two factor caps. The endpoint $F_Ac_0$
+has a quotient anchor at $A$ and a kernel anchor at zero.
+These give caps $[0,A]$ for the product law. For the original
+law the same bounds hold by the section calculation above,
+since the quotient controls the correction on the kernel.
+Both intervals lie in $[T-A,A+T]$. The segment from $x$ to
+$F_Ac_0$ stays in the enlarged caps for the original law,
+so recentering preserves its distance to $y$. Apply (MP4)
+of Section~\ref{rd:sec:proofsteps} to $F_Ac_0$ and $y$.
+Each change of law costs at most $2U_*\sqrt{m\log 2/r_0}$,
+since the other error vanishes in stabilization at fixed $k$.
+
+Place the unwanted factor successively in $M$ positions with
+the other positions at their corresponding anchors. Take the
+successive geodesic mean with fractions $1/j$ at step $j$.
+For the split target this leaves each unwanted coordinate
+at fraction $1/M$ from its anchor to the unwanted factor.
+The product metric gives error at most $B_1/\sqrt M$ by
+nonexpansiveness of grading, since each of the $M$ unwanted
+coordinates is at fraction $1/M$ of a distance at most $B_1$, the
+bound defining $B_0$ applied to the label of $Y$. Only the label
+of $Y$ enters this term. Convexity preserves the previous
+error bound. To retain the quotient, undo the translation by
+moving a fraction $T/A$ toward its anchor at $T-A$, keeping
+the auxiliary anchors fixed. Compared with moving toward
+$x_Q+T-A$ this costs at most $TB_0/A$.
+\end{proof}
+
+In particular one can first choose $A,M$ and the recentering
+interval and then impose upper bounds on $\rho(x)$ and
+$1/r_0$. The right side gives primitive-recursive choices
+for rational accuracy and rational upper bounds on $L_X,m,T$.
+For successive operations, keep the auxiliary factors and
+include their anchors in each new endpoint. An input error
+persists with coefficient at most one by convexity, so the
+bounds add along a path. On separate tensor factors their
+sum also bounds the product error. The self-defects on
+each true grade are bounded by those of its input by (D4).
+
+\begin{lemma}[Nested subgroups]\label{lem:nestedfinite}
+For $U\subset V\subset X$, either grading order for $V/U$
+gives a length within $2\rho(x)$ of
+\[
+                   \ell(x_{X/U})-\ell(x_{X/V}).
+\]
+\end{lemma}
+\begin{proof}
+First compare the direct quotient $x_{X/V}$ with the successive
+quotient $(x_{X/U})_{X/V}$. The projection from $x$ to either
+quotient has defect at most $2\rho(x)$, since each single
+projection costs at most $\rho(x)$ by (D4) applied to the
+identity. In the first projection factor the source through
+$X/U$ and then $X/V$ by (D4), putting the target entirely in
+quotient degree. In the second factor the source directly
+through $X/V$. The two identity defects between the resulting
+quotient states are therefore at most $2\rho(x)$. The same
+proof with inclusions and target kernels compares $x_U$ with
+$(x_V)_U$. Use the difference of opposite defects and length
+conservation. For the first grading order subtract the length
+of the successive quotient from $\ell(x_{X/U})$. For the
+other subtract the length of the successive kernel from
+$\ell(x_V)$.
+\end{proof}
+
+\paragraph{Reading at the center.}
+Write $d_Q=\operatorname{dist}(x,F_u c_0)$ for the reading of
+$Q$ at time $u>0$ with flow for that quotient. By
+\cite[Section~10.2a]{Mon}, at this same $k$,
+\[
+   0\le \frac{d_Q^2-u^2L_Q}{2u}+\ell(x_Q)
+                   \le\frac{B_0^2}{2u},\qquad
+   d_Q\le B_0+u\sqrt{L_X}.
+\]
+Consider two packets with the same label data, with $L_X\le W$,
+$\rho(x)\le z$ and a common bound $B_0$ as above. If corresponding
+distances agree within $\omega$ for both $X/U$ and $X/V$,
+then the residue sizes in units of Section~\ref{sec:error}
+agree within
+\begin{equation}\label{eq:readfinite}
+    \frac{1}{T}\left(4z+\frac{B_0^2}{u}
+                +2(\sqrt W+B_0/u)\omega\right).
+\end{equation}
+Indeed subtract the two one-sided reading inequalities in
+the packets and apply Lemma~\ref{lem:nestedfinite} on each side.
+For a row presented directly as a single kernel the nested
+grading error is zero and just one quotient reading is needed
+if the total lengths are known.
